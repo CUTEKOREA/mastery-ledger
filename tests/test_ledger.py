@@ -5,6 +5,8 @@ from __future__ import annotations
 
 import json
 import os
+import re
+import unicodedata
 import subprocess
 import sys
 import tempfile
@@ -744,7 +746,7 @@ class FindTranscriptTest(unittest.TestCase):
     def test_find_transcript_uses_home(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             home = os.path.join(tmp, "home")
-            project_key = os.getcwd().replace(os.sep, "-").replace(".", "-")
+            project_key = re.sub(r"[^A-Za-z0-9-]", "-", os.getcwd())
             proj_dir = os.path.join(home, ".claude", "projects", project_key)
             os.makedirs(proj_dir, exist_ok=True)
             newest = os.path.join(proj_dir, "new.jsonl")
@@ -755,10 +757,48 @@ class FindTranscriptTest(unittest.TestCase):
             os.utime(newest, (2, 2))
             env = os.environ.copy()
             env["HOME"] = home
+            env.pop("CLAUDE_CONFIG_DIR", None)
             cmd = [sys.executable, str(SCRIPT), "find-transcript", "--agent", "claude"]
             r = subprocess.run(cmd, capture_output=True, text=True, env=env, cwd=os.getcwd())
             self.assertEqual(r.returncode, 0, r.stderr)
             self.assertEqual(r.stdout.strip(), newest)
+
+
+class FindTranscriptLocationTest(unittest.TestCase):
+    def test_config_dir_and_non_ascii_cwd(self) -> None:
+        # Claude Code with CLAUDE_CONFIG_DIR, started in a folder like ".../me@mail.com/내 드라이브/x"
+        with tempfile.TemporaryDirectory() as tmp:
+            cwd = Path(tmp) / "me@mail.com" / "내 드라이브" / "x.y"
+            cwd.mkdir(parents=True)
+            config = Path(tmp) / "profile home"
+            key = re.sub(r"[^A-Za-z0-9-]", "-", unicodedata.normalize("NFC", str(cwd.resolve())))
+            self.assertIn("-------x-y", key)
+            proj = config / "projects" / key
+            proj.mkdir(parents=True)
+            (proj / "s.jsonl").write_text("{}\n")
+            env = os.environ.copy()
+            env["CLAUDE_CONFIG_DIR"] = str(config)
+            r = subprocess.run([sys.executable, str(SCRIPT), "find-transcript", "--agent", "claude"],
+                               capture_output=True, text=True, env=env, cwd=str(cwd))
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertEqual(r.stdout.strip(), str(proj / "s.jsonl"))
+            # same folder reached through a decomposed (NFD) path, as macOS can report it
+            r = subprocess.run([sys.executable, str(SCRIPT), "find-transcript", "--agent", "claude"],
+                               capture_output=True, text=True, env=env,
+                               cwd=unicodedata.normalize("NFD", str(cwd)))
+            self.assertEqual(r.stdout.strip(), str(proj / "s.jsonl"), r.stderr)
+
+    def test_codex_home(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            day = Path(tmp) / "codex" / "sessions" / "2026" / "12" / "10"
+            day.mkdir(parents=True)
+            (day / "rollout-a.jsonl").write_text("{}\n")
+            env = os.environ.copy()
+            env["CODEX_HOME"] = str(Path(tmp) / "codex")
+            r = subprocess.run([sys.executable, str(SCRIPT), "find-transcript", "--agent", "codex"],
+                               capture_output=True, text=True, env=env)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertEqual(r.stdout.strip(), str(day / "rollout-a.jsonl"))
 
 
 class AuditMatchesGateTest(LedgerCliTestCase):

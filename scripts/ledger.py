@@ -636,8 +636,9 @@ def apply_review_schedule(
 
 
 def encode_claude_project_key(cwd: str) -> str:
-    path = os.path.abspath(cwd)
-    return path.replace(os.sep, "-").replace(".", "-")
+    # Claude Code turns every character outside [A-Za-z0-9-] into "-" (incl. "@", spaces, non-ASCII)
+    # macOS may hand back a decomposed (NFD) path; Claude Code keys on the composed (NFC) form
+    return re.sub(r"[^A-Za-z0-9-]", "-", unicodedata.normalize("NFC", os.path.abspath(cwd)))
 
 
 def cmd_find_transcript(args: argparse.Namespace) -> int:
@@ -645,10 +646,12 @@ def cmd_find_transcript(args: argparse.Namespace) -> int:
     home = os.environ.get("HOME", os.path.expanduser("~"))
     if agent == "claude":
         key = encode_claude_project_key(os.getcwd())
-        pattern = os.path.join(home, ".claude", "projects", key, "*.jsonl")
+        config = os.environ.get("CLAUDE_CONFIG_DIR") or os.path.join(home, ".claude")
+        pattern = os.path.join(glob.escape(config), "projects", glob.escape(key), "*.jsonl")
         files = glob.glob(pattern)
     elif agent == "codex":
-        pattern = os.path.join(home, ".codex", "sessions", "**", "rollout-*.jsonl")
+        codex_home = os.environ.get("CODEX_HOME") or os.path.join(home, ".codex")
+        pattern = os.path.join(glob.escape(codex_home), "sessions", "**", "rollout-*.jsonl")
         files = glob.glob(pattern, recursive=True)
     else:
         print(f"unknown agent: {agent}", file=sys.stderr)
