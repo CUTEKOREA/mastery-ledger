@@ -104,7 +104,7 @@ def run_conversation(arm, persona, out_dir, turns, tutor_model, learner_model, r
     skill_dir = run_dir / "skill"
     if arm == "mastery-ledger":
         shutil.copytree(ROOT / "scripts", skill_dir / "scripts")
-        shutil.copytree(ROOT / "docs", skill_dir / "docs", ignore=shutil.ignore_patterns("run-log"))
+        shutil.copytree(ROOT / "docs", skill_dir / "docs")
     state = {s["id"]: s["start"] for s in persona["subskills"]}
     log, saved_state = [], None
     subskill_list = ", ".join(f"{s['id']} ({s['title']})" for s in persona["subskills"])
