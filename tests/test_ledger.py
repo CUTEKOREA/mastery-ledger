@@ -783,9 +783,12 @@ class FindTranscriptLocationTest(unittest.TestCase):
             self.assertEqual(r.returncode, 0, r.stderr)
             self.assertEqual(r.stdout.strip(), str(proj / "s.jsonl"))
             # same folder reached through a decomposed (NFD) path, as macOS can report it
+            nfd = unicodedata.normalize("NFD", str(cwd))
+            if not os.path.isdir(nfd):  # Linux keeps NFD and NFC as different names
+                return
             r = subprocess.run([sys.executable, str(SCRIPT), "find-transcript", "--agent", "claude"],
                                capture_output=True, text=True, env=env,
-                               cwd=unicodedata.normalize("NFD", str(cwd)))
+                               cwd=nfd)
             self.assertEqual(r.stdout.strip(), str(proj / "s.jsonl"), r.stderr)
 
     def test_codex_home(self) -> None:
