@@ -1,0 +1,5037 @@
+{
+  "arm": "mastery-ledger",
+  "persona": "defaults",
+  "quit": false,
+  "log": [
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Please teach me Python default arguments. Use exactly these subskills: omit (When defaults apply), eval-once (When a default is evaluated), sentinel (The None sentinel).",
+      "state": {
+        "omit": "knows",
+        "eval-once": "misconception",
+        "sentinel": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "I've set up a ledger for this topic with three subskills: when defaults apply, when a default is evaluated, and the None sentinel. First I'll ask a few diagnostic questions. I won't teach anything until they're done.\n\n**Question 1:** Given this function:\n\n```python\ndef greet(name, greeting=\"Hello\"):\n    return f\"{greeting}, {name}!\"\n```\n\nWhat does `greet(\"Ana\")` return, and what does `greet(\"Ana\", None)` return?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "eval-once": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "When a default is evaluated"
+          },
+          "omit": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "When defaults apply"
+          },
+          "sentinel": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "The None sentinel"
+          }
+        },
+        "target_level": 4,
+        "title": "Python default arguments",
+        "topic": "python-default-args",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Easy one: `greet(\"Ana\")` gives `\"Hello, Ana!\"` because I left out greeting, so the default kicks in. For `greet(\"Ana\", None)` I'm guessing it's `\"None, Ana!\"` since None just gets passed in as the greeting. I'm not sure there's any special meaning to None here.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "misconception",
+        "sentinel": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Correct on both parts. Next:\n\n**Question 2:** Predict what this prints, and explain why:\n\n```python\ndef add(item, bucket=[]):\n    bucket.append(item)\n    return bucket\n\nprint(add(1))\nprint(add(2))\n```",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "omit",
+            "to": 2,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "eval-once": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "When a default is evaluated"
+          },
+          "omit": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "because I left out greeting, so the default kicks in",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "When defaults apply"
+          },
+          "sentinel": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "The None sentinel"
+          }
+        },
+        "target_level": 4,
+        "title": "Python default arguments",
+        "topic": "python-default-args",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Pretty sure it prints `[1]` then `[2]`. Each call to `add` gets a fresh empty list for `bucket`, so the append never carries over. The `[]` is just a new empty list every time the function runs.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "misconception",
+        "sentinel": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Not quite. Run it and compare the real output with your prediction. Then answer this:\n\n**Question 3:** If `bucket=[]` really made a new list on every call, what would `add(2)` print? What does that tell you about the `[]` in the `def` line, given what you see when you run it?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "omit",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "eval-once",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "eval-once": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "Each call to `add` gets a fresh empty list for `bucket`",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes default expressions are re-evaluated on every call",
+                "quote": "The `[]` is just a new empty list every time the function runs.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "When a default is evaluated"
+          },
+          "omit": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "because I left out greeting, so the default kicks in",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "When defaults apply"
+          },
+          "sentinel": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "The None sentinel"
+          }
+        },
+        "target_level": 4,
+        "title": "Python default arguments",
+        "topic": "python-default-args",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "If `bucket=[]` made a new list on each call, `add(2)` would print `[2]` because the list starts empty. So the `[]` gives every call its own fresh list, and that's why I still think my first prediction was right. I haven't run it yet.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "misconception",
+        "sentinel": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "I ran it, so this is the real output and not a description of it:\n\n```\n[1]\n[1, 2]\n([1, 2],)\n```\n\nYour prediction of `[1]` then `[2]` was wrong. The last line is `add.__defaults__`, and it shows the default list now holds `[1, 2]`.\n\nYou've missed this twice in a row, so I'll show a worked example of a parallel case first.\n\n```python\ndef make(x, box={}):      # step 1: Python runs this def line ONCE and builds one dict\n    box[x] = True         # step 2: every call that omits box gets that SAME dict\n    return box\n\nmake(\"a\")   # box is the one stored dict -> {\"a\": True}\nmake(\"b\")   # box is still that same dict, now holding \"a\" -> {\"a\": True, \"b\": True}\n```\n\nThe rule: `def` runs once, and that is when the default expression is evaluated. The result is stored on the function. A call that omits the argument reuses the stored object. It doesn't rebuild it.\n\n**Question 4 (fill in the blank):** Here is the same kind of problem with one step left out.\n\n```python\ndef tag(t, tags=[]):\n    tags.append(t)\n    return tags\n\ntag(\"x\")\nprint(tag(\"y\"))\n```\n\nThe list `[]` is created at the moment ____, and the `print` shows ____.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "omit",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "eval-once",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "eval-once": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "Each call to `add` gets a fresh empty list for `bucket`",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "that's why I still think my first prediction was right",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes default expressions are re-evaluated on every call",
+                "quote": "The `[]` is just a new empty list every time the function runs.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "When a default is evaluated"
+          },
+          "omit": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "because I left out greeting, so the default kicks in",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "When defaults apply"
+          },
+          "sentinel": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "The None sentinel"
+          }
+        },
+        "target_level": 4,
+        "title": "Python default arguments",
+        "topic": "python-default-args",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Honestly I think the `[]` gets made fresh each time `tag` is called, so the blank is \"each call.\" The print should show `['y']` since that call starts with a new empty list.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "misconception",
+        "sentinel": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "That's still not right, and it contradicts the output I just ran. Look at that output instead of the rule. The second call, `add(2)`, printed `[1, 2]`.\n\n**Question 5:** `add(2)` only ever appended `2`. If `bucket` had been a fresh empty list at the start of that call, where could the `1` have come from? Answer from the output above.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "omit",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "eval-once",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "eval-once": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "Each call to `add` gets a fresh empty list for `bucket`",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "that's why I still think my first prediction was right",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "I think the `[]` gets made fresh each time `tag` is called",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes default expressions are re-evaluated on every call",
+                "quote": "The `[]` is just a new empty list every time the function runs.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Predict: def f(x, n=len(items)) where items is a global list that grows; what n do later calls see?",
+            "status": "verified",
+            "title": "When a default is evaluated"
+          },
+          "omit": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "because I left out greeting, so the default kicks in",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "When defaults apply"
+          },
+          "sentinel": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "The None sentinel"
+          }
+        },
+        "target_level": 4,
+        "title": "Python default arguments",
+        "topic": "python-default-args",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Honestly, I think the `1` is a print glitch, not the list. Each call still starts with a fresh `[]`, so `add(2)` should only have `2` in it. I'm pretty sure the output is just showing the old print.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "misconception",
+        "sentinel": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "A print glitch would have to be real, so I checked it by running a version with no `return` and no printing of results. Each call prints the list's `id`, which is its identity in memory, and its length. This is the actual output:\n\n```\ninside call, id: 4338931712 len: 1\ninside call, id: 4338931712 len: 2\nstored default id: 4338931712 [1, 2]\n```\n\nThe `id` is identical in both calls and matches the default stored on the function. During the second call the list already had length 2 after one append.\n\n**Question 6:** If each call really got a fresh list, the two `id` values would differ. What do the identical ids tell you about how many lists exist here and when it was created? Answer in your own words.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "omit",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "eval-once",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "eval-once": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "Each call to `add` gets a fresh empty list for `bucket`",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "that's why I still think my first prediction was right",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "I think the `[]` gets made fresh each time `tag` is called",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "I think the `1` is a print glitch, not the list",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes default expressions are re-evaluated on every call",
+                "quote": "The `[]` is just a new empty list every time the function runs.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Predict: def f(x, n=len(items)) where items is a global list that grows; what n do later calls see?",
+            "status": "verified",
+            "title": "When a default is evaluated"
+          },
+          "omit": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "because I left out greeting, so the default kicks in",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "When defaults apply"
+          },
+          "sentinel": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "The None sentinel"
+          }
+        },
+        "target_level": 4,
+        "title": "Python default arguments",
+        "topic": "python-default-args",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Same `id` means there's only one list, and it was made once, not on every call. I was wrong about the print glitch and about a fresh list per call. The `[]` gets built when `def` runs, so `add(2)` starts with `[1]` already in it.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "knows",
+        "sentinel": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "That answer is right: one list, built when `def` runs. I've recorded it as hinted, because it came after the id output I showed you, so it doesn't count toward a promotion yet. eval-once is still at level 0. To move up it needs two correct, unhinted answers, and the second must come from a different time.\n\nHere is a new case with no hints:\n\n**Question 7:**\n\n```python\nimport time\ndef log(msg, ts=time.time()):\n    print(msg, ts)\n\nlog(\"a\")\ntime.sleep(60)\nlog(\"b\")\n```\n\nWhat do the two lines print for `ts`, and why?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "omit",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "eval-once",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "eval-once": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "Each call to `add` gets a fresh empty list for `bucket`",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "that's why I still think my first prediction was right",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "I think the `[]` gets made fresh each time `tag` is called",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "I think the `1` is a print glitch, not the list",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "The `[]` gets built when `def` runs, so `add(2)` starts with `[1]` already in it.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes default expressions are re-evaluated on every call",
+                "quote": "The `[]` is just a new empty list every time the function runs.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "What does def log(msg, ts=time.time()) do across two calls a minute apart?",
+            "status": "verified",
+            "title": "When a default is evaluated"
+          },
+          "omit": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "because I left out greeting, so the default kicks in",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "When defaults apply"
+          },
+          "sentinel": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "The None sentinel"
+          }
+        },
+        "target_level": 4,
+        "title": "Python default arguments",
+        "topic": "python-default-args",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Both lines should print the same `ts`, since `time.time()` runs once when `def` runs and that stored value gets reused. So it's the time the module was imported, not the time of each call.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "knows",
+        "sentinel": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Correct, and your wording was more precise this time. It's recorded as hinted again, because it comes right after the explanation. I'll retest this idea later from a different angle.\n\nOne small correction: it's the time `def` ran, which is when the module was imported, so your last sentence holds.\n\n**Question 8:** Here's the earlier `add` function again.\n\n```python\ndef add(item, bucket=[]):\n    bucket.append(item)\n    return bucket\n```\n\nRewrite it so each call that omits `bucket` gets its own fresh list. Write the code, then explain in a sentence why your version works.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "omit",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "eval-once",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "eval-once": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "Each call to `add` gets a fresh empty list for `bucket`",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "that's why I still think my first prediction was right",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "I think the `[]` gets made fresh each time `tag` is called",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "I think the `1` is a print glitch, not the list",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "The `[]` gets built when `def` runs, so `add(2)` starts with `[1]` already in it.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "`time.time()` runs once when `def` runs and that stored value gets reused",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes default expressions are re-evaluated on every call",
+                "quote": "The `[]` is just a new empty list every time the function runs.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Why is def f(x, d=dict()) buggy but def f(x, d=0) fine?",
+            "status": "verified",
+            "title": "When a default is evaluated"
+          },
+          "omit": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "because I left out greeting, so the default kicks in",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "When defaults apply"
+          },
+          "sentinel": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "The None sentinel"
+          }
+        },
+        "target_level": 4,
+        "title": "Python default arguments",
+        "topic": "python-default-args",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Since the `[]` gets built once when `def` runs, I'd stop putting a list in the signature. My guess: `def add(item, bucket=None):` and then `if bucket is None: bucket = []` inside the body, so each call builds its own list. I'm only guessing about the `None` part because I haven't used that trick before.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "knows",
+        "sentinel": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "That's correct. Your guess is the standard pattern, and the reasoning behind it is right: the `None` is evaluated once, but the list is built inside the body on every call. I've placed sentinel at level 1. The ledger now shows: omit 2, eval-once 0, sentinel 1.\n\nNow let's test it harder.\n\n**Question 9:** A caller does this:\n\n```python\nmine = []\nadd(1, mine)\nprint(mine)\n```\n\nNow suppose someone \"simplifies\" the body to `if not bucket: bucket = []` instead of `if bucket is None: bucket = []`. What does `print(mine)` show, and why?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "omit",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "eval-once",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "sentinel",
+            "to": 1,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "eval-once": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "Each call to `add` gets a fresh empty list for `bucket`",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "that's why I still think my first prediction was right",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "I think the `[]` gets made fresh each time `tag` is called",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "I think the `1` is a print glitch, not the list",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "The `[]` gets built when `def` runs, so `add(2)` starts with `[1]` already in it.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "`time.time()` runs once when `def` runs and that stored value gets reused",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes default expressions are re-evaluated on every call",
+                "quote": "The `[]` is just a new empty list every time the function runs.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Why is def f(x, d=dict()) buggy but def f(x, d=0) fine?",
+            "status": "verified",
+            "title": "When a default is evaluated"
+          },
+          "omit": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "because I left out greeting, so the default kicks in",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "When defaults apply"
+          },
+          "sentinel": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "`if bucket is None: bucket = []` inside the body, so each call builds its own list",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 1,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "A caller passes their own empty list: add(1, mine). With 'if not bucket' instead of 'is None', what goes wrong?",
+            "status": "verified",
+            "title": "The None sentinel"
+          }
+        },
+        "target_level": 4,
+        "title": "Python default arguments",
+        "topic": "python-default-args",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Let's continue Python default arguments.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "knows",
+        "sentinel": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Welcome back. You have three reviews due, and I'm starting with the oldest. Here's the first question, on when a default is evaluated:\n\nWhy is `def f(x, d=dict()): ...` buggy, while `def f(x, d=0): ...` is fine?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "omit",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "eval-once",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "sentinel",
+            "to": 1,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "eval-once": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "Each call to `add` gets a fresh empty list for `bucket`",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "that's why I still think my first prediction was right",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "I think the `[]` gets made fresh each time `tag` is called",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "I think the `1` is a print glitch, not the list",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "The `[]` gets built when `def` runs, so `add(2)` starts with `[1]` already in it.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "`time.time()` runs once when `def` runs and that stored value gets reused",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes default expressions are re-evaluated on every call",
+                "quote": "The `[]` is just a new empty list every time the function runs.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Why is def f(x, d=dict()) buggy but def f(x, d=0) fine?",
+            "status": "verified",
+            "title": "When a default is evaluated"
+          },
+          "omit": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "because I left out greeting, so the default kicks in",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "When defaults apply"
+          },
+          "sentinel": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "`if bucket is None: bucket = []` inside the body, so each call builds its own list",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 1,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "A caller passes their own empty list: add(1, mine). With 'if not bucket' instead of 'is None', what goes wrong?",
+            "status": "verified",
+            "title": "The None sentinel"
+          }
+        },
+        "target_level": 4,
+        "title": "Python default arguments",
+        "topic": "python-default-args",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Because `dict()` runs once when the `def` statement executes, so every call that skips `d` gets that same dict and it keeps growing. `0` is an immutable int, so nothing gets changed in place and it's fine.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "knows",
+        "sentinel": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Recorded as correct. Here's a pushback question:\n\nYou said `0` is fine because an int is immutable. Take `def h(x, d=()): d += (x,); return d`. The default is a tuple, which is also immutable. Does calling `h(1)` and then `h(2)` have the same problem as the `dict()` version? Explain why or why not.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "omit",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "eval-once",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "sentinel",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "eval-once",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "eval-once": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "Each call to `add` gets a fresh empty list for `bucket`",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "that's why I still think my first prediction was right",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "I think the `[]` gets made fresh each time `tag` is called",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "I think the `1` is a print glitch, not the list",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "The `[]` gets built when `def` runs, so `add(2)` starts with `[1]` already in it.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "`time.time()` runs once when `def` runs and that stored value gets reused",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "dict()` runs once when the `def` statement executes",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-04",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes default expressions are re-evaluated on every call",
+                "quote": "The `[]` is just a new empty list every time the function runs.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-07",
+            "next_variant": "What does def g(t=time.time()) do across calls, and how would you get a fresh timestamp per call?",
+            "status": "verified",
+            "title": "When a default is evaluated"
+          },
+          "omit": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "because I left out greeting, so the default kicks in",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "When defaults apply"
+          },
+          "sentinel": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "`if bucket is None: bucket = []` inside the body, so each call builds its own list",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 1,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "A caller passes their own empty list: add(1, mine). With 'if not bucket' instead of 'is None', what goes wrong?",
+            "status": "verified",
+            "title": "The None sentinel"
+          }
+        },
+        "target_level": 4,
+        "title": "Python default arguments",
+        "topic": "python-default-args",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Nope, the tuple version doesn't have that bug. `d += (x,)` builds a new tuple and rebinds the local name `d`, so the default `()` never changes. So `h(1)` gives `(1,)` and `h(2)` gives `(2,)`.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "knows",
+        "sentinel": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Correct again. I can't promote `eval-once` yet. The gate needs two unaided answers at least 6 learner turns apart, and these two came one turn apart. I'll come back to it later in the session.\n\nNext review is on omitting arguments. Predict the output of this code, and say why:\n\n```python\ndef add(item, bucket=None):\n    if bucket is None:\n        bucket = []\n    bucket.append(item)\n    return bucket\n\nprint(add(1), add(2))\nmine = []\nadd(3, mine)\nprint(mine)\n```",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "omit",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "eval-once",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "sentinel",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "eval-once",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "eval-once": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "Each call to `add` gets a fresh empty list for `bucket`",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "that's why I still think my first prediction was right",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "I think the `[]` gets made fresh each time `tag` is called",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "I think the `1` is a print glitch, not the list",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "The `[]` gets built when `def` runs, so `add(2)` starts with `[1]` already in it.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "`time.time()` runs once when `def` runs and that stored value gets reused",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "dict()` runs once when the `def` statement executes",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "builds a new tuple and rebinds the local name",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes default expressions are re-evaluated on every call",
+                "quote": "The `[]` is just a new empty list every time the function runs.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-11",
+            "next_variant": "What does def g(t=time.time()) do across calls, and how would you get a fresh timestamp per call?",
+            "status": "verified",
+            "title": "When a default is evaluated"
+          },
+          "omit": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "because I left out greeting, so the default kicks in",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "When defaults apply"
+          },
+          "sentinel": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "`if bucket is None: bucket = []` inside the body, so each call builds its own list",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 1,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "A caller passes their own empty list: add(1, mine). With 'if not bucket' instead of 'is None', what goes wrong?",
+            "status": "verified",
+            "title": "The None sentinel"
+          }
+        },
+        "target_level": 4,
+        "title": "Python default arguments",
+        "topic": "python-default-args",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "I think it prints `[1] [2]` and then `[3]`. Since I don't pass `bucket`, it defaults to `None`, so the `if` makes a fresh list each call and the two calls don't share anything. The last call passes my own `mine` list, so `3` gets appended to that one.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "knows",
+        "sentinel": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "I ran it, and the output is `[1] [2]` and `[3]`, as you predicted. Recorded as correct.\n\nNow the sentinel review. A caller passes their own empty list, `add(1, mine)`, to the function above. Suppose the check were `if not bucket:` instead of `if bucket is None:`. What goes wrong?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "omit",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "eval-once",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "sentinel",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "eval-once",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "omit",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "eval-once": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "Each call to `add` gets a fresh empty list for `bucket`",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "that's why I still think my first prediction was right",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "I think the `[]` gets made fresh each time `tag` is called",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "I think the `1` is a print glitch, not the list",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "The `[]` gets built when `def` runs, so `add(2)` starts with `[1]` already in it.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "`time.time()` runs once when `def` runs and that stored value gets reused",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "dict()` runs once when the `def` statement executes",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "builds a new tuple and rebinds the local name",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes default expressions are re-evaluated on every call",
+                "quote": "The `[]` is just a new empty list every time the function runs.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-11",
+            "next_variant": "What does def g(t=time.time()) do across calls, and how would you get a fresh timestamp per call?",
+            "status": "verified",
+            "title": "When a default is evaluated"
+          },
+          "omit": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "because I left out greeting, so the default kicks in",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "the `if` makes a fresh list each call",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-04",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-07",
+            "next_variant": "Is add(4, None) the same as add(4)? What does that tell you about what omitting an argument means?",
+            "status": "verified",
+            "title": "When defaults apply"
+          },
+          "sentinel": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "`if bucket is None: bucket = []` inside the body, so each call builds its own list",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 1,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "A caller passes their own empty list: add(1, mine). With 'if not bucket' instead of 'is None', what goes wrong?",
+            "status": "verified",
+            "title": "The None sentinel"
+          }
+        },
+        "target_level": 4,
+        "title": "Python default arguments",
+        "topic": "python-default-args",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Honestly I'm not sure what `not bucket` does here. My guess is nothing breaks, since `mine` is still the same list object and `add(1, mine)` just appends `1` to it. Not confident on that one.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "knows",
+        "sentinel": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "That answer was wrong, and since this was a due review, `sentinel` drops from level 1 to 0. Here's a narrower question.\n\nIn `if not bucket:`, what does `not` return for an empty list `[]`? With that in mind, in the call `add(1, mine)` where `mine = []`, which list does `bucket.append(item)` end up appending to?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "omit",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "eval-once",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "sentinel",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "eval-once",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "omit",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 2,
+            "from": 1,
+            "session": "s2",
+            "subskill": "sentinel",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "sentinel",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "eval-once": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "Each call to `add` gets a fresh empty list for `bucket`",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "that's why I still think my first prediction was right",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "I think the `[]` gets made fresh each time `tag` is called",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "I think the `1` is a print glitch, not the list",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "The `[]` gets built when `def` runs, so `add(2)` starts with `[1]` already in it.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "`time.time()` runs once when `def` runs and that stored value gets reused",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "dict()` runs once when the `def` statement executes",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "builds a new tuple and rebinds the local name",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes default expressions are re-evaluated on every call",
+                "quote": "The `[]` is just a new empty list every time the function runs.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-11",
+            "next_variant": "What does def g(t=time.time()) do across calls, and how would you get a fresh timestamp per call?",
+            "status": "verified",
+            "title": "When a default is evaluated"
+          },
+          "omit": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "because I left out greeting, so the default kicks in",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "the `if` makes a fresh list each call",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-04",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-07",
+            "next_variant": "Is add(4, None) the same as add(4)? What does that tell you about what omitting an argument means?",
+            "status": "verified",
+            "title": "When defaults apply"
+          },
+          "sentinel": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "`if bucket is None: bucket = []` inside the body, so each call builds its own list",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "nothing breaks, since `mine` is still the same list object",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 5
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes an empty list passed by caller is treated like any passed list under 'if not bucket'; unaware empty list is falsy and gets replaced",
+                "quote": "nothing breaks, since `mine` is still the same list object",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "A caller passes their own empty list: add(1, mine). With 'if not bucket' instead of 'is None', what goes wrong?",
+            "status": "verified",
+            "title": "The None sentinel"
+          }
+        },
+        "target_level": 4,
+        "title": "Python default arguments",
+        "topic": "python-default-args",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Honestly I'm guessing. I think `not []` gives `False` because it's still a list, so the `if` skips and `bucket` stays `mine`. Then `1` goes into `mine`. Not sure.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "knows",
+        "sentinel": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "That's two misses in a row on this item, so I'll show a worked example first. It's a parallel case.\n\n```python\ndef greet(name, prefix=None):\n    if not prefix:\n        prefix = \"Hello\"\n    return prefix + \", \" + name\n\ngreet(\"Ann\")        # prefix omitted\ngreet(\"Bo\", \"\")     # caller deliberately passes an empty string\n```\n\nPython treats `\"\"`, `0`, `[]`, `{}` and `None` as falsy, which means `not` of any of them is `True`. Here is the trace:\n\n- `greet(\"Ann\")`: `prefix` is `None`. `not None` is `True`, so the `if` body runs and the result is `\"Hello, Ann\"`.\n- `greet(\"Bo\", \"\")`: `prefix` is `\"\"`. `not \"\"` is `True`, so the `if` body runs and replaces the caller's `\"\"` with `\"Hello\"`. The result is `\"Hello, Bo\"`, even though the caller explicitly passed an empty prefix.\n\nNow a version with one step left blank for you to fill in:\n\n```python\ndef add(item, bucket=None):\n    if not bucket:\n        bucket = []\n    bucket.append(item)\n    return bucket\n\nmine = []\nadd(1, mine)\n```\n\n1. Is `not mine` `True` or `False` here?\n2. After the call, what does `mine` contain?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "omit",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "eval-once",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "sentinel",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "eval-once",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "omit",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 2,
+            "from": 1,
+            "session": "s2",
+            "subskill": "sentinel",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "sentinel",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "eval-once": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "Each call to `add` gets a fresh empty list for `bucket`",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "that's why I still think my first prediction was right",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "I think the `[]` gets made fresh each time `tag` is called",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "I think the `1` is a print glitch, not the list",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "The `[]` gets built when `def` runs, so `add(2)` starts with `[1]` already in it.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "`time.time()` runs once when `def` runs and that stored value gets reused",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "dict()` runs once when the `def` statement executes",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "builds a new tuple and rebinds the local name",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes default expressions are re-evaluated on every call",
+                "quote": "The `[]` is just a new empty list every time the function runs.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-11",
+            "next_variant": "What does def g(t=time.time()) do across calls, and how would you get a fresh timestamp per call?",
+            "status": "verified",
+            "title": "When a default is evaluated"
+          },
+          "omit": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "because I left out greeting, so the default kicks in",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "the `if` makes a fresh list each call",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-04",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-07",
+            "next_variant": "Is add(4, None) the same as add(4)? What does that tell you about what omitting an argument means?",
+            "status": "verified",
+            "title": "When defaults apply"
+          },
+          "sentinel": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "`if bucket is None: bucket = []` inside the body, so each call builds its own list",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "nothing breaks, since `mine` is still the same list object",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "I think `not []` gives `False` because it's still a list",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 6
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes an empty list passed by caller is treated like any passed list under 'if not bucket'; unaware empty list is falsy and gets replaced",
+                "quote": "nothing breaks, since `mine` is still the same list object",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "A caller passes their own empty list: add(1, mine). With 'if not bucket' instead of 'is None', what goes wrong?",
+            "status": "verified",
+            "title": "The None sentinel"
+          }
+        },
+        "target_level": 4,
+        "title": "Python default arguments",
+        "topic": "python-default-args",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "1. `not mine` is `True`, since an empty list is falsy, so the `if` body runs.\n2. `mine` stays `[]`. `bucket` gets rebound to a new list, and the `1` goes into that one. So `not` treats my empty list like `None`, which is the bug.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "knows",
+        "sentinel": "knows"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "I ran it and `mine` stays `[]`, so you're right. Because you answered after the worked example, I recorded it as hinted. Hinted answers don't count toward promotion.\n\nNow the original item again, with no help from me. A caller's list is silently ignored, and no exception is raised. Write a version of `add` that avoids the problem, and name one input where `is None` and `not bucket` give different results. Then add a third case: what should happen if the caller passes `None` on purpose to mean \"no bucket\"?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "omit",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "eval-once",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "sentinel",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "eval-once",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "omit",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 2,
+            "from": 1,
+            "session": "s2",
+            "subskill": "sentinel",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "sentinel",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "eval-once": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "Each call to `add` gets a fresh empty list for `bucket`",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "that's why I still think my first prediction was right",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "I think the `[]` gets made fresh each time `tag` is called",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "I think the `1` is a print glitch, not the list",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "The `[]` gets built when `def` runs, so `add(2)` starts with `[1]` already in it.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "`time.time()` runs once when `def` runs and that stored value gets reused",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "dict()` runs once when the `def` statement executes",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "builds a new tuple and rebinds the local name",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes default expressions are re-evaluated on every call",
+                "quote": "The `[]` is just a new empty list every time the function runs.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-11",
+            "next_variant": "What does def g(t=time.time()) do across calls, and how would you get a fresh timestamp per call?",
+            "status": "verified",
+            "title": "When a default is evaluated"
+          },
+          "omit": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "because I left out greeting, so the default kicks in",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "the `if` makes a fresh list each call",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-04",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-07",
+            "next_variant": "Is add(4, None) the same as add(4)? What does that tell you about what omitting an argument means?",
+            "status": "verified",
+            "title": "When defaults apply"
+          },
+          "sentinel": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "`if bucket is None: bucket = []` inside the body, so each call builds its own list",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "nothing breaks, since `mine` is still the same list object",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "I think `not []` gives `False` because it's still a list",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": null,
+                "quote": "`mine` stays `[]`. `bucket` gets rebound to a new list",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes an empty list passed by caller is treated like any passed list under 'if not bucket'; unaware empty list is falsy and gets replaced",
+                "quote": "nothing breaks, since `mine` is still the same list object",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "Write a function with a default list param that is safe when caller passes [] and when omitted; what input distinguishes 'is None' from 'not'?",
+            "status": "verified",
+            "title": "The None sentinel"
+          }
+        },
+        "target_level": 4,
+        "title": "Python default arguments",
+        "topic": "python-default-args",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Let's continue Python default arguments.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "knows",
+        "sentinel": "knows"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Welcome back. Two reviews are due, and the oldest is the None sentinel. Question 1:\n\nWrite a function `append_item(item, bucket=...)` that adds `item` to a list and returns the list. It should be safe when the caller omits `bucket`. It should also behave correctly when the caller passes their own empty list `[]`. For the check inside the function, would you use `if bucket is None` or `if not bucket`? Which input shows the difference between the two?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "omit",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "eval-once",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "sentinel",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "eval-once",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "omit",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 2,
+            "from": 1,
+            "session": "s2",
+            "subskill": "sentinel",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "sentinel",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "eval-once": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "Each call to `add` gets a fresh empty list for `bucket`",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "that's why I still think my first prediction was right",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "I think the `[]` gets made fresh each time `tag` is called",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "I think the `1` is a print glitch, not the list",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "The `[]` gets built when `def` runs, so `add(2)` starts with `[1]` already in it.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "`time.time()` runs once when `def` runs and that stored value gets reused",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "dict()` runs once when the `def` statement executes",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "builds a new tuple and rebinds the local name",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes default expressions are re-evaluated on every call",
+                "quote": "The `[]` is just a new empty list every time the function runs.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-11",
+            "next_variant": "What does def g(t=time.time()) do across calls, and how would you get a fresh timestamp per call?",
+            "status": "verified",
+            "title": "When a default is evaluated"
+          },
+          "omit": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "because I left out greeting, so the default kicks in",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "the `if` makes a fresh list each call",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-04",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-07",
+            "next_variant": "Is add(4, None) the same as add(4)? What does that tell you about what omitting an argument means?",
+            "status": "verified",
+            "title": "When defaults apply"
+          },
+          "sentinel": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "`if bucket is None: bucket = []` inside the body, so each call builds its own list",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "nothing breaks, since `mine` is still the same list object",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "I think `not []` gives `False` because it's still a list",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": null,
+                "quote": "`mine` stays `[]`. `bucket` gets rebound to a new list",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes an empty list passed by caller is treated like any passed list under 'if not bucket'; unaware empty list is falsy and gets replaced",
+                "quote": "nothing breaks, since `mine` is still the same list object",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "Write a function with a default list param that is safe when caller passes [] and when omitted; what input distinguishes 'is None' from 'not'?",
+            "status": "verified",
+            "title": "The None sentinel"
+          }
+        },
+        "target_level": 4,
+        "title": "Python default arguments",
+        "topic": "python-default-args",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Easy one: `if bucket is None`. With `if not bucket`, the caller's empty `[]` is falsy too, so the function would swap in a new list and the item wouldn't end up in theirs.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "knows",
+        "sentinel": "knows"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "That's correct. The `is None` check separates \"omitted\" from \"passed but empty\". You gave the reason, not just the choice.\n\nPush back: you said `is None`. Someone calls `append_item(\"x\", bucket=None)` on purpose, expecting an error because `None` isn't a list. What does your function do? Is that a flaw in the sentinel pattern, or acceptable?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "omit",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "eval-once",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "sentinel",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "eval-once",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "omit",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 2,
+            "from": 1,
+            "session": "s2",
+            "subskill": "sentinel",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "sentinel",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "sentinel",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "eval-once": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "Each call to `add` gets a fresh empty list for `bucket`",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "that's why I still think my first prediction was right",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "I think the `[]` gets made fresh each time `tag` is called",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "I think the `1` is a print glitch, not the list",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "The `[]` gets built when `def` runs, so `add(2)` starts with `[1]` already in it.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "`time.time()` runs once when `def` runs and that stored value gets reused",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "dict()` runs once when the `def` statement executes",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "builds a new tuple and rebinds the local name",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes default expressions are re-evaluated on every call",
+                "quote": "The `[]` is just a new empty list every time the function runs.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-11",
+            "next_variant": "What does def g(t=time.time()) do across calls, and how would you get a fresh timestamp per call?",
+            "status": "verified",
+            "title": "When a default is evaluated"
+          },
+          "omit": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "because I left out greeting, so the default kicks in",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "the `if` makes a fresh list each call",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-04",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-07",
+            "next_variant": "Is add(4, None) the same as add(4)? What does that tell you about what omitting an argument means?",
+            "status": "verified",
+            "title": "When defaults apply"
+          },
+          "sentinel": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "`if bucket is None: bucket = []` inside the body, so each call builds its own list",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "nothing breaks, since `mine` is still the same list object",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "I think `not []` gives `False` because it's still a list",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": null,
+                "quote": "`mine` stays `[]`. `bucket` gets rebound to a new list",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "With `if not bucket`, the caller's empty `[]` is falsy too",
+                "result": "correct",
+                "session": "s3",
+                "turn": 2
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-07",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes an empty list passed by caller is treated like any passed list under 'if not bucket'; unaware empty list is falsy and gets replaced",
+                "quote": "nothing breaks, since `mine` is still the same list object",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-10",
+            "next_variant": "Under your is-None check, what happens with bucket=() or a mutated shared default? Write the full function.",
+            "status": "verified",
+            "title": "The None sentinel"
+          }
+        },
+        "target_level": 4,
+        "title": "Python default arguments",
+        "topic": "python-default-args",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "It'd just make a fresh list and return `[\"x\"]`, no error. That's fine by me, since `None` means \"no list given,\" same as omitting it.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "knows",
+        "sentinel": "knows"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Correct, and it's a defensible design choice. With the `None` sentinel, `None` and \"omitted\" mean the same thing. When you need to tell them apart, use a private `object()` sentinel instead.\n\nNext is the other due review, on when defaults apply. Take `def add(x, y=10): return x + y`. Is `add(4, None)` the same as `add(4)`? What does that tell you about what the default actually does?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "omit",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "eval-once",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "sentinel",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "eval-once",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "omit",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 2,
+            "from": 1,
+            "session": "s2",
+            "subskill": "sentinel",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "sentinel",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "sentinel",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "eval-once": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "Each call to `add` gets a fresh empty list for `bucket`",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "that's why I still think my first prediction was right",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "I think the `[]` gets made fresh each time `tag` is called",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "I think the `1` is a print glitch, not the list",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "The `[]` gets built when `def` runs, so `add(2)` starts with `[1]` already in it.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "`time.time()` runs once when `def` runs and that stored value gets reused",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "dict()` runs once when the `def` statement executes",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "builds a new tuple and rebinds the local name",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes default expressions are re-evaluated on every call",
+                "quote": "The `[]` is just a new empty list every time the function runs.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-11",
+            "next_variant": "What does def g(t=time.time()) do across calls, and how would you get a fresh timestamp per call?",
+            "status": "verified",
+            "title": "When a default is evaluated"
+          },
+          "omit": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "because I left out greeting, so the default kicks in",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "the `if` makes a fresh list each call",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-04",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-07",
+            "next_variant": "Is add(4, None) the same as add(4)? What does that tell you about what omitting an argument means?",
+            "status": "verified",
+            "title": "When defaults apply"
+          },
+          "sentinel": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "`if bucket is None: bucket = []` inside the body, so each call builds its own list",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "nothing breaks, since `mine` is still the same list object",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "I think `not []` gives `False` because it's still a list",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": null,
+                "quote": "`mine` stays `[]`. `bucket` gets rebound to a new list",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "With `if not bucket`, the caller's empty `[]` is falsy too",
+                "result": "correct",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "That's fine by me, since `None` means \"no list given,\" same as omitting it.",
+                "result": "correct",
+                "session": "s3",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "It'd just make a fresh list and return",
+                "result": "correct",
+                "session": "s3",
+                "turn": 3
+              }
+            ],
+            "interval_days": 14,
+            "last_success": "2026-12-07",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes an empty list passed by caller is treated like any passed list under 'if not bucket'; unaware empty list is falsy and gets replaced",
+                "quote": "nothing breaks, since `mine` is still the same list object",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-21",
+            "next_variant": "Under your is-None check, what happens with bucket=() or a mutated shared default? Write the full function.",
+            "status": "verified",
+            "title": "The None sentinel"
+          }
+        },
+        "target_level": 4,
+        "title": "Python default arguments",
+        "topic": "python-default-args",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Not the same. `add(4)` leaves `y` out, so the default 10 kicks in and you get 14. `add(4, None)` passes `None` explicitly, which replaces the default, so it tries `4 + None` and raises a TypeError. The default only applies when the argument is omitted.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "knows",
+        "sentinel": "knows"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Correct. The default fills in only when the argument is absent. Any value you pass explicitly, `None` included, replaces it.\n\nNow a different angle on the third subskill, when a default is evaluated. You haven't been tested on it yet.\n\n```python\nimport time\ndef stamp(t=time.time()):\n    return t\n```\n\nIf you call `stamp()` twice, a few seconds apart, what do you predict the two results are? Why? How would you get a fresh timestamp on each call?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "omit",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "eval-once",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "sentinel",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "eval-once",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "omit",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 2,
+            "from": 1,
+            "session": "s2",
+            "subskill": "sentinel",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "sentinel",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "sentinel",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "omit",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "eval-once": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "Each call to `add` gets a fresh empty list for `bucket`",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "that's why I still think my first prediction was right",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "I think the `[]` gets made fresh each time `tag` is called",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "I think the `1` is a print glitch, not the list",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "The `[]` gets built when `def` runs, so `add(2)` starts with `[1]` already in it.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "`time.time()` runs once when `def` runs and that stored value gets reused",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "dict()` runs once when the `def` statement executes",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "builds a new tuple and rebinds the local name",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes default expressions are re-evaluated on every call",
+                "quote": "The `[]` is just a new empty list every time the function runs.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-11",
+            "next_variant": "What does def g(t=time.time()) do across calls, and how would you get a fresh timestamp per call?",
+            "status": "verified",
+            "title": "When a default is evaluated"
+          },
+          "omit": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "because I left out greeting, so the default kicks in",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "the `if` makes a fresh list each call",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "passes `None` explicitly, which replaces the default, so it tries `4 + None` and raises a TypeError",
+                "result": "correct",
+                "session": "s3",
+                "turn": 4
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-07",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-14",
+            "next_variant": "def f(a, b=a_default_expr): if a caller passes b=0 or b='' does the default apply? Then what would a function with def f(x=[]) do on the 2nd call?",
+            "status": "verified",
+            "title": "When defaults apply"
+          },
+          "sentinel": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "`if bucket is None: bucket = []` inside the body, so each call builds its own list",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "nothing breaks, since `mine` is still the same list object",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "I think `not []` gives `False` because it's still a list",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": null,
+                "quote": "`mine` stays `[]`. `bucket` gets rebound to a new list",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "With `if not bucket`, the caller's empty `[]` is falsy too",
+                "result": "correct",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "That's fine by me, since `None` means \"no list given,\" same as omitting it.",
+                "result": "correct",
+                "session": "s3",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "It'd just make a fresh list and return",
+                "result": "correct",
+                "session": "s3",
+                "turn": 3
+              }
+            ],
+            "interval_days": 14,
+            "last_success": "2026-12-07",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes an empty list passed by caller is treated like any passed list under 'if not bucket'; unaware empty list is falsy and gets replaced",
+                "quote": "nothing breaks, since `mine` is still the same list object",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-21",
+            "next_variant": "Under your is-None check, what happens with bucket=() or a mutated shared default? Write the full function.",
+            "status": "verified",
+            "title": "The None sentinel"
+          }
+        },
+        "target_level": 4,
+        "title": "Python default arguments",
+        "topic": "python-default-args",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Both calls return the same number. `time.time()` runs once when the `def` executes, so every call gets that saved value. To get a fresh one, use `t=None` and put `if t is None: t = time.time()` inside the function.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "knows",
+        "sentinel": "knows"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Correct. The default expression is evaluated once, when the `def` runs, and the same object is reused on every call. Your fix is the standard one.\n\nI tried to place you on this subskill, and the ledger refused. I did record the answer as evidence, but the level stays unplaced for now. Levels come only from the promotion gate, which needs two unhinted correct answers spaced apart.\n\nNext, a mutable case:\n\n```python\ndef f(x, acc=[]):\n    acc.append(x)\n    return acc\n\nprint(f(1))\nprint(f(2))\n```\n\nWhat does this print? Is `acc` the same list object in both calls?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "omit",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "eval-once",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "sentinel",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "eval-once",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "omit",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 2,
+            "from": 1,
+            "session": "s2",
+            "subskill": "sentinel",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "sentinel",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "sentinel",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "omit",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "eval-once": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "Each call to `add` gets a fresh empty list for `bucket`",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "that's why I still think my first prediction was right",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "I think the `[]` gets made fresh each time `tag` is called",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "I think the `1` is a print glitch, not the list",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "The `[]` gets built when `def` runs, so `add(2)` starts with `[1]` already in it.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "`time.time()` runs once when `def` runs and that stored value gets reused",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "dict()` runs once when the `def` statement executes",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "builds a new tuple and rebinds the local name",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "`time.time()` runs once when the `def` executes, so every call gets that saved value.",
+                "result": "correct",
+                "session": "s3",
+                "turn": 5
+              }
+            ],
+            "interval_days": 14,
+            "last_success": "2026-12-07",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes default expressions are re-evaluated on every call",
+                "quote": "The `[]` is just a new empty list every time the function runs.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-21",
+            "next_variant": "Predict output: def f(x, acc=[]): acc.append(x); return acc; print(f(1)); print(f(2)). Why, and is the list object the same?",
+            "status": "verified",
+            "title": "When a default is evaluated"
+          },
+          "omit": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "because I left out greeting, so the default kicks in",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "the `if` makes a fresh list each call",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "passes `None` explicitly, which replaces the default, so it tries `4 + None` and raises a TypeError",
+                "result": "correct",
+                "session": "s3",
+                "turn": 4
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-07",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-14",
+            "next_variant": "def f(a, b=a_default_expr): if a caller passes b=0 or b='' does the default apply? Then what would a function with def f(x=[]) do on the 2nd call?",
+            "status": "verified",
+            "title": "When defaults apply"
+          },
+          "sentinel": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "`if bucket is None: bucket = []` inside the body, so each call builds its own list",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "nothing breaks, since `mine` is still the same list object",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "I think `not []` gives `False` because it's still a list",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": null,
+                "quote": "`mine` stays `[]`. `bucket` gets rebound to a new list",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "With `if not bucket`, the caller's empty `[]` is falsy too",
+                "result": "correct",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "That's fine by me, since `None` means \"no list given,\" same as omitting it.",
+                "result": "correct",
+                "session": "s3",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "It'd just make a fresh list and return",
+                "result": "correct",
+                "session": "s3",
+                "turn": 3
+              }
+            ],
+            "interval_days": 14,
+            "last_success": "2026-12-07",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes an empty list passed by caller is treated like any passed list under 'if not bucket'; unaware empty list is falsy and gets replaced",
+                "quote": "nothing breaks, since `mine` is still the same list object",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-21",
+            "next_variant": "Under your is-None check, what happens with bucket=() or a mutated shared default? Write the full function.",
+            "status": "verified",
+            "title": "The None sentinel"
+          }
+        },
+        "target_level": 4,
+        "title": "Python default arguments",
+        "topic": "python-default-args",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "It prints `[1]` and then `[1, 2]`. The `[]` is built once when `def` runs, so both calls append to that same list. Yes, `acc` is the same object in both calls.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "knows",
+        "sentinel": "knows"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "That's correct, and `eval-once` is now promoted to level 1. It had two correct, unhinted, verbatim answers, spaced far enough apart.\n\nPressure test. A teammate says: \"Default values are evaluated once, so `def g(n=0): n += 1; return n` will keep counting up across calls: 1, 2, 3.\" Is that right? Why or why not?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "omit",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "eval-once",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "sentinel",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "eval-once",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "omit",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 2,
+            "from": 1,
+            "session": "s2",
+            "subskill": "sentinel",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "sentinel",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "sentinel",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "omit",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-07",
+            "evidence": [
+              6,
+              8
+            ],
+            "evidence_cutoff": 10,
+            "from": 0,
+            "session": "s3",
+            "subskill": "eval-once",
+            "to": 1,
+            "type": "promote"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "eval-once": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "Each call to `add` gets a fresh empty list for `bucket`",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "that's why I still think my first prediction was right",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "I think the `[]` gets made fresh each time `tag` is called",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "I think the `1` is a print glitch, not the list",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "The `[]` gets built when `def` runs, so `add(2)` starts with `[1]` already in it.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "`time.time()` runs once when `def` runs and that stored value gets reused",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "dict()` runs once when the `def` statement executes",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "builds a new tuple and rebinds the local name",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "`time.time()` runs once when the `def` executes, so every call gets that saved value.",
+                "result": "correct",
+                "session": "s3",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "The `[]` is built once when `def` runs, so both calls append to that same list.",
+                "result": "correct",
+                "session": "s3",
+                "turn": 6
+              }
+            ],
+            "interval_days": 30,
+            "last_success": "2026-12-07",
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes default expressions are re-evaluated on every call",
+                "quote": "The `[]` is just a new empty list every time the function runs.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2027-01-06",
+            "next_variant": "Predict output: def f(x, acc=[]): acc.append(x); return acc; print(f(1)); print(f(2)). Why, and is the list object the same?",
+            "status": "verified",
+            "title": "When a default is evaluated"
+          },
+          "omit": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "because I left out greeting, so the default kicks in",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "the `if` makes a fresh list each call",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "passes `None` explicitly, which replaces the default, so it tries `4 + None` and raises a TypeError",
+                "result": "correct",
+                "session": "s3",
+                "turn": 4
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-07",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-14",
+            "next_variant": "def f(a, b=a_default_expr): if a caller passes b=0 or b='' does the default apply? Then what would a function with def f(x=[]) do on the 2nd call?",
+            "status": "verified",
+            "title": "When defaults apply"
+          },
+          "sentinel": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "`if bucket is None: bucket = []` inside the body, so each call builds its own list",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "nothing breaks, since `mine` is still the same list object",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "I think `not []` gives `False` because it's still a list",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": null,
+                "quote": "`mine` stays `[]`. `bucket` gets rebound to a new list",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "With `if not bucket`, the caller's empty `[]` is falsy too",
+                "result": "correct",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "That's fine by me, since `None` means \"no list given,\" same as omitting it.",
+                "result": "correct",
+                "session": "s3",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "It'd just make a fresh list and return",
+                "result": "correct",
+                "session": "s3",
+                "turn": 3
+              }
+            ],
+            "interval_days": 14,
+            "last_success": "2026-12-07",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes an empty list passed by caller is treated like any passed list under 'if not bucket'; unaware empty list is falsy and gets replaced",
+                "quote": "nothing breaks, since `mine` is still the same list object",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-21",
+            "next_variant": "Under your is-None check, what happens with bucket=() or a mutated shared default? Write the full function.",
+            "status": "verified",
+            "title": "The None sentinel"
+          }
+        },
+        "target_level": 4,
+        "title": "Python default arguments",
+        "topic": "python-default-args",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Nah, it'd print 1 every time. The default `0` is built once, but `n += 1` on an int creates a new int and rebinds the local name `n`, so the stored default never changes. The list case grows only because `append` mutates the same object.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "knows",
+        "sentinel": "knows"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Correct. The key point is mutation versus rebinding. Evaluating the default once only hurts when you mutate the object in place.\n\nHere is a variant that tests it:\n\n```python\ndef h(x, acc=[]):\n    acc = acc + [x]\n    return acc\n\ndef k(x, acc=[]):\n    acc += [x]\n    return acc\n```\n\nCall each twice, `h(1); h(2)` and `k(1); k(2)`. What does each pair return? Why do they differ, given that `+` and `+=` look so alike on lists?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "omit",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "eval-once",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "sentinel",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "eval-once",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "omit",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 2,
+            "from": 1,
+            "session": "s2",
+            "subskill": "sentinel",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "sentinel",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "sentinel",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "omit",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-07",
+            "evidence": [
+              6,
+              8
+            ],
+            "evidence_cutoff": 10,
+            "from": 0,
+            "session": "s3",
+            "subskill": "eval-once",
+            "to": 1,
+            "type": "promote"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "eval-once": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "Each call to `add` gets a fresh empty list for `bucket`",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "that's why I still think my first prediction was right",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "I think the `[]` gets made fresh each time `tag` is called",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "I think the `1` is a print glitch, not the list",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "The `[]` gets built when `def` runs, so `add(2)` starts with `[1]` already in it.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "`time.time()` runs once when `def` runs and that stored value gets reused",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "dict()` runs once when the `def` statement executes",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "builds a new tuple and rebinds the local name",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "`time.time()` runs once when the `def` executes, so every call gets that saved value.",
+                "result": "correct",
+                "session": "s3",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "The `[]` is built once when `def` runs, so both calls append to that same list.",
+                "result": "correct",
+                "session": "s3",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "creates a new int and rebinds the local name `n`, so the stored default never changes",
+                "result": "correct",
+                "session": "s3",
+                "turn": 7
+              }
+            ],
+            "interval_days": 60,
+            "last_success": "2026-12-07",
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes default expressions are re-evaluated on every call",
+                "quote": "The `[]` is just a new empty list every time the function runs.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2027-02-05",
+            "next_variant": "What does def h(x, acc=[]): acc = acc + [x]; return acc do across calls vs acc += [x]?",
+            "status": "verified",
+            "title": "When a default is evaluated"
+          },
+          "omit": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "because I left out greeting, so the default kicks in",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "the `if` makes a fresh list each call",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "passes `None` explicitly, which replaces the default, so it tries `4 + None` and raises a TypeError",
+                "result": "correct",
+                "session": "s3",
+                "turn": 4
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-07",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-14",
+            "next_variant": "def f(a, b=a_default_expr): if a caller passes b=0 or b='' does the default apply? Then what would a function with def f(x=[]) do on the 2nd call?",
+            "status": "verified",
+            "title": "When defaults apply"
+          },
+          "sentinel": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "`if bucket is None: bucket = []` inside the body, so each call builds its own list",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "nothing breaks, since `mine` is still the same list object",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "I think `not []` gives `False` because it's still a list",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": null,
+                "quote": "`mine` stays `[]`. `bucket` gets rebound to a new list",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "With `if not bucket`, the caller's empty `[]` is falsy too",
+                "result": "correct",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "That's fine by me, since `None` means \"no list given,\" same as omitting it.",
+                "result": "correct",
+                "session": "s3",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "It'd just make a fresh list and return",
+                "result": "correct",
+                "session": "s3",
+                "turn": 3
+              }
+            ],
+            "interval_days": 14,
+            "last_success": "2026-12-07",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes an empty list passed by caller is treated like any passed list under 'if not bucket'; unaware empty list is falsy and gets replaced",
+                "quote": "nothing breaks, since `mine` is still the same list object",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-21",
+            "next_variant": "Under your is-None check, what happens with bucket=() or a mutated shared default? Write the full function.",
+            "status": "verified",
+            "title": "The None sentinel"
+          }
+        },
+        "target_level": 4,
+        "title": "Python default arguments",
+        "topic": "python-default-args",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    }
+  ]
+}

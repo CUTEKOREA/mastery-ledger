@@ -1,0 +1,4 @@
+{"type":"session_meta","payload":{"cwd":"/tmp/demo"}}
+{"type":"event_msg","payload":{"type":"user_message","message":"Codex learner explains default arguments are evaluated once."}}
+{"type":"response_item","payload":{"role":"assistant","content":[{"type":"output_text","text":"Follow up?"}]}}
+{"type":"response_item","payload":{"role":"user","content":[{"type":"input_text","text":"<environment_context>skip</environment_context>"},{"type":"input_text","text":"# AGENTS.md skip this too"},{"type":"input_text","text":"Mutable defaults share one list object across calls."}]}}

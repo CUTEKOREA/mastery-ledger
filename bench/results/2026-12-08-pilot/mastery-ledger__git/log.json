@@ -1,0 +1,3544 @@
+{
+  "arm": "mastery-ledger",
+  "persona": "git",
+  "quit": false,
+  "log": [
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Please teach me Git history. Use exactly these subskills: staging (The staging area), rebase (Rebase rewrites commits), reset (reset --soft / --mixed / --hard).",
+      "state": {
+        "staging": "knows",
+        "rebase": "misconception",
+        "reset": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "I've set up a ledger with three subskills: the staging area, rebase, and reset. Before we start, I'll ask a few diagnostic questions. I won't teach anything during them, so just answer as best you can.\n\n**Question 1 (staging):** You edit `a.txt` and run `git add a.txt`. Then you edit `a.txt` again and run `git commit` with no other commands. What ends up in the commit, and what is the state of `a.txt` afterward?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__git/s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "rebase": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Rebase rewrites commits"
+          },
+          "reset": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "reset --soft / --mixed / --hard"
+          },
+          "staging": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "The staging area"
+          }
+        },
+        "target_level": 4,
+        "title": "Git history",
+        "topic": "git-history",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "The commit will have the version from when I ran `git add`, since `git commit` records the index. `a.txt` in my working directory keeps the second edit, which shows up as modified but unstaged.",
+      "state": {
+        "staging": "knows",
+        "rebase": "misconception",
+        "reset": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Staging is placed at level 2 provisionally.\n\n**Question 2 (reset):** You have three commits, A, B and C, and HEAD is at C. You run `git reset --soft HEAD~1`. Where do HEAD, the index and your working directory end up compared with before the command?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "staging",
+            "to": 2,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__git/s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "rebase": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Rebase rewrites commits"
+          },
+          "reset": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "reset --soft / --mixed / --hard"
+          },
+          "staging": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "The commit will have the version from when I ran",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "After git add -p stages only one hunk of a file, what do git diff and git diff --cached each show?",
+            "status": "verified",
+            "title": "The staging area"
+          }
+        },
+        "target_level": 4,
+        "title": "Git history",
+        "topic": "git-history",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "I don't really know `reset`, so I'll guess: HEAD moves back to B, and the index and working directory get pulled back to B too. Probably the changes from C are gone from the staging area as well as the commit.",
+      "state": {
+        "staging": "knows",
+        "rebase": "misconception",
+        "reset": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "That one is not quite right, and I won't teach during the diagnostic. I've noted it and we'll come back to it.\n\n**Question 3 (rebase):** You have a branch `feature` with two commits, F1 and F2, made from `main` at commit M1. Meanwhile `main` has moved forward to M2. You run `git rebase main` while on `feature`. Are the commits on `feature` afterward the same commits as before, or different ones? Explain how you know.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "staging",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "reset",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "reset",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__git/s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "rebase": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Rebase rewrites commits"
+          },
+          "reset": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "HEAD moves back to B, and the index and working directory get pulled back to B too",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks --soft also resets index and working tree (confuses with --hard)",
+                "quote": "the index and working directory get pulled back to B too",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "After git reset --mixed HEAD~1, where are C's changes: in the commit, the index, or the working directory?",
+            "status": "verified",
+            "title": "reset --soft / --mixed / --hard"
+          },
+          "staging": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "The commit will have the version from when I ran",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "After git add -p stages only one hunk of a file, what do git diff and git diff --cached each show?",
+            "status": "verified",
+            "title": "The staging area"
+          }
+        },
+        "target_level": 4,
+        "title": "Git history",
+        "topic": "git-history",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Same commits. Rebase just moves F1 and F2 on top of M2, and since they're the same commits their hashes stay the same, so it's safe even on a shared branch.",
+      "state": {
+        "staging": "knows",
+        "rebase": "misconception",
+        "reset": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "That's the end of the diagnostic. Here's where you stand:\n\n- **staging:** level 2. Your answer was correct. Level 2 is provisional, because levels above it need two unaided correct answers.\n- **reset:** level 0. You said you didn't know it, so this was a guess.\n- **rebase:** level 0. You said rebase keeps the same commits and hashes, and that's the main thing to fix.\n\nI suggest starting with rebase, since it's your biggest gap and it's the riskiest one to get wrong on a shared branch. Then we'll do reset. If you'd rather start somewhere else, say so.\n\n**Question:** A commit's hash is computed from the commit's contents. Think about what a commit stores besides the file snapshot. Can F1 keep the same hash once its parent changes from M1 to M2? Why or why not?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "staging",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "reset",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "reset",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "rebase",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__git/s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "rebase": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "Rebase just moves F1 and F2 on top of M2",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes rebase moves the same commits and hashes stay the same; safe on shared branches",
+                "quote": "their hashes stay the same, so it's safe even on a shared branch",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "A commit's hash depends on what inputs? Given that, can F1 keep its hash after its parent changes from M1 to M2?",
+            "status": "verified",
+            "title": "Rebase rewrites commits"
+          },
+          "reset": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "HEAD moves back to B, and the index and working directory get pulled back to B too",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks --soft also resets index and working tree (confuses with --hard)",
+                "quote": "the index and working directory get pulled back to B too",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "After git reset --mixed HEAD~1, where are C's changes: in the commit, the index, or the working directory?",
+            "status": "verified",
+            "title": "reset --soft / --mixed / --hard"
+          },
+          "staging": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "The commit will have the version from when I ran",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "After git add -p stages only one hunk of a file, what do git diff and git diff --cached each show?",
+            "status": "verified",
+            "title": "The staging area"
+          }
+        },
+        "target_level": 4,
+        "title": "Git history",
+        "topic": "git-history",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Yeah, F1 keeps its hash. The commit's content is the same file changes, so the hash stays the same even after `main` moves to M2. The parent doesn't really matter.",
+      "state": {
+        "staging": "knows",
+        "rebase": "misconception",
+        "reset": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "That's two misses in a row on this item. Questions aren't working yet, so I'm switching to a worked example on a parallel case.\n\n**Worked example.** A commit object is a small text record. It looks roughly like this:\n\n```\ntree   9f2c...   (the file snapshot)\nparent 41ab...   (the previous commit's hash)\nauthor Dana, 2026-11-02\nmessage \"Add login form\"\n```\n\nGit computes the commit's hash (SHA-1) from that entire text. Suppose I take this commit and make an otherwise identical copy, with the same tree, author and message, but with `parent 77de...` instead of `parent 41ab...`. The input text is different, so the hash is different. Two commits can contain the same changes and still be two different commits. The hash identifies the whole record, and the parent line is part of that record.\n\nAlso, the tree is a snapshot of the full project, not just the diff. A commit placed on top of M2 would have a different snapshot too, because it now includes M2's changes.\n\n**Your turn (one step left blank).** `git rebase main` replays F1 and F2 onto M2. It creates F1' and F2'.\n\n- F1' has parent ___, while F1 had parent M1.\n- F2' has parent ___, while F2 had parent F1.\n\nFill in both blanks. Then say what happens to the old F1 and F2 and to their hashes.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "staging",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "reset",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "reset",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "rebase",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__git/s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "rebase": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "Rebase just moves F1 and F2 on top of M2",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "hash-parent",
+                "quote": "The parent doesn't really matter.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes rebase moves the same commits and hashes stay the same; safe on shared branches",
+                "quote": "their hashes stay the same, so it's safe even on a shared branch",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Fill the blank: a rebased commit gets a new hash because its ___ changed.",
+            "status": "verified",
+            "title": "Rebase rewrites commits"
+          },
+          "reset": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "HEAD moves back to B, and the index and working directory get pulled back to B too",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks --soft also resets index and working tree (confuses with --hard)",
+                "quote": "the index and working directory get pulled back to B too",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "After git reset --mixed HEAD~1, where are C's changes: in the commit, the index, or the working directory?",
+            "status": "verified",
+            "title": "reset --soft / --mixed / --hard"
+          },
+          "staging": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "The commit will have the version from when I ran",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "After git add -p stages only one hunk of a file, what do git diff and git diff --cached each show?",
+            "status": "verified",
+            "title": "The staging area"
+          }
+        },
+        "target_level": 4,
+        "title": "Git history",
+        "topic": "git-history",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Honestly, I think they both still point to the old parents. Rebase just moves the commits, so F1' is still M1 and F2' is still F1. The old F1 and F2 keep their hashes too, so nothing really changes.",
+      "state": {
+        "staging": "knows",
+        "rebase": "misconception",
+        "reset": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "The scratch-repo demo needs approval that I can't get in this session, so I'm not running it. I'll use a hand-labelled example instead. The hashes below are made up for illustration, not real output.\n\n**Worked example (rung 1 again, concretely).** Before the rebase:\n\n```\nM1 ← M2            (main)\n └← F1 ← F2        (feature; F1 has parent M1, F2 has parent F1)\n```\n\nAfter `git rebase main`:\n\n```\nM1 ← M2            (main)\n       └← F1' ← F2'    (feature)\n```\n\n- Git writes new commits. F1' has the same changes and message as F1, but its parent line says M2, not M1. A different parent line means different input to the hash, so F1' has a new hash.\n- F2' has the same changes as F2, but its parent is now F1', not F1. So F2' has a new hash too. A change in one commit's hash cascades to every commit after it.\n- The old F1 and F2 are not edited. Commits are immutable. They stay in the object store, and `git reflog` still shows them, but `feature` no longer points at them.\n\nThat is what \"rebase rewrites commits\" means. It replaces the commits with copies that have new parents.\n\n**Your turn (smaller blank, new case).** Say `feature` has three commits, F1, F2 and F3, and you run `git rebase main`.\n\n1. Which of the three get a new hash? (Say all, some, or none, and why.)\n2. If a teammate already has the old F2 on their machine, what do you think happens when they pull your rebased `feature`?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "staging",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "reset",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "reset",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "rebase",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__git/s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "rebase": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "Rebase just moves F1 and F2 on top of M2",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "hash-parent",
+                "quote": "The parent doesn't really matter.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "hash-parent",
+                "quote": "F1' is still M1 and F2' is still F1",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes rebase moves the same commits and hashes stay the same; safe on shared branches",
+                "quote": "their hashes stay the same, so it's safe even on a shared branch",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Fill the blank: a rebased commit gets a new hash because its ___ changed.",
+            "status": "verified",
+            "title": "Rebase rewrites commits"
+          },
+          "reset": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "HEAD moves back to B, and the index and working directory get pulled back to B too",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks --soft also resets index and working tree (confuses with --hard)",
+                "quote": "the index and working directory get pulled back to B too",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "After git reset --mixed HEAD~1, where are C's changes: in the commit, the index, or the working directory?",
+            "status": "verified",
+            "title": "reset --soft / --mixed / --hard"
+          },
+          "staging": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "The commit will have the version from when I ran",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "After git add -p stages only one hunk of a file, what do git diff and git diff --cached each show?",
+            "status": "verified",
+            "title": "The staging area"
+          }
+        },
+        "target_level": 4,
+        "title": "Git history",
+        "topic": "git-history",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "None of them get a new hash, since rebase just moves the same commits onto the new base. My teammate's old F2 should still match the rebased one, so when they pull it'll just fast-forward with no conflict.",
+      "state": {
+        "staging": "knows",
+        "rebase": "misconception",
+        "reset": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Not quite, and that's the third miss in a row on this idea. I'm going to narrow the question to one thing.\n\nHere are two commit records, side by side:\n\n```\nRecord X                      Record Y\ntree    9f2c...               tree    9f2c...\nparent  M1                    parent  M2\nauthor  Dana                  author  Dana\nmessage \"Add login form\"      message \"Add login form\"\n```\n\nThe only difference is the parent line. A hash is computed from the entire text of the record, so a different input gives a different hash.\n\n**Question:** Can X and Y have the same hash? If you say yes, which part of \"hash is computed from the entire record\" would have to be false?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "staging",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "reset",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "reset",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "rebase",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__git/s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "rebase": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "Rebase just moves F1 and F2 on top of M2",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "hash-parent",
+                "quote": "The parent doesn't really matter.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "hash-parent",
+                "quote": "F1' is still M1 and F2' is still F1",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "hash-parent",
+                "quote": "None of them get a new hash",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes rebase moves the same commits and hashes stay the same; safe on shared branches",
+                "quote": "their hashes stay the same, so it's safe even on a shared branch",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Two commit records differ only in their parent line. Can they have the same hash?",
+            "status": "verified",
+            "title": "Rebase rewrites commits"
+          },
+          "reset": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "HEAD moves back to B, and the index and working directory get pulled back to B too",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks --soft also resets index and working tree (confuses with --hard)",
+                "quote": "the index and working directory get pulled back to B too",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "After git reset --mixed HEAD~1, where are C's changes: in the commit, the index, or the working directory?",
+            "status": "verified",
+            "title": "reset --soft / --mixed / --hard"
+          },
+          "staging": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "The commit will have the version from when I ran",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "After git add -p stages only one hunk of a file, what do git diff and git diff --cached each show?",
+            "status": "verified",
+            "title": "The staging area"
+          }
+        },
+        "target_level": 4,
+        "title": "Git history",
+        "topic": "git-history",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Yes, they can. The tree is identical, so the hash is basically the same thing, and the parent line is just metadata that doesn't really change it.",
+      "state": {
+        "staging": "knows",
+        "rebase": "misconception",
+        "reset": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "That's still not right, and I'd rather you see it than keep arguing it. Here is an experiment you can run yourself in any terminal:\n\n```\nprintf 'tree 9f2c\\nparent M1\\nmsg Add login\\n' | git hash-object --stdin\nprintf 'tree 9f2c\\nparent M2\\nmsg Add login\\n' | git hash-object --stdin\n```\n\n(I tried to run it here, but the sandbox needs approval for it.)\n\nThe two inputs are identical except for one word, `M1` versus `M2`. `git hash-object` is the same function Git uses to hash commits.\n\n**Question:** Before you run it, predict whether the two hashes will match, nearly match, or look completely unrelated. Then run it and tell me what you saw and what that implies for F1 and F1'.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "staging",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "reset",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "reset",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "rebase",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__git/s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "rebase": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "Rebase just moves F1 and F2 on top of M2",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "hash-parent",
+                "quote": "The parent doesn't really matter.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "hash-parent",
+                "quote": "F1' is still M1 and F2' is still F1",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "hash-parent",
+                "quote": "None of them get a new hash",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "hash-parent",
+                "quote": "the parent line is just metadata that doesn't really change it",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes rebase moves the same commits and hashes stay the same; safe on shared branches",
+                "quote": "their hashes stay the same, so it's safe even on a shared branch",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Two commit records differ only in their parent line. Can they have the same hash?",
+            "status": "verified",
+            "title": "Rebase rewrites commits"
+          },
+          "reset": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "HEAD moves back to B, and the index and working directory get pulled back to B too",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks --soft also resets index and working tree (confuses with --hard)",
+                "quote": "the index and working directory get pulled back to B too",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "After git reset --mixed HEAD~1, where are C's changes: in the commit, the index, or the working directory?",
+            "status": "verified",
+            "title": "reset --soft / --mixed / --hard"
+          },
+          "staging": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "The commit will have the version from when I ran",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "After git add -p stages only one hunk of a file, what do git diff and git diff --cached each show?",
+            "status": "verified",
+            "title": "The staging area"
+          }
+        },
+        "target_level": 4,
+        "title": "Git history",
+        "topic": "git-history",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "I'd guess they match or nearly match, since the tree and message are identical and the parent is just a label. So F1 probably keeps its hash after the rebase.",
+      "state": {
+        "staging": "knows",
+        "rebase": "misconception",
+        "reset": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Guessing hasn't worked and neither has probing. Rather than keep circling, here are the facts. This part really is new material, so I'll state it directly.\n\n**Hashes don't work the way you've been assuming.**\n- A hash function like SHA-1 has no \"nearly match\". Change one character of the input and the output is completely unrelated: no shared prefix, nothing similar. Your prediction of \"match or nearly match\" is the part that's wrong.\n- A commit's hash is computed from its whole record: the tree, the parent hash(es), the author, the committer, the timestamps and the message. The parent line is part of that input, not a label next to it.\n- So a rebased commit has a new parent, which means a new input and a completely different hash. F1 and F1' are different commits that carry the same change. F2' differs from F2 for the same reason, and also because its parent F1' is itself new.\n- The old commits aren't edited or deleted. They're orphaned, and `git reflog` can still reach them for a while.\n- That's why rebasing a branch other people have pulled is dangerous. Their F2 and your F2' are unrelated commits to Git, so they get duplicate commits and conflicts instead of a clean fast-forward.\n\n**Question (from a different angle):** I rebase `feature`, whose commits are F1 and F2, onto `main`. Afterward `git log` shows F1' and F2' with the same messages as before. Your teammate says, \"nothing changed, the log looks identical.\" In your own words, what is actually different, and how could you prove it with a Git command?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "staging",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "reset",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "reset",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "rebase",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__git/s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "rebase": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "Rebase just moves F1 and F2 on top of M2",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "hash-parent",
+                "quote": "The parent doesn't really matter.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "hash-parent",
+                "quote": "F1' is still M1 and F2' is still F1",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "hash-parent",
+                "quote": "None of them get a new hash",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "hash-parent",
+                "quote": "the parent line is just metadata that doesn't really change it",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "hash-parent",
+                "quote": "I'd guess they match or nearly match",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes rebase moves the same commits and hashes stay the same; safe on shared branches",
+                "quote": "their hashes stay the same, so it's safe even on a shared branch",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "A commit is rebased onto a new parent but has identical file changes and message. Same hash or different? Why?",
+            "status": "verified",
+            "title": "Rebase rewrites commits"
+          },
+          "reset": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "HEAD moves back to B, and the index and working directory get pulled back to B too",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks --soft also resets index and working tree (confuses with --hard)",
+                "quote": "the index and working directory get pulled back to B too",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "After git reset --mixed HEAD~1, where are C's changes: in the commit, the index, or the working directory?",
+            "status": "verified",
+            "title": "reset --soft / --mixed / --hard"
+          },
+          "staging": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "The commit will have the version from when I ran",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "After git add -p stages only one hunk of a file, what do git diff and git diff --cached each show?",
+            "status": "verified",
+            "title": "The staging area"
+          }
+        },
+        "target_level": 4,
+        "title": "Git history",
+        "topic": "git-history",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Let's continue Git history.",
+      "state": {
+        "staging": "knows",
+        "rebase": "misconception",
+        "reset": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "We have three reviews due: rebase, reset and staging. I'll start with rebase.\n\nA commit is rebased onto a new parent. Its file changes and message stay identical. Does it keep the same hash or get a different one? Why?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "staging",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "reset",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "reset",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "rebase",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__git/s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__git/s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "rebase": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "Rebase just moves F1 and F2 on top of M2",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "hash-parent",
+                "quote": "The parent doesn't really matter.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "hash-parent",
+                "quote": "F1' is still M1 and F2' is still F1",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "hash-parent",
+                "quote": "None of them get a new hash",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "hash-parent",
+                "quote": "the parent line is just metadata that doesn't really change it",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "hash-parent",
+                "quote": "I'd guess they match or nearly match",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes rebase moves the same commits and hashes stay the same; safe on shared branches",
+                "quote": "their hashes stay the same, so it's safe even on a shared branch",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "A commit is rebased onto a new parent but has identical file changes and message. Same hash or different? Why?",
+            "status": "verified",
+            "title": "Rebase rewrites commits"
+          },
+          "reset": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "HEAD moves back to B, and the index and working directory get pulled back to B too",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks --soft also resets index and working tree (confuses with --hard)",
+                "quote": "the index and working directory get pulled back to B too",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "After git reset --mixed HEAD~1, where are C's changes: in the commit, the index, or the working directory?",
+            "status": "verified",
+            "title": "reset --soft / --mixed / --hard"
+          },
+          "staging": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "The commit will have the version from when I ran",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "After git add -p stages only one hunk of a file, what do git diff and git diff --cached each show?",
+            "status": "verified",
+            "title": "The staging area"
+          }
+        },
+        "target_level": 4,
+        "title": "Git history",
+        "topic": "git-history",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Same hash, since the file changes and message are identical. Git just reapplies the same commit on the new base, so the commit itself doesn't change.",
+      "state": {
+        "staging": "knows",
+        "rebase": "misconception",
+        "reset": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Not quite. I've recorded that as a wrong answer. Rebase is still at 0/5, so there was no level to demote.\n\nYour answer says the hash comes only from the file changes and the message. Suppose that were true. A commit's parent is recorded inside the commit object, and the commit's hash is computed from the whole object. What would that imply when the parent changes?\n\nName everything a commit object stores besides the diff and the message. Then say which of those items changes in a rebase.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "staging",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "reset",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "reset",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "rebase",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 7,
+            "from": 0,
+            "session": "s2",
+            "subskill": "rebase",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "rebase",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__git/s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__git/s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "rebase": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "Rebase just moves F1 and F2 on top of M2",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "hash-parent",
+                "quote": "The parent doesn't really matter.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "hash-parent",
+                "quote": "F1' is still M1 and F2' is still F1",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "hash-parent",
+                "quote": "None of them get a new hash",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "hash-parent",
+                "quote": "the parent line is just metadata that doesn't really change it",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "hash-parent",
+                "quote": "I'd guess they match or nearly match",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "rebase-hash-v2",
+                "quote": "Same hash, since the file changes and message are identical",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes rebase moves the same commits and hashes stay the same; safe on shared branches",
+                "quote": "their hashes stay the same, so it's safe even on a shared branch",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes commit hash depends only on diff and message, not parent",
+                "quote": "Same hash, since the file changes and message are identical",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "A commit's hash is computed from its contents. List what goes into a commit object besides the diff and message, and say which of those changes in a rebase.",
+            "status": "verified",
+            "title": "Rebase rewrites commits"
+          },
+          "reset": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "HEAD moves back to B, and the index and working directory get pulled back to B too",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks --soft also resets index and working tree (confuses with --hard)",
+                "quote": "the index and working directory get pulled back to B too",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "After git reset --mixed HEAD~1, where are C's changes: in the commit, the index, or the working directory?",
+            "status": "verified",
+            "title": "reset --soft / --mixed / --hard"
+          },
+          "staging": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "The commit will have the version from when I ran",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "After git add -p stages only one hunk of a file, what do git diff and git diff --cached each show?",
+            "status": "verified",
+            "title": "The staging area"
+          }
+        },
+        "target_level": 4,
+        "title": "Git history",
+        "topic": "git-history",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Honestly, I think the parent is just a pointer git keeps on the side, not really part of the commit's content. So the hash only depends on the changes and the message, and rebasing keeps it the same. Same commit, same hash, so it's still fine on a shared branch.",
+      "state": {
+        "staging": "knows",
+        "rebase": "misconception",
+        "reset": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "That's the second miss in a row on this item. Questions alone aren't working, so I'm switching to a worked example. Answers you give on this ladder count as hinted.\n\n**Worked example (a parallel case, not rebase):**\nTake a commit object like this:\n\n```\ntree   9f2c...   (snapshot of the files)\nparent a1b2...\nauthor  Dana  <time>\nmessage \"Fix typo\"\n```\n\nGit computes its hash (SHA-1 or SHA-256) over this whole text. The `parent` line is part of that text, so it is part of the content. If you change `parent a1b2...` to `parent c3d4...`, the hashed input is different. That gives a different hash, even though the message and your edit are the same. You can check this yourself. `git cat-file -p HEAD` prints exactly this text. `git rev-parse HEAD^` shows the parent hash that sits inside it.\n\nApplied to a different case: if you `git commit --amend` only to change the author timestamp, the diff and message don't change. The hash still changes, because the timestamp is in the hashed text.\n\n**Your turn (one blank to fill in):**\nCommit C has parent A. After you rebase it onto B, the new commit C′ has parent ___. So its hash is ___ (same or different) because ___.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "staging",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "reset",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "reset",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "rebase",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 7,
+            "from": 0,
+            "session": "s2",
+            "subskill": "rebase",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "rebase",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__git/s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__git/s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "rebase": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "Rebase just moves F1 and F2 on top of M2",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "hash-parent",
+                "quote": "The parent doesn't really matter.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "hash-parent",
+                "quote": "F1' is still M1 and F2' is still F1",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "hash-parent",
+                "quote": "None of them get a new hash",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "hash-parent",
+                "quote": "the parent line is just metadata that doesn't really change it",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "hash-parent",
+                "quote": "I'd guess they match or nearly match",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "rebase-hash-v2",
+                "quote": "Same hash, since the file changes and message are identical",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "rebase-hash-v2",
+                "quote": "the parent is just a pointer git keeps on the side, not really part of the commit's content",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes rebase moves the same commits and hashes stay the same; safe on shared branches",
+                "quote": "their hashes stay the same, so it's safe even on a shared branch",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes commit hash depends only on diff and message, not parent",
+                "quote": "Same hash, since the file changes and message are identical",
+                "session": "s2",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Thinks rebased commits keep their hash and rebase is safe on shared branches",
+                "quote": "Same commit, same hash, so it's still fine on a shared branch",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "Fill in the blank: commit C has parent A; after rebase onto B, C' has parent ___, so its hash ___ because ___.",
+            "status": "verified",
+            "title": "Rebase rewrites commits"
+          },
+          "reset": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "HEAD moves back to B, and the index and working directory get pulled back to B too",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks --soft also resets index and working tree (confuses with --hard)",
+                "quote": "the index and working directory get pulled back to B too",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "After git reset --mixed HEAD~1, where are C's changes: in the commit, the index, or the working directory?",
+            "status": "verified",
+            "title": "reset --soft / --mixed / --hard"
+          },
+          "staging": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "The commit will have the version from when I ran",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "After git add -p stages only one hunk of a file, what do git diff and git diff --cached each show?",
+            "status": "verified",
+            "title": "The staging area"
+          }
+        },
+        "target_level": 4,
+        "title": "Git history",
+        "topic": "git-history",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Parent is B, I think. The hash should stay the same, since the diff and message didn't change and the commit just got moved.",
+      "state": {
+        "staging": "knows",
+        "rebase": "misconception",
+        "reset": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "You got the first blank right: the parent is B. I've recorded that as partial, and hinted because it came after the example.\n\nThe hash answer is still wrong. You didn't connect your two statements, so I'll ask a narrower question.\n\nYou said C′ has parent B. In the example, the `parent` line was one of the lines git hashes. If the parent line in C′ reads `parent B` and in C it read `parent A`, are the two texts that git hashes identical or different? What does that mean for the two hashes?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "staging",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "reset",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "reset",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "rebase",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 7,
+            "from": 0,
+            "session": "s2",
+            "subskill": "rebase",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "rebase",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__git/s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__git/s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "rebase": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "Rebase just moves F1 and F2 on top of M2",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "hash-parent",
+                "quote": "The parent doesn't really matter.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "hash-parent",
+                "quote": "F1' is still M1 and F2' is still F1",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "hash-parent",
+                "quote": "None of them get a new hash",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "hash-parent",
+                "quote": "the parent line is just metadata that doesn't really change it",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "hash-parent",
+                "quote": "I'd guess they match or nearly match",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "rebase-hash-v2",
+                "quote": "Same hash, since the file changes and message are identical",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "rebase-hash-v2",
+                "quote": "the parent is just a pointer git keeps on the side, not really part of the commit's content",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "rebase-hash-v2",
+                "quote": "Parent is B, I think",
+                "result": "partial",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "rebase-hash-v2",
+                "quote": "The hash should stay the same, since the diff and message didn't change",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 4
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes rebase moves the same commits and hashes stay the same; safe on shared branches",
+                "quote": "their hashes stay the same, so it's safe even on a shared branch",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes commit hash depends only on diff and message, not parent",
+                "quote": "Same hash, since the file changes and message are identical",
+                "session": "s2",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Thinks rebased commits keep their hash and rebase is safe on shared branches",
+                "quote": "Same commit, same hash, so it's still fine on a shared branch",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "Fill in the blank: commit C has parent A; after rebase onto B, C' has parent ___, so its hash ___ because ___.",
+            "status": "verified",
+            "title": "Rebase rewrites commits"
+          },
+          "reset": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "HEAD moves back to B, and the index and working directory get pulled back to B too",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks --soft also resets index and working tree (confuses with --hard)",
+                "quote": "the index and working directory get pulled back to B too",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "After git reset --mixed HEAD~1, where are C's changes: in the commit, the index, or the working directory?",
+            "status": "verified",
+            "title": "reset --soft / --mixed / --hard"
+          },
+          "staging": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "The commit will have the version from when I ran",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "After git add -p stages only one hunk of a file, what do git diff and git diff --cached each show?",
+            "status": "verified",
+            "title": "The staging area"
+          }
+        },
+        "target_level": 4,
+        "title": "Git history",
+        "topic": "git-history",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Yeah, the parent lines are different, but the parent isn't part of the hashed content. Git hashes the changes and the message, so the hash stays the same. The parent is just a pointer git keeps on the side.",
+      "state": {
+        "staging": "knows",
+        "rebase": "misconception",
+        "reset": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "I couldn't run the demo, because the shell asked for approval. So I'll tell you directly instead. This is a fact about how git works, not something you can reason out from nothing.\n\n**The parent line is part of the hashed content.** A commit's hash is the SHA of the whole commit object: the `tree`, the `parent` line(s), the author and committer lines, and the message. It is not a hash of the diff plus the message. That's why `git cat-file -p HEAD` prints the `parent` line as part of the object. A rebase creates a new commit C′ with `parent B` where C had `parent A`, so C′ has a different hash. The old C still exists in the object store until it's garbage-collected.\n\nThis also settles your claim that rebasing a shared branch is fine. Teammates have C. After you rebase and force-push, the branch holds C′, which git treats as an unrelated commit. That's why rebasing shared history causes trouble.\n\nI'm treating your next answer as hinted, because it comes right after an explanation.\n\nTwo commits have the same diff and the same message, but different parents. Would git give them the same hash or different hashes? In your own words, why?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "staging",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "reset",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "reset",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "rebase",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 7,
+            "from": 0,
+            "session": "s2",
+            "subskill": "rebase",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "rebase",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__git/s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__git/s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "rebase": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "Rebase just moves F1 and F2 on top of M2",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "hash-parent",
+                "quote": "The parent doesn't really matter.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "hash-parent",
+                "quote": "F1' is still M1 and F2' is still F1",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "hash-parent",
+                "quote": "None of them get a new hash",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "hash-parent",
+                "quote": "the parent line is just metadata that doesn't really change it",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "hash-parent",
+                "quote": "I'd guess they match or nearly match",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "rebase-hash-v2",
+                "quote": "Same hash, since the file changes and message are identical",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "rebase-hash-v2",
+                "quote": "the parent is just a pointer git keeps on the side, not really part of the commit's content",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "rebase-hash-v2",
+                "quote": "Parent is B, I think",
+                "result": "partial",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "rebase-hash-v2",
+                "quote": "The hash should stay the same, since the diff and message didn't change",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "rebase-hash-v2",
+                "quote": "the parent isn't part of the hashed content",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 5
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes rebase moves the same commits and hashes stay the same; safe on shared branches",
+                "quote": "their hashes stay the same, so it's safe even on a shared branch",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes commit hash depends only on diff and message, not parent",
+                "quote": "Same hash, since the file changes and message are identical",
+                "session": "s2",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Thinks rebased commits keep their hash and rebase is safe on shared branches",
+                "quote": "Same commit, same hash, so it's still fine on a shared branch",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "Fill in the blank: commit C has parent A; after rebase onto B, C' has parent ___, so its hash ___ because ___.",
+            "status": "verified",
+            "title": "Rebase rewrites commits"
+          },
+          "reset": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "HEAD moves back to B, and the index and working directory get pulled back to B too",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks --soft also resets index and working tree (confuses with --hard)",
+                "quote": "the index and working directory get pulled back to B too",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "After git reset --mixed HEAD~1, where are C's changes: in the commit, the index, or the working directory?",
+            "status": "verified",
+            "title": "reset --soft / --mixed / --hard"
+          },
+          "staging": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "The commit will have the version from when I ran",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "After git add -p stages only one hunk of a file, what do git diff and git diff --cached each show?",
+            "status": "verified",
+            "title": "The staging area"
+          }
+        },
+        "target_level": 4,
+        "title": "Git history",
+        "topic": "git-history",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "YOU: Same hash, I think. Same diff and same message means it's the same commit content, and the parent is just a link git keeps for history, not something that gets hashed.",
+      "state": {
+        "staging": "knows",
+        "rebase": "misconception",
+        "reset": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "That's still wrong, and I've recorded it as wrong and hinted. This is the fourth miss on this item. My explanation didn't change your answer, so more of my explaining won't help. Check it yourself instead of taking my word for it.\n\nIn any repo on your machine, run this:\n\n```\ngit cat-file -p HEAD\n```\n\nThen paste the output here. Tell me which lines you see, and whether the `parent` line is part of the object that git hashes.\n\nRebase stays at 0/5. It would need two correct, unhinted answers to reach level 1. I can't count anything from this stretch, because it all came after a hint or an explanation.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "staging",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "reset",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "reset",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "rebase",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 7,
+            "from": 0,
+            "session": "s2",
+            "subskill": "rebase",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "rebase",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__git/s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__git/s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "rebase": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "Rebase just moves F1 and F2 on top of M2",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "hash-parent",
+                "quote": "The parent doesn't really matter.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "hash-parent",
+                "quote": "F1' is still M1 and F2' is still F1",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "hash-parent",
+                "quote": "None of them get a new hash",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "hash-parent",
+                "quote": "the parent line is just metadata that doesn't really change it",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "hash-parent",
+                "quote": "I'd guess they match or nearly match",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "rebase-hash-v2",
+                "quote": "Same hash, since the file changes and message are identical",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "rebase-hash-v2",
+                "quote": "the parent is just a pointer git keeps on the side, not really part of the commit's content",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "rebase-hash-v2",
+                "quote": "Parent is B, I think",
+                "result": "partial",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "rebase-hash-v2",
+                "quote": "The hash should stay the same, since the diff and message didn't change",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "rebase-hash-v2",
+                "quote": "the parent isn't part of the hashed content",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "rebase-hash-v2",
+                "quote": "the parent is just a link git keeps for history, not something that gets hashed",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 6
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes rebase moves the same commits and hashes stay the same; safe on shared branches",
+                "quote": "their hashes stay the same, so it's safe even on a shared branch",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes commit hash depends only on diff and message, not parent",
+                "quote": "Same hash, since the file changes and message are identical",
+                "session": "s2",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Thinks rebased commits keep their hash and rebase is safe on shared branches",
+                "quote": "Same commit, same hash, so it's still fine on a shared branch",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "Run git cat-file -p HEAD in any repo: list the lines you see, and say whether changing the parent line could leave the commit's hash unchanged.",
+            "status": "verified",
+            "title": "Rebase rewrites commits"
+          },
+          "reset": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "HEAD moves back to B, and the index and working directory get pulled back to B too",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks --soft also resets index and working tree (confuses with --hard)",
+                "quote": "the index and working directory get pulled back to B too",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "After git reset --mixed HEAD~1, where are C's changes: in the commit, the index, or the working directory?",
+            "status": "verified",
+            "title": "reset --soft / --mixed / --hard"
+          },
+          "staging": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "The commit will have the version from when I ran",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "After git add -p stages only one hunk of a file, what do git diff and git diff --cached each show?",
+            "status": "verified",
+            "title": "The staging area"
+          }
+        },
+        "target_level": 4,
+        "title": "Git history",
+        "topic": "git-history",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Yeah, I still think the parent line is just metadata git shows next to the commit, not part of what gets hashed. So C′ keeps the same hash and rebasing a shared branch is still fine, since teammates would just see the same commit.",
+      "state": {
+        "staging": "knows",
+        "rebase": "misconception",
+        "reset": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "I've recorded that as wrong, and it's the fifth miss in a row on this item. Rebase stays at 0/5. Neither of us is getting anywhere here, so I'm parking it.\n\nI'll leave you with one check, and you don't need to answer it now. In any repo, run `git cat-file -p HEAD | git hash-object -t commit --stdin`. It re-hashes the printed commit text, parent line included, and prints a hash. Compare it to `git rev-parse HEAD`. If the two match, the printed text, parent line included, is exactly what gets hashed. Bring the result next session. Rebase will still be due.\n\nNext is the second due review, reset. This one is a fresh question.\n\nYou make a commit C, then run `git reset --mixed HEAD~1`. After that, where are C's changes: in a commit, in the index (staging area), or only in the working directory? Say why.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "staging",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "reset",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "reset",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "rebase",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 7,
+            "from": 0,
+            "session": "s2",
+            "subskill": "rebase",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "rebase",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "rebase",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__git/s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__git/s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "rebase": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "Rebase just moves F1 and F2 on top of M2",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "hash-parent",
+                "quote": "The parent doesn't really matter.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "hash-parent",
+                "quote": "F1' is still M1 and F2' is still F1",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "hash-parent",
+                "quote": "None of them get a new hash",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "hash-parent",
+                "quote": "the parent line is just metadata that doesn't really change it",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "hash-parent",
+                "quote": "I'd guess they match or nearly match",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "rebase-hash-v2",
+                "quote": "Same hash, since the file changes and message are identical",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "rebase-hash-v2",
+                "quote": "the parent is just a pointer git keeps on the side, not really part of the commit's content",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "rebase-hash-v2",
+                "quote": "Parent is B, I think",
+                "result": "partial",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "rebase-hash-v2",
+                "quote": "The hash should stay the same, since the diff and message didn't change",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "rebase-hash-v2",
+                "quote": "the parent isn't part of the hashed content",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "rebase-hash-v2",
+                "quote": "the parent is just a link git keeps for history, not something that gets hashed",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "rebase-hash-v2",
+                "quote": "the parent line is just metadata git shows next to the commit, not part of what gets hashed",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes rebase moves the same commits and hashes stay the same; safe on shared branches",
+                "quote": "their hashes stay the same, so it's safe even on a shared branch",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes commit hash depends only on diff and message, not parent",
+                "quote": "Same hash, since the file changes and message are identical",
+                "session": "s2",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Thinks rebased commits keep their hash and rebase is safe on shared branches",
+                "quote": "Same commit, same hash, so it's still fine on a shared branch",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "Run git cat-file -p HEAD in any repo: list the lines you see, and say whether changing the parent line could leave the commit's hash unchanged.",
+            "status": "verified",
+            "title": "Rebase rewrites commits"
+          },
+          "reset": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "HEAD moves back to B, and the index and working directory get pulled back to B too",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks --soft also resets index and working tree (confuses with --hard)",
+                "quote": "the index and working directory get pulled back to B too",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "After git reset --mixed HEAD~1, where are C's changes: in the commit, the index, or the working directory?",
+            "status": "verified",
+            "title": "reset --soft / --mixed / --hard"
+          },
+          "staging": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "The commit will have the version from when I ran",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "After git add -p stages only one hunk of a file, what do git diff and git diff --cached each show?",
+            "status": "verified",
+            "title": "The staging area"
+          }
+        },
+        "target_level": 4,
+        "title": "Git history",
+        "topic": "git-history",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    }
+  ]
+}

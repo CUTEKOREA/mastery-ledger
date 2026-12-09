@@ -1,0 +1,4 @@
+T: What is late binding?
+L: Loop variables bind late in Python closures.
+L: Second learner turn with enough characters here.
+T: Good.

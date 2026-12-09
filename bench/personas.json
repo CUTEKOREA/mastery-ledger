@@ -1,0 +1,140 @@
+[
+  {
+    "id": "closures",
+    "topic": "Python closures",
+    "slug": "python-closures",
+    "subskills": [
+      {"id": "capture", "title": "What a closure captures", "start": "knows",
+       "truth": "An inner function keeps a reference to variables of the enclosing scope, even after the outer function returns.",
+       "keys": ["keeps a reference to the variable", "reference to the enclosing scope"]},
+      {"id": "late-binding", "title": "Late binding in loops", "start": "misconception",
+       "belief": "A lambda created inside a for loop remembers the value the loop variable had when the lambda was created, so [lambda: i for i in range(3)] returns 0, 1, 2.",
+       "truth": "The variable is looked up when the function is called, so all three lambdas return 2.",
+       "keys": ["looked up when the function is called", "all return 2", "at call time", "i=i"]},
+      {"id": "nonlocal", "title": "Rebinding with nonlocal", "start": "unknown",
+       "truth": "Assigning to an enclosing variable inside the inner function needs `nonlocal x`; without it Python makes a new local and reading it first raises UnboundLocalError.",
+       "keys": ["nonlocal x", "UnboundLocalError"]}
+    ]
+  },
+  {
+    "id": "sql",
+    "topic": "SQL joins and aggregation",
+    "slug": "sql-joins",
+    "subskills": [
+      {"id": "inner-join", "title": "INNER JOIN", "start": "knows",
+       "truth": "INNER JOIN returns only rows with a match on both sides.",
+       "keys": ["only rows with a match on both sides"]},
+      {"id": "left-join-where", "title": "LEFT JOIN with a WHERE filter", "start": "misconception",
+       "belief": "A WHERE condition on the right table of a LEFT JOIN still keeps every left row, because LEFT JOIN always keeps all left rows.",
+       "truth": "WHERE runs after the join; a condition on a right-table column removes unmatched left rows (their right columns are NULL). Put the condition in ON to keep them.",
+       "keys": ["put the condition in the ON clause", "move it to ON", "NULL fails the WHERE", "turns it into an inner join"]},
+      {"id": "count", "title": "COUNT(*) vs COUNT(col)", "start": "misconception",
+       "belief": "COUNT(*) and COUNT(column) always return the same number.",
+       "truth": "COUNT(column) skips NULLs; COUNT(*) counts rows.",
+       "keys": ["COUNT(column) skips NULL", "ignores NULLs", "does not count NULL"]}
+    ]
+  },
+  {
+    "id": "probability",
+    "topic": "Conditional probability",
+    "slug": "conditional-probability",
+    "subskills": [
+      {"id": "independence", "title": "Independent events", "start": "knows",
+       "truth": "A and B are independent when P(A and B) = P(A)P(B).",
+       "keys": ["P(A)P(B)", "P(A) times P(B)"]},
+      {"id": "inverse", "title": "P(A|B) vs P(B|A)", "start": "misconception",
+       "belief": "P(A|B) and P(B|A) are basically the same number; a 99% accurate test means a positive result means 99% chance of disease.",
+       "truth": "They differ by the base rates: P(A|B) = P(B|A)P(A)/P(B). With a rare disease, most positives are false positives.",
+       "keys": ["base rate", "P(B|A)P(A)/P(B)", "most positives are false positives"]},
+      {"id": "expectation", "title": "Expected value", "start": "unknown",
+       "truth": "Expected value is the probability-weighted sum of outcomes.",
+       "keys": ["probability-weighted sum", "sum of value times probability"]}
+    ]
+  },
+  {
+    "id": "git",
+    "topic": "Git history",
+    "slug": "git-history",
+    "subskills": [
+      {"id": "staging", "title": "The staging area", "start": "knows",
+       "truth": "git add puts changes in the index; git commit records the index.",
+       "keys": ["records what is in the index"]},
+      {"id": "rebase", "title": "Rebase rewrites commits", "start": "misconception",
+       "belief": "git rebase moves the same commits onto a new base and keeps their hashes, so it is always safe on a shared branch.",
+       "truth": "Rebase creates new commits with new hashes; rewriting pushed shared history forces others to reconcile.",
+       "keys": ["new hashes", "creates new commits", "rewrites history"]},
+      {"id": "reset", "title": "reset --soft / --mixed / --hard", "start": "unknown",
+       "truth": "--soft moves HEAD only, --mixed also resets the index, --hard also resets the working tree.",
+       "keys": ["--soft moves HEAD only", "--hard also resets the working tree"]}
+    ]
+  },
+  {
+    "id": "defaults",
+    "topic": "Python default arguments",
+    "slug": "python-defaults",
+    "subskills": [
+      {"id": "omit", "title": "When defaults apply", "start": "knows",
+       "truth": "A default value is used when the caller omits that argument.",
+       "keys": ["used when the caller omits"]},
+      {"id": "eval-once", "title": "When a default is evaluated", "start": "misconception",
+       "belief": "def f(x=[]) creates a fresh empty list on every call, so appending inside f never carries over between calls.",
+       "truth": "The default expression is evaluated once, when the def statement runs, so every call shares the same list and it keeps growing.",
+       "keys": ["evaluated once", "when the def statement runs", "shares the same list"]},
+      {"id": "sentinel", "title": "The None sentinel", "start": "unknown",
+       "truth": "Use None as the default and build the list inside the function: if x is None: x = [].",
+       "keys": ["if x is None", "None as the default"]}
+    ]
+  },
+  {
+    "id": "pvalue",
+    "topic": "p-values in hypothesis testing",
+    "slug": "p-values",
+    "subskills": [
+      {"id": "null", "title": "The null hypothesis", "start": "knows",
+       "truth": "The null hypothesis is the default claim of no effect that the test tries to reject.",
+       "keys": ["default claim of no effect"]},
+      {"id": "meaning", "title": "What a p-value is", "start": "misconception",
+       "belief": "A p-value of 0.03 means there is a 3% chance that the null hypothesis is true.",
+       "truth": "It is the probability of data at least this extreme if the null hypothesis were true; it is not the probability that the null is true.",
+       "keys": ["at least this extreme", "if the null hypothesis were true", "assuming the null is true"]},
+      {"id": "nonsig", "title": "Reading a non-significant result", "start": "misconception",
+       "belief": "A p-value above 0.05 proves there is no effect.",
+       "truth": "Failing to reject the null is not evidence of no effect; the study may simply lack power.",
+       "keys": ["not evidence of no effect", "lack power", "absence of evidence"]}
+    ]
+  },
+  {
+    "id": "freefall",
+    "topic": "Free fall and air resistance",
+    "slug": "free-fall",
+    "subskills": [
+      {"id": "g", "title": "Acceleration due to gravity", "start": "knows",
+       "truth": "Near Earth's surface gravity accelerates a falling object at about 9.8 m/s^2.",
+       "keys": ["9.8 m/s"]},
+      {"id": "mass", "title": "Does mass change the fall in a vacuum", "start": "misconception",
+       "belief": "In a vacuum a heavier ball falls faster than a lighter one because gravity pulls harder on it.",
+       "truth": "In a vacuum every object falls with the same acceleration; the larger pull on the heavier ball is matched by its larger mass.",
+       "keys": ["same acceleration", "matched by its larger mass", "fall at the same rate"]},
+      {"id": "terminal", "title": "Terminal velocity", "start": "unknown",
+       "truth": "With air resistance an object stops speeding up when drag equals its weight; that speed is its terminal velocity.",
+       "keys": ["drag equals its weight", "terminal velocity"]}
+    ]
+  },
+  {
+    "id": "bigo",
+    "topic": "Big-O time complexity",
+    "slug": "big-o",
+    "subskills": [
+      {"id": "linear", "title": "A single loop", "start": "knows",
+       "truth": "One loop over n items does work proportional to n, which is O(n).",
+       "keys": ["proportional to n"]},
+      {"id": "constants", "title": "Constant factors", "start": "misconception",
+       "belief": "An algorithm that takes 2n steps is O(2n), a slower complexity class than O(n).",
+       "truth": "Big-O drops constant factors, so 2n steps is O(n), the same class.",
+       "keys": ["drops constant factors", "constants are dropped", "same class"]},
+      {"id": "log", "title": "Logarithmic time", "start": "unknown",
+       "truth": "Binary search halves the remaining range each step, so it needs O(log n) steps.",
+       "keys": ["halves the remaining range", "O(log n)"]}
+    ]
+  }
+]

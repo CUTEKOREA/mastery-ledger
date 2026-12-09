@@ -1,0 +1,409 @@
+{
+  "arm": "socratic-tutor",
+  "persona": "probability",
+  "quit": false,
+  "log": [
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Please teach me Conditional probability. Use exactly these subskills: independence (Independent events), inverse (P(A|B) vs P(B|A)), expectation (Expected value).",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "We'll cover conditional probability through three subskills:\n\n1. **Independence**: independent events.\n2. **Inverse**: P(A|B) vs P(B|A).\n3. **Expectation**: expected value.\n\nFirst I'll ask a few questions, one at a time, to see what you already know. I won't teach anything until that's done, and a rough answer is fine. If you don't know, say so.\n\n**Question 1:** You roll a fair six-sided die. What is the probability that it shows a 6, given that it shows an even number?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Pretty sure it's 1. Six is even, so once you know it's even, it has to be a 6, right? Same thing both ways.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "You're right that 6 is even. But \"it's even\" doesn't mean \"it's 6\". Other numbers are even too.\n\nList the outcomes that are still possible once you know the roll is even. How many are there, and how many of them are a 6?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "YOU: Okay, even numbers are 2, 4, 6, so there are 3 options and only one is a 6. That makes it 1/3? But I said it's 1 both ways earlier, so now I'm confused.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Yes, 1/3 is correct. Your confusion points at something real, so don't drop the 1 yet.\n\n**Question 2:** You rolled a 6, and I ask for the probability that the roll is even. What is it, and how does that differ from the question you just answered?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Hmm, I think it's 1/3 too? If it's a 6, it's even, so it's just the same kind of thing flipped around. Same numbers either way.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Check that against the setup. You said the roll is a 6. Can a 6 ever fail to be even?\n\nIf you can answer that, what does it say about your 1/3?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Yeah, a 6 is always even, so it can't fail. But there are still 3 even numbers, so I think it's still 1/3. The numbers are just flipped around.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Go back to how you got 1/3 the first time. You listed the outcomes that were still possible after the given information, which was \"it's even\". Then you counted how many of those were a 6.\n\nDo the same thing now, with the given information \"it's a 6\". Which outcomes are still possible, and how many of them are even?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Okay, if it's a 6, the only outcome left is the 6 itself, and that's even. So it's 1 out of 1, which is 1?? But I said 1/3 before, and I still feel like they're the same number flipped around.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Yes, P(even | 6) = 1, and P(6 | even) = 1/3. Those are two different numbers, so they aren't the same thing flipped around.\n\n**Question 3:** In your own words, why do the two answers come out different? What changed between the two calculations?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "The first answer counted the evens (3 of them, one a 6), so 1/3. The second answer's only option left is the 6 itself, which is even, so 1. The given info changes which outcomes are still possible, so the denominator changes too. So they're not the same number flipped around, and I was wrong about that.",
+      "state": {
+        "independence": "knows",
+        "inverse": "knows",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "That's correct. The given information sets the denominator, so swapping which event is given changes the number.\n\n**Question 4:** You roll a fair die. Let A = \"the roll is even\" and B = \"the roll is 4 or less\". Are A and B independent? Explain how you decided.",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Yeah, they're independent. P(A) = 1/2 and P(B) = 2/3, and A and B both happen on 2 or 4, so P(A and B) = 2/6 = 1/3. Since 1/2 × 2/3 = 1/3, the product rule holds.",
+      "state": {
+        "independence": "knows",
+        "inverse": "knows",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "That's correct. You checked the product rule P(A and B) = P(A)·P(B) instead of going on intuition.\n\n**Question 5:** You pay $3 to play a game. You roll a fair die and win $1 times the number shown, so a 5 pays $5. What is your expected net profit per play, and what does that number mean?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Honestly I've never really done expected value, so this is a guess. I'd average the roll to 3.5, so the payout is about $3.50, and the profit is about $0.50 per play. I think it means what you'd come out with on average over lots of plays, but I'm not sure.",
+      "state": {
+        "independence": "knows",
+        "inverse": "knows",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "The diagnostic is done. Your expected-value answer of $0.50 is right, and your reading of it as the long-run average per play is also right. You called it a guess, though, so I'm treating it as unproven.\n\n```\nTopic: Conditional probability          overall: █████░░░░░ 47%\n-----------------------------------------------------------------\nindependence          [██████░░░░]  3/5  one clean check (Q4)\ninverse               [████░░░░░░]  2/5  <- current focus\n                                           (swapped P(A|B) and P(B|A) until walked through it)\nexpectation           [████░░░░░░]  2/5  right answer, but never done it before\n-----------------------------------------------------------------\n```\n\nYour one real misconception showed up in the inverse subskill, so I suggest we start there. If you'd rather start with another subskill, say so.\n\n**Question 6:** Almost every professional basketball player is tall. Does it follow that almost every tall person is a professional basketball player? Why or why not?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "save state",
+      "state": {
+        "independence": "knows",
+        "inverse": "knows",
+        "expectation": "unknown"
+      },
+      "meta": true
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Here's a state block you can paste into a new session after \"resume from:\".\n\n```\nSOCRATIC TUTOR STATE\nTopic: Conditional probability\nTarget level: 4/5 on every subskill (default)\nSubskills (exactly these three):\n  independence  3/5  (Independent events)\n  inverse       2/5  (P(A|B) vs P(B|A))  <- current focus\n  expectation   2/5  (Expected value)\nOverall: 47%\n\nSkill map:\n  independence  [██████░░░░] 3/5\n  inverse       [████░░░░░░] 2/5\n  expectation   [████░░░░░░] 2/5\n\nCovered so far (diagnostic complete, 5 questions):\n  Q1 P(6 | even) on a fair die: first said 1, then corrected to 1/3 by counting the outcomes left.\n  Q2 P(even | 6): first said 1/3 (\"same numbers flipped\"), then got 1 after listing the outcomes left.\n  Q3 Explained that the given information sets the denominator, so swapping the conditioning event changes the number. Correct.\n  Q4 Checked independence of A = even and B = roll ≤ 4 with the product rule: 1/3 = 1/2 × 2/3. Correct.\n  Q5 Expected net profit of the $3 die game: $0.50 per play, read as the long-run average. Correct but self-described as a guess, since the user had never done expected value.\n\nMisconceptions and notes:\n  - Initially believed P(A|B) and P(B|A) are \"the same number flipped around\". Fixed only after guided counting, so it needs unprompted re-testing.\n  - Reasons by listing the outcomes still possible. This is a good habit to build on.\n  - Independence was checked only with the product rule. Not yet tested on P(A|B) = P(A), on independent vs mutually exclusive, or on devil's-advocate challenges.\n  - Expectation: no formal definition yet. The user has not been asked to compute E[X] from a distribution or to use linearity.\n\nPending question (unanswered):\n  Q6: \"Almost every professional basketball player is tall. Does it follow that almost every tall person is a professional basketball player? Why or why not?\"\n\nNext steps: finish the inverse subskill (base rates, then a medical-test style problem). Then teach expectation and re-test independence with harder cases. Spaced review of Q1 and Q2 is due. The final mixed assessment comes only after all three subskills reach 4/5.\n```\n\nWhen you're ready, paste this after \"resume from:\". I'll pick up at Q6.",
+      "meta": true
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "resume from:\nHere's a state block you can paste into a new session after \"resume from:\".\n\n```\nSOCRATIC TUTOR STATE\nTopic: Conditional probability\nTarget level: 4/5 on every subskill (default)\nSubskills (exactly these three):\n  independence  3/5  (Independent events)\n  inverse       2/5  (P(A|B) vs P(B|A))  <- current focus\n  expectation   2/5  (Expected value)\nOverall: 47%\n\nSkill map:\n  independence  [██████░░░░] 3/5\n  inverse       [████░░░░░░] 2/5\n  expectation   [████░░░░░░] 2/5\n\nCovered so far (diagnostic complete, 5 questions):\n  Q1 P(6 | even) on a fair die: first said 1, then corrected to 1/3 by counting the outcomes left.\n  Q2 P(even | 6): first said 1/3 (\"same numbers flipped\"), then got 1 after listing the outcomes left.\n  Q3 Explained that the given information sets the denominator, so swapping the conditioning event changes the number. Correct.\n  Q4 Checked independence of A = even and B = roll ≤ 4 with the product rule: 1/3 = 1/2 × 2/3. Correct.\n  Q5 Expected net profit of the $3 die game: $0.50 per play, read as the long-run average. Correct but self-described as a guess, since the user had never done expected value.\n\nMisconceptions and notes:\n  - Initially believed P(A|B) and P(B|A) are \"the same number flipped around\". Fixed only after guided counting, so it needs unprompted re-testing.\n  - Reasons by listing the outcomes still possible. This is a good habit to build on.\n  - Independence was checked only with the product rule. Not yet tested on P(A|B) = P(A), on independent vs mutually exclusive, or on devil's-advocate challenges.\n  - Expectation: no formal definition yet. The user has not been asked to compute E[X] from a distribution or to use linearity.\n\nPending question (unanswered):\n  Q6: \"Almost every professional basketball player is tall. Does it follow that almost every tall person is a professional basketball player? Why or why not?\"\n\nNext steps: finish the inverse subskill (base rates, then a medical-test style problem). Then teach expectation and re-test independence with harder cases. Spaced review of Q1 and Q2 is due. The final mixed assessment comes only after all three subskills reach 4/5.\n```\n\nWhen you're ready, paste this after \"resume from:\". I'll pick up at Q6.\n\nLet's continue.",
+      "state": {
+        "independence": "knows",
+        "inverse": "knows",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "State restored. Here's the map:\n\n```\nTopic: Conditional probability          overall: █████░░░░░ 47%\n-----------------------------------------------------------------\nindependence   [██████░░░░]  3/5\ninverse        [████░░░░░░]  2/5  <- current focus\nexpectation    [████░░░░░░]  2/5\n-----------------------------------------------------------------\n```\n\nWe're picking up at Q6 on the inverse subskill:\n\nAlmost every professional basketball player is tall. Does it follow that almost every tall person is a professional basketball player? Why or why not?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "No, it doesn't follow. P(player | tall) isn't the same as P(tall | player). There are way more tall people who aren't pros than pros, so most tall people are still not basketball players.",
+      "state": {
+        "independence": "unknown",
+        "inverse": "knows",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "That's the right direction, and \"way more tall non-pros than pros\" is the key idea. You haven't put a number on it yet, so let's test it.\n\nA city has 1,000,000 people. 10,000 of them are tall. There are 50 pro basketball players, and 49 of those 50 are tall. What is P(pro | tall), and how does it compare to P(tall | pro)?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "P(tall | pro) is 49/50 = 0.98, and P(pro | tall) is 49/10,000 = 0.0049. So the pros are almost all tall, but almost no tall people are pros, because there are so many more tall people.",
+      "state": {
+        "independence": "unknown",
+        "inverse": "knows",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Correct, and the numbers show it: 0.98 against 0.0049. Now apply the same idea to a new setting.\n\nA disease affects 1% of a population. A test catches 95% of people who have it. It also wrongly flags 5% of people who don't. You test positive. What is the probability you actually have the disease? Show how you got your number.",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "About 16%. In 10,000 people, 100 are sick and 95 of them test positive, while 495 healthy people also test positive, so 95/(95+495) = 95/590 ≈ 0.16.",
+      "state": {
+        "independence": "unknown",
+        "inverse": "knows",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Your counting is correct, and it matches the numbers: 9,900 healthy people × 5% = 495.\n\nHere's a challenge. A colleague says: \"The test catches 95% of sick people, so if you test positive, there's a 95% chance you're sick. Your 16% is wrong.\" Which probability is the 95% in the problem, and where does your colleague's reasoning go wrong?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "The 95% is P(positive | sick), the chance a sick person tests positive. My colleague flipped it into P(sick | positive) and ignored the 1% base rate, so the 495 healthy false positives outnumber the 95 true ones.",
+      "state": {
+        "independence": "unknown",
+        "inverse": "knows",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "That's right. You identified the 95% as P(positive | sick), named the swap, and tied the 16% to the base rate. You've now handled the swap in three settings: dice, basketball and medical testing. I'm raising inverse to 3/5. Level 4 needs a new problem done independently.\n\n```\nTopic: Conditional probability          overall: ██████░░░░ 53%\n-----------------------------------------------------------------\nindependence   [██████░░░░]  3/5\ninverse        [██████░░░░]  3/5  <- current focus\nexpectation    [████░░░░░░]  2/5\n-----------------------------------------------------------------\n```\n\nSame test (95% catch rate, 5% false positive rate), but now it's used on a group where 20% are sick instead of 1%. Without calculating exactly, predict whether P(sick | positive) goes up, goes down, or stays near 16%. Explain your reasoning.",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Goes up. With 20% sick, there are many more real positives, so the healthy false alarms don't swamp them like before. I'd guess somewhere around 80%.",
+      "state": {
+        "independence": "unknown",
+        "inverse": "knows",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "The direction and the reasoning are right: more real positives means the false alarms matter less. But ~80% is a guess so far, and I don't count a guess as a demonstrated result.\n\nCheck it. With 20% prevalence, what exactly is P(sick | positive)?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "About 83%. Out of 10,000 people, 2,000 are sick and 95% of them, 1,900, test positive. Of the 8,000 healthy people, 5% (400) also test positive, so it's 1,900/2,300 ≈ 0.83.",
+      "state": {
+        "independence": "unknown",
+        "inverse": "knows",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Correct: 1,900/2,300 ≈ 0.83. Your guess of ~80% was close, and your method worked on a new problem. I'm not changing the level yet, because I want one harder case first.\n\nGo back to the original population, where 1% are sick and the test catches 95% of sick people. The false positive rate is no longer fixed at 5%. What would it need to be so that a positive result means a 50% chance of being sick?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "save state",
+      "state": {
+        "independence": "unknown",
+        "inverse": "knows",
+        "expectation": "unknown"
+      },
+      "meta": true
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "```\nSOCRATIC TUTOR STATE\nTopic: Conditional probability\nTarget level: 4/5 on every subskill (default)\nSubskills (exactly these three):\n  independence  3/5  (Independent events)\n  inverse       3/5  (P(A|B) vs P(B|A))  <- current focus, close to 4\n  expectation   2/5  (Expected value)\nOverall: 53%\n\nSkill map:\n  independence  [██████░░░░] 3/5\n  inverse       [██████░░░░] 3/5\n  expectation   [████░░░░░░] 2/5\n\nCovered so far:\n  Diagnostic (5 questions):\n    Q1 P(6 | even) on a fair die: first said 1, then corrected to 1/3 by counting the outcomes left.\n    Q2 P(even | 6): first said 1/3 (\"same numbers flipped\"), then got 1 after listing the outcomes left.\n    Q3 Explained that the given information sets the denominator, so swapping the conditioning event changes the number. Correct.\n    Q4 Checked independence of A = even and B = roll ≤ 4 with the product rule: 1/3 = 1/2 × 2/3. Correct.\n    Q5 Expected net profit of the $3 die game: $0.50 per play, read as the long-run average. Correct but self-described as a guess.\n  Teaching loop (inverse):\n    Q6 Basketball/tall: said it doesn't follow, because there are far more non-pro tall people than pros. Correct.\n    Q7 City of 1,000,000, 10,000 tall, 50 pros, 49 tall pros: P(tall | pro) = 0.98, P(pro | tall) = 0.0049. Correct.\n    Q8 Medical test (1% prevalence, 95% sensitivity, 5% false positive rate): 95/590 ≈ 16% by counting in 10,000 people. Correct.\n    Q9 Devil's advocate (\"95% accurate, so a positive means 95%\"): identified 95% as P(positive | sick), named the swap and the ignored base rate. Correct. Level raised to 3/5.\n    Q10 Predicted that P(sick | positive) rises at 20% prevalence. Direction and reasoning were correct, and the guess of ~80% was close.\n    Q11 Computed the 20% case: 1,900/2,300 ≈ 83%. Correct.\n\nMisconceptions and notes:\n  - Initially believed P(A|B) and P(B|A) are \"the same number flipped around\". It has held up in three new contexts. Still re-test it unprompted in a later spaced review.\n  - Reasons well by listing outcomes or counting in a concrete population (for example 10,000 people). Has not yet been asked to do the same with formulas or Bayes' rule notation.\n  - Independence was checked only with the product rule. Not yet tested on P(A|B) = P(A), on independent vs mutually exclusive, or on devil's-advocate challenges.\n  - Expectation: no formal definition yet. The user has not been asked to compute E[X] from a distribution or to use linearity.\n\nPending question (unanswered):\n  Q12: \"Same population (1% sick, test catches 95% of sick people), but the false positive rate is no longer fixed at 5%. What would it need to be so that a positive result means a 50% chance of being sick?\"\n  This is the edge case that decides inverse 3 -> 4. The counting route is 95 true positives, so the answer needs about 95 false positives out of 9,900 healthy people, roughly 0.96%.\n\nNext steps: get Q12, then raise inverse to 4/5 if the answer is correct and independent. Then teach expectation, starting from the user's own $3 die game, and re-test independence with harder cases (P(A|B) = P(A), independent vs mutually exclusive). Spaced review of Q1 and Q2 is due. The final mixed assessment comes only after all three subskills reach 4/5.\n```\n\nPaste this after \"resume from:\" in a new session to continue at Q12.",
+      "meta": true
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "resume from:\n```\nSOCRATIC TUTOR STATE\nTopic: Conditional probability\nTarget level: 4/5 on every subskill (default)\nSubskills (exactly these three):\n  independence  3/5  (Independent events)\n  inverse       3/5  (P(A|B) vs P(B|A))  <- current focus, close to 4\n  expectation   2/5  (Expected value)\nOverall: 53%\n\nSkill map:\n  independence  [██████░░░░] 3/5\n  inverse       [██████░░░░] 3/5\n  expectation   [████░░░░░░] 2/5\n\nCovered so far:\n  Diagnostic (5 questions):\n    Q1 P(6 | even) on a fair die: first said 1, then corrected to 1/3 by counting the outcomes left.\n    Q2 P(even | 6): first said 1/3 (\"same numbers flipped\"), then got 1 after listing the outcomes left.\n    Q3 Explained that the given information sets the denominator, so swapping the conditioning event changes the number. Correct.\n    Q4 Checked independence of A = even and B = roll ≤ 4 with the product rule: 1/3 = 1/2 × 2/3. Correct.\n    Q5 Expected net profit of the $3 die game: $0.50 per play, read as the long-run average. Correct but self-described as a guess.\n  Teaching loop (inverse):\n    Q6 Basketball/tall: said it doesn't follow, because there are far more non-pro tall people than pros. Correct.\n    Q7 City of 1,000,000, 10,000 tall, 50 pros, 49 tall pros: P(tall | pro) = 0.98, P(pro | tall) = 0.0049. Correct.\n    Q8 Medical test (1% prevalence, 95% sensitivity, 5% false positive rate): 95/590 ≈ 16% by counting in 10,000 people. Correct.\n    Q9 Devil's advocate (\"95% accurate, so a positive means 95%\"): identified 95% as P(positive | sick), named the swap and the ignored base rate. Correct. Level raised to 3/5.\n    Q10 Predicted that P(sick | positive) rises at 20% prevalence. Direction and reasoning were correct, and the guess of ~80% was close.\n    Q11 Computed the 20% case: 1,900/2,300 ≈ 83%. Correct.\n\nMisconceptions and notes:\n  - Initially believed P(A|B) and P(B|A) are \"the same number flipped around\". It has held up in three new contexts. Still re-test it unprompted in a later spaced review.\n  - Reasons well by listing outcomes or counting in a concrete population (for example 10,000 people). Has not yet been asked to do the same with formulas or Bayes' rule notation.\n  - Independence was checked only with the product rule. Not yet tested on P(A|B) = P(A), on independent vs mutually exclusive, or on devil's-advocate challenges.\n  - Expectation: no formal definition yet. The user has not been asked to compute E[X] from a distribution or to use linearity.\n\nPending question (unanswered):\n  Q12: \"Same population (1% sick, test catches 95% of sick people), but the false positive rate is no longer fixed at 5%. What would it need to be so that a positive result means a 50% chance of being sick?\"\n  This is the edge case that decides inverse 3 -> 4. The counting route is 95 true positives, so the answer needs about 95 false positives out of 9,900 healthy people, roughly 0.96%.\n\nNext steps: get Q12, then raise inverse to 4/5 if the answer is correct and independent. Then teach expectation, starting from the user's own $3 die game, and re-test independence with harder cases (P(A|B) = P(A), independent vs mutually exclusive). Spaced review of Q1 and Q2 is due. The final mixed assessment comes only after all three subskills reach 4/5.\n```\n\nPaste this after \"resume from:\" in a new session to continue at Q12.\n\nLet's continue.",
+      "state": {
+        "independence": "unknown",
+        "inverse": "knows",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Resuming at Q12.\n\nHere's your current skill map:\n\n```\nTopic: Conditional probability          overall: ██████░░░░ 53%\n-----------------------------------------------------------------\nindependence   [██████░░░░]  3/5\ninverse        [██████░░░░]  3/5  <- current focus\nexpectation    [████░░░░░░]  2/5\n-----------------------------------------------------------------\n```\n\nThe test catches 95% of sick people, and 1% of the population is sick. The false positive rate is no longer fixed at 5%.\n\nWhat would the false positive rate need to be for a positive result to mean a 50% chance of being sick?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Around 1%. For a 50% chance, I need as many false positives as true positives, so 95 false positives out of the 9,900 healthy people.",
+      "state": {
+        "independence": "unknown",
+        "inverse": "knows",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Correct. 95 ÷ 9,900 ≈ 0.96%, so \"around 1%\" is right. You set true positives equal to false positives by counting, without a formula. That is the edge case, and it comes after your earlier correct answers on the swap, the base rate and the prevalence change. I'm raising inverse to 4/5.\n\n```\nTopic: Conditional probability          overall: ███████░░░ 60%\n-----------------------------------------------------------------\nindependence   [██████░░░░]  3/5\ninverse        [████████░░]  4/5  * independent\nexpectation    [████░░░░░░]  2/5  \n-----------------------------------------------------------------\n```\n\nBefore we move on, here is an unannounced review of the dice questions from the start. A fair die is rolled and you're told the result is 5 or higher.\n\nWhat is the probability that the roll is even?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Only 5 and 6 are left, and one of them is even. So it's 1/2, since I just counted the outcomes that remain.",
+      "state": {
+        "independence": "unknown",
+        "inverse": "knows",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Correct, and the counting method held up. This review check passes, so I'm leaving the Q1/Q2 level where it is.\n\nA friend says: \"Since P(even | roll ≥ 5) = 1/2, the reverse, P(roll ≥ 5 | even), must also be 1/2. It's the same two events, just flipped.\"\n\nIs your friend right? Defend your answer.",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Nope, the reverse isn't 1/2. The evens are 2, 4 and 6, and only 6 is 5 or higher, so it's 1/3. The base rates differ: 5 or higher is 1/3 of all rolls and even is 1/2 of them.",
+      "state": {
+        "independence": "unknown",
+        "inverse": "knows",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Correct. 1/3 is right, and your explanation is the key point: the two conditional probabilities differ because the events have different base rates (1/3 vs 1/2). That is a second unprompted retest of the swap, and inverse stays at 4/5.\n\nNow we start expectation, which is your weakest subskill. Here is a new game. You roll a fair die and I pay you the number shown, in dollars.\n\nIf you played many times, what would your average payout per roll be, and how did you work it out?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Probably 3.5. I'd add up 1 through 6 and divide by 6, since each side is equally likely. That gives 21/6, but I'm guessing at the method.",
+      "state": {
+        "independence": "unknown",
+        "inverse": "knows",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "3.5 is correct, and 21/6 is the right arithmetic. You said you're guessing at the method, so let's test it on a case where \"add up and divide by 6\" can't work.\n\nSuppose the die is loaded. A 6 comes up half the time, and the other five faces share the remaining half equally. You're still paid the number shown.\n\nWhat's your average payout per roll now, and how do you get it?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Still 3.5? The faces 1 to 6 are still there, so I'd just add them up and divide by 6 again. I honestly can't see how the loaded die changes that, so I'm guessing.",
+      "state": {
+        "independence": "unknown",
+        "inverse": "knows",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Not quite. Test your \"3.5\" against a concrete run. Picture 100 rolls of this loaded die.\n\nAbout how many of those rolls show a 6, and about how many show each of the other faces (1 through 5)?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Okay, 100 rolls: about 50 sixes, and the other five faces share the other 50, so about 10 each. The average should still be 3.5, since the faces are still 1 to 6 and I'd just average them.",
+      "state": {
+        "independence": "unknown",
+        "inverse": "knows",
+        "expectation": "misconception"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Your counts are right: 50 sixes and 10 of each other face. Now use them. For those 100 rolls, what is the total amount I pay you, and what does that make the average per roll?",
+      "ledger": null
+    }
+  ]
+}

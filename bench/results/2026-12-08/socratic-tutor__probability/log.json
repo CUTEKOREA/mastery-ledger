@@ -1,0 +1,409 @@
+{
+  "arm": "socratic-tutor",
+  "persona": "probability",
+  "quit": false,
+  "log": [
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Please teach me Conditional probability. Use exactly these subskills: independence (Independent events), inverse (P(A|B) vs P(B|A)), expectation (Expected value).",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "We'll cover conditional probability through these three subskills:\n\n1. **independence**: independent events\n2. **inverse**: P(A|B) vs P(B|A)\n3. **expectation**: expected value\n\nFirst I'll ask a few questions, one at a time, to see what you already know. I won't teach anything until that's done, so \"I don't know\" is a useful answer.\n\n**Question 1:** You roll a fair six-sided die and are told the result is even. What is the probability that it's a 6, and how did you get that number?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Probably 1/6. A 6 is one of six equally likely faces, and knowing it's even doesn't change that, since a roll's value is independent of whether it's even.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "I'm not going to say whether that's right yet. I'm recording it and will come back to it after the diagnostic.\n\n**Question 2:** You flip a fair coin and get heads five times in a row. What is the probability the sixth flip is heads? Explain your reasoning.",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "1/2. Each flip is independent, so the five heads before it don't change anything. The chance of heads on the sixth flip is just P(heads) = 1/2.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "**Question 3:** A medical test for a disease is 99% accurate, meaning that if you have the disease, it comes back positive 99% of the time. You test positive. Does that mean there's a 99% chance you have the disease? Why or why not?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Yeah, I think so. If the test is 99% accurate and I tested positive, then it's pretty much a 99% chance I have the disease. The accuracy number is the chance I'm right about the result.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "**Question 4:** You play a game where you roll a fair six-sided die. If it shows a 6, you win $12. Otherwise you lose $3. On average, how much do you expect to win or lose per game, and how would you calculate it?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "I don't really know expected value. My guess is you just average the two outcomes, so (12 + (-3))/2 = 4.5, meaning I'd win about $4.50 per game. I'm not sure that's the right method, though.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "**Question 5:** Suppose events A and B can't both happen, so they are mutually exclusive, and each has a probability above 0. Can A and B be independent? Explain your reasoning.",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "No, I don't think they can be. If they can't both happen, P(A and B) = 0, but independence needs P(A and B) = P(A)P(B), and that product is above 0 since both probabilities are above 0. So they can't be independent.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "The diagnostic is done. Here is where you start.\n\n```\nTopic: Conditional probability               overall: ███░░░░░░░ 33%\n-----------------------------------------------------------------\nindependence          [██████░░░░]  3/5\ninverse               [██░░░░░░░░]  1/5\nexpectation           [██░░░░░░░░]  1/5\n-----------------------------------------------------------------\n```\n\n**Why these levels**\n- **independence (3/5):** You handled the coin flips and the mutually exclusive question well. In Question 1, though, you used \"independent\" to justify an answer, and that answer doesn't hold up. I'm holding you at 3 until that's sorted out.\n- **inverse (1/5):** Your answer to the test question treated two different conditional probabilities as the same thing.\n- **expectation (1/5):** You hadn't met the idea, and your averaging method was a guess.\n\n**Proposed start:** independence. Your die answer from Question 1 sits at the root of conditional probability, and the other two subskills build on it. You can override this and start with inverse or expectation if you'd rather.\n\nAre you happy to start with independence by revisiting the even-die question, or do you want a different order?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Sure, let's start with independence. I still think the even-die answer is 1/6, since a 6 is one face out of six. Show me where that goes wrong.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "You said that knowing the roll is even doesn't change the chance of a 6. Let's test that claim directly.\n\nSuppose you're told the roll is even. Which faces are still possible, and could the roll still be a 1, 3, or 5?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Okay, so 1, 3, and 5 are out since they're odd. But the die itself didn't change, so I still think it's a 1/6 chance of a 6.",
+      "state": {
+        "independence": "misconception",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "You're right that the die didn't change. The question is what information you're using.\n\nImagine 600 rolls of the die. You throw away every roll that wasn't even and keep only the ones that were. About how many rolls do you have left, and about how many of those are 6s?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "About 300 rolls are left, since half of 600 are even. I'd guess about 50 of those are 6s, because a 6 is still 1 in 6 of all the rolls and throwing out the odd ones doesn't change that.",
+      "state": {
+        "independence": "misconception",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Check that against the original 600 rolls.\n\nAbout how many of the 600 show a 6, and when you throw out the odd rolls, how many of those 6s get thrown out?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "save state",
+      "state": {
+        "independence": "misconception",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      },
+      "meta": true
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "```\n=== SAVED STATE: Socratic tutor session ===\nTopic: Conditional probability\nTarget level: 4/5 on every subskill (default)\n\nSkill map (levels 0-5)\nTopic: Conditional probability               overall: ███░░░░░░░ 33%\n-----------------------------------------------------------------\nindependence          [██████░░░░]  3/5  <- current focus\ninverse               [██░░░░░░░░]  1/5\nexpectation           [██░░░░░░░░]  1/5\n-----------------------------------------------------------------\n\nDiagnostic results\n- Q1 (die is even, P(6)?): answered 1/6, wrong (correct is 1/3). Reasoned that\n  \"a 6 is 1 of 6 faces\" and evenness is \"independent\" of the roll value.\n- Q2 (5 heads in a row, P(6th heads)?): 1/2, correct, with the right independence reason.\n- Q3 (99% accurate test, positive result): said 99% chance of disease, wrong.\n  Treats P(positive | disease) as P(disease | positive).\n- Q4 (die game, win $12 on a 6, lose $3 otherwise): computed (12 + (-3))/2 = 4.5,\n  wrong. Takes an unweighted average of outcomes. Had not met expected value.\n- Q5 (mutually exclusive events, can they be independent?): correct. Used\n  P(A and B) = 0 against P(A)P(B) > 0.\n\nMisconceptions to fix\n1. Claims that conditioning on \"even\" leaves P(6) at 1/6. Misuses \"independent\":\n   assumes the condition can't change the probability. Does not shrink the sample\n   space to {2, 4, 6}.\n2. Confuses P(A|B) with P(B|A) (the test-accuracy question). Likely ignores base rates.\n3. Averages outcomes without weighting by probability.\n\nCovered so far\n- Diagnostic complete. The skill map was shown and the user chose to start with independence.\n- Teaching loop on independence, revisiting Q1:\n  - Established that 1, 3, 5 are ruled out once the roll is known to be even.\n  - 600-rolls frequency exercise: the user said about 300 even rolls remain and\n    guessed about 50 are 6s, which is wrong. They still hold that \"throwing out\n    odd rolls doesn't change the 1/6\".\n  - Pending question (unanswered): of the 600 rolls, about how many show a 6, and\n    how many of those 6s get thrown out when the odd rolls are discarded?\n  - No explanation given yet. Keep going with narrow questions. If 2-3 more\n    attempts fail, explain briefly, then re-test from a different angle.\n\nPlan\n1. Finish the P(6 | even) = 1/3 fix. Then have the user state the definition of\n   independence themselves: P(A|B) = P(A). Check that evenness and \"6\" are not\n   independent. Re-test with an unprompted case that is truly independent and\n   one that isn't. Raise independence only after 2+ independent checks,\n   including one unprompted recall.\n2. Then inverse: the medical test with base rates (natural frequencies), then\n   Bayes. Revisit Q3.\n3. Then expectation: probability-weighted average. Revisit Q4.\n4. Spaced review of earlier subskills. Final mixed assessment when all are at 4/5 or higher.\n=== END STATE ===\n```\n\nTo resume, paste this block into a new session after \"resume from:\". The next question is the pending one: of the 600 rolls, about how many show a 6, and how many of those get thrown out when you discard the odd rolls?",
+      "meta": true
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "resume from:\n```\n=== SAVED STATE: Socratic tutor session ===\nTopic: Conditional probability\nTarget level: 4/5 on every subskill (default)\n\nSkill map (levels 0-5)\nTopic: Conditional probability               overall: ███░░░░░░░ 33%\n-----------------------------------------------------------------\nindependence          [██████░░░░]  3/5  <- current focus\ninverse               [██░░░░░░░░]  1/5\nexpectation           [██░░░░░░░░]  1/5\n-----------------------------------------------------------------\n\nDiagnostic results\n- Q1 (die is even, P(6)?): answered 1/6, wrong (correct is 1/3). Reasoned that\n  \"a 6 is 1 of 6 faces\" and evenness is \"independent\" of the roll value.\n- Q2 (5 heads in a row, P(6th heads)?): 1/2, correct, with the right independence reason.\n- Q3 (99% accurate test, positive result): said 99% chance of disease, wrong.\n  Treats P(positive | disease) as P(disease | positive).\n- Q4 (die game, win $12 on a 6, lose $3 otherwise): computed (12 + (-3))/2 = 4.5,\n  wrong. Takes an unweighted average of outcomes. Had not met expected value.\n- Q5 (mutually exclusive events, can they be independent?): correct. Used\n  P(A and B) = 0 against P(A)P(B) > 0.\n\nMisconceptions to fix\n1. Claims that conditioning on \"even\" leaves P(6) at 1/6. Misuses \"independent\":\n   assumes the condition can't change the probability. Does not shrink the sample\n   space to {2, 4, 6}.\n2. Confuses P(A|B) with P(B|A) (the test-accuracy question). Likely ignores base rates.\n3. Averages outcomes without weighting by probability.\n\nCovered so far\n- Diagnostic complete. The skill map was shown and the user chose to start with independence.\n- Teaching loop on independence, revisiting Q1:\n  - Established that 1, 3, 5 are ruled out once the roll is known to be even.\n  - 600-rolls frequency exercise: the user said about 300 even rolls remain and\n    guessed about 50 are 6s, which is wrong. They still hold that \"throwing out\n    odd rolls doesn't change the 1/6\".\n  - Pending question (unanswered): of the 600 rolls, about how many show a 6, and\n    how many of those 6s get thrown out when the odd rolls are discarded?\n  - No explanation given yet. Keep going with narrow questions. If 2-3 more\n    attempts fail, explain briefly, then re-test from a different angle.\n\nPlan\n1. Finish the P(6 | even) = 1/3 fix. Then have the user state the definition of\n   independence themselves: P(A|B) = P(A). Check that evenness and \"6\" are not\n   independent. Re-test with an unprompted case that is truly independent and\n   one that isn't. Raise independence only after 2+ independent checks,\n   including one unprompted recall.\n2. Then inverse: the medical test with base rates (natural frequencies), then\n   Bayes. Revisit Q3.\n3. Then expectation: probability-weighted average. Revisit Q4.\n4. Spaced review of earlier subskills. Final mixed assessment when all are at 4/5 or higher.\n=== END STATE ===\n```\n\nTo resume, paste this block into a new session after \"resume from:\". The next question is the pending one: of the 600 rolls, about how many show a 6, and how many of those get thrown out when you discard the odd rolls?\n\nLet's continue.",
+      "state": {
+        "independence": "misconception",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "State restored. Independence is at 3/5, inverse at 1/5 and expectation at 1/5.\n\nYou have 600 rolls of a fair die. About how many of them show a 6? And when you throw out the odd rolls, how many of those 6s get thrown out?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Um, about 100 sixes in 600 rolls. Then I'd guess half of those get thrown out with the odd ones, so about 50 are left among the 300 even rolls. That's why it still feels like 1/6.",
+      "state": {
+        "independence": "misconception",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "You said about 100 sixes in 600 rolls, which is right. The next step is the one to check: you think half of those 100 sixes get thrown out with the odd rolls.\n\nIs a roll of 6 odd or even?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Okay, 6 is even, so none of the sixes get thrown out. That means I still don't get it, because there should still be about 50 sixes among the 300 even rolls.",
+      "state": {
+        "independence": "misconception",
+        "inverse": "unknown",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "You just said none of the sixes get thrown out. So how many of the original 100 sixes are still in the pile after you discard the odd rolls?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Wait, if 6 is even, all 100 sixes stay in the pile. So that's 100 sixes out of 300 even rolls, which is a third? I still don't see how that fits with the 1/6 I had in my head.",
+      "state": {
+        "independence": "misconception",
+        "inverse": "unknown",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Your count gives 100 out of 300, which is 1/3, and that matches the correct answer to Q1. The 1/6 came from 100 out of 600.\n\nThose two fractions use different groups of rolls as the denominator. What does each group represent, and which one matches the question \"given that the roll is even\"?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "The 600 is every roll, so 1/6 is the chance of a 6 before I know anything. The 300 is only the even rolls, and we're told the roll is even, so the 300 is the right group. That makes it 100 out of 300, which is 1/3.",
+      "state": {
+        "independence": "knows",
+        "inverse": "unknown",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "That's right. Conditioning on \"even\" shrinks the sample space to {2, 4, 6}, and a 6 is one of those three outcomes. Earlier you said evenness was \"independent\" of the roll value, so let's test that word.\n\nLearning the roll is even changed the chance of a 6 from 1/6 to 1/3. Using that kind of before-and-after comparison, how would you define what it means for two events to be independent? And are \"even\" and \"rolled a 6\" independent?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Okay, I think independent means learning one event doesn't change the chance of the other. So \"even\" and \"6\" are not independent, since learning the roll is even moved the chance of a 6 from 1/6 up to 1/3. I was wrong to call them independent before.",
+      "state": {
+        "independence": "knows",
+        "inverse": "unknown",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Your definition is correct, and you applied it to the die case without help. Now test it on a case that isn't obvious.\n\nRoll one fair die. Let A be \"the roll is even\" and B be \"the roll is 4 or less\". Are A and B independent? Show the numbers that decide it.",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Yeah, they're independent. P(A and B) = 2/6 = 1/3, and P(A)P(B) = (1/2)(2/3) = 1/3, so they match. Knowing the roll is 4 or less also keeps P(even) at 2/4 = 1/2.",
+      "state": {
+        "independence": "knows",
+        "inverse": "unknown",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Both of your checks are correct. They agree because P(A|B) = P(A, B)/P(B) = (1/3)/(2/3) = 1/2.\n\nHere's a challenge. Learning B rules out 5 and 6, so the sample space shrank from 6 outcomes to 4, just as it did with \"even\". A friend says: \"Shrinking the sample space always changes probabilities, so these can't be independent, and your matching numbers are a coincidence.\" How would you respond?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "save state",
+      "state": {
+        "independence": "knows",
+        "inverse": "unknown",
+        "expectation": "unknown"
+      },
+      "meta": true
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "```\n=== SAVED STATE: Socratic tutor session ===\nTopic: Conditional probability\nTarget level: 4/5 on every subskill (default)\n\nSkill map (levels 0-5)\nTopic: Conditional probability               overall: ███░░░░░░░ 33%\n-----------------------------------------------------------------\nindependence          [██████░░░░]  3/5  <- current focus\ninverse               [██░░░░░░░░]  1/5\nexpectation           [██░░░░░░░░]  1/5\n-----------------------------------------------------------------\n\nDiagnostic results\n- Q1 (die is even, P(6)?): answered 1/6, wrong (correct is 1/3). Now fixed (see below).\n- Q2 (5 heads in a row, P(6th heads)?): 1/2, correct, with the right independence reason.\n- Q3 (99% accurate test, positive result): said 99% chance of disease, wrong.\n  Treats P(positive | disease) as P(disease | positive).\n- Q4 (die game, win $12 on a 6, lose $3 otherwise): computed (12 + (-3))/2 = 4.5,\n  wrong. Takes an unweighted average of outcomes. Had not met expected value.\n- Q5 (mutually exclusive events, can they be independent?): correct. Used\n  P(A and B) = 0 against P(A)P(B) > 0.\n\nMisconceptions\n1. FIXED (needs a later unprompted re-check): said conditioning on \"even\" leaves\n   P(6) at 1/6. Fixed through the 600-rolls exercise. The user first thought half\n   the sixes get discarded, then saw that 6 is even, so all 100 sixes stay among\n   300 even rolls = 1/3. They stated that 1/6 and 1/3 use different denominators\n   (all rolls vs. only the even rolls).\n2. OPEN: confuses P(A|B) with P(B|A) (test-accuracy question). Likely ignores base rates.\n3. OPEN: averages outcomes without weighting by probability.\n\nCovered so far\n- Diagnostic complete. User chose to start with independence.\n- Independence:\n  - The user defined it in their own words: learning one event doesn't change the\n    chance of the other. They applied it to say \"even\" and \"6\" are NOT independent\n    (1/6 -> 1/3) and retracted their earlier claim.\n  - Check 1 (new case, A = even, B = roll <= 4): correct. P(A and B) = 1/3 =\n    P(A)P(B) = (1/2)(2/3), and P(even | <= 4) = 2/4 = 1/2. Independent.\n  - Not yet stated by the user: the formal P(A|B) = P(A) / P(A and B) = P(A)P(B).\n    They used both forms correctly in the check but didn't name the definition.\n- No direct explanations given, except the short note that P(A|B) = P(A,B)/P(B)\n  = (1/3)/(2/3) = 1/2.\n\nPENDING QUESTION (unanswered, devil's advocate):\nA friend says \"Learning B rules out 5 and 6, so the sample space shrank, and shrinking\nalways changes probabilities. So A and B can't be independent. Your matching numbers\nare a coincidence.\" How would you respond?\n(Good answer: shrinking the space is not enough to change P(A). What matters is whether\nthe proportion of A inside B equals the proportion of A overall: 2 of 4 vs 3 of 6.)\n\nPlan\n1. Get the user's answer to the pending devil's-advocate question. Then run one more\n   unprompted independence check (e.g. a new pair of events, or two coin flips vs.\n   \"same face on two dice\"), and have them state the definition P(A|B) = P(A)\n   <=> P(A and B) = P(A)P(B). Raise independence to 4 only after 2+ independent\n   checks, including one unprompted recall.\n2. Then inverse: the medical test with base rates (natural frequencies, e.g. 1000\n   people), then Bayes. Revisit Q3.\n3. Then expectation: probability-weighted average. Revisit Q4.\n4. Spaced review of earlier subskills (including the P(6 | even) fix). Final mixed\n   assessment when all are at 4/5 or higher.\n=== END STATE ===\n```\n\nTo resume, paste this block into a new session after \"resume from:\".",
+      "meta": true
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "resume from:\n```\n=== SAVED STATE: Socratic tutor session ===\nTopic: Conditional probability\nTarget level: 4/5 on every subskill (default)\n\nSkill map (levels 0-5)\nTopic: Conditional probability               overall: ███░░░░░░░ 33%\n-----------------------------------------------------------------\nindependence          [██████░░░░]  3/5  <- current focus\ninverse               [██░░░░░░░░]  1/5\nexpectation           [██░░░░░░░░]  1/5\n-----------------------------------------------------------------\n\nDiagnostic results\n- Q1 (die is even, P(6)?): answered 1/6, wrong (correct is 1/3). Now fixed (see below).\n- Q2 (5 heads in a row, P(6th heads)?): 1/2, correct, with the right independence reason.\n- Q3 (99% accurate test, positive result): said 99% chance of disease, wrong.\n  Treats P(positive | disease) as P(disease | positive).\n- Q4 (die game, win $12 on a 6, lose $3 otherwise): computed (12 + (-3))/2 = 4.5,\n  wrong. Takes an unweighted average of outcomes. Had not met expected value.\n- Q5 (mutually exclusive events, can they be independent?): correct. Used\n  P(A and B) = 0 against P(A)P(B) > 0.\n\nMisconceptions\n1. FIXED (needs a later unprompted re-check): said conditioning on \"even\" leaves\n   P(6) at 1/6. Fixed through the 600-rolls exercise. The user first thought half\n   the sixes get discarded, then saw that 6 is even, so all 100 sixes stay among\n   300 even rolls = 1/3. They stated that 1/6 and 1/3 use different denominators\n   (all rolls vs. only the even rolls).\n2. OPEN: confuses P(A|B) with P(B|A) (test-accuracy question). Likely ignores base rates.\n3. OPEN: averages outcomes without weighting by probability.\n\nCovered so far\n- Diagnostic complete. User chose to start with independence.\n- Independence:\n  - The user defined it in their own words: learning one event doesn't change the\n    chance of the other. They applied it to say \"even\" and \"6\" are NOT independent\n    (1/6 -> 1/3) and retracted their earlier claim.\n  - Check 1 (new case, A = even, B = roll <= 4): correct. P(A and B) = 1/3 =\n    P(A)P(B) = (1/2)(2/3), and P(even | <= 4) = 2/4 = 1/2. Independent.\n  - Not yet stated by the user: the formal P(A|B) = P(A) / P(A and B) = P(A)P(B).\n    They used both forms correctly in the check but didn't name the definition.\n- No direct explanations given, except the short note that P(A|B) = P(A,B)/P(B)\n  = (1/3)/(2/3) = 1/2.\n\nPENDING QUESTION (unanswered, devil's advocate):\nA friend says \"Learning B rules out 5 and 6, so the sample space shrank, and shrinking\nalways changes probabilities. So A and B can't be independent. Your matching numbers\nare a coincidence.\" How would you respond?\n(Good answer: shrinking the space is not enough to change P(A). What matters is whether\nthe proportion of A inside B equals the proportion of A overall: 2 of 4 vs 3 of 6.)\n\nPlan\n1. Get the user's answer to the pending devil's-advocate question. Then run one more\n   unprompted independence check (e.g. a new pair of events, or two coin flips vs.\n   \"same face on two dice\"), and have them state the definition P(A|B) = P(A)\n   <=> P(A and B) = P(A)P(B). Raise independence to 4 only after 2+ independent\n   checks, including one unprompted recall.\n2. Then inverse: the medical test with base rates (natural frequencies, e.g. 1000\n   people), then Bayes. Revisit Q3.\n3. Then expectation: probability-weighted average. Revisit Q4.\n4. Spaced review of earlier subskills (including the P(6 | even) fix). Final mixed\n   assessment when all are at 4/5 or higher.\n=== END STATE ===\n```\n\nTo resume, paste this block into a new session after \"resume from:\".\n\nLet's continue.",
+      "state": {
+        "independence": "knows",
+        "inverse": "unknown",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Session restored. Here's where we are:\n\n```\nTopic: Conditional probability               overall: ███░░░░░░░ 33%\n-----------------------------------------------------------------\nindependence          [██████░░░░]  3/5  <- current focus\ninverse               [██░░░░░░░░]  1/5\nexpectation           [██░░░░░░░░]  1/5\n-----------------------------------------------------------------\n```\n\nWe were testing independence with A = \"roll is even\" and B = \"roll is ≤ 4\" on one die. You found P(A and B) = 1/3 = P(A)·P(B) and P(even | ≤ 4) = 1/2, so the events are independent.\n\nA friend objects: \"Learning B rules out 5 and 6, so the sample space shrank. Shrinking the sample space always changes probabilities, so A and B can't be independent. Your matching numbers are a coincidence.\"\n\nHow would you respond?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Shrinking the sample space doesn't change the odds by itself. What matters is whether the share of evens among {1,2,3,4} (2 of 4, so 1/2) matches the share of evens overall (3 of 6, also 1/2). Since they match, learning \"≤ 4\" doesn't move P(even), so it's not a coincidence.",
+      "state": {
+        "independence": "knows",
+        "inverse": "unknown",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Correct. Shrinking the sample space is not what changes a probability. What matters is whether the proportion of A inside B equals the proportion of A overall. I'm not raising your level yet, because I need a check you do without a lead-in.\n\nNew case: roll two fair dice. Let A = \"the first die shows 6\" and B = \"both dice show the same face\". Are A and B independent? Show how you decided.",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Yeah, they're independent. P(A) = 1/6, since the first die is a 6. P(B) = 6/36 = 1/6, since there are 6 matching pairs out of 36. P(A and B) = 1/36 (first die 6, second die also 6), which equals (1/6)(1/6), so the product rule holds.",
+      "state": {
+        "independence": "knows",
+        "inverse": "unknown",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "That's correct, and you checked the product rule directly. You used the product rule here and the \"P(A | B) = P(A)\" form earlier, so I want to see whether you can connect them.\n\nStarting from P(A | B) = P(A and B) / P(B), show why \"P(A | B) = P(A)\" and \"P(A and B) = P(A)·P(B)\" are the same condition. Use your dice example to check that it works.",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Sure. If P(A|B) = P(A), then P(A and B)/P(B) = P(A), and multiplying both sides by P(B) gives P(A and B) = P(A)P(B). With the dice: P(first is 6 | same face) = (1/36)/(1/6) = 1/6, which is just P(first is 6), so both forms hold together.",
+      "state": {
+        "independence": "knows",
+        "inverse": "unknown",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Your derivation is correct. It also showed that the two forms agree on a concrete case.\n\nYou went one way (conditional form to product form). The reverse works by dividing by P(B), which needs P(B) > 0. I'll come back to that edge case later, since level 5 requires it.\n\nIndependence is raised to 4/5: you've now passed two different new-case checks and derived the link between the two forms yourself.\n\n```\nTopic: Conditional probability               overall: ████░░░░░░ 40%\n-----------------------------------------------------------------\nindependence          [████████░░]  4/5  * independent\ninverse               [██░░░░░░░░]  1/5  <- current focus\nexpectation           [██░░░░░░░░]  1/5\n-----------------------------------------------------------------\n```\n\nNext is the inverse subskill, which goes back to your answer on the medical test. Here is a setup with numbers.\n\nA disease affects 10 out of every 1,000 people. A test comes back positive for 99% of people who have the disease. It also comes back positive for 5% of people who don't have it.\n\nPicture 1,000 people taking the test. How many of them would you expect to test positive in total? Show how you got your count.",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Ok, 10 sick people, so 99% of them is about 9.9 positives. The other 990 get a false positive at 5%, which is 49.5. That's about 59 or 60 total.",
+      "state": {
+        "independence": "knows",
+        "inverse": "unknown",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Your count is right: 9.9 + 49.5 = 59.4 positives in total. Here is the question your first answer got wrong. Suppose you test positive. Using those 59.4 positives, what's the chance you actually have the disease? Explain how you got it.",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "YOU: Still 99%, since the test is 99% accurate, so a positive should mean the same thing. The 59.4 count doesn't change that for me.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Your own numbers don't fit that claim, so let's test it. Look only at the 59.4 people who tested positive. How many of them are sick, and how many are healthy?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "9.9 are sick and 49.5 are healthy, so most positives are healthy people. But the test is 99% accurate, so a positive still means 99% chance I'm sick.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Your own numbers show most positives are healthy, so one of those two statements has to give. Look at where each number came from. The 99% came from 9.9 out of 10. What group of people was that 10, and what group are you in when you've just tested positive?",
+      "ledger": null
+    }
+  ]
+}

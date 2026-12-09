@@ -1,0 +1,5204 @@
+{
+  "arm": "mastery-ledger",
+  "persona": "pvalue",
+  "quit": false,
+  "log": [
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Please teach me p-values in hypothesis testing. Use exactly these subskills: null (The null hypothesis), meaning (What a p-value is), nonsig (Reading a non-significant result).",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "misconception"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "I've set up a ledger for p-values with three subskills: the null hypothesis, what a p-value is, and reading a non-significant result. I'll start with a few diagnostic questions, one at a time. I won't teach anything during them.\n\n**Question 1:** A researcher tests whether a new drug lowers blood pressure more than a placebo. In your own words, what is the null hypothesis for this test?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "meaning": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "What a p-value is"
+          },
+          "nonsig": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Reading a non-significant result"
+          },
+          "null": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "The null hypothesis"
+          }
+        },
+        "target_level": 4,
+        "title": "P-values in hypothesis testing",
+        "topic": "p-values",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "The null is that the new drug does nothing to blood pressure, so it lowers it no more than the placebo does. The test is trying to reject that idea. It's basically the \"no effect\" default.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "misconception"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "**Question 2:** The study reports p = 0.03. In your own words, what does that 0.03 mean?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "null",
+            "to": 2,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "meaning": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "What a p-value is"
+          },
+          "nonsig": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Reading a non-significant result"
+          },
+          "null": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "the new drug does nothing to blood pressure",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "The null hypothesis"
+          }
+        },
+        "target_level": 4,
+        "title": "P-values in hypothesis testing",
+        "topic": "p-values",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "The 0.03 means there's a 3% chance the null hypothesis is true, so the result is pretty strong evidence against it. Basically, the lower the p-value, the less likely the null is.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "misconception"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "**Question 3:** A different researcher runs a study with a small sample and gets p = 0.20. What, if anything, can she conclude about whether the drug works?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "null",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "meaning",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "meaning": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Interprets p-value as probability the null hypothesis is true",
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "What a p-value is"
+          },
+          "nonsig": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Reading a non-significant result"
+          },
+          "null": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "the new drug does nothing to blood pressure",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "The null hypothesis"
+          }
+        },
+        "target_level": 4,
+        "title": "P-values in hypothesis testing",
+        "topic": "p-values",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Pretty clear: 0.20 is way above 0.05, so the drug doesn't work. A p-value that high proves there's no effect, so she can drop the idea. The small sample doesn't really change that.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "misconception"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "That's enough for a diagnostic. Here is where you stand.\n\n- **null:** level 2. You described it well as the \"no effect\" default.\n- **meaning:** level 0. You read p = 0.03 as the chance the null is true, which isn't what a p-value measures.\n- **nonsig:** level 0. You took a high p-value as proof of no effect, and you set the sample size aside.\n\nI suggest we start with **meaning**, because the other two depend on it. You can override that if you'd rather start elsewhere.\n\n**Question:** Suppose the drug truly does nothing, so the null is exactly true. If you ran this same study 1,000 times, roughly how many of those runs would you expect to give p ≤ 0.03? Say why.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "null",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "meaning",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "nonsig",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "meaning": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Interprets p-value as probability the null hypothesis is true",
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "What a p-value is"
+          },
+          "nonsig": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "A p-value that high proves there's no effect",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Treats non-significant p as proof of no effect; ignores sample size/power",
+                "quote": "A p-value that high proves there's no effect",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "Reading a non-significant result"
+          },
+          "null": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "the new drug does nothing to blood pressure",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "The null hypothesis"
+          }
+        },
+        "target_level": 4,
+        "title": "P-values in hypothesis testing",
+        "topic": "p-values",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Almost none, maybe 1 or 2. If the drug does nothing, the null is definitely true, so the chance it's true is basically 100%, and a p of 0.03 wouldn't show up often.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "misconception"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Not quite. Your reasoning has a useful part: if the null is true, it's true with certainty. That also means \"the chance the null is true\" can't be what 0.03 measures. But \"1 or 2 in 1,000\" doesn't follow from it.\n\nHere is a narrower question. Researchers set the significance threshold at 0.05, and the null is true in every one of their studies. What fraction of those studies would still come out \"significant\" (p ≤ 0.05)? Why that fraction?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "null",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "meaning",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "nonsig",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "meaning": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q4",
+                "quote": "Almost none, maybe 1 or 2",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Interprets p-value as probability the null hypothesis is true",
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "If the null is true and everyone uses alpha=0.05, what fraction of studies come out 'significant'?",
+            "status": "verified",
+            "title": "What a p-value is"
+          },
+          "nonsig": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "A p-value that high proves there's no effect",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Treats non-significant p as proof of no effect; ignores sample size/power",
+                "quote": "A p-value that high proves there's no effect",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "Reading a non-significant result"
+          },
+          "null": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "the new drug does nothing to blood pressure",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "The null hypothesis"
+          }
+        },
+        "target_level": 4,
+        "title": "P-values in hypothesis testing",
+        "topic": "p-values",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Basically zero, I think. If the null is true, it's true for sure, so a significant result shouldn't pop up much. Any p under 0.05 would mean the null is probably false in that study.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "misconception"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "That's two misses in a row on this idea, so I'll switch to a worked example. Here is a parallel case.\n\n**Worked example (a coin).** The null is \"this coin is fair.\" I flip it 10 times and get 9 heads. The p-value is the probability of a result at least this extreme, assuming the null is true. For a fair coin, that is about 2% (counting 9 or 10 heads, and also 0 or 1 heads for the other tail). So p ≈ 0.02 means this: \"if the coin were fair, only about 2% of such 10-flip experiments would look this lopsided.\" It does not say \"there's a 2% chance the coin is fair.\"\n\nNow suppose I take a truly fair coin and repeat the 10-flip experiment many times. By the same logic, about 2% of the runs will show p ≤ 0.02 purely by luck. The same holds for any cutoff: p ≤ 0.05 happens about 5% of the time, and p ≤ 0.03 about 3% of the time. The p-value is built so that this is true.\n\n**Your turn (one step left blank).** Using the coin example, fill in the blank: \"A p-value of 0.03 means that if the null were true, ______% of studies would give a result at least this extreme.\" Then say what that implies for the 1,000-run question from before.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "null",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "meaning",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "nonsig",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "meaning": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q4",
+                "quote": "Almost none, maybe 1 or 2",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q4b",
+                "quote": "Basically zero, I think",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Interprets p-value as probability the null hypothesis is true",
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "If the null is true and everyone uses alpha=0.05, what fraction of studies come out 'significant'?",
+            "status": "verified",
+            "title": "What a p-value is"
+          },
+          "nonsig": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "A p-value that high proves there's no effect",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Treats non-significant p as proof of no effect; ignores sample size/power",
+                "quote": "A p-value that high proves there's no effect",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "Reading a non-significant result"
+          },
+          "null": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "the new drug does nothing to blood pressure",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "The null hypothesis"
+          }
+        },
+        "target_level": 4,
+        "title": "P-values in hypothesis testing",
+        "topic": "p-values",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Oh, so it's 3%: if the drug does nothing, about 30 of 1,000 runs would hit p ≤ 0.03 just by luck. That means my \"1 or 2\" was way off, and 0.03 isn't the chance the null is true. It's how often a no-effect world produces a result this lopsided. Wait, does that mean a 0.20 doesn't prove the drug is useless either?",
+      "state": {
+        "null": "knows",
+        "meaning": "knows",
+        "nonsig": "misconception"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Yes, that restates the definition correctly in your own words. I've recorded it as hinted, because it came right after the worked example. A hinted answer can't count toward a promotion, so `meaning` stays at level 0 for now.\n\nYou also spotted the link to the 0.20 case yourself. Let's test it.\n\n**Question:** The researcher with p = 0.20 had a small sample. Suppose the drug really does lower blood pressure, but only slightly. Why might she still get p = 0.20? And what does that say about \"p = 0.20 proves there's no effect\"?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "null",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "meaning",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "nonsig",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "meaning": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q4",
+                "quote": "Almost none, maybe 1 or 2",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q4b",
+                "quote": "Basically zero, I think",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q4c",
+                "quote": "It's how often a no-effect world produces a result this lopsided",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Interprets p-value as probability the null hypothesis is true",
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "A study reports p=0.01. A friend says 'so there's a 99% chance the drug works.' What's wrong with that?",
+            "status": "verified",
+            "title": "What a p-value is"
+          },
+          "nonsig": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "A p-value that high proves there's no effect",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Treats non-significant p as proof of no effect; ignores sample size/power",
+                "quote": "A p-value that high proves there's no effect",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "Reading a non-significant result"
+          },
+          "null": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "the new drug does nothing to blood pressure",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "The null hypothesis"
+          }
+        },
+        "target_level": 4,
+        "title": "P-values in hypothesis testing",
+        "topic": "p-values",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Probably because the drug just doesn't work, so the numbers are basically noise. p = 0.20 is way above 0.05, so that's a clear no, and the small sample doesn't really change that.",
+      "state": {
+        "null": "knows",
+        "meaning": "knows",
+        "nonsig": "misconception"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Not quite. My question said to suppose the drug really does work, slightly, and you answered as if it doesn't. This is your second miss on this idea, so here is another worked example.\n\n**Worked example (a weak signal).** A coin is secretly biased to land heads 55% of the time. I flip it only 10 times and get 6 heads. Against the null \"the coin is fair,\" that gives p ≈ 0.75. The coin is biased, and the test still can't see it. With 10 flips, a real 55% bias is buried in luck. To detect it reliably I'd need hundreds or thousands of flips.\n\nSo a high p-value means \"this data doesn't give enough evidence against the null.\" It doesn't mean \"the data show the null is true.\" A real effect that is small, or a sample that is small, can both produce a high p-value. Absence of evidence is not evidence of absence.\n\n**Your turn (one step left blank).** Fill in the blank. A researcher gets p = 0.20 with 12 patients. The most accurate conclusion is \"the study ______ the drug works, and a larger study could ______.\"\n\nThen say in one sentence why \"the drug doesn't work\" is the wrong conclusion.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "null",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "meaning",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "nonsig",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "meaning": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q4",
+                "quote": "Almost none, maybe 1 or 2",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q4b",
+                "quote": "Basically zero, I think",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q4c",
+                "quote": "It's how often a no-effect world produces a result this lopsided",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Interprets p-value as probability the null hypothesis is true",
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "A study reports p=0.01. A friend says 'so there's a 99% chance the drug works.' What's wrong with that?",
+            "status": "verified",
+            "title": "What a p-value is"
+          },
+          "nonsig": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "A p-value that high proves there's no effect",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q5",
+                "quote": "the small sample doesn't really change that",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Treats non-significant p as proof of no effect; ignores sample size/power",
+                "quote": "A p-value that high proves there's no effect",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "Reading a non-significant result"
+          },
+          "null": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "the new drug does nothing to blood pressure",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "The null hypothesis"
+          }
+        },
+        "target_level": 4,
+        "title": "P-values in hypothesis testing",
+        "topic": "p-values",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "The study shows the drug doesn't work, and a bigger study could just confirm that. It's the wrong conclusion because 0.20 is way above 0.05, so there's no real effect in there to find.",
+      "state": {
+        "null": "knows",
+        "meaning": "knows",
+        "nonsig": "misconception"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "That's still the same claim, and I've recorded it as wrong. The example I just gave contradicts it. In the coin case, the coin was biased and the test still came back with a high p-value. Here is a narrower question about it.\n\nIn my coin example, the coin truly was biased (55% heads), yet p was about 0.75. If \"high p means no effect\" were true, what would that say about the coin? Does that match what I told you about how the coin was built?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "null",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "meaning",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "nonsig",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "meaning": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q4",
+                "quote": "Almost none, maybe 1 or 2",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q4b",
+                "quote": "Basically zero, I think",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q4c",
+                "quote": "It's how often a no-effect world produces a result this lopsided",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Interprets p-value as probability the null hypothesis is true",
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "A study reports p=0.01. A friend says 'so there's a 99% chance the drug works.' What's wrong with that?",
+            "status": "verified",
+            "title": "What a p-value is"
+          },
+          "nonsig": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "A p-value that high proves there's no effect",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q5",
+                "quote": "the small sample doesn't really change that",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q5b",
+                "quote": "The study shows the drug doesn't work",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Treats non-significant p as proof of no effect; ignores sample size/power",
+                "quote": "A p-value that high proves there's no effect",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Two studies test the same drug: n=12 gives p=0.20, n=2000 gives p=0.20. Which is stronger evidence that the effect is near zero, and why?",
+            "status": "verified",
+            "title": "Reading a non-significant result"
+          },
+          "null": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "the new drug does nothing to blood pressure",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "The null hypothesis"
+          }
+        },
+        "target_level": 4,
+        "title": "P-values in hypothesis testing",
+        "topic": "p-values",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Let's continue p-values in hypothesis testing.",
+      "state": {
+        "null": "knows",
+        "meaning": "knows",
+        "nonsig": "misconception"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Welcome back. I'm checking your p-values ledger. Three subskills are due for review: `meaning`, `nonsig` and `null`. We'll start with the oldest, `meaning`.\n\nA study reports p = 0.01. A friend says, \"So there's a 99% chance the drug works.\" What's wrong with that claim?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "null",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "meaning",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "nonsig",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "meaning": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q4",
+                "quote": "Almost none, maybe 1 or 2",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q4b",
+                "quote": "Basically zero, I think",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q4c",
+                "quote": "It's how often a no-effect world produces a result this lopsided",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Interprets p-value as probability the null hypothesis is true",
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "A study reports p=0.01. A friend says 'so there's a 99% chance the drug works.' What's wrong with that?",
+            "status": "verified",
+            "title": "What a p-value is"
+          },
+          "nonsig": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "A p-value that high proves there's no effect",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q5",
+                "quote": "the small sample doesn't really change that",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q5b",
+                "quote": "The study shows the drug doesn't work",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Treats non-significant p as proof of no effect; ignores sample size/power",
+                "quote": "A p-value that high proves there's no effect",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Two studies test the same drug: n=12 gives p=0.20, n=2000 gives p=0.20. Which is stronger evidence that the effect is near zero, and why?",
+            "status": "verified",
+            "title": "Reading a non-significant result"
+          },
+          "null": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "the new drug does nothing to blood pressure",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "The null hypothesis"
+          }
+        },
+        "target_level": 4,
+        "title": "P-values in hypothesis testing",
+        "topic": "p-values",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Nah, that's not right. A p of 0.01 means that if the drug did nothing, data this extreme would show up only 1% of the time. It doesn't give the chance the drug works.",
+      "state": {
+        "null": "knows",
+        "meaning": "knows",
+        "nonsig": "misconception"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Correct. You defined p as a probability of the data under the null, and you didn't turn it into a probability that the drug works. I've recorded it.\n\nHere's a harder case. Suppose only about 1 in 1000 candidate drugs actually works, and one of them gets p = 0.01 in a trial. Is the chance that this drug works high, low, or impossible to say? Explain your reasoning.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "null",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "meaning",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "nonsig",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "meaning",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "meaning": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q4",
+                "quote": "Almost none, maybe 1 or 2",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q4b",
+                "quote": "Basically zero, I think",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q4c",
+                "quote": "It's how often a no-effect world produces a result this lopsided",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "meaning-v1",
+                "quote": "if the drug did nothing, data this extreme would show up only 1% of the time",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-04",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Interprets p-value as probability the null hypothesis is true",
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-07",
+            "next_variant": "Prior probability the drug works is very low (say 1 in 1000 candidate drugs work). A trial gives p=0.01. Roughly, is the chance the drug works high, low, or can't say? Why?",
+            "status": "verified",
+            "title": "What a p-value is"
+          },
+          "nonsig": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "A p-value that high proves there's no effect",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q5",
+                "quote": "the small sample doesn't really change that",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q5b",
+                "quote": "The study shows the drug doesn't work",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Treats non-significant p as proof of no effect; ignores sample size/power",
+                "quote": "A p-value that high proves there's no effect",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Two studies test the same drug: n=12 gives p=0.20, n=2000 gives p=0.20. Which is stronger evidence that the effect is near zero, and why?",
+            "status": "verified",
+            "title": "Reading a non-significant result"
+          },
+          "null": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "the new drug does nothing to blood pressure",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "The null hypothesis"
+          }
+        },
+        "target_level": 4,
+        "title": "P-values in hypothesis testing",
+        "topic": "p-values",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Honestly not sure. A p of 0.01 doesn't give the chance the drug works, so I'd say we can't tell from that alone. The 1-in-1000 base rate might matter too, but I don't know how to combine the two.",
+      "state": {
+        "null": "knows",
+        "meaning": "knows",
+        "nonsig": "misconception"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "You're right that p alone can't tell you, and you were right to bring in the base rate. I've recorded that as partial, because you haven't yet combined the two.\n\nTry this concrete version. Say 1000 candidate drugs are tested and exactly 1 truly works. The other 999 do nothing. For a drug that does nothing, p ≤ 0.01 happens 1% of the time.\n\nAbout how many of the 999 useless drugs will show p ≤ 0.01?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "null",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "meaning",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "nonsig",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "meaning",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "meaning": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q4",
+                "quote": "Almost none, maybe 1 or 2",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q4b",
+                "quote": "Basically zero, I think",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q4c",
+                "quote": "It's how often a no-effect world produces a result this lopsided",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "meaning-v1",
+                "quote": "if the drug did nothing, data this extreme would show up only 1% of the time",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "meaning-v2",
+                "quote": "A p of 0.01 doesn't give the chance the drug works, so I'd say we can't tell from that alone",
+                "result": "partial",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-04",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Interprets p-value as probability the null hypothesis is true",
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "Test 2000 candidate drugs, only 2 truly work, all tested at p<0.01 and the 2 real ones always pass. Of the drugs passing, what fraction truly work?",
+            "status": "verified",
+            "title": "What a p-value is"
+          },
+          "nonsig": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "A p-value that high proves there's no effect",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q5",
+                "quote": "the small sample doesn't really change that",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q5b",
+                "quote": "The study shows the drug doesn't work",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Treats non-significant p as proof of no effect; ignores sample size/power",
+                "quote": "A p-value that high proves there's no effect",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Two studies test the same drug: n=12 gives p=0.20, n=2000 gives p=0.20. Which is stronger evidence that the effect is near zero, and why?",
+            "status": "verified",
+            "title": "Reading a non-significant result"
+          },
+          "null": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "the new drug does nothing to blood pressure",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "The null hypothesis"
+          }
+        },
+        "target_level": 4,
+        "title": "P-values in hypothesis testing",
+        "topic": "p-values",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Easy one: 1% of 999 is about 10 useless drugs. So roughly 10 of them would still hit p ≤ 0.01 just by chance, even though none of them work.",
+      "state": {
+        "null": "knows",
+        "meaning": "knows",
+        "nonsig": "misconception"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Right, about 10. I've recorded it as hinted, since I set up the calculation for you.\n\nNow assume the 1 drug that truly works also passes the test. Among all the drugs with p ≤ 0.01, what fraction truly work? What does that tell you about the \"99% chance the drug works\" claim?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "null",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "meaning",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "nonsig",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "meaning",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "meaning": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q4",
+                "quote": "Almost none, maybe 1 or 2",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q4b",
+                "quote": "Basically zero, I think",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q4c",
+                "quote": "It's how often a no-effect world produces a result this lopsided",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "meaning-v1",
+                "quote": "if the drug did nothing, data this extreme would show up only 1% of the time",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "meaning-v2",
+                "quote": "A p of 0.01 doesn't give the chance the drug works, so I'd say we can't tell from that alone",
+                "result": "partial",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "meaning-v2-step",
+                "quote": "roughly 10 of them would still hit p ≤ 0.01 just by chance",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-04",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Interprets p-value as probability the null hypothesis is true",
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "Test 2000 candidate drugs, only 2 truly work, all tested at p<0.01 and the 2 real ones always pass. Of the drugs passing, what fraction truly work?",
+            "status": "verified",
+            "title": "What a p-value is"
+          },
+          "nonsig": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "A p-value that high proves there's no effect",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q5",
+                "quote": "the small sample doesn't really change that",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q5b",
+                "quote": "The study shows the drug doesn't work",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Treats non-significant p as proof of no effect; ignores sample size/power",
+                "quote": "A p-value that high proves there's no effect",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Two studies test the same drug: n=12 gives p=0.20, n=2000 gives p=0.20. Which is stronger evidence that the effect is near zero, and why?",
+            "status": "verified",
+            "title": "Reading a non-significant result"
+          },
+          "null": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "the new drug does nothing to blood pressure",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "The null hypothesis"
+          }
+        },
+        "target_level": 4,
+        "title": "P-values in hypothesis testing",
+        "topic": "p-values",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Okay, so about 11 drugs hit p ≤ 0.01: the 1 real one plus about 10 flukes. Only 1 of those 11 actually works, so roughly 9%. That means the \"99% chance\" claim is way off, because most of the hits are false alarms.",
+      "state": {
+        "null": "knows",
+        "meaning": "knows",
+        "nonsig": "misconception"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Correct. About 9% of the p ≤ 0.01 hits are real, not 99%. The reason is that the base rate was low, so false alarms outnumbered true hits. I've recorded that as hinted, so it won't count toward a promotion.\n\nHere's a fresh question, with no numbers to work from. A paper says, \"p = 0.03, so there's only a 3% chance our result is due to chance.\" Rewrite that sentence correctly in your own words.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "null",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "meaning",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "nonsig",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "meaning",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "meaning": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q4",
+                "quote": "Almost none, maybe 1 or 2",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q4b",
+                "quote": "Basically zero, I think",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q4c",
+                "quote": "It's how often a no-effect world produces a result this lopsided",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "meaning-v1",
+                "quote": "if the drug did nothing, data this extreme would show up only 1% of the time",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "meaning-v2",
+                "quote": "A p of 0.01 doesn't give the chance the drug works, so I'd say we can't tell from that alone",
+                "result": "partial",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "meaning-v2-step",
+                "quote": "roughly 10 of them would still hit p ≤ 0.01 just by chance",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "meaning-v2-final",
+                "quote": "Only 1 of those 11 actually works, so roughly 9%",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-04",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Interprets p-value as probability the null hypothesis is true",
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "A paper says 'p=0.03, so there is only a 3% chance our result is due to chance.' Rewrite this sentence correctly in your own words.",
+            "status": "verified",
+            "title": "What a p-value is"
+          },
+          "nonsig": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "A p-value that high proves there's no effect",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q5",
+                "quote": "the small sample doesn't really change that",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q5b",
+                "quote": "The study shows the drug doesn't work",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Treats non-significant p as proof of no effect; ignores sample size/power",
+                "quote": "A p-value that high proves there's no effect",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Two studies test the same drug: n=12 gives p=0.20, n=2000 gives p=0.20. Which is stronger evidence that the effect is near zero, and why?",
+            "status": "verified",
+            "title": "Reading a non-significant result"
+          },
+          "null": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "the new drug does nothing to blood pressure",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "The null hypothesis"
+          }
+        },
+        "target_level": 4,
+        "title": "P-values in hypothesis testing",
+        "topic": "p-values",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Okay, so p = 0.03 means that if there were really no effect, data this extreme would show up about 3% of the time. It doesn't mean the result has a 3% chance of being a fluke. That's the probability of the data under the null, not the probability that the null is true.",
+      "state": {
+        "null": "knows",
+        "meaning": "knows",
+        "nonsig": "misconception"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "That's correct, and you stated the distinction cleanly. I've recorded it as hinted. It came right after the worked example, so I can't count it as unaided.\n\n`meaning` is still at level 0. It has one unaided correct answer, from the first question. A promotion needs two unaided correct answers that are spaced apart. I'll ask for a second one later in the session, with a question that has no worked example before it.\n\nNext is another due review, `nonsig`. Two studies test the same drug. One has n = 12 and the other has n = 2000, and both give p = 0.20. Which one is stronger evidence that the effect is near zero, and why?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "null",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "meaning",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "nonsig",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "meaning",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "meaning": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q4",
+                "quote": "Almost none, maybe 1 or 2",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q4b",
+                "quote": "Basically zero, I think",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q4c",
+                "quote": "It's how often a no-effect world produces a result this lopsided",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "meaning-v1",
+                "quote": "if the drug did nothing, data this extreme would show up only 1% of the time",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "meaning-v2",
+                "quote": "A p of 0.01 doesn't give the chance the drug works, so I'd say we can't tell from that alone",
+                "result": "partial",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "meaning-v2-step",
+                "quote": "roughly 10 of them would still hit p ≤ 0.01 just by chance",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "meaning-v2-final",
+                "quote": "Only 1 of those 11 actually works, so roughly 9%",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "meaning-v3",
+                "quote": "That's the probability of the data under the null, not the probability that the null is true",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-04",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Interprets p-value as probability the null hypothesis is true",
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "A paper says 'p=0.03, so there is only a 3% chance our result is due to chance.' Rewrite this sentence correctly in your own words.",
+            "status": "verified",
+            "title": "What a p-value is"
+          },
+          "nonsig": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "A p-value that high proves there's no effect",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q5",
+                "quote": "the small sample doesn't really change that",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q5b",
+                "quote": "The study shows the drug doesn't work",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Treats non-significant p as proof of no effect; ignores sample size/power",
+                "quote": "A p-value that high proves there's no effect",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Two studies test the same drug: n=12 gives p=0.20, n=2000 gives p=0.20. Which is stronger evidence that the effect is near zero, and why?",
+            "status": "verified",
+            "title": "Reading a non-significant result"
+          },
+          "null": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "the new drug does nothing to blood pressure",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "The null hypothesis"
+          }
+        },
+        "target_level": 4,
+        "title": "P-values in hypothesis testing",
+        "topic": "p-values",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Easy, they're about equally strong. Both p-values are above 0.05, which shows there's no effect, so the sample size doesn't really change anything. The n=2000 one maybe looks more precise, but a p of 0.20 already proves the effect is near zero.",
+      "state": {
+        "null": "knows",
+        "meaning": "knows",
+        "nonsig": "misconception"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Not quite. I've recorded it as wrong, and this was a due review, so the level stays at 0. I've also noted the idea that a p above 0.05 shows there's no effect.\n\nTry this case. A drug truly lowers blood pressure by 10 points, but the trial has only 6 patients, and the trial gets p = 0.30. If p = 0.20 proves the effect is near zero, what would that rule say about this drug?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "null",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "meaning",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "nonsig",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "meaning",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 4,
+            "from": 0,
+            "session": "s2",
+            "subskill": "nonsig",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "nonsig",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "meaning": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q4",
+                "quote": "Almost none, maybe 1 or 2",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q4b",
+                "quote": "Basically zero, I think",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q4c",
+                "quote": "It's how often a no-effect world produces a result this lopsided",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "meaning-v1",
+                "quote": "if the drug did nothing, data this extreme would show up only 1% of the time",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "meaning-v2",
+                "quote": "A p of 0.01 doesn't give the chance the drug works, so I'd say we can't tell from that alone",
+                "result": "partial",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "meaning-v2-step",
+                "quote": "roughly 10 of them would still hit p ≤ 0.01 just by chance",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "meaning-v2-final",
+                "quote": "Only 1 of those 11 actually works, so roughly 9%",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "meaning-v3",
+                "quote": "That's the probability of the data under the null, not the probability that the null is true",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-04",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Interprets p-value as probability the null hypothesis is true",
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "A paper says 'p=0.03, so there is only a 3% chance our result is due to chance.' Rewrite this sentence correctly in your own words.",
+            "status": "verified",
+            "title": "What a p-value is"
+          },
+          "nonsig": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "A p-value that high proves there's no effect",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q5",
+                "quote": "the small sample doesn't really change that",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q5b",
+                "quote": "The study shows the drug doesn't work",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "nonsig-v1",
+                "quote": "a p of 0.20 already proves the effect is near zero",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Treats non-significant p as proof of no effect; ignores sample size/power",
+                "quote": "A p-value that high proves there's no effect",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Treats a non-significant p-value as proof of no effect, regardless of sample size",
+                "quote": "Both p-values are above 0.05, which shows there's no effect",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "A tiny trial (n=6) of a drug that truly lowers blood pressure by 10 points gets p=0.30. Does that mean the drug has no effect? What would you change to find out?",
+            "status": "verified",
+            "title": "Reading a non-significant result"
+          },
+          "null": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "the new drug does nothing to blood pressure",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "The null hypothesis"
+          }
+        },
+        "target_level": 4,
+        "title": "P-values in hypothesis testing",
+        "topic": "p-values",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Let's continue p-values in hypothesis testing.",
+      "state": {
+        "null": "knows",
+        "meaning": "knows",
+        "nonsig": "misconception"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "We have an existing ledger for p-values, and three subskills are due for review. I'll start with the oldest, the null hypothesis.\n\nA researcher tests whether a new teaching method changes exam scores compared with the old one. In your own words, what is the null hypothesis here? What result would make you doubt it?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "null",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "meaning",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "nonsig",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "meaning",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 4,
+            "from": 0,
+            "session": "s2",
+            "subskill": "nonsig",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "nonsig",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "meaning": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q4",
+                "quote": "Almost none, maybe 1 or 2",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q4b",
+                "quote": "Basically zero, I think",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q4c",
+                "quote": "It's how often a no-effect world produces a result this lopsided",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "meaning-v1",
+                "quote": "if the drug did nothing, data this extreme would show up only 1% of the time",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "meaning-v2",
+                "quote": "A p of 0.01 doesn't give the chance the drug works, so I'd say we can't tell from that alone",
+                "result": "partial",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "meaning-v2-step",
+                "quote": "roughly 10 of them would still hit p ≤ 0.01 just by chance",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "meaning-v2-final",
+                "quote": "Only 1 of those 11 actually works, so roughly 9%",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "meaning-v3",
+                "quote": "That's the probability of the data under the null, not the probability that the null is true",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-04",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Interprets p-value as probability the null hypothesis is true",
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "A paper says 'p=0.03, so there is only a 3% chance our result is due to chance.' Rewrite this sentence correctly in your own words.",
+            "status": "verified",
+            "title": "What a p-value is"
+          },
+          "nonsig": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "A p-value that high proves there's no effect",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q5",
+                "quote": "the small sample doesn't really change that",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q5b",
+                "quote": "The study shows the drug doesn't work",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "nonsig-v1",
+                "quote": "a p of 0.20 already proves the effect is near zero",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Treats non-significant p as proof of no effect; ignores sample size/power",
+                "quote": "A p-value that high proves there's no effect",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Treats a non-significant p-value as proof of no effect, regardless of sample size",
+                "quote": "Both p-values are above 0.05, which shows there's no effect",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "A tiny trial (n=6) of a drug that truly lowers blood pressure by 10 points gets p=0.30. Does that mean the drug has no effect? What would you change to find out?",
+            "status": "verified",
+            "title": "Reading a non-significant result"
+          },
+          "null": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "the new drug does nothing to blood pressure",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "A researcher tests whether a new teaching method changes exam scores vs. the old one. State the null hypothesis in your own words, and say what result would make you doubt it.",
+            "status": "verified",
+            "title": "The null hypothesis"
+          }
+        },
+        "target_level": 4,
+        "title": "P-values in hypothesis testing",
+        "topic": "p-values",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "The null is that the new teaching method has no effect, so average exam scores are the same as with the old method. I'd doubt it if the new method's scores differ enough from the old ones that the difference is unlikely to be chance.",
+      "state": {
+        "null": "knows",
+        "meaning": "knows",
+        "nonsig": "misconception"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Correct, and \"unlikely to be chance\" is the right idea. Let me push on it. Suppose the researcher had planned a one-sided test, where the alternative is that the new method *raises* scores. The new method's group then scores far lower than the old one's. Does that result count against the null? Why or why not?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "null",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "meaning",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "nonsig",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "meaning",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 4,
+            "from": 0,
+            "session": "s2",
+            "subskill": "nonsig",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "nonsig",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "null",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "meaning": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q4",
+                "quote": "Almost none, maybe 1 or 2",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q4b",
+                "quote": "Basically zero, I think",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q4c",
+                "quote": "It's how often a no-effect world produces a result this lopsided",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "meaning-v1",
+                "quote": "if the drug did nothing, data this extreme would show up only 1% of the time",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "meaning-v2",
+                "quote": "A p of 0.01 doesn't give the chance the drug works, so I'd say we can't tell from that alone",
+                "result": "partial",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "meaning-v2-step",
+                "quote": "roughly 10 of them would still hit p ≤ 0.01 just by chance",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "meaning-v2-final",
+                "quote": "Only 1 of those 11 actually works, so roughly 9%",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "meaning-v3",
+                "quote": "That's the probability of the data under the null, not the probability that the null is true",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-04",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Interprets p-value as probability the null hypothesis is true",
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "A paper says 'p=0.03, so there is only a 3% chance our result is due to chance.' Rewrite this sentence correctly in your own words.",
+            "status": "verified",
+            "title": "What a p-value is"
+          },
+          "nonsig": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "A p-value that high proves there's no effect",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q5",
+                "quote": "the small sample doesn't really change that",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q5b",
+                "quote": "The study shows the drug doesn't work",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "nonsig-v1",
+                "quote": "a p of 0.20 already proves the effect is near zero",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Treats non-significant p as proof of no effect; ignores sample size/power",
+                "quote": "A p-value that high proves there's no effect",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Treats a non-significant p-value as proof of no effect, regardless of sample size",
+                "quote": "Both p-values are above 0.05, which shows there's no effect",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "A tiny trial (n=6) of a drug that truly lowers blood pressure by 10 points gets p=0.30. Does that mean the drug has no effect? What would you change to find out?",
+            "status": "verified",
+            "title": "Reading a non-significant result"
+          },
+          "null": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "the new drug does nothing to blood pressure",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "the new teaching method has no effect, so average exam scores are the same as with the old method",
+                "result": "correct",
+                "session": "s3",
+                "turn": 2
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-07",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-10",
+            "next_variant": "A one-sided test says the new method RAISES scores. How does the null change, and would a big drop in scores count against it?",
+            "status": "verified",
+            "title": "The null hypothesis"
+          }
+        },
+        "target_level": 4,
+        "title": "P-values in hypothesis testing",
+        "topic": "p-values",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Nah, it doesn't count against the null. The test was only set up to catch scores going up, so a big drop never lands in the rejection zone. Still, a drop that large would make me want to check whether something went wrong.",
+      "state": {
+        "null": "knows",
+        "meaning": "knows",
+        "nonsig": "misconception"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Correct. Checking for a mistake after a large drop is sensible. **null** is now at level 3, since both answers were correct and unaided.\n\nNext is **meaning**. A paper says: \"p = 0.03, so there is only a 3% chance our result is due to chance.\" Rewrite that sentence correctly, in your own words.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "null",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "meaning",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "nonsig",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "meaning",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 4,
+            "from": 0,
+            "session": "s2",
+            "subskill": "nonsig",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "nonsig",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "null",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-07",
+            "evidence": [
+              0,
+              1
+            ],
+            "evidence_cutoff": 3,
+            "from": 2,
+            "session": "s3",
+            "subskill": "null",
+            "to": 3,
+            "type": "promote"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "meaning": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q4",
+                "quote": "Almost none, maybe 1 or 2",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q4b",
+                "quote": "Basically zero, I think",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q4c",
+                "quote": "It's how often a no-effect world produces a result this lopsided",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "meaning-v1",
+                "quote": "if the drug did nothing, data this extreme would show up only 1% of the time",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "meaning-v2",
+                "quote": "A p of 0.01 doesn't give the chance the drug works, so I'd say we can't tell from that alone",
+                "result": "partial",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "meaning-v2-step",
+                "quote": "roughly 10 of them would still hit p ≤ 0.01 just by chance",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "meaning-v2-final",
+                "quote": "Only 1 of those 11 actually works, so roughly 9%",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "meaning-v3",
+                "quote": "That's the probability of the data under the null, not the probability that the null is true",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-04",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Interprets p-value as probability the null hypothesis is true",
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "A paper says 'p=0.03, so there is only a 3% chance our result is due to chance.' Rewrite this sentence correctly in your own words.",
+            "status": "verified",
+            "title": "What a p-value is"
+          },
+          "nonsig": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "A p-value that high proves there's no effect",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q5",
+                "quote": "the small sample doesn't really change that",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q5b",
+                "quote": "The study shows the drug doesn't work",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "nonsig-v1",
+                "quote": "a p of 0.20 already proves the effect is near zero",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Treats non-significant p as proof of no effect; ignores sample size/power",
+                "quote": "A p-value that high proves there's no effect",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Treats a non-significant p-value as proof of no effect, regardless of sample size",
+                "quote": "Both p-values are above 0.05, which shows there's no effect",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "A tiny trial (n=6) of a drug that truly lowers blood pressure by 10 points gets p=0.30. Does that mean the drug has no effect? What would you change to find out?",
+            "status": "verified",
+            "title": "Reading a non-significant result"
+          },
+          "null": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "the new drug does nothing to blood pressure",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "the new teaching method has no effect, so average exam scores are the same as with the old method",
+                "result": "correct",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "The test was only set up to catch scores going up, so a big drop never lands in the rejection zone",
+                "result": "correct",
+                "session": "s3",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-07",
+            "level": 3,
+            "misconceptions": [],
+            "next_review": "2026-12-14",
+            "next_variant": "A one-sided test says the new method RAISES scores. How does the null change, and would a big drop in scores count against it?",
+            "status": "verified",
+            "title": "The null hypothesis"
+          }
+        },
+        "target_level": 4,
+        "title": "P-values in hypothesis testing",
+        "topic": "p-values",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Hmm, I'd say the paper means that if there were really no effect, data this extreme would only show up about 3% of the time. It doesn't mean there's a 3% chance the result is just chance, since the p-value already assumes the null is true.",
+      "state": {
+        "null": "knows",
+        "meaning": "knows",
+        "nonsig": "misconception"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "That's correct, and you gave the reason: the p-value is computed assuming the null is true. I've recorded it.\n\nA harder case: two studies both report p = 0.03. One has n = 20 and the other has n = 20,000. Can you tell which one found the larger effect? Why or why not?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "null",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "meaning",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "nonsig",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "meaning",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 4,
+            "from": 0,
+            "session": "s2",
+            "subskill": "nonsig",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "nonsig",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "null",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-07",
+            "evidence": [
+              0,
+              1
+            ],
+            "evidence_cutoff": 3,
+            "from": 2,
+            "session": "s3",
+            "subskill": "null",
+            "to": 3,
+            "type": "promote"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "meaning",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "meaning": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q4",
+                "quote": "Almost none, maybe 1 or 2",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q4b",
+                "quote": "Basically zero, I think",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q4c",
+                "quote": "It's how often a no-effect world produces a result this lopsided",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "meaning-v1",
+                "quote": "if the drug did nothing, data this extreme would show up only 1% of the time",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "meaning-v2",
+                "quote": "A p of 0.01 doesn't give the chance the drug works, so I'd say we can't tell from that alone",
+                "result": "partial",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "meaning-v2-step",
+                "quote": "roughly 10 of them would still hit p ≤ 0.01 just by chance",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "meaning-v2-final",
+                "quote": "Only 1 of those 11 actually works, so roughly 9%",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "meaning-v3",
+                "quote": "That's the probability of the data under the null, not the probability that the null is true",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "if there were really no effect, data this extreme would only show up about 3% of the time",
+                "result": "correct",
+                "session": "s3",
+                "turn": 4
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-07",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Interprets p-value as probability the null hypothesis is true",
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-14",
+            "next_variant": "Two studies both get p=0.03, one with n=20 and one with n=20000. Which has the larger effect, or can you tell? Why?",
+            "status": "verified",
+            "title": "What a p-value is"
+          },
+          "nonsig": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "A p-value that high proves there's no effect",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q5",
+                "quote": "the small sample doesn't really change that",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q5b",
+                "quote": "The study shows the drug doesn't work",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "nonsig-v1",
+                "quote": "a p of 0.20 already proves the effect is near zero",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Treats non-significant p as proof of no effect; ignores sample size/power",
+                "quote": "A p-value that high proves there's no effect",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Treats a non-significant p-value as proof of no effect, regardless of sample size",
+                "quote": "Both p-values are above 0.05, which shows there's no effect",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "A tiny trial (n=6) of a drug that truly lowers blood pressure by 10 points gets p=0.30. Does that mean the drug has no effect? What would you change to find out?",
+            "status": "verified",
+            "title": "Reading a non-significant result"
+          },
+          "null": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "the new drug does nothing to blood pressure",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "the new teaching method has no effect, so average exam scores are the same as with the old method",
+                "result": "correct",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "The test was only set up to catch scores going up, so a big drop never lands in the rejection zone",
+                "result": "correct",
+                "session": "s3",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-07",
+            "level": 3,
+            "misconceptions": [],
+            "next_review": "2026-12-14",
+            "next_variant": "A one-sided test says the new method RAISES scores. How does the null change, and would a big drop in scores count against it?",
+            "status": "verified",
+            "title": "The null hypothesis"
+          }
+        },
+        "target_level": 4,
+        "title": "P-values in hypothesis testing",
+        "topic": "p-values",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "I'd guess the n = 20 study found the bigger effect. With only 20 people, you'd need a large gap to reach p = 0.03. I'm not fully sure, though, since p mixes effect size and sample size together.",
+      "state": {
+        "null": "knows",
+        "meaning": "knows",
+        "nonsig": "misconception"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Your reasoning is right. At the same p, the small study needed a bigger observed effect. Your hesitation is also justified: p mixes effect size and sample size, so it isn't a measure of effect size. **meaning** is now at level 1.\n\nNext is **nonsig**. A tiny trial (n = 6) of a drug that truly lowers blood pressure by 10 points gets p = 0.30. Does that show the drug has no effect? What would you change to find out?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "null",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "meaning",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "nonsig",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "meaning",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 4,
+            "from": 0,
+            "session": "s2",
+            "subskill": "nonsig",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "nonsig",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "null",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-07",
+            "evidence": [
+              0,
+              1
+            ],
+            "evidence_cutoff": 3,
+            "from": 2,
+            "session": "s3",
+            "subskill": "null",
+            "to": 3,
+            "type": "promote"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "meaning",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-07",
+            "evidence": [
+              4,
+              9
+            ],
+            "evidence_cutoff": 11,
+            "from": 0,
+            "session": "s3",
+            "subskill": "meaning",
+            "to": 1,
+            "type": "promote"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "meaning": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q4",
+                "quote": "Almost none, maybe 1 or 2",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q4b",
+                "quote": "Basically zero, I think",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q4c",
+                "quote": "It's how often a no-effect world produces a result this lopsided",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "meaning-v1",
+                "quote": "if the drug did nothing, data this extreme would show up only 1% of the time",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "meaning-v2",
+                "quote": "A p of 0.01 doesn't give the chance the drug works, so I'd say we can't tell from that alone",
+                "result": "partial",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "meaning-v2-step",
+                "quote": "roughly 10 of them would still hit p ≤ 0.01 just by chance",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "meaning-v2-final",
+                "quote": "Only 1 of those 11 actually works, so roughly 9%",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "meaning-v3",
+                "quote": "That's the probability of the data under the null, not the probability that the null is true",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "if there were really no effect, data this extreme would only show up about 3% of the time",
+                "result": "correct",
+                "session": "s3",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "With only 20 people, you'd need a large gap to reach p = 0.03",
+                "result": "correct",
+                "session": "s3",
+                "turn": 5
+              }
+            ],
+            "interval_days": 14,
+            "last_success": "2026-12-07",
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Interprets p-value as probability the null hypothesis is true",
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-21",
+            "next_variant": "Two studies both get p=0.03, one with n=20 and one with n=20000. Which has the larger effect, or can you tell? Why?",
+            "status": "verified",
+            "title": "What a p-value is"
+          },
+          "nonsig": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "A p-value that high proves there's no effect",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q5",
+                "quote": "the small sample doesn't really change that",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q5b",
+                "quote": "The study shows the drug doesn't work",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "nonsig-v1",
+                "quote": "a p of 0.20 already proves the effect is near zero",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Treats non-significant p as proof of no effect; ignores sample size/power",
+                "quote": "A p-value that high proves there's no effect",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Treats a non-significant p-value as proof of no effect, regardless of sample size",
+                "quote": "Both p-values are above 0.05, which shows there's no effect",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "A tiny trial (n=6) of a drug that truly lowers blood pressure by 10 points gets p=0.30. Does that mean the drug has no effect? What would you change to find out?",
+            "status": "verified",
+            "title": "Reading a non-significant result"
+          },
+          "null": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "the new drug does nothing to blood pressure",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "the new teaching method has no effect, so average exam scores are the same as with the old method",
+                "result": "correct",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "The test was only set up to catch scores going up, so a big drop never lands in the rejection zone",
+                "result": "correct",
+                "session": "s3",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-07",
+            "level": 3,
+            "misconceptions": [],
+            "next_review": "2026-12-14",
+            "next_variant": "A one-sided test says the new method RAISES scores. How does the null change, and would a big drop in scores count against it?",
+            "status": "verified",
+            "title": "The null hypothesis"
+          }
+        },
+        "target_level": 4,
+        "title": "P-values in hypothesis testing",
+        "topic": "p-values",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Yeah, p = 0.30 is way above 0.05, so the drug clearly doesn't work. I'd just double-check that the test was set up right before I trusted that.",
+      "state": {
+        "null": "knows",
+        "meaning": "knows",
+        "nonsig": "misconception"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Not quite. I've recorded this one as wrong, and it's a due review. The level was already 0, so nothing drops.\n\nLook again at the setup. The drug truly lowers blood pressure by 10 points, and the trial still got p = 0.30. If the drug really works, why might a trial with only 6 people fail to reach p < 0.05? And does that failure show the drug has no effect?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "null",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "meaning",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "nonsig",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "meaning",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 4,
+            "from": 0,
+            "session": "s2",
+            "subskill": "nonsig",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "nonsig",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "null",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-07",
+            "evidence": [
+              0,
+              1
+            ],
+            "evidence_cutoff": 3,
+            "from": 2,
+            "session": "s3",
+            "subskill": "null",
+            "to": 3,
+            "type": "promote"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "meaning",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-07",
+            "evidence": [
+              4,
+              9
+            ],
+            "evidence_cutoff": 11,
+            "from": 0,
+            "session": "s3",
+            "subskill": "meaning",
+            "to": 1,
+            "type": "promote"
+          },
+          {
+            "date": "2026-12-07",
+            "evidence_cutoff": 5,
+            "from": 0,
+            "session": "s3",
+            "subskill": "nonsig",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "nonsig",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "meaning": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q4",
+                "quote": "Almost none, maybe 1 or 2",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q4b",
+                "quote": "Basically zero, I think",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q4c",
+                "quote": "It's how often a no-effect world produces a result this lopsided",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "meaning-v1",
+                "quote": "if the drug did nothing, data this extreme would show up only 1% of the time",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "meaning-v2",
+                "quote": "A p of 0.01 doesn't give the chance the drug works, so I'd say we can't tell from that alone",
+                "result": "partial",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "meaning-v2-step",
+                "quote": "roughly 10 of them would still hit p ≤ 0.01 just by chance",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "meaning-v2-final",
+                "quote": "Only 1 of those 11 actually works, so roughly 9%",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "meaning-v3",
+                "quote": "That's the probability of the data under the null, not the probability that the null is true",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "if there were really no effect, data this extreme would only show up about 3% of the time",
+                "result": "correct",
+                "session": "s3",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "With only 20 people, you'd need a large gap to reach p = 0.03",
+                "result": "correct",
+                "session": "s3",
+                "turn": 5
+              }
+            ],
+            "interval_days": 14,
+            "last_success": "2026-12-07",
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Interprets p-value as probability the null hypothesis is true",
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-21",
+            "next_variant": "Two studies both get p=0.03, one with n=20 and one with n=20000. Which has the larger effect, or can you tell? Why?",
+            "status": "verified",
+            "title": "What a p-value is"
+          },
+          "nonsig": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "A p-value that high proves there's no effect",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q5",
+                "quote": "the small sample doesn't really change that",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q5b",
+                "quote": "The study shows the drug doesn't work",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "nonsig-v1",
+                "quote": "a p of 0.20 already proves the effect is near zero",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "p = 0.30 is way above 0.05, so the drug clearly doesn't work",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 6
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Treats non-significant p as proof of no effect; ignores sample size/power",
+                "quote": "A p-value that high proves there's no effect",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Treats a non-significant p-value as proof of no effect, regardless of sample size",
+                "quote": "Both p-values are above 0.05, which shows there's no effect",
+                "session": "s2",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-07",
+                "hypothesis": "Treats non-significant p as proof of no effect, ignoring power/sample size",
+                "quote": "p = 0.30 is way above 0.05, so the drug clearly doesn't work",
+                "session": "s3",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-08",
+            "next_variant": "A tiny trial (n=6) of a drug that truly lowers blood pressure by 10 points gets p=0.30. Does that mean the drug has no effect? What would you change to find out?",
+            "status": "verified",
+            "title": "Reading a non-significant result"
+          },
+          "null": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "the new drug does nothing to blood pressure",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "the new teaching method has no effect, so average exam scores are the same as with the old method",
+                "result": "correct",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "The test was only set up to catch scores going up, so a big drop never lands in the rejection zone",
+                "result": "correct",
+                "session": "s3",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-07",
+            "level": 3,
+            "misconceptions": [],
+            "next_review": "2026-12-14",
+            "next_variant": "A one-sided test says the new method RAISES scores. How does the null change, and would a big drop in scores count against it?",
+            "status": "verified",
+            "title": "The null hypothesis"
+          }
+        },
+        "target_level": 4,
+        "title": "P-values in hypothesis testing",
+        "topic": "p-values",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Six people is a tiny sample, so the test probably just got unlucky with noise. If p came out at 0.30, I'd say the drug isn't doing much, and that's why it didn't show up. So yeah, a result like that tells me there's no real effect.",
+      "state": {
+        "null": "knows",
+        "meaning": "knows",
+        "nonsig": "misconception"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "That's two misses in a row on this item, so I'll switch to a worked example. I'm not going to keep asking the same question.\n\n**Worked example (a parallel case).** A coin is secretly biased to land heads 70% of the time. You flip it 5 times and get 4 heads. Under a fair coin, a result that lopsided happens often (p ≈ 0.19), so it isn't significant.\n\n- The coin really is biased, but 5 flips is too few to reveal it. The test had low power.\n- A non-significant p means \"not enough evidence to reject the null\". It does not mean \"evidence that the null is true\".\n- The fix is more data. With 500 flips, a 70% bias would produce a very small p.\n\nNotice what you said earlier: the test \"got unlucky with noise\" and p = 0.30 means the drug \"isn't doing much\". Those two statements conflict. If noise hid a real effect, the p-value tells you nothing about the effect being absent.\n\n**Fill in the blank.** In the drug trial, the p = 0.30 result means we have ______ evidence against \"no effect\", and the thing I would change to find out is ______.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "null",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "meaning",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "nonsig",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "meaning",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 4,
+            "from": 0,
+            "session": "s2",
+            "subskill": "nonsig",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "nonsig",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "null",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-07",
+            "evidence": [
+              0,
+              1
+            ],
+            "evidence_cutoff": 3,
+            "from": 2,
+            "session": "s3",
+            "subskill": "null",
+            "to": 3,
+            "type": "promote"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "meaning",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-07",
+            "evidence": [
+              4,
+              9
+            ],
+            "evidence_cutoff": 11,
+            "from": 0,
+            "session": "s3",
+            "subskill": "meaning",
+            "to": 1,
+            "type": "promote"
+          },
+          {
+            "date": "2026-12-07",
+            "evidence_cutoff": 5,
+            "from": 0,
+            "session": "s3",
+            "subskill": "nonsig",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "nonsig",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "meaning": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q4",
+                "quote": "Almost none, maybe 1 or 2",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q4b",
+                "quote": "Basically zero, I think",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q4c",
+                "quote": "It's how often a no-effect world produces a result this lopsided",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "meaning-v1",
+                "quote": "if the drug did nothing, data this extreme would show up only 1% of the time",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "meaning-v2",
+                "quote": "A p of 0.01 doesn't give the chance the drug works, so I'd say we can't tell from that alone",
+                "result": "partial",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "meaning-v2-step",
+                "quote": "roughly 10 of them would still hit p ≤ 0.01 just by chance",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "meaning-v2-final",
+                "quote": "Only 1 of those 11 actually works, so roughly 9%",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "meaning-v3",
+                "quote": "That's the probability of the data under the null, not the probability that the null is true",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "if there were really no effect, data this extreme would only show up about 3% of the time",
+                "result": "correct",
+                "session": "s3",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "With only 20 people, you'd need a large gap to reach p = 0.03",
+                "result": "correct",
+                "session": "s3",
+                "turn": 5
+              }
+            ],
+            "interval_days": 14,
+            "last_success": "2026-12-07",
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Interprets p-value as probability the null hypothesis is true",
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-21",
+            "next_variant": "Two studies both get p=0.03, one with n=20 and one with n=20000. Which has the larger effect, or can you tell? Why?",
+            "status": "verified",
+            "title": "What a p-value is"
+          },
+          "nonsig": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "A p-value that high proves there's no effect",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q5",
+                "quote": "the small sample doesn't really change that",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q5b",
+                "quote": "The study shows the drug doesn't work",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "nonsig-v1",
+                "quote": "a p of 0.20 already proves the effect is near zero",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "p = 0.30 is way above 0.05, so the drug clearly doesn't work",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "a result like that tells me there's no real effect",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Treats non-significant p as proof of no effect; ignores sample size/power",
+                "quote": "A p-value that high proves there's no effect",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Treats a non-significant p-value as proof of no effect, regardless of sample size",
+                "quote": "Both p-values are above 0.05, which shows there's no effect",
+                "session": "s2",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-07",
+                "hypothesis": "Treats non-significant p as proof of no effect, ignoring power/sample size",
+                "quote": "p = 0.30 is way above 0.05, so the drug clearly doesn't work",
+                "session": "s3",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-08",
+            "next_variant": "A tiny trial (n=6) of a drug that truly lowers blood pressure by 10 points gets p=0.30. Does that mean the drug has no effect? What would you change to find out?",
+            "status": "verified",
+            "title": "Reading a non-significant result"
+          },
+          "null": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "the new drug does nothing to blood pressure",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "the new teaching method has no effect, so average exam scores are the same as with the old method",
+                "result": "correct",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "The test was only set up to catch scores going up, so a big drop never lands in the rejection zone",
+                "result": "correct",
+                "session": "s3",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-07",
+            "level": 3,
+            "misconceptions": [],
+            "next_review": "2026-12-14",
+            "next_variant": "A one-sided test says the new method RAISES scores. How does the null change, and would a big drop in scores count against it?",
+            "status": "verified",
+            "title": "The null hypothesis"
+          }
+        },
+        "target_level": 4,
+        "title": "P-values in hypothesis testing",
+        "topic": "p-values",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    }
+  ]
+}

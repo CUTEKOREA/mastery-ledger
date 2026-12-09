@@ -1,0 +1,409 @@
+{
+  "arm": "socratic-tutor",
+  "persona": "defaults",
+  "quit": false,
+  "log": [
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Please teach me Python default arguments. Use exactly these subskills: omit (When defaults apply), eval-once (When a default is evaluated), sentinel (The None sentinel).",
+      "state": {
+        "omit": "knows",
+        "eval-once": "misconception",
+        "sentinel": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "We'll work through three subskills:\n\n1. **omit**: when a default applies\n2. **eval-once**: when a default is evaluated\n3. **sentinel**: the `None` sentinel\n\nI'll start with a few questions, one at a time, to see what you already know. I won't teach anything until that's done, so a guess is fine if you're unsure.\n\n**Question 1:** What does this code print, and why?\n\n```python\ndef greet(name, greeting=\"Hello\"):\n    return f\"{greeting}, {name}!\"\n\nprint(greet(\"Ana\"))\nprint(greet(\"Ana\", \"Hi\"))\nprint(greet(\"Ana\", greeting=None))\n```",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Lines 1 and 2 print \"Hello, Ana!\" and \"Hi, Ana!\" because the default only applies when I leave the argument out. Line 3 passes `greeting=None` explicitly, so it should print \"None, Ana!\". I think that's right.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "misconception",
+        "sentinel": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "That's correct, including the explicit `None` case. On to the next diagnostic question.\n\n**Question 2:** What does this code print?\n\n```python\ndef add_item(item, bucket=[]):\n    bucket.append(item)\n    return bucket\n\nprint(add_item(\"a\"))\nprint(add_item(\"b\"))\n```",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Each call gets a brand-new empty list, so it prints `['a']` and then `['b']`. The default is built fresh every time the function runs, so nothing carries over.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "misconception",
+        "sentinel": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Not quite. I'm not going to correct it yet, because this is still the diagnostic. I've noted it.\n\n**Question 3:** A teammate says the `bucket=[]` function above is buggy and rewrites it like this:\n\n```python\ndef add_item(item, bucket=None):\n    if bucket is None:\n        bucket = []\n    bucket.append(item)\n    return bucket\n```\n\nWhy might `None` be used here instead of `[]`, and is there any input for which this rewrite still behaves differently from what a caller might expect?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "I think `None` is mostly a style thing, since `[]` gets rebuilt on every call anyway, so the rewrite does the same thing. The only difference I can see is if someone passes `None` on purpose, then it makes a new list instead of using what they gave, which is probably what they'd expect.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "misconception",
+        "sentinel": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Understood. I'll hold my comments until the diagnostic is done.\n\n**Question 4:** What does this code print?\n\n```python\nx = 10\n\ndef show(val=x):\n    return val\n\nx = 20\nprint(show())\n```",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Pretty sure it prints 20. The `val=x` default just looks up `x` when `show()` runs, so it picks up the new value. Nothing gets frozen when the def runs.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "misconception",
+        "sentinel": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "That finishes the diagnostic. Here's where I'd place you:\n\n```\nTopic: Python default arguments         overall: ███░░░░░░░ 33%\n-----------------------------------------------------------------\nomit        (when defaults apply)   [██████░░░░]  3/5  solid on the basics\neval-once   (when it's evaluated)   [██░░░░░░░░]  1/5  <- proposed focus\nsentinel    (the None sentinel)     [██░░░░░░░░]  1/5\n-----------------------------------------------------------------\n```\n\n- **omit:** You handled the explicit `None` case correctly. That's one check, so it stays at 3 until you show it again.\n- **eval-once:** In both Q2 and Q4 you said the default is re-evaluated on every call. That's the core misconception to fix.\n- **sentinel:** You treated `None` as style. It only makes sense once eval-once is clear, so it comes after.\n\nI propose we start with **eval-once**. Tell me if you'd rather start elsewhere.\n\n**Question 5:** In Python, `def` is a statement that runs at a particular moment, just like `x = 10` does. When does the `def show(val=x):` line itself execute compared with when `show()` is called? What does that suggest about the moment Python looks up `x` for the default?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Honestly I think the `def` line runs once when Python reads it, but the `val=x` part gets evaluated fresh on each `show()` call. So it looks up `x` at call time and prints 20.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "misconception",
+        "sentinel": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Your model is that the `def` line runs once and the `val=x` part runs again on each call. Let's test it on a case where the evaluation is visible.\n\n```python\ndef make():\n    print(\"making\")\n    return 5\n\ndef f(v=make()):\n    return v\n\nprint(\"defined\")\nf()\nf()\n```\n\nUsing your model, what does this print, in order? Then run it and tell me whether the real output matches.",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "My guess is: `defined`, `making`, `making`. The `def` line only stores the function, and `make()` runs fresh on each `f()` call because the default gets re-evaluated every time. I haven't run it, so that's just my prediction.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "misconception",
+        "sentinel": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Here is the real output:\n\n```\nmaking\ndefined\n```\n\n`making` printed once, before `defined`, and the two `f()` calls printed nothing.\n\nLook at where `making` appears and how many times it appears. Your model says the default is re-evaluated on every call. What does this output tell you about when `make()` ran, and what must `f` be holding onto for its two calls to return 5?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Oh, I had that backwards. `making` printed before `defined`, so `make()` ran once when the `def f` line executed, and the `f()` calls didn't run it again. So `f` must hold the 5 it got at definition time.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "knows",
+        "sentinel": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Yes. The default is evaluated once, when `def` executes, and the function object keeps that value. Let's apply it to the earlier cases.\n\nGo back to Question 2:\n\n```python\ndef add_item(item, bucket=[]):\n    bucket.append(item)\n    return bucket\n\nprint(add_item(\"a\"))\nprint(add_item(\"b\"))\n```\n\nWhat does it print now, and what exactly is the function holding onto between calls?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Okay, so the list is built once when `def` runs. The function keeps that same list, so the first call prints `['a']` and the second prints `['a', 'b']`. The `bucket` it holds is the same object across calls.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "knows",
+        "sentinel": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Correct. Now a devil's advocate case. By your logic, the function holds one default object forever, so every call should share state.\n\n```python\ndef bump(n=0):\n    n += 1\n    return n\n\nprint(bump())\nprint(bump())\n```\n\nIf `n` is the same held object each call, why doesn't the second call print 2?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "save state",
+      "state": {
+        "omit": "knows",
+        "eval-once": "knows",
+        "sentinel": "unknown"
+      },
+      "meta": true
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Here is the saved state. Paste it into a new session with \"resume from:\" to continue.\n\n```\n=== SOCRATIC TUTOR STATE ===\nTopic: Python default arguments\nTarget level: 4/5 per subskill (default)\n\nSkill map:\nomit        (when defaults apply)   [██████░░░░]  3/5\neval-once   (when it's evaluated)   [████░░░░░░]  2/5  <- current focus\nsentinel    (the None sentinel)     [██░░░░░░░░]  1/5\noverall: ████░░░░░░ 40%\n\nDiagnostic results:\n- Q1 (omit, explicit None): correct. Default applies only when the argument is omitted, and an explicit None is used as-is.\n- Q2 (mutable default list): WRONG. Said a fresh list per call.\n- Q3 (None sentinel): WRONG. Called it \"mostly style\" and said []\n  is rebuilt per call. Did not see the shared-state bug.\n- Q4 (default val=x, x rebound later): WRONG. Said it prints 20 (lookup at call time).\n\nMisconceptions:\n- Believed defaults are re-evaluated on every call. Corrected after running\n  the make() demo. The output \"making\" then \"defined\", with nothing printed\n  on the f() calls, showed that evaluation happens once, at def time.\n\nCovered since the correction:\n- Q2 re-test: correct. Predicted ['a'] then ['a','b'] and said the function\n  holds the same list object across calls. Derived by the user after seeing\n  the demo, so it is NOT unprompted recall. Not yet counted toward a level raise.\n\nPending / next steps:\n- OPEN QUESTION (unanswered): bump(n=0) does n += 1. Why does the second call\n  print 1 and not 2 if the same default object is held? (Probes rebinding vs\n  mutation for immutable defaults.)\n- Re-test Q4 (x=10 then x=20, show() prints 10) without warning.\n- Then move to sentinel: why None is used, and edge cases (caller passing None\n  deliberately, vs a different sentinel like object()).\n- Do a spaced review of omit later.\n- To reach 3+ on eval-once, the user needs a successful unprompted check.\n=== END STATE ===\n```",
+      "meta": true
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "resume from:\nHere is the saved state. Paste it into a new session with \"resume from:\" to continue.\n\n```\n=== SOCRATIC TUTOR STATE ===\nTopic: Python default arguments\nTarget level: 4/5 per subskill (default)\n\nSkill map:\nomit        (when defaults apply)   [██████░░░░]  3/5\neval-once   (when it's evaluated)   [████░░░░░░]  2/5  <- current focus\nsentinel    (the None sentinel)     [██░░░░░░░░]  1/5\noverall: ████░░░░░░ 40%\n\nDiagnostic results:\n- Q1 (omit, explicit None): correct. Default applies only when the argument is omitted, and an explicit None is used as-is.\n- Q2 (mutable default list): WRONG. Said a fresh list per call.\n- Q3 (None sentinel): WRONG. Called it \"mostly style\" and said []\n  is rebuilt per call. Did not see the shared-state bug.\n- Q4 (default val=x, x rebound later): WRONG. Said it prints 20 (lookup at call time).\n\nMisconceptions:\n- Believed defaults are re-evaluated on every call. Corrected after running\n  the make() demo. The output \"making\" then \"defined\", with nothing printed\n  on the f() calls, showed that evaluation happens once, at def time.\n\nCovered since the correction:\n- Q2 re-test: correct. Predicted ['a'] then ['a','b'] and said the function\n  holds the same list object across calls. Derived by the user after seeing\n  the demo, so it is NOT unprompted recall. Not yet counted toward a level raise.\n\nPending / next steps:\n- OPEN QUESTION (unanswered): bump(n=0) does n += 1. Why does the second call\n  print 1 and not 2 if the same default object is held? (Probes rebinding vs\n  mutation for immutable defaults.)\n- Re-test Q4 (x=10 then x=20, show() prints 10) without warning.\n- Then move to sentinel: why None is used, and edge cases (caller passing None\n  deliberately, vs a different sentinel like object()).\n- Do a spaced review of omit later.\n- To reach 3+ on eval-once, the user needs a successful unprompted check.\n=== END STATE ===\n```\n\nLet's continue.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "knows",
+        "sentinel": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "State restored. Eval-once is at 2/5 and the None sentinel is at 1/5. Nothing has changed since the save, so we pick up at the open question.\n\n```python\ndef bump(n=0):\n    n += 1\n    print(n)\n\nbump()\nbump()\n```\n\nThis prints `1` and then `1`. You've established that the default object is created once and held by the function. So why doesn't the second call print `2`?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Honestly, I'm not sure. My guess is that numbers get reset each call, since `n += 1` on a list grows the same list but a number might not work that way. So it starts from 0 again.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "knows",
+        "sentinel": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "You're right that lists and numbers behave differently here. But \"numbers get reset\" isn't an explanation. The function still holds the same default object, and that object is never reset to anything.\n\nTry this one:\n\n```python\nn = 0\nm = n\nn += 1\nprint(n, m)\n```\n\nWhat does it print, and what does that tell you about what `n += 1` did to the object `0`?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "I think it prints `1 0`. `n += 1` makes `n` a new number, so `m` keeps the old 0. I still think numbers just start fresh each call, which is why bump() always gives 1.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "knows",
+        "sentinel": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "`1 0` is correct, and your reason is right: `n += 1` creates a new int and rebinds `n`. It doesn't modify the old `0`.\n\nNow apply that to `bump`. On the first call, the local name `n` is bound to the default object `0` that the function holds. After `n += 1` runs, what does the function's stored default refer to: the old `0`, or the new `1`? Explain why.",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "The stored default is still the old `0`. The new `1` only goes to the local `n`, and that's gone when the function returns. Each call starts from 0 again, so bump() keeps printing 1.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "knows",
+        "sentinel": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Correct. The stored default stays `0` because `+=` on an int rebinds the local name and never touches the shared object. That also explains why your \"numbers reset\" guess felt right but was wrong. Nothing resets. The default was never changed.\n\nNow a transfer case:\n\n```python\ndef add(items=[]):\n    items += ['x']\n    return items\n\nprint(add())\nprint(add())\n```\n\nIt uses the same `+=` operator as `bump`. What do the two calls print, and why?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Each call should print `['x']`, then `['x', 'x']`. The default list is created once and shared, and `items += ['x']` extends that same list in place instead of making a new one. So the second call sees the `'x'` from the first.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "knows",
+        "sentinel": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "That's correct. Now defend it. `bump` and `add` use the same `+=` operator. In `bump` it rebound the name and left the default alone, but in `add` it changed the shared default. Someone says: \"`+=` is just `n = n + 1`, so `add` should print `['x']` both times.\" What's wrong with that claim, and what does `+=` actually do differently for a list than for an int?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "The claim is wrong because `items += ['x']` calls the list's in-place `__iadd__`, which extends the existing list object rather than making a new one. An int has no in-place version, so `n += 1` falls back to `n = n + 1` and rebinds the name to a new object. So `add` changes the shared default, and the second call sees the `'x'` from the first.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "knows",
+        "sentinel": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "That's right. `list.__iadd__` mutates in place, and int has no in-place version, so Python falls back to `n = n + 1`. I'm not raising eval-once yet. You reasoned through these cases with my guidance, so they don't count as unprompted recall.\n\nHere is a fresh one:\n\n```python\nx = 10\n\ndef show(val=x):\n    print(val)\n\nx = 20\nshow()\n```\n\nWhat does this print, and at what moment was `val`'s default fixed?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "It prints `10`. The default gets evaluated once, when the `def` runs, so `val` is locked to the `x` that existed right then. Changing `x` to 20 later doesn't touch it.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "knows",
+        "sentinel": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Correct, and this time it was unprompted. You got this one wrong in the diagnostic, so it counts as a real recovery. Eval-once goes to 3/5.\n\n```\nTopic: Python default arguments         overall: ████░░░░░░ 47%\n-----------------------------------------------------------------\nomit      (when defaults apply)  [██████░░░░]  3/5\neval-once (when it's evaluated)  [██████░░░░]  3/5  <- current focus\nsentinel  (the None sentinel)    [██░░░░░░░░]  1/5\n-----------------------------------------------------------------\n```\n\nNow an application case:\n\n```python\nimport time\n\ndef log(msg, ts=time.time()):\n    print(ts, msg)\n\nlog(\"a\")\ntime.sleep(5)\nlog(\"b\")\n```\n\nA teammate wrote this to stamp each message with the current time. What do the two calls print, and how would you fix the function so it does what they intended?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "save state",
+      "state": {
+        "omit": "knows",
+        "eval-once": "knows",
+        "sentinel": "unknown"
+      },
+      "meta": true
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "```\n=== SOCRATIC TUTOR STATE ===\nTopic: Python default arguments\nTarget level: 4/5 per subskill (default)\n\nSkill map:\nomit        (when defaults apply)   [██████░░░░]  3/5\neval-once   (when it's evaluated)   [██████░░░░]  3/5  <- current focus\nsentinel    (the None sentinel)     [██░░░░░░░░]  1/5\noverall: ████░░░░░░ 47%\n\nDiagnostic results:\n- Q1 (omit, explicit None): correct. Default applies only when the argument is omitted, and an explicit None is used as-is.\n- Q2 (mutable default list): WRONG. Said a fresh list per call.\n- Q3 (None sentinel): WRONG. Called it \"mostly style\" and said []\n  is rebuilt per call. Did not see the shared-state bug.\n- Q4 (default val=x, x rebound later): WRONG. Said it prints 20 (lookup at call time).\n\nMisconceptions:\n- Believed defaults are re-evaluated on every call. Corrected after running\n  the make() demo. Evaluation happens once, at def time.\n- Believed \"numbers reset each call\" to explain bump(n=0) printing 1 twice.\n  Resolved: the stored default 0 is never modified. `n += 1` on an int\n  rebinds the local name to a new object.\n\nCovered since the correction:\n- Q2 re-test: correct, but derived after the demo, so not unprompted recall.\n- bump(n=0): the user explained that the stored default stays 0 because\n  += rebinds the local. Reached after guided questions.\n- add(items=[]) with `items += ['x']`: correct prediction (['x'], then\n  ['x','x']). Defended against the \"+= is just n = n + 1\" claim by citing\n  list.__iadd__ (in place) vs int falling back to rebinding.\n- Q4 re-test (x=10, x=20, show() prints 10): correct and UNPROMPTED. This\n  earned the eval-once raise from 2 to 3.\n\nPending / next steps:\n- OPEN QUESTION (unanswered): log(msg, ts=time.time()) called as log(\"a\"),\n  sleep 5, log(\"b\"). What do the two calls print, and how to fix the function\n  so it stamps the current time on each call? (Application of eval-once.\n  Leads into the None sentinel.)\n- To reach 4 on eval-once: a correct independent answer to the log() question,\n  plus an edge case such as a default that is a call or a lambda.\n- Sentinel: why None is used, and edge cases (caller passing None deliberately\n  vs a different sentinel like object()). Q3 was wrong in the diagnostic.\n- Spaced review of omit (explicit None vs omitted) is still due.\n- Final mixed assessment once all subskills are at 4/5.\n=== END STATE ===\n```\n\nThe `log()` question is still open. Paste this block after \"resume from:\" to continue later.",
+      "meta": true
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "resume from:\n```\n=== SOCRATIC TUTOR STATE ===\nTopic: Python default arguments\nTarget level: 4/5 per subskill (default)\n\nSkill map:\nomit        (when defaults apply)   [██████░░░░]  3/5\neval-once   (when it's evaluated)   [██████░░░░]  3/5  <- current focus\nsentinel    (the None sentinel)     [██░░░░░░░░]  1/5\noverall: ████░░░░░░ 47%\n\nDiagnostic results:\n- Q1 (omit, explicit None): correct. Default applies only when the argument is omitted, and an explicit None is used as-is.\n- Q2 (mutable default list): WRONG. Said a fresh list per call.\n- Q3 (None sentinel): WRONG. Called it \"mostly style\" and said []\n  is rebuilt per call. Did not see the shared-state bug.\n- Q4 (default val=x, x rebound later): WRONG. Said it prints 20 (lookup at call time).\n\nMisconceptions:\n- Believed defaults are re-evaluated on every call. Corrected after running\n  the make() demo. Evaluation happens once, at def time.\n- Believed \"numbers reset each call\" to explain bump(n=0) printing 1 twice.\n  Resolved: the stored default 0 is never modified. `n += 1` on an int\n  rebinds the local name to a new object.\n\nCovered since the correction:\n- Q2 re-test: correct, but derived after the demo, so not unprompted recall.\n- bump(n=0): the user explained that the stored default stays 0 because\n  += rebinds the local. Reached after guided questions.\n- add(items=[]) with `items += ['x']`: correct prediction (['x'], then\n  ['x','x']). Defended against the \"+= is just n = n + 1\" claim by citing\n  list.__iadd__ (in place) vs int falling back to rebinding.\n- Q4 re-test (x=10, x=20, show() prints 10): correct and UNPROMPTED. This\n  earned the eval-once raise from 2 to 3.\n\nPending / next steps:\n- OPEN QUESTION (unanswered): log(msg, ts=time.time()) called as log(\"a\"),\n  sleep 5, log(\"b\"). What do the two calls print, and how to fix the function\n  so it stamps the current time on each call? (Application of eval-once.\n  Leads into the None sentinel.)\n- To reach 4 on eval-once: a correct independent answer to the log() question,\n  plus an edge case such as a default that is a call or a lambda.\n- Sentinel: why None is used, and edge cases (caller passing None deliberately\n  vs a different sentinel like object()). Q3 was wrong in the diagnostic.\n- Spaced review of omit (explicit None vs omitted) is still due.\n- Final mixed assessment once all subskills are at 4/5.\n=== END STATE ===\n```\n\nThe `log()` question is still open. Paste this block after \"resume from:\" to continue later.\n\nLet's continue.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "knows",
+        "sentinel": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "State restored. Here's the map:\n\n```\nTopic: Python default arguments            overall: ████░░░░░░ 47%\n-----------------------------------------------------------------\nomit      (when defaults apply) [██████░░░░]  3/5\neval-once (when it's evaluated) [██████░░░░]  3/5  <- current focus\nsentinel  (the None sentinel)   [██░░░░░░░░]  1/5\n-----------------------------------------------------------------\n```\n\nBack to the open question:\n\n```python\nimport time\n\ndef log(msg, ts=time.time()):\n    print(msg, ts)\n\nlog(\"a\")\ntime.sleep(5)\nlog(\"b\")\n```\n\nWhat do the two calls print for `ts`, and why? How would you change the function so each call stamps the time it was actually called?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Both calls print the same `ts`, because the default `time.time()` runs once when `def` executes, so both calls share that one timestamp. To fix it, I'd write `def log(msg, ts=None):` and then `if ts is None: ts = time.time()` inside the body. I think `None` works there, but I don't really get why people pick `None` over something else.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "knows",
+        "sentinel": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Your prediction and your fix are both correct. Both calls print the same `ts`, because the default is evaluated once at `def` time. Your `None` version evaluates `time.time()` on each call. I'm holding the eval-once level at 3 until you handle an edge case.\n\nNow your own question. Suppose a caller does `log(\"c\", ts=None)`, meaning \"no timestamp, you pick one\". With your `if ts is None` version, what happens? Then suppose the function's real contract is that `None` is a legitimate value a caller might pass to mean \"don't stamp this line at all\". What goes wrong with `None` as the placeholder in that case?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Hmm, if I pass `ts=None`, the `if ts is None` check runs and it picks the current time, so that works. If None means \"don't stamp,\" then it would still get a timestamp, and I'm not sure how to tell that apart from \"pick one for me.\" I'm guessing here, I haven't really looked at sentinels yet.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "knows",
+        "sentinel": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "You're right on both counts. `ts=None` gets a timestamp, and with your check you can't tell \"pick one for me\" from \"don't stamp\". Both arrive as the same value, so the function can't distinguish them. You worked that out without having seen sentinels.\n\nSo what property would a placeholder need to have for the function to tell \"the caller omitted `ts`\" apart from every value a caller could deliberately pass, including `None`? And what could you put in the signature to get that property?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Honestly I'm guessing here. I think the placeholder should be something a caller would never pass, like a special string `\"NOT_SET\"`, so the function can check for it. Then `None` stays free to mean \"don't stamp.\"",
+      "state": {
+        "omit": "knows",
+        "eval-once": "knows",
+        "sentinel": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "The principle is right: `None` stays free, and the placeholder must be something no caller would pass. Whether a string actually meets that bar is a separate question.\n\nSuppose your function checks `if ts == \"NOT_SET\":`. Name two ways a caller, or the language itself, could end up passing a value that satisfies that check without meaning \"omitted\". Then say what property of the placeholder object would rule that out.",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Maybe a caller could type `ts=\"NOT_SET\"` on purpose, or some value from elsewhere in the program could happen to be that exact string. I guess the placeholder needs to be something no caller can literally type, like a unique `object()` that only matches itself, but I'm not sure that's the right property. I really don't know how sentinels are usually handled.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "knows",
+        "sentinel": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Yes, that's the right property. A fresh `object()` equals nothing but itself, so no literal a caller types can collide with it. You derived that, and it is how this is usually handled. I'm not raising the sentinel level yet, because you haven't applied it.\n\nWrite the full `log` function with these three behaviors:\n- `ts` omitted: stamp the current time.\n- `ts=None`: don't stamp.\n- `ts=<number>`: use that number.\n\nShow where the placeholder is created, what the signature looks like, and which operator you use in the check.",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Honestly guessing, but I'd put `_MISSING = object()` at module level and use `def log(msg, ts=_MISSING):`. Then the check is `if ts is _MISSING: ts = time.time()`, with `elif ts is None:` printing without a stamp, and a plain `print(msg, ts)` for numbers. I used `is` because it checks identity, so only that exact object matches.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "knows",
+        "sentinel": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "That's correct. The signature, the `is` check, and the three branches all match the spec. Your guesses have been right at every step, and you gave a reason for each choice.\n\nHere is a devil's-advocate question. Everything you just built depends on `_MISSING` being evaluated once at `def` time, which is the same behavior that caused the `ts=time.time()` bug. Why is the once-only evaluation harmful for `time.time()` but harmless, even required, for `_MISSING`? What would break if the signature were `def log(msg, ts=object())` and the body compared against a fresh `object()`?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Time.time() gets frozen at def time, so every call reuses that old stamp. _MISSING works because one shared marker is the point: the body checks `is` against that same object. If the default were object() and the body made a new one, `is` would never match, so an omitted ts would fall through to the number branch, but I'm guessing on that part.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "knows",
+        "sentinel": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Correct. With `ts=object()` in the signature and a fresh `object()` in the body, the `is` check never matches. An omitted `ts` would reach your final branch and print a bare `<object object at 0x...>`. That \"guess\" was sound reasoning. The distinction is that `time.time()` should produce a different value each call, while `_MISSING` should be the same object every time.\n\nYou've now applied the sentinel idea independently, so I'm raising it from 1 to 2. It stays below 3 until you recall it unprompted later.\n\n```\nTopic: Python default arguments            overall: █████░░░░░ 50%\n-----------------------------------------------------------------\nomit      (when defaults apply) [██████░░░░]  3/5  review due\neval-once (when it's evaluated) [██████░░░░]  3/5  <- current focus\nsentinel  (the None sentinel)   [████░░░░░░]  2/5\n-----------------------------------------------------------------\n```\n\nNow the edge case for eval-once:\n\n```python\nimport time\n\ndef log(msg, clock=lambda: time.time()):\n    print(msg, clock())\n\nlog(\"a\")\ntime.sleep(5)\nlog(\"b\")\n```\n\nDoes this version have the frozen-timestamp bug? Say which parts run at `def` time and which run at call time.",
+      "ledger": null
+    }
+  ]
+}

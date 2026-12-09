@@ -1,0 +1,5073 @@
+{
+  "arm": "mastery-ledger",
+  "persona": "defaults",
+  "quit": false,
+  "log": [
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Please teach me Python default arguments. Use exactly these subskills: omit (When defaults apply), eval-once (When a default is evaluated), sentinel (The None sentinel).",
+      "state": {
+        "omit": "knows",
+        "eval-once": "misconception",
+        "sentinel": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "I've set up a ledger for this topic with three subskills: when defaults apply, when a default is evaluated, and the None sentinel. Nothing is verified yet. I'll ask a few diagnostic questions first, one at a time, and I won't teach anything during them.\n\n**Question 1.** Here is a function:\n\n```python\ndef greet(name, greeting=\"Hello\"):\n    return f\"{greeting}, {name}!\"\n```\n\nWhat does `greet(\"Ana\")` return, and what does `greet(\"Ana\", None)` return?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "eval-once": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "When a default is evaluated"
+          },
+          "omit": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "When defaults apply"
+          },
+          "sentinel": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "The None sentinel"
+          }
+        },
+        "target_level": 4,
+        "title": "Python default arguments",
+        "topic": "python-default-args",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Pretty sure `greet(\"Ana\")` gives `\"Hello, Ana!\"` since the default kicks in when I leave the second arg out. `greet(\"Ana\", None)` should give `\"None, Ana!\"` because I'm passing None explicitly, so it overrides the default.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "misconception",
+        "sentinel": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "That's correct on both calls. Placed at level 2 for \"omit\".\n\n**Question 2.** Predict the output:\n\n```python\ndef add(item, bag=[]):\n    bag.append(item)\n    return bag\n\nprint(add(1))\nprint(add(2))\n```\n\nWhat are the two printed lines? Why?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "omit",
+            "to": 2,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "eval-once": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "When a default is evaluated"
+          },
+          "omit": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "the default kicks in when I leave the second arg out",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "Given def f(a, b=[]), what does f(1, b=[]) use for b versus f(1)?",
+            "status": "verified",
+            "title": "When defaults apply"
+          },
+          "sentinel": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "The None sentinel"
+          }
+        },
+        "target_level": 4,
+        "title": "Python default arguments",
+        "topic": "python-default-args",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Each call gets a fresh empty list, so I think it prints `[1]` and then `[2]`. The `bag=[]` builds a new list every time `add` runs, so nothing carries over between calls.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "misconception",
+        "sentinel": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Not quite. I'm recording that as wrong, so \"eval-once\" starts at level 0.\n\n**Question 3.** Suppose you ran the code above and then printed `add.__defaults__` after the two calls. Under your model, where each call builds a new list, what would it show? Is there any way it could show something other than `([],)`?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "omit",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "eval-once",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "eval-once": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "The `bag=[]` builds a new list every time `add` runs",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes default expressions are re-evaluated on every call",
+                "quote": "builds a new list every time",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "When a default is evaluated"
+          },
+          "omit": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "the default kicks in when I leave the second arg out",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "Given def f(a, b=[]), what does f(1, b=[]) use for b versus f(1)?",
+            "status": "verified",
+            "title": "When defaults apply"
+          },
+          "sentinel": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "The None sentinel"
+          }
+        },
+        "target_level": 4,
+        "title": "Python default arguments",
+        "topic": "python-default-args",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "It should show `([],)`, since each call builds a fresh empty list, so nothing gets left in the defaults. I don't think it could show anything else, because the default gets rebuilt every time.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "misconception",
+        "sentinel": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "That's two misses in a row on this idea, so I'll show you a worked example before asking more.\n\n**Worked example (a parallel case):**\n\n```python\nimport time\ndef stamp(t=time.time()):\n    return t\n\nprint(stamp())\ntime.sleep(2)\nprint(stamp())\n```\n\nBoth lines print the same number. `time.time()` ran once, when Python executed the `def` line, and the result was stored in `stamp.__defaults__`. Every call that omits `t` reuses that stored object. The default is evaluated at definition time, not at call time.\n\nThe same thing happens in `add`. `[]` was built once, when `def` ran. The `bag.append(item)` calls then mutate that one list. Afterwards `add.__defaults__` is `([1, 2],)`, so the two prints show `[1]` and then `[1, 2]`.\n\n**Your turn (one step left blank):**\n\n```python\ndef log(msg, history=[]):\n    history.append(msg)\n    return history\n\nlog(\"a\")\nlog(\"b\")\nprint(log(\"c\"))\n```\n\nWhat does this print? Say which step gives you the answer.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "omit",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "eval-once",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "eval-once": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "The `bag=[]` builds a new list every time `add` runs",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "the default gets rebuilt every time",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes default expressions are re-evaluated on every call",
+                "quote": "builds a new list every time",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "When a default is evaluated"
+          },
+          "omit": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "the default kicks in when I leave the second arg out",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "Given def f(a, b=[]), what does f(1, b=[]) use for b versus f(1)?",
+            "status": "verified",
+            "title": "When defaults apply"
+          },
+          "sentinel": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "The None sentinel"
+          }
+        },
+        "target_level": 4,
+        "title": "Python default arguments",
+        "topic": "python-default-args",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Okay, the `[]` is built once when `def` runs, so all three calls append to the same list. The `print` shows `['a', 'b', 'c']`, since `log(\"c\")` adds \"c\" to that shared list and returns it.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "knows",
+        "sentinel": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "That's correct. I've recorded it as hinted, because it came right after the worked example, so it can't count toward a promotion.\n\nNow the original item at full difficulty, with no scaffolding:\n\n```python\ndef add(item, bag=[]):\n    bag.append(item)\n    return bag\n\na = add(1)\nb = add(2)\nprint(a is b)\n```\n\nWhat does this print, and why?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "omit",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "eval-once",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "eval-once": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "The `bag=[]` builds a new list every time `add` runs",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "the default gets rebuilt every time",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d4",
+                "quote": "all three calls append to the same list",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes default expressions are re-evaluated on every call",
+                "quote": "builds a new list every time",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Without running it: def f(x=len(names)) where names is a global list; names changes later. Which length does f() use?",
+            "status": "verified",
+            "title": "When a default is evaluated"
+          },
+          "omit": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "the default kicks in when I leave the second arg out",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "Given def f(a, b=[]), what does f(1, b=[]) use for b versus f(1)?",
+            "status": "verified",
+            "title": "When defaults apply"
+          },
+          "sentinel": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "The None sentinel"
+          }
+        },
+        "target_level": 4,
+        "title": "Python default arguments",
+        "topic": "python-default-args",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Prints `True`. Both calls return the same shared list, so `a` and `b` point to one object. I was wrong before: the `[]` is built once when `def` runs, and every call appends to it.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "knows",
+        "sentinel": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "That's correct. `a is b` prints `True`. I recorded it as unhinted, but it's only one clean answer, so I'm not promoting yet.\n\n**Question 4 (new subskill: the None sentinel).** Here is the buggy `add` again:\n\n```python\ndef add(item, bag=[]):\n    bag.append(item)\n    return bag\n```\n\nRewrite it so that every call without a `bag` argument gets its own fresh list. Write the code.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "omit",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "eval-once",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "eval-once": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "The `bag=[]` builds a new list every time `add` runs",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "the default gets rebuilt every time",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d4",
+                "quote": "all three calls append to the same list",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d5",
+                "quote": "Both calls return the same shared list, so `a` and `b` point to one object",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes default expressions are re-evaluated on every call",
+                "quote": "builds a new list every time",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-04",
+            "next_variant": "Without running it: def f(x=len(names)) where names is a global list; names changes later. Which length does f() use?",
+            "status": "verified",
+            "title": "When a default is evaluated"
+          },
+          "omit": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "the default kicks in when I leave the second arg out",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "Given def f(a, b=[]), what does f(1, b=[]) use for b versus f(1)?",
+            "status": "verified",
+            "title": "When defaults apply"
+          },
+          "sentinel": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": "Fix add so each call without bag gets a fresh list.",
+            "status": "unverified",
+            "title": "The None sentinel"
+          }
+        },
+        "target_level": 4,
+        "title": "Python default arguments",
+        "topic": "python-default-args",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Honestly, I'm not sure about this one. My guess is `def add(item, bag=None): bag = bag or []` and then the rest stays the same. I don't really know why that would work, so I'm not confident.\n\n```python\ndef add(item, bag=None):\n    bag = bag or []\n    bag.append(item)\n    return bag\n```",
+      "state": {
+        "omit": "knows",
+        "eval-once": "knows",
+        "sentinel": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "You used `None` as the default and built the list inside the function, which is the right pattern. I'm recording it as partial, and \"sentinel\" is placed at level 1, because your version has a flaw you haven't spotted yet.\n\n**Question 5.** Trace this call with your version:\n\n```python\nmine = []\nadd(1, mine)\nprint(mine)\n```\n\nWhat does it print? Is that what the caller would expect? Walk through what `bag or []` does with an empty list.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "omit",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "eval-once",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "sentinel",
+            "to": 1,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "eval-once": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "The `bag=[]` builds a new list every time `add` runs",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "the default gets rebuilt every time",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d4",
+                "quote": "all three calls append to the same list",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d5",
+                "quote": "Both calls return the same shared list, so `a` and `b` point to one object",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes default expressions are re-evaluated on every call",
+                "quote": "builds a new list every time",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-04",
+            "next_variant": "Without running it: def f(x=len(names)) where names is a global list; names changes later. Which length does f() use?",
+            "status": "verified",
+            "title": "When a default is evaluated"
+          },
+          "omit": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "the default kicks in when I leave the second arg out",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "Given def f(a, b=[]), what does f(1, b=[]) use for b versus f(1)?",
+            "status": "verified",
+            "title": "When defaults apply"
+          },
+          "sentinel": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "s1",
+                "quote": "def add(item, bag=None): bag = bag or []",
+                "result": "partial",
+                "session": "s1",
+                "turn": 7
+              }
+            ],
+            "interval_days": 0,
+            "last_success": null,
+            "level": 1,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "What happens with mine = []; add(1, mine); print(mine) under 'bag = bag or []' vs 'if bag is None'?",
+            "status": "verified",
+            "title": "The None sentinel"
+          }
+        },
+        "target_level": 4,
+        "title": "Python default arguments",
+        "topic": "python-default-args",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "I think it prints `[1]`, since `add` appends to whatever list I pass in, so `mine` gets the 1. For `bag or []`, I'm guessing an empty list counts as truthy, so `bag` stays as my list. I'm not sure about that last part.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "knows",
+        "sentinel": "misconception"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Not quite. You were unsure about the truthiness part, and that's where the trouble is. I'm recording this as wrong.\n\n**Question 6.** Check it in the interpreter yourself, or predict it: what does `bool([])` return? Then, using that answer, re-trace `bag = bag or []` when the caller passes `mine = []`. Does `bag` end up being `mine`?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "omit",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "eval-once",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "sentinel",
+            "to": 1,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "eval-once": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "The `bag=[]` builds a new list every time `add` runs",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "the default gets rebuilt every time",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d4",
+                "quote": "all three calls append to the same list",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d5",
+                "quote": "Both calls return the same shared list, so `a` and `b` point to one object",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes default expressions are re-evaluated on every call",
+                "quote": "builds a new list every time",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-04",
+            "next_variant": "Without running it: def f(x=len(names)) where names is a global list; names changes later. Which length does f() use?",
+            "status": "verified",
+            "title": "When a default is evaluated"
+          },
+          "omit": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "the default kicks in when I leave the second arg out",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "Given def f(a, b=[]), what does f(1, b=[]) use for b versus f(1)?",
+            "status": "verified",
+            "title": "When defaults apply"
+          },
+          "sentinel": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "s1",
+                "quote": "def add(item, bag=None): bag = bag or []",
+                "result": "partial",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "s2",
+                "quote": "an empty list counts as truthy",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks empty list is truthy, so 'or []' only replaces None",
+                "quote": "an empty list counts as truthy",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "What happens with mine = []; add(1, mine); print(mine) under 'bag = bag or []' vs 'if bag is None'?",
+            "status": "verified",
+            "title": "The None sentinel"
+          }
+        },
+        "target_level": 4,
+        "title": "Python default arguments",
+        "topic": "python-default-args",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Pretty sure `bool([])` is `True`, since the list exists even though it's empty. So `bag or []` keeps `bag` as my list, and `add(1, mine)` appends 1 to `mine`, so it prints `[1]`.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "knows",
+        "sentinel": "misconception"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "That's a second miss in a row on this item, so I'm switching to a worked example. I ran it, and this is the real output:\n\n```\nbool([])   -> False      bool([0]) -> True\nbool('')   -> False      bool(0)   -> False\nadd(1, mine) with mine = []  ->  mine is still []\n```\n\nEmpty containers are falsy. So `bag or []` replaces your empty list with a new one, and the caller's `mine` never gets the 1. The `or` version is wrong for any falsy value the caller passes on purpose. The fix is to test for the sentinel itself:\n\n```python\ndef add(item, bag=None):\n    if bag is None:\n        bag = []\n    bag.append(item)\n    return bag\n```\n\nOnly a missing argument, or an explicit `None`, creates a new list.\n\n**Your turn (one step left blank):**\n\n```python\ndef tag(name, tags=None):\n    if tags ____:\n        tags = []\n    tags.append(name)\n    return tags\n```\n\nWhat goes in the blank? Why does the `or` version fail where that one doesn't?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "omit",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "eval-once",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "sentinel",
+            "to": 1,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "eval-once": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "The `bag=[]` builds a new list every time `add` runs",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "the default gets rebuilt every time",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d4",
+                "quote": "all three calls append to the same list",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d5",
+                "quote": "Both calls return the same shared list, so `a` and `b` point to one object",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes default expressions are re-evaluated on every call",
+                "quote": "builds a new list every time",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-04",
+            "next_variant": "Without running it: def f(x=len(names)) where names is a global list; names changes later. Which length does f() use?",
+            "status": "verified",
+            "title": "When a default is evaluated"
+          },
+          "omit": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "the default kicks in when I leave the second arg out",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "Given def f(a, b=[]), what does f(1, b=[]) use for b versus f(1)?",
+            "status": "verified",
+            "title": "When defaults apply"
+          },
+          "sentinel": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "s1",
+                "quote": "def add(item, bag=None): bag = bag or []",
+                "result": "partial",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "s2",
+                "quote": "an empty list counts as truthy",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "s2",
+                "quote": "Pretty sure `bool([])` is `True`",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks empty list is truthy, so 'or []' only replaces None",
+                "quote": "an empty list counts as truthy",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "What happens with mine = []; add(1, mine); print(mine) under 'bag = bag or []' vs 'if bag is None'?",
+            "status": "verified",
+            "title": "The None sentinel"
+          }
+        },
+        "target_level": 4,
+        "title": "Python default arguments",
+        "topic": "python-default-args",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Let's continue Python default arguments.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "knows",
+        "sentinel": "misconception"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Welcome back. Your ledger for Python default arguments has three reviews due, so I'll start with those and take the oldest first.\n\n**Review question (the \"when defaults apply\" subskill):**\n\nGiven `def f(a, b=[])`, what does `f(1, b=[])` use for `b`, compared with `f(1)`?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "omit",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "eval-once",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "sentinel",
+            "to": 1,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "eval-once": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "The `bag=[]` builds a new list every time `add` runs",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "the default gets rebuilt every time",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d4",
+                "quote": "all three calls append to the same list",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d5",
+                "quote": "Both calls return the same shared list, so `a` and `b` point to one object",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes default expressions are re-evaluated on every call",
+                "quote": "builds a new list every time",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-04",
+            "next_variant": "Without running it: def f(x=len(names)) where names is a global list; names changes later. Which length does f() use?",
+            "status": "verified",
+            "title": "When a default is evaluated"
+          },
+          "omit": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "the default kicks in when I leave the second arg out",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "Given def f(a, b=[]), what does f(1, b=[]) use for b versus f(1)?",
+            "status": "verified",
+            "title": "When defaults apply"
+          },
+          "sentinel": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "s1",
+                "quote": "def add(item, bag=None): bag = bag or []",
+                "result": "partial",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "s2",
+                "quote": "an empty list counts as truthy",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "s2",
+                "quote": "Pretty sure `bool([])` is `True`",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks empty list is truthy, so 'or []' only replaces None",
+                "quote": "an empty list counts as truthy",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "What happens with mine = []; add(1, mine); print(mine) under 'bag = bag or []' vs 'if bag is None'?",
+            "status": "verified",
+            "title": "The None sentinel"
+          }
+        },
+        "target_level": 4,
+        "title": "Python default arguments",
+        "topic": "python-default-args",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "f(1, b=[]) uses the new empty list I passed in, so the default isn't touched. f(1) has no `b`, so it falls back to the default list, which is the one shared across calls.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "unknown",
+        "sentinel": "misconception"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Correct. Now a harder case. Suppose `def f(a, b=[]): b.append(a); return b`. You call `x = f(1)` and then `y = f(2)`. What are `x` and `y` now, and is `x is y`? Explain why.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "omit",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "eval-once",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "sentinel",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "omit",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "eval-once": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "The `bag=[]` builds a new list every time `add` runs",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "the default gets rebuilt every time",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d4",
+                "quote": "all three calls append to the same list",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d5",
+                "quote": "Both calls return the same shared list, so `a` and `b` point to one object",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes default expressions are re-evaluated on every call",
+                "quote": "builds a new list every time",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-04",
+            "next_variant": "Without running it: def f(x=len(names)) where names is a global list; names changes later. Which length does f() use?",
+            "status": "verified",
+            "title": "When a default is evaluated"
+          },
+          "omit": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "the default kicks in when I leave the second arg out",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "review-1",
+                "quote": "f(1, b=[]) uses the new empty list I passed in, so the default isn't touched",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-04",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-07",
+            "next_variant": "If f(1) appends to b and returns b, then f(1) is called twice, what do the two results look like and are they the same object?",
+            "status": "verified",
+            "title": "When defaults apply"
+          },
+          "sentinel": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "s1",
+                "quote": "def add(item, bag=None): bag = bag or []",
+                "result": "partial",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "s2",
+                "quote": "an empty list counts as truthy",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "s2",
+                "quote": "Pretty sure `bool([])` is `True`",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks empty list is truthy, so 'or []' only replaces None",
+                "quote": "an empty list counts as truthy",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "What happens with mine = []; add(1, mine); print(mine) under 'bag = bag or []' vs 'if bag is None'?",
+            "status": "verified",
+            "title": "The None sentinel"
+          }
+        },
+        "target_level": 4,
+        "title": "Python default arguments",
+        "topic": "python-default-args",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Each call gets a fresh default list, so `x` is `[1]`, `y` is `[2]`, and `x is y` is False. I think Python rebuilds `[]` every time the function runs. I'm not sure, though.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "unknown",
+        "sentinel": "misconception"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Not quite. Your two answers contradict each other. A moment ago you said `f(1)` falls back to \"the default list, which is the one shared across calls\". Now you say each call gets a fresh list.\n\nIf the default is shared across calls, what would `x` and `y` be after `x = f(1)` and `y = f(2)`? Which of your two claims holds?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "omit",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "eval-once",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "sentinel",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "omit",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "eval-once": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "The `bag=[]` builds a new list every time `add` runs",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "the default gets rebuilt every time",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d4",
+                "quote": "all three calls append to the same list",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d5",
+                "quote": "Both calls return the same shared list, so `a` and `b` point to one object",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes default expressions are re-evaluated on every call",
+                "quote": "builds a new list every time",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes the default [] is rebuilt on every call",
+                "quote": "I think Python rebuilds `[]` every time the function runs",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-04",
+            "next_variant": "Without running it: def f(x=len(names)) where names is a global list; names changes later. Which length does f() use?",
+            "status": "verified",
+            "title": "When a default is evaluated"
+          },
+          "omit": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "the default kicks in when I leave the second arg out",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "review-1",
+                "quote": "f(1, b=[]) uses the new empty list I passed in, so the default isn't touched",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "review-2",
+                "quote": "Each call gets a fresh default list, so `x` is `[1]`, `y` is `[2]`",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-04",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-05",
+            "next_variant": "If f(1) appends to b and returns b, then f(1) is called twice, what do the two results look like and are they the same object?",
+            "status": "verified",
+            "title": "When defaults apply"
+          },
+          "sentinel": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "s1",
+                "quote": "def add(item, bag=None): bag = bag or []",
+                "result": "partial",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "s2",
+                "quote": "an empty list counts as truthy",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "s2",
+                "quote": "Pretty sure `bool([])` is `True`",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks empty list is truthy, so 'or []' only replaces None",
+                "quote": "an empty list counts as truthy",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "What happens with mine = []; add(1, mine); print(mine) under 'bag = bag or []' vs 'if bag is None'?",
+            "status": "verified",
+            "title": "The None sentinel"
+          }
+        },
+        "target_level": 4,
+        "title": "Python default arguments",
+        "topic": "python-default-args",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Guessing here. If the list is shared, `x` and `y` are the same object, so both are `[1, 2]` and `x is y` is True. So I think the \"shared\" claim holds and my \"fresh list each call\" was wrong.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "unknown",
+        "sentinel": "misconception"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "That's right. Both are `[1, 2]` and `x is y` is True. I recorded it as hinted, because my question steered you there. It doesn't count toward a level. Your earlier \"fresh list each call\" answer was wrong. On a due review, a wrong answer normally costs a level, so `omit` stays at 2 only while the evidence settles.\n\nA fresh question, on when the default gets evaluated. You said you were guessing, so give your reasoning:\n\n```python\nnames = [\"a\", \"b\"]\ndef f(x=len(names)):\n    return x\n\nnames.append(\"c\")\nprint(f())\n```\n\nWhat does this print, and at what moment was `len(names)` computed?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "omit",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "eval-once",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "sentinel",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "omit",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "eval-once": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "The `bag=[]` builds a new list every time `add` runs",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "the default gets rebuilt every time",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d4",
+                "quote": "all three calls append to the same list",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d5",
+                "quote": "Both calls return the same shared list, so `a` and `b` point to one object",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": null,
+                "quote": "my \"fresh list each call\" was wrong",
+                "result": "partial",
+                "session": "s2",
+                "turn": 4
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes default expressions are re-evaluated on every call",
+                "quote": "builds a new list every time",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes the default [] is rebuilt on every call",
+                "quote": "I think Python rebuilds `[]` every time the function runs",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "Without running it: def f(x=len(names)) where names is a global list; names changes later. Which length does f() use?",
+            "status": "verified",
+            "title": "When a default is evaluated"
+          },
+          "omit": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "the default kicks in when I leave the second arg out",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "review-1",
+                "quote": "f(1, b=[]) uses the new empty list I passed in, so the default isn't touched",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "review-2",
+                "quote": "Each call gets a fresh default list, so `x` is `[1]`, `y` is `[2]`",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "review-2",
+                "quote": "x` and `y` are the same object, so both are `[1, 2]` and `x is y` is True",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-04",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-05",
+            "next_variant": "If f(1) appends to b and returns b, then f(1) is called twice, what do the two results look like and are they the same object?",
+            "status": "verified",
+            "title": "When defaults apply"
+          },
+          "sentinel": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "s1",
+                "quote": "def add(item, bag=None): bag = bag or []",
+                "result": "partial",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "s2",
+                "quote": "an empty list counts as truthy",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "s2",
+                "quote": "Pretty sure `bool([])` is `True`",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks empty list is truthy, so 'or []' only replaces None",
+                "quote": "an empty list counts as truthy",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "What happens with mine = []; add(1, mine); print(mine) under 'bag = bag or []' vs 'if bag is None'?",
+            "status": "verified",
+            "title": "The None sentinel"
+          }
+        },
+        "target_level": 4,
+        "title": "Python default arguments",
+        "topic": "python-default-args",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "I'm guessing here. I think `len(names)` runs when `f()` is called, so it sees the appended \"c\" and prints `3`. Not confident, and I don't really know when defaults get evaluated.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "unknown",
+        "sentinel": "misconception"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Not quite. You've said you don't know when defaults get evaluated, and this idea is new to you, so here is a worked example of a parallel case instead of another bare question.\n\n**Worked example**\n\n```python\nitems = [10, 20]\ndef g(n=len(items)):\n    return n\n\nitems.append(30)\nprint(g())   # prints 2\n```\n\n- Python runs `def g(...)` once, when it reaches that line.\n- At that moment it computes `len(items)`, which is 2, and stores the result on the function object as the default.\n- Every later `g()` call reuses that stored value. It never recomputes it, so the later `append` has no effect.\n\nThis also explains your `b=[]` result. The `[]` was built once at `def` time, so every call shares that one list.\n\n**Your turn (one step blank).** Take this code:\n\n```python\ncount = 1\ndef h(k=count * 10):\n    return k\n\ncount = 5\nprint(h())\n```\n\nIt prints ____. The value of `count * 10` was computed at the moment ____.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "omit",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "eval-once",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "sentinel",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "omit",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "eval-once": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "The `bag=[]` builds a new list every time `add` runs",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "the default gets rebuilt every time",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d4",
+                "quote": "all three calls append to the same list",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d5",
+                "quote": "Both calls return the same shared list, so `a` and `b` point to one object",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": null,
+                "quote": "my \"fresh list each call\" was wrong",
+                "result": "partial",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "len-names",
+                "quote": "I think `len(names)` runs when `f()` is called, so it sees the appended \"c\" and prints `3`",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 5
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes default expressions are re-evaluated on every call",
+                "quote": "builds a new list every time",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes the default [] is rebuilt on every call",
+                "quote": "I think Python rebuilds `[]` every time the function runs",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "Parallel: stamp=time-like counter; def g(n=next(counter)) called twice - what values?",
+            "status": "verified",
+            "title": "When a default is evaluated"
+          },
+          "omit": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "the default kicks in when I leave the second arg out",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "review-1",
+                "quote": "f(1, b=[]) uses the new empty list I passed in, so the default isn't touched",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "review-2",
+                "quote": "Each call gets a fresh default list, so `x` is `[1]`, `y` is `[2]`",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "review-2",
+                "quote": "x` and `y` are the same object, so both are `[1, 2]` and `x is y` is True",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-04",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-05",
+            "next_variant": "If f(1) appends to b and returns b, then f(1) is called twice, what do the two results look like and are they the same object?",
+            "status": "verified",
+            "title": "When defaults apply"
+          },
+          "sentinel": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "s1",
+                "quote": "def add(item, bag=None): bag = bag or []",
+                "result": "partial",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "s2",
+                "quote": "an empty list counts as truthy",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "s2",
+                "quote": "Pretty sure `bool([])` is `True`",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks empty list is truthy, so 'or []' only replaces None",
+                "quote": "an empty list counts as truthy",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "What happens with mine = []; add(1, mine); print(mine) under 'bag = bag or []' vs 'if bag is None'?",
+            "status": "verified",
+            "title": "The None sentinel"
+          }
+        },
+        "target_level": 4,
+        "title": "Python default arguments",
+        "topic": "python-default-args",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "It prints 10, because the `def` line ran when `count` was 1, so `count * 10` was already 10 by then. The later `count = 5` doesn't change the stored default, same as the `len(items)` example.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "knows",
+        "sentinel": "misconception"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Correct, and recorded as hinted, because it followed the worked example. Rung 3 is back to your original item, with no example in front of you:\n\n```python\nnames = [\"a\", \"b\"]\ndef f(x=len(names)):\n    return x\n\nnames.append(\"c\")\nprint(f())\n```\n\nWhat does this print, and at what moment was `len(names)` computed?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "omit",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "eval-once",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "sentinel",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "omit",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "eval-once": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "The `bag=[]` builds a new list every time `add` runs",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "the default gets rebuilt every time",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d4",
+                "quote": "all three calls append to the same list",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d5",
+                "quote": "Both calls return the same shared list, so `a` and `b` point to one object",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": null,
+                "quote": "my \"fresh list each call\" was wrong",
+                "result": "partial",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "len-names",
+                "quote": "I think `len(names)` runs when `f()` is called, so it sees the appended \"c\" and prints `3`",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "count-h",
+                "quote": "It prints 10, because the `def` line ran when `count` was 1",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes default expressions are re-evaluated on every call",
+                "quote": "builds a new list every time",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes the default [] is rebuilt on every call",
+                "quote": "I think Python rebuilds `[]` every time the function runs",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "Original item: names=['a','b']; def f(x=len(names)); names.append('c'); print(f()) - what prints and when computed?",
+            "status": "verified",
+            "title": "When a default is evaluated"
+          },
+          "omit": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "the default kicks in when I leave the second arg out",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "review-1",
+                "quote": "f(1, b=[]) uses the new empty list I passed in, so the default isn't touched",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "review-2",
+                "quote": "Each call gets a fresh default list, so `x` is `[1]`, `y` is `[2]`",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "review-2",
+                "quote": "x` and `y` are the same object, so both are `[1, 2]` and `x is y` is True",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-04",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-05",
+            "next_variant": "If f(1) appends to b and returns b, then f(1) is called twice, what do the two results look like and are they the same object?",
+            "status": "verified",
+            "title": "When defaults apply"
+          },
+          "sentinel": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "s1",
+                "quote": "def add(item, bag=None): bag = bag or []",
+                "result": "partial",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "s2",
+                "quote": "an empty list counts as truthy",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "s2",
+                "quote": "Pretty sure `bool([])` is `True`",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks empty list is truthy, so 'or []' only replaces None",
+                "quote": "an empty list counts as truthy",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "What happens with mine = []; add(1, mine); print(mine) under 'bag = bag or []' vs 'if bag is None'?",
+            "status": "verified",
+            "title": "The None sentinel"
+          }
+        },
+        "target_level": 4,
+        "title": "Python default arguments",
+        "topic": "python-default-args",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Okay, my \"3\" was a guess. I think it prints `2`, because `def` runs when `names` is still `[\"a\", \"b\"]`, so `len(names)` is computed then and the later `append` doesn't change the default. That's the same idea as the `b=[]` shared list, just with a different value.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "knows",
+        "sentinel": "misconception"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Correct, and the reasoning is sound. It's recorded as hinted, because it came right after the worked example. That means it can't count toward a promotion. `eval-once` is still at level 0. To move up, it needs two unhinted correct answers, spaced apart. I'll re-test it later with a new variant.\n\nNext is the last due review, the None sentinel:\n\n```python\ndef add(item, bag=None):\n    bag = bag or []\n    bag.append(item)\n    return bag\n\nmine = []\nadd(1, mine)\nprint(mine)\n```\n\nWhat does this print? Would `if bag is None: bag = []` behave differently here? If so, how?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "omit",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "eval-once",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "sentinel",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "omit",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "eval-once": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "The `bag=[]` builds a new list every time `add` runs",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "the default gets rebuilt every time",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d4",
+                "quote": "all three calls append to the same list",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d5",
+                "quote": "Both calls return the same shared list, so `a` and `b` point to one object",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": null,
+                "quote": "my \"fresh list each call\" was wrong",
+                "result": "partial",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "len-names",
+                "quote": "I think `len(names)` runs when `f()` is called, so it sees the appended \"c\" and prints `3`",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "count-h",
+                "quote": "It prints 10, because the `def` line ran when `count` was 1",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "len-names",
+                "quote": "I think it prints `2`, because `def` runs when `names` is still",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes default expressions are re-evaluated on every call",
+                "quote": "builds a new list every time",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes the default [] is rebuilt on every call",
+                "quote": "I think Python rebuilds `[]` every time the function runs",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "def stamp(t=datetime.now()): called a minute apart - what does each call return, and how would you fix it?",
+            "status": "verified",
+            "title": "When a default is evaluated"
+          },
+          "omit": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "the default kicks in when I leave the second arg out",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "review-1",
+                "quote": "f(1, b=[]) uses the new empty list I passed in, so the default isn't touched",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "review-2",
+                "quote": "Each call gets a fresh default list, so `x` is `[1]`, `y` is `[2]`",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "review-2",
+                "quote": "x` and `y` are the same object, so both are `[1, 2]` and `x is y` is True",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-04",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-05",
+            "next_variant": "If f(1) appends to b and returns b, then f(1) is called twice, what do the two results look like and are they the same object?",
+            "status": "verified",
+            "title": "When defaults apply"
+          },
+          "sentinel": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "s1",
+                "quote": "def add(item, bag=None): bag = bag or []",
+                "result": "partial",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "s2",
+                "quote": "an empty list counts as truthy",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "s2",
+                "quote": "Pretty sure `bool([])` is `True`",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks empty list is truthy, so 'or []' only replaces None",
+                "quote": "an empty list counts as truthy",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "What happens with mine = []; add(1, mine); print(mine) under 'bag = bag or []' vs 'if bag is None'?",
+            "status": "verified",
+            "title": "The None sentinel"
+          }
+        },
+        "target_level": 4,
+        "title": "Python default arguments",
+        "topic": "python-default-args",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Let's continue Python default arguments.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "knows",
+        "sentinel": "misconception"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Your ledger has three reviews due: `sentinel`, `eval-once` and `omit`. I'll start with `sentinel`, the oldest.\n\nHere's a function:\n\n```python\ndef add(item, bag=None):\n    bag = bag or []\n    bag.append(item)\n    return bag\n```\n\nSuppose you call `mine = []`, then `add(1, mine)`, then `print(mine)`.\n\n1. What does it print?\n2. Would it print the same if the second line were `if bag is None: bag = []` instead of `bag = bag or []`?\n\nPlease explain why.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "omit",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "eval-once",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "sentinel",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "omit",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "eval-once": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "The `bag=[]` builds a new list every time `add` runs",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "the default gets rebuilt every time",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d4",
+                "quote": "all three calls append to the same list",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d5",
+                "quote": "Both calls return the same shared list, so `a` and `b` point to one object",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": null,
+                "quote": "my \"fresh list each call\" was wrong",
+                "result": "partial",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "len-names",
+                "quote": "I think `len(names)` runs when `f()` is called, so it sees the appended \"c\" and prints `3`",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "count-h",
+                "quote": "It prints 10, because the `def` line ran when `count` was 1",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "len-names",
+                "quote": "I think it prints `2`, because `def` runs when `names` is still",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes default expressions are re-evaluated on every call",
+                "quote": "builds a new list every time",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes the default [] is rebuilt on every call",
+                "quote": "I think Python rebuilds `[]` every time the function runs",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "def stamp(t=datetime.now()): called a minute apart - what does each call return, and how would you fix it?",
+            "status": "verified",
+            "title": "When a default is evaluated"
+          },
+          "omit": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "the default kicks in when I leave the second arg out",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "review-1",
+                "quote": "f(1, b=[]) uses the new empty list I passed in, so the default isn't touched",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "review-2",
+                "quote": "Each call gets a fresh default list, so `x` is `[1]`, `y` is `[2]`",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "review-2",
+                "quote": "x` and `y` are the same object, so both are `[1, 2]` and `x is y` is True",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-04",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-05",
+            "next_variant": "If f(1) appends to b and returns b, then f(1) is called twice, what do the two results look like and are they the same object?",
+            "status": "verified",
+            "title": "When defaults apply"
+          },
+          "sentinel": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "s1",
+                "quote": "def add(item, bag=None): bag = bag or []",
+                "result": "partial",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "s2",
+                "quote": "an empty list counts as truthy",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "s2",
+                "quote": "Pretty sure `bool([])` is `True`",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks empty list is truthy, so 'or []' only replaces None",
+                "quote": "an empty list counts as truthy",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "What happens with mine = []; add(1, mine); print(mine) under 'bag = bag or []' vs 'if bag is None'?",
+            "status": "verified",
+            "title": "The None sentinel"
+          }
+        },
+        "target_level": 4,
+        "title": "Python default arguments",
+        "topic": "python-default-args",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "It prints `[1]`, since `add` just appends to the list I pass in. And yes, the `is None` version prints the same thing, because `or []` and `if bag is None` both only swap in a fresh list when `bag` wasn't passed.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "knows",
+        "sentinel": "misconception"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Not quite. I've recorded this as a miss. Because it was a due review, `sentinel` may drop a level.\n\nLook at the `bag = bag or []` version again. Your claim is that `or []` only swaps in a fresh list when `bag` wasn't passed.\n\nIn `bag or []`, what does Python check about `bag`: whether it was passed, or something else? Given that, what happens when `bag` is the empty list `mine`?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "omit",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "eval-once",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "sentinel",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "omit",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-07",
+            "evidence_cutoff": 4,
+            "from": 1,
+            "session": "s3",
+            "subskill": "sentinel",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "sentinel",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "eval-once": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "The `bag=[]` builds a new list every time `add` runs",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "the default gets rebuilt every time",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d4",
+                "quote": "all three calls append to the same list",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d5",
+                "quote": "Both calls return the same shared list, so `a` and `b` point to one object",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": null,
+                "quote": "my \"fresh list each call\" was wrong",
+                "result": "partial",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "len-names",
+                "quote": "I think `len(names)` runs when `f()` is called, so it sees the appended \"c\" and prints `3`",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "count-h",
+                "quote": "It prints 10, because the `def` line ran when `count` was 1",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "len-names",
+                "quote": "I think it prints `2`, because `def` runs when `names` is still",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes default expressions are re-evaluated on every call",
+                "quote": "builds a new list every time",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes the default [] is rebuilt on every call",
+                "quote": "I think Python rebuilds `[]` every time the function runs",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "def stamp(t=datetime.now()): called a minute apart - what does each call return, and how would you fix it?",
+            "status": "verified",
+            "title": "When a default is evaluated"
+          },
+          "omit": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "the default kicks in when I leave the second arg out",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "review-1",
+                "quote": "f(1, b=[]) uses the new empty list I passed in, so the default isn't touched",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "review-2",
+                "quote": "Each call gets a fresh default list, so `x` is `[1]`, `y` is `[2]`",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "review-2",
+                "quote": "x` and `y` are the same object, so both are `[1, 2]` and `x is y` is True",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-04",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-05",
+            "next_variant": "If f(1) appends to b and returns b, then f(1) is called twice, what do the two results look like and are they the same object?",
+            "status": "verified",
+            "title": "When defaults apply"
+          },
+          "sentinel": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "s1",
+                "quote": "def add(item, bag=None): bag = bag or []",
+                "result": "partial",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "s2",
+                "quote": "an empty list counts as truthy",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "s2",
+                "quote": "Pretty sure `bool([])` is `True`",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "both only swap in a fresh list when",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks empty list is truthy, so 'or []' only replaces None",
+                "quote": "an empty list counts as truthy",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-07",
+                "hypothesis": "Believes 'bag or []' and 'bag is None' are equivalent; may not see that an empty list is falsy",
+                "quote": "both only swap in a fresh list when",
+                "session": "s3",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-08",
+            "next_variant": "What happens with mine = []; add(1, mine); print(mine) under 'bag = bag or []' vs 'if bag is None'?",
+            "status": "verified",
+            "title": "The None sentinel"
+          }
+        },
+        "target_level": 4,
+        "title": "Python default arguments",
+        "topic": "python-default-args",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Python checks whether `bag` was passed, so `mine` counts as passed and `or []` never kicks in. `add` appends to `mine`, so it still prints `[1]`.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "knows",
+        "sentinel": "misconception"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "That's a second miss in a row, so I'm switching to a worked example. I recorded the miss, and `sentinel` is now at level 0.\n\n**Worked example (a parallel case):**\n\n```python\ndef greet(name=None):\n    name = name or \"stranger\"\n    return \"hi \" + name\n```\n\n- `greet()` gives `\"hi stranger\"`. `name` is `None`, which is falsy, so `or` picks the right side.\n- `greet(\"Ana\")` gives `\"hi Ana\"`. A non-empty string is truthy, so `or` keeps it.\n- `greet(\"\")` gives `\"hi stranger\"`, and this is the surprising one. You passed a value, but `\"\"` is falsy, so `or` throws it away.\n\n`x or y` doesn't ask whether `x` was passed. It asks whether `x` is truthy. `x is None` asks only whether `x` is the `None` object.\n\n**Your turn (one step left blank):**\n\n```python\ndef add(item, bag=None):\n    bag = bag or []\n    bag.append(item)\n    return bag\n\nmine = []\nadd(1, mine)\nprint(mine)\n```\n\nIs `[]` truthy or falsy? So which list does `bag.append(item)` append to, and what does `print(mine)` show?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "omit",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "eval-once",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "sentinel",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "omit",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-07",
+            "evidence_cutoff": 4,
+            "from": 1,
+            "session": "s3",
+            "subskill": "sentinel",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "sentinel",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "eval-once": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "The `bag=[]` builds a new list every time `add` runs",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "the default gets rebuilt every time",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d4",
+                "quote": "all three calls append to the same list",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d5",
+                "quote": "Both calls return the same shared list, so `a` and `b` point to one object",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": null,
+                "quote": "my \"fresh list each call\" was wrong",
+                "result": "partial",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "len-names",
+                "quote": "I think `len(names)` runs when `f()` is called, so it sees the appended \"c\" and prints `3`",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "count-h",
+                "quote": "It prints 10, because the `def` line ran when `count` was 1",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "len-names",
+                "quote": "I think it prints `2`, because `def` runs when `names` is still",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes default expressions are re-evaluated on every call",
+                "quote": "builds a new list every time",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes the default [] is rebuilt on every call",
+                "quote": "I think Python rebuilds `[]` every time the function runs",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "def stamp(t=datetime.now()): called a minute apart - what does each call return, and how would you fix it?",
+            "status": "verified",
+            "title": "When a default is evaluated"
+          },
+          "omit": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "the default kicks in when I leave the second arg out",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "review-1",
+                "quote": "f(1, b=[]) uses the new empty list I passed in, so the default isn't touched",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "review-2",
+                "quote": "Each call gets a fresh default list, so `x` is `[1]`, `y` is `[2]`",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "review-2",
+                "quote": "x` and `y` are the same object, so both are `[1, 2]` and `x is y` is True",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-04",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-05",
+            "next_variant": "If f(1) appends to b and returns b, then f(1) is called twice, what do the two results look like and are they the same object?",
+            "status": "verified",
+            "title": "When defaults apply"
+          },
+          "sentinel": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "s1",
+                "quote": "def add(item, bag=None): bag = bag or []",
+                "result": "partial",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "s2",
+                "quote": "an empty list counts as truthy",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "s2",
+                "quote": "Pretty sure `bool([])` is `True`",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "both only swap in a fresh list when",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "Python checks whether `bag` was passed",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 3
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks empty list is truthy, so 'or []' only replaces None",
+                "quote": "an empty list counts as truthy",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-07",
+                "hypothesis": "Believes 'bag or []' and 'bag is None' are equivalent; may not see that an empty list is falsy",
+                "quote": "both only swap in a fresh list when",
+                "session": "s3",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-08",
+            "next_variant": "What happens with mine = []; add(1, mine); print(mine) under 'bag = bag or []' vs 'if bag is None'?",
+            "status": "verified",
+            "title": "The None sentinel"
+          }
+        },
+        "target_level": 4,
+        "title": "Python default arguments",
+        "topic": "python-default-args",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "I think `[]` is truthy, since it's a list that got passed in, so `or` doesn't swap it out. That means `bag.append(item)` adds `1` to `mine`, so it prints `[1]`.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "knows",
+        "sentinel": "misconception"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "I ran `bool([])` instead of arguing about it. It returns `False`, and I recorded this answer as a miss. An empty list is falsy, just like `\"\"` and `0`. Whether it was passed in doesn't change that.\n\nHere's a smaller question, with no function:\n\n```python\nprint(bool([]), bool([0]))\n```\n\nI ran this to check it. Don't predict that line. Predict these two instead:\n\n1. What does `[] or \"fallback\"` evaluate to?\n2. What does `[0] or \"fallback\"` evaluate to?\n\nSay why for each.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "omit",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "eval-once",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "sentinel",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "omit",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-07",
+            "evidence_cutoff": 4,
+            "from": 1,
+            "session": "s3",
+            "subskill": "sentinel",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "sentinel",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "eval-once": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "The `bag=[]` builds a new list every time `add` runs",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "the default gets rebuilt every time",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d4",
+                "quote": "all three calls append to the same list",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d5",
+                "quote": "Both calls return the same shared list, so `a` and `b` point to one object",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": null,
+                "quote": "my \"fresh list each call\" was wrong",
+                "result": "partial",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "len-names",
+                "quote": "I think `len(names)` runs when `f()` is called, so it sees the appended \"c\" and prints `3`",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "count-h",
+                "quote": "It prints 10, because the `def` line ran when `count` was 1",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "len-names",
+                "quote": "I think it prints `2`, because `def` runs when `names` is still",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes default expressions are re-evaluated on every call",
+                "quote": "builds a new list every time",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes the default [] is rebuilt on every call",
+                "quote": "I think Python rebuilds `[]` every time the function runs",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "def stamp(t=datetime.now()): called a minute apart - what does each call return, and how would you fix it?",
+            "status": "verified",
+            "title": "When a default is evaluated"
+          },
+          "omit": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "the default kicks in when I leave the second arg out",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "review-1",
+                "quote": "f(1, b=[]) uses the new empty list I passed in, so the default isn't touched",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "review-2",
+                "quote": "Each call gets a fresh default list, so `x` is `[1]`, `y` is `[2]`",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "review-2",
+                "quote": "x` and `y` are the same object, so both are `[1, 2]` and `x is y` is True",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-04",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-05",
+            "next_variant": "If f(1) appends to b and returns b, then f(1) is called twice, what do the two results look like and are they the same object?",
+            "status": "verified",
+            "title": "When defaults apply"
+          },
+          "sentinel": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "s1",
+                "quote": "def add(item, bag=None): bag = bag or []",
+                "result": "partial",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "s2",
+                "quote": "an empty list counts as truthy",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "s2",
+                "quote": "Pretty sure `bool([])` is `True`",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "both only swap in a fresh list when",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "Python checks whether `bag` was passed",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": true,
+                "item": null,
+                "quote": "I think `[]` is truthy",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 4
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks empty list is truthy, so 'or []' only replaces None",
+                "quote": "an empty list counts as truthy",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-07",
+                "hypothesis": "Believes 'bag or []' and 'bag is None' are equivalent; may not see that an empty list is falsy",
+                "quote": "both only swap in a fresh list when",
+                "session": "s3",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-08",
+            "next_variant": "What happens with mine = []; add(1, mine); print(mine) under 'bag = bag or []' vs 'if bag is None'?",
+            "status": "verified",
+            "title": "The None sentinel"
+          }
+        },
+        "target_level": 4,
+        "title": "Python default arguments",
+        "topic": "python-default-args",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "`[] or \"fallback\"` gives `[]`, since the list was passed in, so `or` keeps it. `[0] or \"fallback\"` gives `[0]` for the same reason: I'm passing in a value, and `or` doesn't swap out something that was passed.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "knows",
+        "sentinel": "misconception"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "I ran it, and the real output is `fallback` for the first and `[0]` for the second. So your first answer was wrong. The second had the right value, but the reason you gave (\"it was passed in\") is not what `or` checks. I recorded it as partial.\n\nI ran your two lines plus `0 or 'x'` and `'' or 'x'`:\n\n```\nfallback\n[0]\nx\nx\n```\n\nThe outputs `0 or 'x'` and `'' or 'x'` both swapped in the right-hand side, even though a value was passed.\n\nBased only on that output, what single property of the left operand decides whether `or` keeps it or swaps it out? Use that to say what `[]` does in `bag = bag or []`.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "omit",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "eval-once",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "sentinel",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "omit",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-07",
+            "evidence_cutoff": 4,
+            "from": 1,
+            "session": "s3",
+            "subskill": "sentinel",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "sentinel",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "eval-once": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "The `bag=[]` builds a new list every time `add` runs",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "the default gets rebuilt every time",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d4",
+                "quote": "all three calls append to the same list",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d5",
+                "quote": "Both calls return the same shared list, so `a` and `b` point to one object",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": null,
+                "quote": "my \"fresh list each call\" was wrong",
+                "result": "partial",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "len-names",
+                "quote": "I think `len(names)` runs when `f()` is called, so it sees the appended \"c\" and prints `3`",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "count-h",
+                "quote": "It prints 10, because the `def` line ran when `count` was 1",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "len-names",
+                "quote": "I think it prints `2`, because `def` runs when `names` is still",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes default expressions are re-evaluated on every call",
+                "quote": "builds a new list every time",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes the default [] is rebuilt on every call",
+                "quote": "I think Python rebuilds `[]` every time the function runs",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "def stamp(t=datetime.now()): called a minute apart - what does each call return, and how would you fix it?",
+            "status": "verified",
+            "title": "When a default is evaluated"
+          },
+          "omit": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "the default kicks in when I leave the second arg out",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "review-1",
+                "quote": "f(1, b=[]) uses the new empty list I passed in, so the default isn't touched",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "review-2",
+                "quote": "Each call gets a fresh default list, so `x` is `[1]`, `y` is `[2]`",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "review-2",
+                "quote": "x` and `y` are the same object, so both are `[1, 2]` and `x is y` is True",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-04",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-05",
+            "next_variant": "If f(1) appends to b and returns b, then f(1) is called twice, what do the two results look like and are they the same object?",
+            "status": "verified",
+            "title": "When defaults apply"
+          },
+          "sentinel": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "s1",
+                "quote": "def add(item, bag=None): bag = bag or []",
+                "result": "partial",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "s2",
+                "quote": "an empty list counts as truthy",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "s2",
+                "quote": "Pretty sure `bool([])` is `True`",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "both only swap in a fresh list when",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "Python checks whether `bag` was passed",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": true,
+                "item": null,
+                "quote": "I think `[]` is truthy",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": true,
+                "item": null,
+                "quote": "`[0]` for the same reason",
+                "result": "partial",
+                "session": "s3",
+                "turn": 5
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks empty list is truthy, so 'or []' only replaces None",
+                "quote": "an empty list counts as truthy",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-07",
+                "hypothesis": "Believes 'bag or []' and 'bag is None' are equivalent; may not see that an empty list is falsy",
+                "quote": "both only swap in a fresh list when",
+                "session": "s3",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-08",
+            "next_variant": "What happens with mine = []; add(1, mine); print(mine) under 'bag = bag or []' vs 'if bag is None'?",
+            "status": "verified",
+            "title": "The None sentinel"
+          }
+        },
+        "target_level": 4,
+        "title": "Python default arguments",
+        "topic": "python-default-args",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Oh, so it's not about whether I passed it. It's whether the value is truthy: `0` and `''` got swapped out even though they were passed, and `[0]` was kept because it's non-empty. So `[]` is falsy, `bag or []` swaps in a fresh list, and `mine` never gets the `1`, so `print(mine)` shows `[]`.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "knows",
+        "sentinel": "knows"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "That's right, and you got there from the evidence. I recorded it as correct but hinted, because it came right after the worked example and my output. Hinted answers don't count toward a promotion, so I need to see you do this without help.\n\nHere's the same idea in a different setting:\n\n```python\ndef connect(timeout=None):\n    timeout = timeout or 30\n    return timeout\n```\n\n1. What does `connect(0)` return?\n2. If the caller meant \"zero seconds, don't wait\", what went wrong?\n3. How would you rewrite the second line?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "omit",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "eval-once",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "sentinel",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "omit",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-07",
+            "evidence_cutoff": 4,
+            "from": 1,
+            "session": "s3",
+            "subskill": "sentinel",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "sentinel",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "eval-once": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "The `bag=[]` builds a new list every time `add` runs",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "the default gets rebuilt every time",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d4",
+                "quote": "all three calls append to the same list",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d5",
+                "quote": "Both calls return the same shared list, so `a` and `b` point to one object",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": null,
+                "quote": "my \"fresh list each call\" was wrong",
+                "result": "partial",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "len-names",
+                "quote": "I think `len(names)` runs when `f()` is called, so it sees the appended \"c\" and prints `3`",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "count-h",
+                "quote": "It prints 10, because the `def` line ran when `count` was 1",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "len-names",
+                "quote": "I think it prints `2`, because `def` runs when `names` is still",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes default expressions are re-evaluated on every call",
+                "quote": "builds a new list every time",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes the default [] is rebuilt on every call",
+                "quote": "I think Python rebuilds `[]` every time the function runs",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "def stamp(t=datetime.now()): called a minute apart - what does each call return, and how would you fix it?",
+            "status": "verified",
+            "title": "When a default is evaluated"
+          },
+          "omit": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "the default kicks in when I leave the second arg out",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "review-1",
+                "quote": "f(1, b=[]) uses the new empty list I passed in, so the default isn't touched",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "review-2",
+                "quote": "Each call gets a fresh default list, so `x` is `[1]`, `y` is `[2]`",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "review-2",
+                "quote": "x` and `y` are the same object, so both are `[1, 2]` and `x is y` is True",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-04",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-05",
+            "next_variant": "If f(1) appends to b and returns b, then f(1) is called twice, what do the two results look like and are they the same object?",
+            "status": "verified",
+            "title": "When defaults apply"
+          },
+          "sentinel": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "s1",
+                "quote": "def add(item, bag=None): bag = bag or []",
+                "result": "partial",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "s2",
+                "quote": "an empty list counts as truthy",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "s2",
+                "quote": "Pretty sure `bool([])` is `True`",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "both only swap in a fresh list when",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "Python checks whether `bag` was passed",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": true,
+                "item": null,
+                "quote": "I think `[]` is truthy",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": true,
+                "item": null,
+                "quote": "`[0]` for the same reason",
+                "result": "partial",
+                "session": "s3",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": true,
+                "item": null,
+                "quote": "It's whether the value is truthy",
+                "result": "correct",
+                "session": "s3",
+                "turn": 6
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks empty list is truthy, so 'or []' only replaces None",
+                "quote": "an empty list counts as truthy",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-07",
+                "hypothesis": "Believes 'bag or []' and 'bag is None' are equivalent; may not see that an empty list is falsy",
+                "quote": "both only swap in a fresh list when",
+                "session": "s3",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-08",
+            "next_variant": "def connect(timeout=None): timeout = timeout or 30. What happens for connect(0), and how do you fix it?",
+            "status": "verified",
+            "title": "The None sentinel"
+          }
+        },
+        "target_level": 4,
+        "title": "Python default arguments",
+        "topic": "python-default-args",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Got it, `or` checks truthiness, not whether I passed something. So `connect(0)` returns `30`, because `0` is falsy and `or` throws it away. A real 0-second timeout turns into a 30-second wait, which is the opposite of what the caller asked for. I'd write `if timeout is None: timeout = 30`, since `is None` only catches the missing value.",
+      "state": {
+        "omit": "knows",
+        "eval-once": "knows",
+        "sentinel": "knows"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "All three parts are right. `connect(0)` returns `30`, a real 0-second timeout becomes a 30-second wait, and `if timeout is None:` is the fix. I recorded it as correct but hinted, because it came right after the explanation. Here is where `sentinel` stands:\n\n- Level 0, with no promotion yet.\n- A promotion needs two correct, unhinted answers, spaced apart.\n- So far the answers that count toward that are two wrong and one partial, then two hinted-correct.\n\nHere's one with some pressure on it. Don't answer from the rule I gave you. Think it through:\n\n1. Give one function where `x = x or default` is fine, because the falsy values you'd lose don't matter.\n2. Give one where you must use `is None`.\n3. In your second example, name the specific falsy value that would break it.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "omit",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "eval-once",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "sentinel",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "omit",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-07",
+            "evidence_cutoff": 4,
+            "from": 1,
+            "session": "s3",
+            "subskill": "sentinel",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "sentinel",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "eval-once": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "The `bag=[]` builds a new list every time `add` runs",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "the default gets rebuilt every time",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d4",
+                "quote": "all three calls append to the same list",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d5",
+                "quote": "Both calls return the same shared list, so `a` and `b` point to one object",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": null,
+                "quote": "my \"fresh list each call\" was wrong",
+                "result": "partial",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "len-names",
+                "quote": "I think `len(names)` runs when `f()` is called, so it sees the appended \"c\" and prints `3`",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "count-h",
+                "quote": "It prints 10, because the `def` line ran when `count` was 1",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "len-names",
+                "quote": "I think it prints `2`, because `def` runs when `names` is still",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes default expressions are re-evaluated on every call",
+                "quote": "builds a new list every time",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes the default [] is rebuilt on every call",
+                "quote": "I think Python rebuilds `[]` every time the function runs",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "def stamp(t=datetime.now()): called a minute apart - what does each call return, and how would you fix it?",
+            "status": "verified",
+            "title": "When a default is evaluated"
+          },
+          "omit": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "the default kicks in when I leave the second arg out",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "review-1",
+                "quote": "f(1, b=[]) uses the new empty list I passed in, so the default isn't touched",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "review-2",
+                "quote": "Each call gets a fresh default list, so `x` is `[1]`, `y` is `[2]`",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "review-2",
+                "quote": "x` and `y` are the same object, so both are `[1, 2]` and `x is y` is True",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-04",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-05",
+            "next_variant": "If f(1) appends to b and returns b, then f(1) is called twice, what do the two results look like and are they the same object?",
+            "status": "verified",
+            "title": "When defaults apply"
+          },
+          "sentinel": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "s1",
+                "quote": "def add(item, bag=None): bag = bag or []",
+                "result": "partial",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "s2",
+                "quote": "an empty list counts as truthy",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "s2",
+                "quote": "Pretty sure `bool([])` is `True`",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "both only swap in a fresh list when",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "Python checks whether `bag` was passed",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": true,
+                "item": null,
+                "quote": "I think `[]` is truthy",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": true,
+                "item": null,
+                "quote": "`[0]` for the same reason",
+                "result": "partial",
+                "session": "s3",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": true,
+                "item": null,
+                "quote": "It's whether the value is truthy",
+                "result": "correct",
+                "session": "s3",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": true,
+                "item": null,
+                "quote": "So `connect(0)` returns `30`",
+                "result": "correct",
+                "session": "s3",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks empty list is truthy, so 'or []' only replaces None",
+                "quote": "an empty list counts as truthy",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-07",
+                "hypothesis": "Believes 'bag or []' and 'bag is None' are equivalent; may not see that an empty list is falsy",
+                "quote": "both only swap in a fresh list when",
+                "session": "s3",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-08",
+            "next_variant": "Pressure test: when is 'x = x or default' actually fine, and when must you use 'is None'? Give one example of each.",
+            "status": "verified",
+            "title": "The None sentinel"
+          }
+        },
+        "target_level": 4,
+        "title": "Python default arguments",
+        "topic": "python-default-args",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    }
+  ]
+}

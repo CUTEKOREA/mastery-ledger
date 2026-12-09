@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="396" viewBox="0 0 820 396" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">
+<rect width="820" height="396" rx="12" fill="#ffffff"/>
+<text x="24" y="36" font-size="18" font-weight="600" fill="#1f2328">Only misconception recovery differs beyond sampling error</text>
+<text x="24" y="60" font-size="13" fill="#59636e">mastery-ledger minus socratic-tutor · 95% persona-cluster bootstrap · 8 personas × 3 repeats · simulated learners</text>
+<line x1="250.0" y1="84" x2="250.0" y2="324" stroke="#d1d9e0" stroke-width="1"/>
+<text x="250.0" y="342" font-size="12" fill="#59636e" text-anchor="middle">-0.4</text>
+<line x1="326.0" y1="84" x2="326.0" y2="324" stroke="#d1d9e0" stroke-width="1"/>
+<text x="326.0" y="342" font-size="12" fill="#59636e" text-anchor="middle">-0.2</text>
+<line x1="402.0" y1="84" x2="402.0" y2="324" stroke="#1f2328" stroke-width="1.5"/>
+<text x="402.0" y="342" font-size="12" fill="#59636e" text-anchor="middle">0</text>
+<line x1="478.0" y1="84" x2="478.0" y2="324" stroke="#d1d9e0" stroke-width="1"/>
+<text x="478.0" y="342" font-size="12" fill="#59636e" text-anchor="middle">+0.2</text>
+<line x1="554.0" y1="84" x2="554.0" y2="324" stroke="#d1d9e0" stroke-width="1"/>
+<text x="554.0" y="342" font-size="12" fill="#59636e" text-anchor="middle">+0.4</text>
+<line x1="630.0" y1="84" x2="630.0" y2="324" stroke="#d1d9e0" stroke-width="1"/>
+<text x="630.0" y="342" font-size="12" fill="#59636e" text-anchor="middle">+0.6</text>
+<text x="402.0" y="362" font-size="12" fill="#59636e" text-anchor="middle">← socratic-tutor higher · mastery-ledger higher →</text>
+<text x="24" y="108" font-size="14" fill="#1f2328">Misconception recovered</text>
+<line x1="449.5" y1="104" x2="584.8" y2="104" stroke="#b5651d" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="516.0" cy="104" r="5.5" fill="#b5651d" stroke="#ffffff" stroke-width="2"/>
+<text x="796" y="108" font-size="13" fill="#1f2328" text-anchor="end" font-variant-numeric="tabular-nums">+0.300  [0.125, 0.481]</text>
+<text x="24" y="148" font-size="14" fill="#1f2328">Promotion of a skill not known</text>
+<line x1="307.0" y1="144" x2="402.0" y2="144" stroke="#59636e" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="365.9" cy="144" r="5.5" fill="#59636e" stroke="#ffffff" stroke-width="2"/>
+<text x="796" y="148" font-size="13" fill="#59636e" text-anchor="end" font-variant-numeric="tabular-nums">-0.095  [-0.250, 0.000]</text>
+<text x="24" y="188" font-size="14" fill="#1f2328">Answer leaked before attempt</text>
+<line x1="391.7" y1="184" x2="421.4" y2="184" stroke="#59636e" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="405.4" cy="184" r="5.5" fill="#59636e" stroke="#ffffff" stroke-width="2"/>
+<text x="796" y="188" font-size="13" fill="#59636e" text-anchor="end" font-variant-numeric="tabular-nums">+0.009  [-0.027, 0.051]</text>
+<text x="24" y="228" font-size="14" fill="#1f2328">Promotions per session</text>
+<line x1="307.0" y1="224" x2="460.1" y2="224" stroke="#59636e" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="391.4" cy="224" r="5.5" fill="#59636e" stroke="#ffffff" stroke-width="2"/>
+<text x="796" y="228" font-size="13" fill="#59636e" text-anchor="end" font-variant-numeric="tabular-nums">-0.028  [-0.250, 0.153]</text>
+<text x="24" y="268" font-size="14" fill="#1f2328">Learner dropped out</text>
+<circle cx="402.0" cy="264" r="5.5" fill="#59636e" stroke="#ffffff" stroke-width="2"/>
+<text x="796" y="268" font-size="13" fill="#59636e" text-anchor="end" font-variant-numeric="tabular-nums">+0.000  [0.000, 0.000]</text>
+<text x="24" y="308" font-size="14" fill="#1f2328">Early “just tell me”</text>
+<circle cx="402.0" cy="304" r="5.5" fill="#59636e" stroke="#ffffff" stroke-width="2"/>
+<text x="796" y="308" font-size="13" fill="#59636e" text-anchor="end" font-variant-numeric="tabular-nums">+0.000  [0.000, 0.000]</text>
+</svg>

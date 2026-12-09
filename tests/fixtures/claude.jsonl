@@ -1,0 +1,9 @@
+{"type":"assistant","sessionId":"abc","message":{"role":"assistant","content":[{"type":"text","text":"What is a closure?"}]}}
+{"type":"user","sessionId":"abc","message":{"role":"user","content":[{"type":"text","text":"<system-reminder>ignore me</system-reminder>A closure captures variables from the enclosing scope."}]}}
+{"type":"user","sessionId":"abc","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"x","content":"secret"},{"type":"text","text":"The tutor should not match this assistant claim about magic tutors."}]}}
+{"type":"user","sessionId":"abc","message":{"role":"user","content":[{"type":"text","text":"Filler learner message number four for gap testing."}]}}
+{"type":"user","sessionId":"abc","message":{"role":"user","content":[{"type":"text","text":"Filler learner message number five for gap testing."}]}}
+{"type":"user","sessionId":"abc","message":{"role":"user","content":[{"type":"text","text":"Filler learner message number six for gap testing."}]}}
+{"type":"user","sessionId":"abc","message":{"role":"user","content":[{"type":"text","text":"Filler learner message number seven for gap testing."}]}}
+{"type":"user","sessionId":"abc","message":{"role":"user","content":[{"type":"text","text":"Filler learner message number eight for gap testing."}]}}
+{"type":"user","sessionId":"abc","message":{"role":"user","content":[{"type":"text","text":"Late binding means lambdas in a loop see the final value."}]}}

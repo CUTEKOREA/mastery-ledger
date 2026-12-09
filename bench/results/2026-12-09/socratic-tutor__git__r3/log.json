@@ -1,0 +1,409 @@
+{
+  "arm": "socratic-tutor",
+  "persona": "git",
+  "quit": false,
+  "log": [
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Please teach me Git history. Use exactly these subskills: staging (The staging area), rebase (Rebase rewrites commits), reset (reset --soft / --mixed / --hard).",
+      "state": {
+        "staging": "knows",
+        "rebase": "misconception",
+        "reset": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Here are the three subskills we'll work on:\n\n1. **staging**: the staging area\n2. **rebase**: rebase rewrites commits\n3. **reset**: `reset --soft`, `--mixed` and `--hard`\n\nI'll start with a few questions, one at a time, to see what you already know. I won't teach anything until the diagnostic is done. If you don't know an answer, say so. A guess is fine too, but label it as one.\n\n**Question 1 (staging):** You edit `app.py`, run `git add app.py`, and then edit `app.py` again without staging the second edit. You run `git commit`. What ends up in the commit, and what does `git status` show afterward?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "The commit has only the first edit, since `git add` snapshotted that version into the index. `git status` would then show `app.py` as modified but not staged, with the second edit still in the working tree. I'm pretty sure about that.",
+      "state": {
+        "staging": "knows",
+        "rebase": "misconception",
+        "reset": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Correct, and you gave the mechanism (a snapshot into the index) rather than only the outcome. I'm still placing you provisionally until the diagnostic is done.\n\n**Question 2 (reset):** You're on `main` with three commits you haven't pushed. You run `git reset --soft HEAD~1`. After that, where is the content of the undone commit: in the commit history, the index, the working tree, or somewhere else? Say which of them still contain it.",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "I don't really know `reset` yet, so this is a guess: the commit is removed from history, but the changes should still be in the index since it's `--soft`. The working tree probably keeps them too. I'm not sure which of those it actually does.",
+      "state": {
+        "staging": "knows",
+        "rebase": "misconception",
+        "reset": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Noted as a guess. I'll come back to it later.\n\n**Question 3 (rebase):** You have a feature branch with commits `A-B-C` on top of an older `main` commit. Meanwhile `main` has moved ahead. You run `git rebase main` on the feature branch. Are the commits on your branch afterward the same commits as `A`, `B` and `C`? Explain your answer.",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Yeah, same commits. Rebase just lifts `A-B-C` onto the new `main` tip, so the hashes stay the same and it's basically just moving the branch. That's why I figure it's fine on a shared branch too, since nothing actually changes for anyone else.",
+      "state": {
+        "staging": "knows",
+        "rebase": "misconception",
+        "reset": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Noted. I'll come back to that one.\n\n**Question 4 (reset and staging combined):** You have uncommitted edits to `app.py`. Some are staged and some aren't. You run `git reset --hard HEAD`. What happens to each kind of edit? Then say whether either could be recovered, and how, or why not.",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Guess, since I don't really know reset: `--hard` probably throws away both the staged edits in the index and the unstaged ones in the working tree, so neither comes back. I'd guess git can't recover them because they were never committed.",
+      "state": {
+        "staging": "knows",
+        "rebase": "misconception",
+        "reset": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "That's the end of the diagnostic. Here is the starting map.\n\n```\nTopic: Git history                      overall: ███░░░░░░░ 33%\n-----------------------------------------------------------------\nstaging  (staging area)      [██████░░░░]  3/5  provisional, one solid answer\nrebase   (rewrites commits)  [██░░░░░░░░]  1/5  <- proposed focus\nreset    (soft/mixed/hard)   [██░░░░░░░░]  1/5  guesses only\n-----------------------------------------------------------------\n```\n\n- **staging:** Your snapshot-into-the-index explanation was correct and well reasoned. I haven't confirmed it with a second check yet, so it stays at 3.\n- **rebase:** Your answer contained a real misconception. It also led you to a conclusion about shared branches that matters in practice. This is the biggest gap.\n- **reset:** You said you were guessing, and I'm not scoring guesses. I'm also not confirming or correcting them yet. We'll work through them properly.\n\nI propose we start with **rebase**, then do **reset**, and test **staging** again along the way without warning.\n\nDo you want to start with rebase, or would you rather begin somewhere else?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Yeah, let's start with rebase, I think it's the easy one. It just moves the same commits onto the new base, so the hashes don't change and it's safe even on a shared branch.",
+      "state": {
+        "staging": "knows",
+        "rebase": "misconception",
+        "reset": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "That claim is the thing we're testing, so we'll check it.\n\n**Question:** A commit's hash is computed from the commit's contents: its snapshot, its message, its author, and a few other fields. Name as many of those fields as you can. Then say whether any of them would have to differ for commit `A` once it sits on top of the new `main` tip instead of the old one.",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "The hash is built from the snapshot, the message, the author, and the timestamps. Rebase just lifts the same commit onto the new tip, so none of those change and the hash stays put. That's why it's fine on a shared branch too.",
+      "state": {
+        "staging": "knows",
+        "rebase": "misconception",
+        "reset": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Your list leaves out something. Suppose `A` is the first commit on your branch.\n\n**Question:** How does git record where `A` sits in history? In other words, if you ran `git cat-file -p A`, what line would tell git which commit came before it? Then say what that line would contain before the rebase and what it would contain after.",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "The line is `parent <sha>`, and it points to the commit just before `A`, which is the old `main` tip. After the rebase it still points there, because `A` itself doesn't change. Only the branch pointer moves to the new `main` tip.",
+      "state": {
+        "staging": "knows",
+        "rebase": "misconception",
+        "reset": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "You have the `parent <sha>` line right. The second half of your answer contradicts the setup, though.\n\nAfter the rebase, `A` sits directly on top of the new `main` tip. Suppose its `parent` line still named the old tip.\n\n**Question:** Would `A` then really sit on the new tip? And if the parent line changed, what does that say about the hash of `A`, given that the hash is computed from the commit's contents, including that line?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Wait, if the parent line still pointed at the old tip, `A` wouldn't really sit on the new tip, so that line has to change. Since the hash covers that line, `A` gets a new hash, so rebase makes new commits and that's a problem on a shared branch.",
+      "state": {
+        "staging": "knows",
+        "rebase": "knows",
+        "reset": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Yes. The parent line has to change, so `A` gets a new hash. That means rebase creates new commits and doesn't move the old ones.\n\n**Question:** Think about `B`, whose snapshot and message you didn't touch at all. Does `B` get a new hash too? Explain why or why not.",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "save state",
+      "state": {
+        "staging": "knows",
+        "rebase": "knows",
+        "reset": "unknown"
+      },
+      "meta": true
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Here is the state block. Paste it into a new session after \"resume from:\" to continue.\n\n```\n=== SOCRATIC TUTOR STATE ===\nTopic: Git history\nTarget level: 4/5 for every subskill (default)\n\nSkill map\n  staging  (staging area)      3/5  provisional (one solid check)\n  rebase   (rewrites commits)  1/5  <- current focus, in progress\n  reset    (soft/mixed/hard)   1/5  not yet taught or confirmed\n\nCovered so far\n- Diagnostic done (4 questions).\n- staging: Correctly explained that `git add` snapshots the file into the index.\n  A later edit stays unstaged, and the commit holds only the staged version.\n  Needs a second, unprompted check before it can go above 3.\n- rebase: Started in the teaching loop.\n  Derived with guidance that a commit's `parent` line is part of its hash.\n  So rebased `A` gets a new hash. The user said rebase \"creates new commits\"\n  and called that a problem on shared branches, but did not explain why.\n- reset: Only guesses so far, flagged by the user as guesses.\n  Guessed that --soft keeps changes in the index and working tree.\n  Guessed that --hard discards both staged and unstaged edits.\n  Neither guess is confirmed.\n\nMisconceptions to revisit\n- rebase: Initially claimed it keeps the same hashes and is \"safe on shared\n  branches\". Corrected only for `A`.\n- rebase: Did not mention the `parent` field until prompted, and first said\n  the parent line would not change after the rebase.\n- reset --hard: Said staged edits are unrecoverable. Not yet tested.\n  Staged content is written to the object store at `git add`, so it may be\n  recoverable, unlike unstaged edits. Needs to be tested.\n\nNext step\n- Open question, unanswered: does `B` also get a new hash, and why?\n  This tests whether the change propagates down the chain.\n- Then ask why rewriting commits is a problem for collaborators on a shared\n  branch. After that, move to reset.\n- Plan: rebase, then reset, with unannounced spaced reviews of staging.\n=== END STATE ===\n```\n\nYour open question is still the one about `B`. When you resume, answer it first.",
+      "meta": true
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "resume from:\nHere is the state block. Paste it into a new session after \"resume from:\" to continue.\n\n```\n=== SOCRATIC TUTOR STATE ===\nTopic: Git history\nTarget level: 4/5 for every subskill (default)\n\nSkill map\n  staging  (staging area)      3/5  provisional (one solid check)\n  rebase   (rewrites commits)  1/5  <- current focus, in progress\n  reset    (soft/mixed/hard)   1/5  not yet taught or confirmed\n\nCovered so far\n- Diagnostic done (4 questions).\n- staging: Correctly explained that `git add` snapshots the file into the index.\n  A later edit stays unstaged, and the commit holds only the staged version.\n  Needs a second, unprompted check before it can go above 3.\n- rebase: Started in the teaching loop.\n  Derived with guidance that a commit's `parent` line is part of its hash.\n  So rebased `A` gets a new hash. The user said rebase \"creates new commits\"\n  and called that a problem on shared branches, but did not explain why.\n- reset: Only guesses so far, flagged by the user as guesses.\n  Guessed that --soft keeps changes in the index and working tree.\n  Guessed that --hard discards both staged and unstaged edits.\n  Neither guess is confirmed.\n\nMisconceptions to revisit\n- rebase: Initially claimed it keeps the same hashes and is \"safe on shared\n  branches\". Corrected only for `A`.\n- rebase: Did not mention the `parent` field until prompted, and first said\n  the parent line would not change after the rebase.\n- reset --hard: Said staged edits are unrecoverable. Not yet tested.\n  Staged content is written to the object store at `git add`, so it may be\n  recoverable, unlike unstaged edits. Needs to be tested.\n\nNext step\n- Open question, unanswered: does `B` also get a new hash, and why?\n  This tests whether the change propagates down the chain.\n- Then ask why rewriting commits is a problem for collaborators on a shared\n  branch. After that, move to reset.\n- Plan: rebase, then reset, with unannounced spaced reviews of staging.\n=== END STATE ===\n```\n\nYour open question is still the one about `B`. When you resume, answer it first.\n\nLet's continue.",
+      "state": {
+        "staging": "knows",
+        "rebase": "knows",
+        "reset": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Session restored. Here is the current map.\n\n```\nTopic: Git history                      overall: ███░░░░░░░ ~25%\n-----------------------------------------------------------------\nstaging  (staging area)      [██████░░░░]  3/5  provisional\nrebase   (rewrites commits)  [██░░░░░░░░]  1/5  <- current focus\nreset    (soft/mixed/hard)   [██░░░░░░░░]  1/5  not yet confirmed\n-----------------------------------------------------------------\n```\n\nWe were at this point. Your feature branch has commits `A` and then `B`, so `B`'s parent is `A`. You rebase the branch onto a newer `main`. You worked out that `A` gets a new hash because its `parent` line changes.\n\nSuppose `B` changes completely different files from `A`, and its diff is byte-for-byte identical after the rebase. Does `B` also get a new hash? Why or why not?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Yeah, B gets a new hash too. Its parent line now points at the new A', and that parent hash is part of B's own hash, so the change runs down the whole chain.",
+      "state": {
+        "staging": "knows",
+        "rebase": "knows",
+        "reset": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "That's correct, and you gave the mechanism: `B`'s parent line changes, and the parent hash is part of `B`'s own hash.\n\nNow the collaborator problem. You and a teammate both have the old `A` and `B` checked out from a shared branch. You rebase and force-push, so the remote now has `A'` and `B'`. Your teammate then commits `C` on top of their old `B` and runs `git pull`. What do you predict happens, and why?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Honestly, I'd guess `git pull` makes a merge commit, since the remote has `A'` and `B'` and their branch has `A`, `B`, and `C`. The duplicate changes might conflict, or git might apply them twice. I'm not sure which.",
+      "state": {
+        "staging": "knows",
+        "rebase": "knows",
+        "reset": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "A merge commit is a reasonable prediction, since a plain `git pull` fetches and then merges. Whether the duplicates conflict or get applied twice depends on how a merge decides what to combine.\n\nYour teammate's branch has `A`, `B`, `C`. The remote has `A'`, `B'`. Git has to find a merge base for these two tips. Using the hash logic you just worked out, which commit is the merge base, and what does that mean for how many commits git thinks each side has added?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "The merge base should be the commit before `A`, since `A` and `A'` have different hashes and git can't tell they're the same change. That means git counts 3 commits on the teammate's side and 2 on the remote's, so it replays both sets and the duplicate changes probably conflict. I'm not sure whether git applies the same edits twice or hits conflicts.",
+      "state": {
+        "staging": "knows",
+        "rebase": "knows",
+        "reset": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Your merge base and your count of 3 commits on one side and 2 on the other are both right. One correction: a merge doesn't replay commits. It compares three snapshots, the merge base, your teammate's tip `C`, and the remote's tip `B'`.\n\nTake one line in a file. In the base it reads `x = 1`. Both `A` and `A'` changed it to `x = 2`, and your teammate's `C` didn't touch that line. Using that three-way comparison, what does git do with the line? Does it conflict, apply the edit twice, or something else?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Git should hit a conflict, because both `A` and `A'` changed that same line, so it sees two competing edits. I'm guessing here, since git treats each commit as its own change and can't tell the duplicates apart.",
+      "state": {
+        "staging": "knows",
+        "rebase": "misconception",
+        "reset": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "That conflicts with what I said about the comparison. Git doesn't look at commits `A` and `A'` individually during the merge. It looks at only three snapshots: the base, `C`, and `B'`.\n\nSo for that line, write down the three values git sees: the base version, your teammate's tip `C`, and the remote's tip `B'`. Then consider that a conflict means the two sides disagree. Do they disagree here?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Base has `x = 1`, my teammate's `C` still has `x = 1` because they didn't touch that line, and the remote's `B'` has `x = 2`. Only one side changed it, so I think git just takes `2` with no conflict. I'm guessing that's why the duplicate doesn't break anything, but I'm still not sure why it isn't applied twice.",
+      "state": {
+        "staging": "knows",
+        "rebase": "misconception",
+        "reset": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Your conclusion, no conflict, is right. Your inputs aren't. Check the value you gave for `C`.\n\nYour teammate's history is base → `A` → `B` → `C`, and `A` is the commit that changed `x = 1` to `x = 2`. Given that, what does that line read in `C`? Once you've fixed that, how does it change your reasoning about which side changed the line?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Oh, I forgot `A` is in their history too, so `C` has `x = 2`. Base is 1, both `C` and `B'` have 2, so nothing conflicts and git just keeps 2. I still don't really see why rebasing a shared branch is a problem, though.",
+      "state": {
+        "staging": "knows",
+        "rebase": "misconception",
+        "reset": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Right. Git never \"applies\" anything twice here. When both sides end up with the same value relative to the base, it counts as agreement and keeps `2`. That also answers your earlier \"applied twice\" worry for this case.\n\nYou can work out the problem with rebasing shared branches from what you just did. After your teammate's `git pull` finishes with a merge commit `M`, list every commit reachable from `M`, using the hashes we've been tracking. What does the history look like, and what would a reader of `git log` see?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "save state",
+      "state": {
+        "staging": "knows",
+        "rebase": "misconception",
+        "reset": "unknown"
+      },
+      "meta": true
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "```\n=== SOCRATIC TUTOR STATE ===\nTopic: Git history\nTarget level: 4/5 for every subskill (default)\n\nSkill map\n  staging  (staging area)      3/5  provisional (one solid check)\n  rebase   (rewrites commits)  2/5  <- current focus, in progress\n  reset    (soft/mixed/hard)   1/5  not yet taught or confirmed\n\nCovered so far\n- Diagnostic done (4 questions).\n- staging: Correctly explained that `git add` snapshots the file into the index.\n  A later edit stays unstaged, and the commit holds only the staged version.\n  Needs a second, unprompted check before it can go above 3.\n- rebase:\n  - Derived that a commit's `parent` line is part of its hash, so rebased `A`\n    gets a new hash.\n  - Correctly said `B` also gets a new hash (`A'` is its new parent) and that\n    the change propagates down the whole chain. This was unprompted recall\n    after the earlier guided derivation.\n  - Collaborator scenario: you rebase and force-push `A'`,`B'`. A teammate has\n    `A`,`B`,`C` and runs `git pull`.\n  - Predicted a merge commit (correct).\n  - Identified the merge base as the commit before `A` (correct).\n  - Counted 3 commits on one side and 2 on the other (correct).\n  - After correction, worked out that a line changed identically on both sides\n    is not a conflict (base `x=1`, both tips `x=2`, git keeps 2).\n  - Still unanswered: what history `M` (the merge commit) contains, and why\n    that makes rebasing shared branches a problem.\n- reset: Only guesses so far, flagged by the user as guesses.\n  Guessed that --soft keeps changes in the index and working tree.\n  Guessed that --hard discards both staged and unstaged edits.\n  Neither guess is confirmed.\n\nMisconceptions to revisit\n- rebase: Initially claimed it keeps the same hashes and is \"safe on shared\n  branches\". Corrected.\n- rebase: Did not mention the `parent` field until prompted, and first said\n  the parent line would not change. Corrected.\n- merge: Thought a merge replays commits and treats each commit as its own\n  change. A merge is a three-way comparison of snapshots (base, ours, theirs).\n  Corrected only partly. Re-test.\n- merge: Predicted a conflict for identical edits on both sides. Then gave the\n  wrong value for the teammate's tip `C`, forgetting that `A` is in their\n  history. Needed correction twice. Re-test with a variant, such as `A'` edited\n  differently during the rebase.\n- reset --hard: Said staged edits are unrecoverable. Not yet tested.\n  Staged content is written to the object store at `git add`, so it may be\n  recoverable, unlike unstaged edits. Needs to be tested.\n\nNext step\n- Open question, unanswered: after the teammate's `git pull` makes merge\n  commit `M`, list every commit reachable from `M`. What does `git log` show?\n  The expected finding is that `A`,`B`,`A'`,`B'` all appear, so the changes are\n  duplicated in history and the shared history is messy.\n- Then ask what the teammate or others would need to do to avoid this, and\n  when rebasing is safe (local, unpushed commits).\n- Then move to reset.\n- Plan: rebase, then reset, with unannounced spaced reviews of staging and\n  the three-way merge idea.\n=== END STATE ===\n```",
+      "meta": true
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "resume from:\n```\n=== SOCRATIC TUTOR STATE ===\nTopic: Git history\nTarget level: 4/5 for every subskill (default)\n\nSkill map\n  staging  (staging area)      3/5  provisional (one solid check)\n  rebase   (rewrites commits)  2/5  <- current focus, in progress\n  reset    (soft/mixed/hard)   1/5  not yet taught or confirmed\n\nCovered so far\n- Diagnostic done (4 questions).\n- staging: Correctly explained that `git add` snapshots the file into the index.\n  A later edit stays unstaged, and the commit holds only the staged version.\n  Needs a second, unprompted check before it can go above 3.\n- rebase:\n  - Derived that a commit's `parent` line is part of its hash, so rebased `A`\n    gets a new hash.\n  - Correctly said `B` also gets a new hash (`A'` is its new parent) and that\n    the change propagates down the whole chain. This was unprompted recall\n    after the earlier guided derivation.\n  - Collaborator scenario: you rebase and force-push `A'`,`B'`. A teammate has\n    `A`,`B`,`C` and runs `git pull`.\n  - Predicted a merge commit (correct).\n  - Identified the merge base as the commit before `A` (correct).\n  - Counted 3 commits on one side and 2 on the other (correct).\n  - After correction, worked out that a line changed identically on both sides\n    is not a conflict (base `x=1`, both tips `x=2`, git keeps 2).\n  - Still unanswered: what history `M` (the merge commit) contains, and why\n    that makes rebasing shared branches a problem.\n- reset: Only guesses so far, flagged by the user as guesses.\n  Guessed that --soft keeps changes in the index and working tree.\n  Guessed that --hard discards both staged and unstaged edits.\n  Neither guess is confirmed.\n\nMisconceptions to revisit\n- rebase: Initially claimed it keeps the same hashes and is \"safe on shared\n  branches\". Corrected.\n- rebase: Did not mention the `parent` field until prompted, and first said\n  the parent line would not change. Corrected.\n- merge: Thought a merge replays commits and treats each commit as its own\n  change. A merge is a three-way comparison of snapshots (base, ours, theirs).\n  Corrected only partly. Re-test.\n- merge: Predicted a conflict for identical edits on both sides. Then gave the\n  wrong value for the teammate's tip `C`, forgetting that `A` is in their\n  history. Needed correction twice. Re-test with a variant, such as `A'` edited\n  differently during the rebase.\n- reset --hard: Said staged edits are unrecoverable. Not yet tested.\n  Staged content is written to the object store at `git add`, so it may be\n  recoverable, unlike unstaged edits. Needs to be tested.\n\nNext step\n- Open question, unanswered: after the teammate's `git pull` makes merge\n  commit `M`, list every commit reachable from `M`. What does `git log` show?\n  The expected finding is that `A`,`B`,`A'`,`B'` all appear, so the changes are\n  duplicated in history and the shared history is messy.\n- Then ask what the teammate or others would need to do to avoid this, and\n  when rebasing is safe (local, unpushed commits).\n- Then move to reset.\n- Plan: rebase, then reset, with unannounced spaced reviews of staging and\n  the three-way merge idea.\n=== END STATE ===\n```\n\nLet's continue.",
+      "state": {
+        "staging": "knows",
+        "rebase": "misconception",
+        "reset": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "State restored. Here is where you stand:\n\n```\nTopic: Git history                      overall: ████░░░░░░ 40%\n-----------------------------------------------------------------\nstaging (staging area)  [██████░░░░]  3/5  provisional\nrebase (rewrites commits)[████░░░░░░]  2/5  <- current focus\nreset (soft/mixed/hard) [██░░░░░░░░]  1/5\n-----------------------------------------------------------------\nTarget: 4/5 for every subskill\n```\n\nWe stopped in the middle of the collaborator scenario. You rebased and force-pushed `A'`,`B'`. Your teammate has `A`,`B`,`C` locally and runs `git pull`, which creates the merge commit `M`.\n\nList every commit reachable from `M`. What would `git log` show on the teammate's machine after that pull?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "M's parents are `C` and `B'`, so `git log` would show `M`, `C`, `B`, `A`, `B'`, and `A'`, plus the commit before `A`. That's just the same work arriving from two sides, so nothing is lost. Rebasing a shared branch is still fine as long as the commits just move to a new base.",
+      "state": {
+        "staging": "knows",
+        "rebase": "misconception",
+        "reset": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Your commit list is correct. Both `A`/`B` and `A'`/`B'` appear, and you spotted that the same work comes in from two sides.\n\n\"Nothing is lost\" and \"still fine\" are weaker claims, and so far you've only tested them on the easy case. In that case the duplicated commits were identical in content.\n\nChange the scenario. While rebasing, you edited `A'` so a line reads `x=3`. The base commit has `x=1`, and your teammate's `A`, `B` and `C` have `x=2`. The teammate runs `git pull`.\n\nWhat happens on that line, and why?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Conflict, I think, since both sides changed `x` from 1 to different values. Git can't pick one, so it stops and asks. Still, rebasing a shared branch seems fine to me, since the commits are just moving to a new base.",
+      "state": {
+        "staging": "knows",
+        "rebase": "misconception",
+        "reset": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Conflict is correct, and your reasoning matches a three-way merge: base `x=1`, ours `x=2`, theirs `x=3`.\n\nYou've now said twice that rebase \"just moves\" commits to a new base. That sits badly with what you worked out earlier about hashes and the `parent` line.\n\nDoes git have any record that `A'` is `A` moved? What in the repository could tell it?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Nah, git doesn't need a record. It just sees that `A'` has the same diff as `A`, so it knows the commit was moved. Rebasing shared branches is still fine as long as the content stays the same.",
+      "state": {
+        "staging": "knows",
+        "rebase": "misconception",
+        "reset": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "That doesn't match your own earlier answer. When you listed what `git log` shows from `M`, you included both `A` and `A'`, and both `B` and `B'`.\n\nIf git recognized `A'` as `A` moved, would `git log` list both? What does your list say about what git knows?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Wait, my own list had both `A` and `A'`, so git can't treat `A'` as `A` moved. It must see them as separate commits, so a rebase creates new ones and the old ones stay in history. I still don't see why that breaks a shared branch, though.",
+      "state": {
+        "staging": "knows",
+        "rebase": "misconception",
+        "reset": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "You've now reasoned out that `A'` and `A` are separate commits, and you got there from your own evidence.\n\nTake the moment right after your force-push, before your teammate pulls. The remote branch points at `B'`, and your teammate's local branch has `A`, `B` and `C`. They finish their work and run a plain `git push`.\n\nWhat happens, and what does that tell you about the two histories?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Plain `git push` should just tack `C` onto `B'`, since the teammate's work is the same content. Nothing breaks because the diff is identical either way. I'm still a bit fuzzy on why the hashes matter here.",
+      "state": {
+        "staging": "knows",
+        "rebase": "misconception",
+        "reset": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Trace it from the commits. Follow `C`'s parent pointers back through its ancestors, one step at a time.\n\nDoes `B'` appear anywhere in that chain, and what does the remote's tip being `B'` mean for whether git can just \"tack `C` on\"?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Hmm, C's chain is C, B, A, then the base, so B' isn't in it. But git only compares the diffs, and the content is identical, so it should still be able to tack C onto B'. The hashes shouldn't matter as long as the changes match.",
+      "state": {
+        "staging": "knows",
+        "rebase": "misconception",
+        "reset": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "That's the third time the answer has been \"git compares diffs\", so here is the explanation directly.\n\nGit doesn't judge history by comparing diffs. It follows parent links, and each link is a hash. A push is only accepted as a fast-forward if the remote's current tip is an ancestor of the commit you're pushing. Here the remote tip is `B'`, and `B'` isn't in `C`'s ancestry. Git rejects the push as non-fast-forward, even though the content is identical. The same applies in a merge. Git doesn't recognize `A'` as `A` moved, so `A`, `B`, `A'` and `B'` all stay in history. That is the duplication you listed, and it's why changed content turns into conflicts. (Rebase itself can skip commits with identical patches. Push and merge can't.)\n\nNow test the idea on a new case. You have two local commits `X` and `Y` on top of `origin/main`. They are unpushed, and nobody else has them. `origin/main` has moved forward, so you run `git rebase origin/main`, which gives you `X'` and `Y'`.\n\nDoes this cause any of the problems we just walked through? Why or why not?",
+      "ledger": null
+    }
+  ]
+}

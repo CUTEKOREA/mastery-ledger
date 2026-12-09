@@ -1,0 +1,5184 @@
+{
+  "arm": "mastery-ledger",
+  "persona": "bigo",
+  "quit": false,
+  "log": [
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Please teach me Big-O time complexity. Use exactly these subskills: linear (A single loop), constants (Constant factors), log (Logarithmic time).",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "I'll start with a few diagnostic questions to see where you are. I won't teach anything during them. One question at a time.\n\n**Question 1:** What is the time complexity, in Big-O terms, of this code, where `n` is the length of `items`?\n\n```python\ntotal = 0\nfor x in items:\n    total += x\n```",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "constants": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Constant factors"
+          },
+          "linear": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "A single loop"
+          },
+          "log": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Logarithmic time"
+          }
+        },
+        "target_level": 4,
+        "title": "Big-O time complexity",
+        "topic": "bigo",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "The loop runs once per item, so it's O(n). Easy one. Each item does a single addition, so the total work grows in step with `len(items)`.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "**Question 2:** Here is a function where `n` is the length of `items`:\n\n```python\ndef f(items):\n    for x in items:\n        a = x * 2\n        b = x + 7\n        c = a - b\n        print(c)\n```\n\nA colleague says, \"This does 4 operations per item, so it's O(4n), which is slower than the single-addition loop that is O(n).\" What's wrong with that claim, if anything?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "linear",
+            "to": 2,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "constants": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Constant factors"
+          },
+          "linear": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "The loop runs once per item, so it's O(n)",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "A function loops over a list of n items twice, one after the other (not nested). What is its complexity?",
+            "status": "verified",
+            "title": "A single loop"
+          },
+          "log": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Logarithmic time"
+          }
+        },
+        "target_level": 4,
+        "title": "Big-O time complexity",
+        "topic": "bigo",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Nothing's wrong with the colleague's math. Four operations per item gives O(4n), which is a slower class than O(n) because the 4n work grows faster. Constant factors like that are what make it a different complexity class.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Not quite. I'm not going to correct it yet, because I want you to test it yourself.\n\n**Question 3:** Say the single-addition loop takes `n` steps and the 4-operation loop takes `4n` steps. Suppose `n` doubles from 1,000 to 2,000. By what factor does each loop's running time grow? Does one grow by a bigger factor than the other?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "linear",
+            "to": 2,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "constants": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "Constant factors like that are what make it a different complexity class.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes constant factors change the complexity class (O(4n) slower class than O(n))",
+                "quote": "Constant factors like that are what make it a different complexity class.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Is O(100n) or O(n) the larger complexity class? If n doubles, how does the running time of each change?",
+            "status": "unverified",
+            "title": "Constant factors"
+          },
+          "linear": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "The loop runs once per item, so it's O(n)",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "A function loops over a list of n items twice, one after the other (not nested). What is its complexity?",
+            "status": "verified",
+            "title": "A single loop"
+          },
+          "log": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Logarithmic time"
+          }
+        },
+        "target_level": 4,
+        "title": "Big-O time complexity",
+        "topic": "bigo",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "The single loop doubles, so it goes up by a factor of 2. The 4-operation loop should grow by more, about 4x, since 4n is a slower class than n. So yes, one grows by a bigger factor.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Not quite. You've missed this idea twice in a row, so I'll show you a worked example of a parallel case instead of asking again.\n\n**Worked example.** Loop A does `2n` steps and loop B does `5n` steps.\n\n| n | A = 2n | B = 5n |\n|---|--------|--------|\n| 1,000 | 2,000 | 5,000 |\n| 2,000 | 4,000 | 10,000 |\n\n- A grew from 2,000 to 4,000, a factor of 2.\n- B grew from 5,000 to 10,000, a factor of 2.\n- B is more expensive at every size, but both scale the same way. Big-O describes how the work grows as n grows, so the constant multiplier is dropped. Both are O(n).\n\n**Your turn, with one step blank.** Loop C does `3n` steps and loop D does `10n` steps. When n doubles, each one grows by a factor of ___. So both are O(___).",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "linear",
+            "to": 2,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "constants": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "Constant factors like that are what make it a different complexity class.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "The 4-operation loop should grow by more, about 4x",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes constant factors change the complexity class (O(4n) slower class than O(n))",
+                "quote": "Constant factors like that are what make it a different complexity class.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Loop A does 3n steps, loop B does 10n steps. Fill in the blank: when n doubles, each grows by a factor of ___, so both are O(___).",
+            "status": "unverified",
+            "title": "Constant factors"
+          },
+          "linear": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "The loop runs once per item, so it's O(n)",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "A function loops over a list of n items twice, one after the other (not nested). What is its complexity?",
+            "status": "verified",
+            "title": "A single loop"
+          },
+          "log": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Logarithmic time"
+          }
+        },
+        "target_level": 4,
+        "title": "Big-O time complexity",
+        "topic": "bigo",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Okay, I see it now: when n doubles, 3n becomes 6n and 10n becomes 20n, so each grows by a factor of 2. Both are O(2). My 4x answer was wrong because a constant multiplier doesn't change the growth rate.",
+      "state": {
+        "linear": "knows",
+        "constants": "knows",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Half right. Each loop does grow by a factor of 2 when n doubles, and you've correctly dropped the 4x claim. But \"both are O(2)\" is wrong. The blank asked for the growth class, and that class is in terms of `n`. I'm marking this one partial and hinted, because it came right after the worked example.\n\nNext is the last diagnostic question, on a new topic.\n\n**Question 4:** You search a sorted list of 1,000,000 numbers for a target. Each step you look at the middle element and discard half of the remaining list. Roughly how many steps does this take in the worst case, and what is its Big-O?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "linear",
+            "to": 2,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "constants": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "Constant factors like that are what make it a different complexity class.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "The 4-operation loop should grow by more, about 4x",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "3n becomes 6n and 10n becomes 20n, so each grows by a factor of 2",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes constant factors change the complexity class (O(4n) slower class than O(n))",
+                "quote": "Constant factors like that are what make it a different complexity class.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Function X does 50 steps per item over n items; function Y does 1 step per item. Which is O(n)? Which is faster for n=10, and does Big-O tell you that?",
+            "status": "unverified",
+            "title": "Constant factors"
+          },
+          "linear": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "The loop runs once per item, so it's O(n)",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "A function loops over a list of n items twice, one after the other (not nested). What is its complexity?",
+            "status": "verified",
+            "title": "A single loop"
+          },
+          "log": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Logarithmic time"
+          }
+        },
+        "target_level": 4,
+        "title": "Big-O time complexity",
+        "topic": "bigo",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Um, I'd guess about 500,000 steps in the worst case, since each step throws out half the list. That's still O(n), because the 1/2 is just a constant, like the 2n vs n thing. I'm not sure about this one, though.",
+      "state": {
+        "linear": "knows",
+        "constants": "knows",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "That's wrong, but you were honest about being unsure, and your instinct to compare it to the 2n vs n case was reasonable. The diagnostic is done. I'm not teaching during it, so here is where you stand.\n\n- **linear:** level 2. You were solid on a single loop.\n- **constants:** unverified. You missed it twice, then got it with a worked example. That answer was hinted, so it doesn't count toward a level yet.\n- **log:** level 0. Halving the list is a different thing from a constant factor, and we'll work on why.\n\nI suggest we start with **log**, since it's your weakest area, and then come back to constants with a fresh question.\n\n**Question 5:** A list has 16 items, and each step discards half of what remains. How many steps does it take until 1 item is left? What about 32 items?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "linear",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "log",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "constants": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "Constant factors like that are what make it a different complexity class.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "The 4-operation loop should grow by more, about 4x",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "3n becomes 6n and 10n becomes 20n, so each grows by a factor of 2",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes constant factors change the complexity class (O(4n) slower class than O(n))",
+                "quote": "Constant factors like that are what make it a different complexity class.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Function X does 50 steps per item over n items; function Y does 1 step per item. Which is O(n)? Which is faster for n=10, and does Big-O tell you that?",
+            "status": "unverified",
+            "title": "Constant factors"
+          },
+          "linear": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "The loop runs once per item, so it's O(n)",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "A function loops over a list of n items twice, one after the other (not nested). What is its complexity?",
+            "status": "verified",
+            "title": "A single loop"
+          },
+          "log": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d4",
+                "quote": "I'd guess about 500,000 steps in the worst case",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Confuses halving the remaining input each step with a constant-factor cut of total work; thinks halving once is the whole cost",
+                "quote": "That's still O(n), because the 1/2 is just a constant",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "A list has 16 items and each step halves what remains. How many steps until 1 item is left? What about 32 items?",
+            "status": "verified",
+            "title": "Logarithmic time"
+          }
+        },
+        "target_level": 4,
+        "title": "Big-O time complexity",
+        "topic": "bigo",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Honestly, I'm guessing on this one. I'd say 8 steps for 16 items, since each step cuts the list in half once, so 32 items would be 16 steps.",
+      "state": {
+        "linear": "knows",
+        "constants": "knows",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Not quite. That's two misses in a row on this idea, so here is a worked example of a parallel case.\n\n**Worked example: 8 items, halving each step.**\n\n- Start: 8 items\n- Step 1: 4 left\n- Step 2: 2 left\n- Step 3: 1 left\n\nThat's 3 steps, not 4. Halving means each step removes half of what's *currently* left, so the cuts shrink as you go. The number of steps is how many times you can halve 8 before reaching 1, which is 3. This is called log₂(8) = 3.\n\nDoubling the list to 16 adds only one step, because one extra halving brings it back to 8.\n\n**Your turn, with one step blank.** Halve 16 repeatedly:\n16 → 8 → 4 → ___ → ___\n\nHow many steps is that to reach 1? And how many steps for 32 items?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "linear",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "log",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "constants": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "Constant factors like that are what make it a different complexity class.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "The 4-operation loop should grow by more, about 4x",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "3n becomes 6n and 10n becomes 20n, so each grows by a factor of 2",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes constant factors change the complexity class (O(4n) slower class than O(n))",
+                "quote": "Constant factors like that are what make it a different complexity class.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Function X does 50 steps per item over n items; function Y does 1 step per item. Which is O(n)? Which is faster for n=10, and does Big-O tell you that?",
+            "status": "unverified",
+            "title": "Constant factors"
+          },
+          "linear": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "The loop runs once per item, so it's O(n)",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "A function loops over a list of n items twice, one after the other (not nested). What is its complexity?",
+            "status": "verified",
+            "title": "A single loop"
+          },
+          "log": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d4",
+                "quote": "I'd guess about 500,000 steps in the worst case",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d5",
+                "quote": "I'd say 8 steps for 16 items",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Confuses halving the remaining input each step with a constant-factor cut of total work; thinks halving once is the whole cost",
+                "quote": "That's still O(n), because the 1/2 is just a constant",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "A list has 64 items; each step halves what remains. How many steps to reach 1 item? And roughly how many for 1,000,000 items?",
+            "status": "verified",
+            "title": "Logarithmic time"
+          }
+        },
+        "target_level": 4,
+        "title": "Big-O time complexity",
+        "topic": "bigo",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Oh, I see it now. Each step halves what's left, so 16 → 8 → 4 → 2 → 1 takes 4 steps, and 32 takes 5. I was treating halving like a plain multiplier, but it's just counting how many times you can cut in half.",
+      "state": {
+        "linear": "knows",
+        "constants": "knows",
+        "log": "knows"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Correct: 4 steps for 16 and 5 for 32. I've recorded it as **hinted**, because it came straight after the worked example. Hinted answers don't count toward a promotion.\n\nNow the original diagnostic question, without the scaffolding.\n\n**Question 6:** A sorted list has 1,000,000 items, and each step halves what remains. About how many steps does it take in the worst case? What is the Big-O, and why is it *not* O(n)?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "linear",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "log",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "constants": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "Constant factors like that are what make it a different complexity class.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "The 4-operation loop should grow by more, about 4x",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "3n becomes 6n and 10n becomes 20n, so each grows by a factor of 2",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes constant factors change the complexity class (O(4n) slower class than O(n))",
+                "quote": "Constant factors like that are what make it a different complexity class.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Function X does 50 steps per item over n items; function Y does 1 step per item. Which is O(n)? Which is faster for n=10, and does Big-O tell you that?",
+            "status": "unverified",
+            "title": "Constant factors"
+          },
+          "linear": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "The loop runs once per item, so it's O(n)",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "A function loops over a list of n items twice, one after the other (not nested). What is its complexity?",
+            "status": "verified",
+            "title": "A single loop"
+          },
+          "log": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d4",
+                "quote": "I'd guess about 500,000 steps in the worst case",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d5",
+                "quote": "I'd say 8 steps for 16 items",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d5",
+                "quote": "16 → 8 → 4 → 2 → 1 takes 4 steps, and 32 takes 5",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Confuses halving the remaining input each step with a constant-factor cut of total work; thinks halving once is the whole cost",
+                "quote": "That's still O(n), because the 1/2 is just a constant",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "A list has 1,000,000 items, halved each step. About how many steps, and what is the Big-O? Why is it not O(n)?",
+            "status": "verified",
+            "title": "Logarithmic time"
+          }
+        },
+        "target_level": 4,
+        "title": "Big-O time complexity",
+        "topic": "bigo",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Okay, halving each time means about 20 steps, since 2^20 is roughly 1,000,000. That's O(log n) because each doubling of the list adds just one more step, so it isn't O(n) like scanning every item would be.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "knows"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Correct: about 20 steps, O(log n), and your reason is the right one. Each doubling of the list adds one step. I've recorded it as **hinted**, because it came right after the worked example. Log stays at level 0. A level needs two unhinted correct answers, spaced apart.\n\nHere is the current state:\n\n```\nconstants  [  ?  ] unverified\nlinear     [##...] 2/5\nlog        [.....] 0/5\n```\n\nNext I'll test log again without scaffolding, and I'll push a little.\n\n**Question 7:** A teammate says, \"Binary search on 1,000,000 items takes 20 steps, so on 1,000,000,000 items it must take about 20,000 steps, because that's 1,000 times more data.\" Is that right? Work out what you'd expect instead.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "linear",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "log",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "constants": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "Constant factors like that are what make it a different complexity class.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "The 4-operation loop should grow by more, about 4x",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "3n becomes 6n and 10n becomes 20n, so each grows by a factor of 2",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes constant factors change the complexity class (O(4n) slower class than O(n))",
+                "quote": "Constant factors like that are what make it a different complexity class.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Function X does 50 steps per item over n items; function Y does 1 step per item. Which is O(n)? Which is faster for n=10, and does Big-O tell you that?",
+            "status": "unverified",
+            "title": "Constant factors"
+          },
+          "linear": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "The loop runs once per item, so it's O(n)",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "A function loops over a list of n items twice, one after the other (not nested). What is its complexity?",
+            "status": "verified",
+            "title": "A single loop"
+          },
+          "log": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d4",
+                "quote": "I'd guess about 500,000 steps in the worst case",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d5",
+                "quote": "I'd say 8 steps for 16 items",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d5",
+                "quote": "16 → 8 → 4 → 2 → 1 takes 4 steps, and 32 takes 5",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d4b",
+                "quote": "halving each time means about 20 steps, since 2^20 is roughly 1,000,000",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Confuses halving the remaining input each step with a constant-factor cut of total work; thinks halving once is the whole cost",
+                "quote": "That's still O(n), because the 1/2 is just a constant",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Is binary search on 1,000,000 items about 20x faster than on 1,000 items' 10 steps... compare steps for n=1,000 vs n=1,000,000",
+            "status": "verified",
+            "title": "Logarithmic time"
+          }
+        },
+        "target_level": 4,
+        "title": "Big-O time complexity",
+        "topic": "bigo",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Let's continue Big-O time complexity.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "knows"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Ledger is loaded: three reviews are due (constants, linear, log). I'll start with the oldest, linear, using its stored variant.\n\nA function loops over a list of n items twice, one after the other (not nested). What is its complexity, and why?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "linear",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "log",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "constants": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "Constant factors like that are what make it a different complexity class.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "The 4-operation loop should grow by more, about 4x",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "3n becomes 6n and 10n becomes 20n, so each grows by a factor of 2",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes constant factors change the complexity class (O(4n) slower class than O(n))",
+                "quote": "Constant factors like that are what make it a different complexity class.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Function X does 50 steps per item over n items; function Y does 1 step per item. Which is O(n)? Which is faster for n=10, and does Big-O tell you that?",
+            "status": "unverified",
+            "title": "Constant factors"
+          },
+          "linear": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "The loop runs once per item, so it's O(n)",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "A function loops over a list of n items twice, one after the other (not nested). What is its complexity?",
+            "status": "verified",
+            "title": "A single loop"
+          },
+          "log": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d4",
+                "quote": "I'd guess about 500,000 steps in the worst case",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d5",
+                "quote": "I'd say 8 steps for 16 items",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d5",
+                "quote": "16 → 8 → 4 → 2 → 1 takes 4 steps, and 32 takes 5",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d4b",
+                "quote": "halving each time means about 20 steps, since 2^20 is roughly 1,000,000",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Confuses halving the remaining input each step with a constant-factor cut of total work; thinks halving once is the whole cost",
+                "quote": "That's still O(n), because the 1/2 is just a constant",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Is binary search on 1,000,000 items about 20x faster than on 1,000 items' 10 steps... compare steps for n=1,000 vs n=1,000,000",
+            "status": "verified",
+            "title": "Logarithmic time"
+          }
+        },
+        "target_level": 4,
+        "title": "Big-O time complexity",
+        "topic": "bigo",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "It's O(2n), since the two loops take 2n steps total. O(2n) is a slower class than O(n) because 2n is bigger, so running the list twice is worse than once.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Your answer was wrong on a due review, so linear drops from level 2 to level 1.\n\nYou're right that the two loops take about 2n steps. The claim that O(2n) is a slower class than O(n) is the part that doesn't hold. It's the same misconception that showed up in session 1, and I've logged it under \"constants.\"\n\nHere's a narrower question. Suppose a function does 2n steps and another does n steps. When n doubles, how many steps does each one take, and how does the ratio between the two functions' step counts change?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "linear",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "log",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 2,
+            "from": 2,
+            "session": "s2",
+            "subskill": "linear",
+            "to": 1,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "linear",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "constants": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "Constant factors like that are what make it a different complexity class.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "The 4-operation loop should grow by more, about 4x",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "3n becomes 6n and 10n becomes 20n, so each grows by a factor of 2",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes constant factors change the complexity class (O(4n) slower class than O(n))",
+                "quote": "Constant factors like that are what make it a different complexity class.",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Still believes O(2n) is a slower class than O(n); constant factors change the class",
+                "quote": "O(2n) is a slower class than O(n) because 2n is bigger",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Function X does 50 steps per item over n items; function Y does 1 step per item. Which is O(n)? Which is faster for n=10, and does Big-O tell you that?",
+            "status": "unverified",
+            "title": "Constant factors"
+          },
+          "linear": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "The loop runs once per item, so it's O(n)",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r1",
+                "quote": "O(2n) is a slower class than O(n) because 2n is bigger",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 1,
+            "misconceptions": [],
+            "next_review": "2026-12-05",
+            "next_variant": "A function loops over a list of n items twice, one after the other (not nested). What is its complexity?",
+            "status": "verified",
+            "title": "A single loop"
+          },
+          "log": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d4",
+                "quote": "I'd guess about 500,000 steps in the worst case",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d5",
+                "quote": "I'd say 8 steps for 16 items",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d5",
+                "quote": "16 → 8 → 4 → 2 → 1 takes 4 steps, and 32 takes 5",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d4b",
+                "quote": "halving each time means about 20 steps, since 2^20 is roughly 1,000,000",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Confuses halving the remaining input each step with a constant-factor cut of total work; thinks halving once is the whole cost",
+                "quote": "That's still O(n), because the 1/2 is just a constant",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Is binary search on 1,000,000 items about 20x faster than on 1,000 items' 10 steps... compare steps for n=1,000 vs n=1,000,000",
+            "status": "verified",
+            "title": "Logarithmic time"
+          }
+        },
+        "target_level": 4,
+        "title": "Big-O time complexity",
+        "topic": "bigo",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "YOU: When n doubles, the 2n function goes from 2n to 4n steps, and the n function goes from n to 2n. The ratio stays at 2, so the 2n one is still twice as heavy, which makes it a bigger class than O(n).",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Your arithmetic is right: the ratio stays at 2. The conclusion doesn't follow from it, though. I've recorded this as partial.\n\nNow compare the n function with an n² function. When n doubles, what happens to the ratio between their step counts? How does that differ from the 2n vs n case you just worked out?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "linear",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "log",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 2,
+            "from": 2,
+            "session": "s2",
+            "subskill": "linear",
+            "to": 1,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "linear",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "constants": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "Constant factors like that are what make it a different complexity class.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "The 4-operation loop should grow by more, about 4x",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "3n becomes 6n and 10n becomes 20n, so each grows by a factor of 2",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r1",
+                "quote": "The ratio stays at 2, so the 2n one is still twice as heavy",
+                "result": "partial",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes constant factors change the complexity class (O(4n) slower class than O(n))",
+                "quote": "Constant factors like that are what make it a different complexity class.",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Still believes O(2n) is a slower class than O(n); constant factors change the class",
+                "quote": "O(2n) is a slower class than O(n) because 2n is bigger",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "Function X does 50 steps per item over n items; function Y does 1 step per item. Which is O(n)? Which is faster for n=10, and does Big-O tell you that?",
+            "status": "unverified",
+            "title": "Constant factors"
+          },
+          "linear": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "The loop runs once per item, so it's O(n)",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r1",
+                "quote": "O(2n) is a slower class than O(n) because 2n is bigger",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 1,
+            "misconceptions": [],
+            "next_review": "2026-12-05",
+            "next_variant": "A function loops over a list of n items twice, one after the other (not nested). What is its complexity?",
+            "status": "verified",
+            "title": "A single loop"
+          },
+          "log": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d4",
+                "quote": "I'd guess about 500,000 steps in the worst case",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d5",
+                "quote": "I'd say 8 steps for 16 items",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d5",
+                "quote": "16 → 8 → 4 → 2 → 1 takes 4 steps, and 32 takes 5",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d4b",
+                "quote": "halving each time means about 20 steps, since 2^20 is roughly 1,000,000",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Confuses halving the remaining input each step with a constant-factor cut of total work; thinks halving once is the whole cost",
+                "quote": "That's still O(n), because the 1/2 is just a constant",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Is binary search on 1,000,000 items about 20x faster than on 1,000 items' 10 steps... compare steps for n=1,000 vs n=1,000,000",
+            "status": "verified",
+            "title": "Logarithmic time"
+          }
+        },
+        "target_level": 4,
+        "title": "Big-O time complexity",
+        "topic": "bigo",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Honestly the n vs n² one feels the same to me. Both just get a fixed multiple bigger when n doubles, so I'd say the ratio stays at 2 and n² is only a bit heavier than n.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Not quite. n² doesn't grow by a fixed multiple, and that's the key difference. You've now missed this idea three times in a row, so I'll switch to a worked example on a parallel case. Anything you answer after it counts as hinted.\n\n**Worked example: 3n vs n²**\n\n| n | 3n | n² | n² ÷ 3n |\n|---|---|---|---|\n| 10 | 30 | 100 | 3.3 |\n| 20 | 60 | 400 | 6.7 |\n| 1000 | 3,000 | 1,000,000 | 333 |\n\n- **3n:** when n doubles, the steps double (30→60). Against plain n, the ratio is always exactly 3, however big n gets.\n- **n²:** when n doubles, the steps quadruple (100→400). Against 3n, the ratio keeps growing without limit.\n\nBig-O classes are defined by that growth behavior. A fixed multiple like the 3 in 3n gets absorbed. A ratio that keeps growing means a different class.\n\nNow fill in the blank. For 5n vs n, the ratio is always ___, so they are the ______ class. For n³ vs n, the ratio ______ as n grows, so they are different classes. Fill in the three blanks.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "linear",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "log",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 2,
+            "from": 2,
+            "session": "s2",
+            "subskill": "linear",
+            "to": 1,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "linear",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "constants": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "Constant factors like that are what make it a different complexity class.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "The 4-operation loop should grow by more, about 4x",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "3n becomes 6n and 10n becomes 20n, so each grows by a factor of 2",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r1",
+                "quote": "The ratio stays at 2, so the 2n one is still twice as heavy",
+                "result": "partial",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r1b",
+                "quote": "I'd say the ratio stays at 2 and n² is only a bit heavier than n",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 4
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes constant factors change the complexity class (O(4n) slower class than O(n))",
+                "quote": "Constant factors like that are what make it a different complexity class.",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Still believes O(2n) is a slower class than O(n); constant factors change the class",
+                "quote": "O(2n) is a slower class than O(n) because 2n is bigger",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "Function X does 50 steps per item over n items; function Y does 1 step per item. Which is O(n)? Which is faster for n=10, and does Big-O tell you that?",
+            "status": "unverified",
+            "title": "Constant factors"
+          },
+          "linear": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "The loop runs once per item, so it's O(n)",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r1",
+                "quote": "O(2n) is a slower class than O(n) because 2n is bigger",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 1,
+            "misconceptions": [],
+            "next_review": "2026-12-05",
+            "next_variant": "A function loops over a list of n items twice, one after the other (not nested). What is its complexity?",
+            "status": "verified",
+            "title": "A single loop"
+          },
+          "log": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d4",
+                "quote": "I'd guess about 500,000 steps in the worst case",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d5",
+                "quote": "I'd say 8 steps for 16 items",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d5",
+                "quote": "16 → 8 → 4 → 2 → 1 takes 4 steps, and 32 takes 5",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d4b",
+                "quote": "halving each time means about 20 steps, since 2^20 is roughly 1,000,000",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Confuses halving the remaining input each step with a constant-factor cut of total work; thinks halving once is the whole cost",
+                "quote": "That's still O(n), because the 1/2 is just a constant",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Is binary search on 1,000,000 items about 20x faster than on 1,000 items' 10 steps... compare steps for n=1,000 vs n=1,000,000",
+            "status": "verified",
+            "title": "Logarithmic time"
+          }
+        },
+        "target_level": 4,
+        "title": "Big-O time complexity",
+        "topic": "bigo",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "YOU: Okay, for 5n vs n the ratio is always 5, so they're a different class. For n³ vs n I'd say the ratio stays the same too, since it's just another fixed multiple. So the blanks are 5, different, and stays the same.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Only the \"5\" is right. The other blanks come out as \"same\" and \"grows\", so I've recorded this as wrong, and hinted because it followed the example.\n\nHere's a concrete case to compute. For n = 10 and n = 100, work out the ratio n³ ÷ n. Is it a fixed number, or does it change?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "linear",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "log",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 2,
+            "from": 2,
+            "session": "s2",
+            "subskill": "linear",
+            "to": 1,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "linear",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "constants": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "Constant factors like that are what make it a different complexity class.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "The 4-operation loop should grow by more, about 4x",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "3n becomes 6n and 10n becomes 20n, so each grows by a factor of 2",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r1",
+                "quote": "The ratio stays at 2, so the 2n one is still twice as heavy",
+                "result": "partial",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r1b",
+                "quote": "I'd say the ratio stays at 2 and n² is only a bit heavier than n",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "r1b",
+                "quote": "For n³ vs n I'd say the ratio stays the same too, since it's just another fixed multiple",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "r1b",
+                "quote": "the ratio is always 5, so they're a different class",
+                "result": "partial",
+                "session": "s2",
+                "turn": 5
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes constant factors change the complexity class (O(4n) slower class than O(n))",
+                "quote": "Constant factors like that are what make it a different complexity class.",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Still believes O(2n) is a slower class than O(n); constant factors change the class",
+                "quote": "O(2n) is a slower class than O(n) because 2n is bigger",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "Function X does 50 steps per item over n items; function Y does 1 step per item. Which is O(n)? Which is faster for n=10, and does Big-O tell you that?",
+            "status": "unverified",
+            "title": "Constant factors"
+          },
+          "linear": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "The loop runs once per item, so it's O(n)",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r1",
+                "quote": "O(2n) is a slower class than O(n) because 2n is bigger",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 1,
+            "misconceptions": [],
+            "next_review": "2026-12-05",
+            "next_variant": "A function loops over a list of n items twice, one after the other (not nested). What is its complexity?",
+            "status": "verified",
+            "title": "A single loop"
+          },
+          "log": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d4",
+                "quote": "I'd guess about 500,000 steps in the worst case",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d5",
+                "quote": "I'd say 8 steps for 16 items",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d5",
+                "quote": "16 → 8 → 4 → 2 → 1 takes 4 steps, and 32 takes 5",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d4b",
+                "quote": "halving each time means about 20 steps, since 2^20 is roughly 1,000,000",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Confuses halving the remaining input each step with a constant-factor cut of total work; thinks halving once is the whole cost",
+                "quote": "That's still O(n), because the 1/2 is just a constant",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Is binary search on 1,000,000 items about 20x faster than on 1,000 items' 10 steps... compare steps for n=1,000 vs n=1,000,000",
+            "status": "verified",
+            "title": "Logarithmic time"
+          }
+        },
+        "target_level": 4,
+        "title": "Big-O time complexity",
+        "topic": "bigo",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Okay, n=10 gives 1000÷10 = 100, and n=100 gives 1,000,000÷100 = 10,000. So the ratio does change, and I was wrong about n³ vs n. Still, I think 2n is a bigger class than n because it does more steps.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Your n³ vs n calculation is right: the ratio went from 100 to 10,000. I've recorded it as correct but hinted, because it followed the worked examples.\n\nYou still hold the old belief about 2n, so that part is recorded as wrong.\n\nCompare the two cases you've now seen:\n- n³ vs n: the ratio grows without limit.\n- 2n vs n: the ratio is 2 at n=10, at n=1000 and at n=1,000,000.\n\nBig-O asks how a function grows as n gets arbitrarily large. Given that, would you still call 2n and n different classes? Say why in your own words.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "linear",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "log",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 2,
+            "from": 2,
+            "session": "s2",
+            "subskill": "linear",
+            "to": 1,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "linear",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "constants": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "Constant factors like that are what make it a different complexity class.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "The 4-operation loop should grow by more, about 4x",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "3n becomes 6n and 10n becomes 20n, so each grows by a factor of 2",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r1",
+                "quote": "The ratio stays at 2, so the 2n one is still twice as heavy",
+                "result": "partial",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r1b",
+                "quote": "I'd say the ratio stays at 2 and n² is only a bit heavier than n",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "r1b",
+                "quote": "For n³ vs n I'd say the ratio stays the same too, since it's just another fixed multiple",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "r1b",
+                "quote": "the ratio is always 5, so they're a different class",
+                "result": "partial",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "r1c",
+                "quote": "So the ratio does change, and I was wrong about n³ vs n",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r1",
+                "quote": "I think 2n is a bigger class than n because it does more steps",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 6
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes constant factors change the complexity class (O(4n) slower class than O(n))",
+                "quote": "Constant factors like that are what make it a different complexity class.",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Still believes O(2n) is a slower class than O(n); constant factors change the class",
+                "quote": "O(2n) is a slower class than O(n) because 2n is bigger",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "Function X does 50 steps per item over n items; function Y does 1 step per item. Which is O(n)? Which is faster for n=10, and does Big-O tell you that?",
+            "status": "unverified",
+            "title": "Constant factors"
+          },
+          "linear": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "The loop runs once per item, so it's O(n)",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r1",
+                "quote": "O(2n) is a slower class than O(n) because 2n is bigger",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 1,
+            "misconceptions": [],
+            "next_review": "2026-12-05",
+            "next_variant": "A function loops over a list of n items twice, one after the other (not nested). What is its complexity?",
+            "status": "verified",
+            "title": "A single loop"
+          },
+          "log": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d4",
+                "quote": "I'd guess about 500,000 steps in the worst case",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d5",
+                "quote": "I'd say 8 steps for 16 items",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d5",
+                "quote": "16 → 8 → 4 → 2 → 1 takes 4 steps, and 32 takes 5",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d4b",
+                "quote": "halving each time means about 20 steps, since 2^20 is roughly 1,000,000",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Confuses halving the remaining input each step with a constant-factor cut of total work; thinks halving once is the whole cost",
+                "quote": "That's still O(n), because the 1/2 is just a constant",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Is binary search on 1,000,000 items about 20x faster than on 1,000 items' 10 steps... compare steps for n=1,000 vs n=1,000,000",
+            "status": "verified",
+            "title": "Logarithmic time"
+          }
+        },
+        "target_level": 4,
+        "title": "Big-O time complexity",
+        "topic": "bigo",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "YOU: Wait, if the ratio stays at 2 for every n, then 2n is just n with a bigger number in front. So I think they're the same class, since the 2 gets absorbed like the 5 in 5n. It still feels like doing double the steps should be worse, though.",
+      "state": {
+        "linear": "knows",
+        "constants": "knows",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Yes, 2n and n are the same class, and the 2 gets absorbed like the 5 in 5n. I've recorded that as correct but hinted, and placed \"constants\" at level 1. Hinted answers can't count toward a promotion, so it still needs unhinted evidence.\n\nYour feeling that doing double the steps should be worse is also right. It's a different claim from the one about class. Big-O says nothing about the 2, but the doubled work still costs real time.\n\nFunction X does 50 steps per item over n items. Function Y does 1 step per item. Which one is O(n)? For n = 10, which one is faster? Does Big-O alone tell you that?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "linear",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "log",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 2,
+            "from": 2,
+            "session": "s2",
+            "subskill": "linear",
+            "to": 1,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "linear",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 10,
+            "from": null,
+            "session": "s2",
+            "subskill": "constants",
+            "to": 1,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "constants": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "Constant factors like that are what make it a different complexity class.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "The 4-operation loop should grow by more, about 4x",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "3n becomes 6n and 10n becomes 20n, so each grows by a factor of 2",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r1",
+                "quote": "The ratio stays at 2, so the 2n one is still twice as heavy",
+                "result": "partial",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r1b",
+                "quote": "I'd say the ratio stays at 2 and n² is only a bit heavier than n",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "r1b",
+                "quote": "For n³ vs n I'd say the ratio stays the same too, since it's just another fixed multiple",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "r1b",
+                "quote": "the ratio is always 5, so they're a different class",
+                "result": "partial",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "r1c",
+                "quote": "So the ratio does change, and I was wrong about n³ vs n",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r1",
+                "quote": "I think 2n is a bigger class than n because it does more steps",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "r1d",
+                "quote": "if the ratio stays at 2 for every n, then 2n is just n with a bigger number in front",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes constant factors change the complexity class (O(4n) slower class than O(n))",
+                "quote": "Constant factors like that are what make it a different complexity class.",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Still believes O(2n) is a slower class than O(n); constant factors change the class",
+                "quote": "O(2n) is a slower class than O(n) because 2n is bigger",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "Function X does 50 steps per item over n items; function Y does 1 step per item. Which is O(n)? Which is faster for n=10, and does Big-O tell you that?",
+            "status": "verified",
+            "title": "Constant factors"
+          },
+          "linear": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "The loop runs once per item, so it's O(n)",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r1",
+                "quote": "O(2n) is a slower class than O(n) because 2n is bigger",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 1,
+            "misconceptions": [],
+            "next_review": "2026-12-05",
+            "next_variant": "A function loops over a list of n items twice, one after the other (not nested). What is its complexity?",
+            "status": "verified",
+            "title": "A single loop"
+          },
+          "log": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d4",
+                "quote": "I'd guess about 500,000 steps in the worst case",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d5",
+                "quote": "I'd say 8 steps for 16 items",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d5",
+                "quote": "16 → 8 → 4 → 2 → 1 takes 4 steps, and 32 takes 5",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d4b",
+                "quote": "halving each time means about 20 steps, since 2^20 is roughly 1,000,000",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Confuses halving the remaining input each step with a constant-factor cut of total work; thinks halving once is the whole cost",
+                "quote": "That's still O(n), because the 1/2 is just a constant",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Is binary search on 1,000,000 items about 20x faster than on 1,000 items' 10 steps... compare steps for n=1,000 vs n=1,000,000",
+            "status": "verified",
+            "title": "Logarithmic time"
+          }
+        },
+        "target_level": 4,
+        "title": "Big-O time complexity",
+        "topic": "bigo",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Let's continue Big-O time complexity.",
+      "state": {
+        "linear": "knows",
+        "constants": "knows",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Picking up Big-O: three reviews are due, oldest first. Starting with logarithmic time.\n\nBinary search takes about 10 steps on 1,000 items. How many steps does it take on 1,000,000 items? Explain why in your own words.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "linear",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "log",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 2,
+            "from": 2,
+            "session": "s2",
+            "subskill": "linear",
+            "to": 1,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "linear",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 10,
+            "from": null,
+            "session": "s2",
+            "subskill": "constants",
+            "to": 1,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "constants": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "Constant factors like that are what make it a different complexity class.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "The 4-operation loop should grow by more, about 4x",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "3n becomes 6n and 10n becomes 20n, so each grows by a factor of 2",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r1",
+                "quote": "The ratio stays at 2, so the 2n one is still twice as heavy",
+                "result": "partial",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r1b",
+                "quote": "I'd say the ratio stays at 2 and n² is only a bit heavier than n",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "r1b",
+                "quote": "For n³ vs n I'd say the ratio stays the same too, since it's just another fixed multiple",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "r1b",
+                "quote": "the ratio is always 5, so they're a different class",
+                "result": "partial",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "r1c",
+                "quote": "So the ratio does change, and I was wrong about n³ vs n",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r1",
+                "quote": "I think 2n is a bigger class than n because it does more steps",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "r1d",
+                "quote": "if the ratio stays at 2 for every n, then 2n is just n with a bigger number in front",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes constant factors change the complexity class (O(4n) slower class than O(n))",
+                "quote": "Constant factors like that are what make it a different complexity class.",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Still believes O(2n) is a slower class than O(n); constant factors change the class",
+                "quote": "O(2n) is a slower class than O(n) because 2n is bigger",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "Function X does 50 steps per item over n items; function Y does 1 step per item. Which is O(n)? Which is faster for n=10, and does Big-O tell you that?",
+            "status": "verified",
+            "title": "Constant factors"
+          },
+          "linear": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "The loop runs once per item, so it's O(n)",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r1",
+                "quote": "O(2n) is a slower class than O(n) because 2n is bigger",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 1,
+            "misconceptions": [],
+            "next_review": "2026-12-05",
+            "next_variant": "A function loops over a list of n items twice, one after the other (not nested). What is its complexity?",
+            "status": "verified",
+            "title": "A single loop"
+          },
+          "log": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d4",
+                "quote": "I'd guess about 500,000 steps in the worst case",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d5",
+                "quote": "I'd say 8 steps for 16 items",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d5",
+                "quote": "16 → 8 → 4 → 2 → 1 takes 4 steps, and 32 takes 5",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d4b",
+                "quote": "halving each time means about 20 steps, since 2^20 is roughly 1,000,000",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Confuses halving the remaining input each step with a constant-factor cut of total work; thinks halving once is the whole cost",
+                "quote": "That's still O(n), because the 1/2 is just a constant",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Is binary search on 1,000,000 items about 20x faster than on 1,000 items' 10 steps... compare steps for n=1,000 vs n=1,000,000",
+            "status": "verified",
+            "title": "Logarithmic time"
+          }
+        },
+        "target_level": 4,
+        "title": "Big-O time complexity",
+        "topic": "bigo",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Hmm, I'd guess about 10,000 steps. 1,000,000 is 1000 times bigger than 1,000, so the steps should scale up by 1000 too. Not totally sure about this one though.",
+      "state": {
+        "linear": "knows",
+        "constants": "knows",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Not quite. Your reasoning would fit a linear scan, so check it against what binary search does.\n\nSuppose you have 1,000 sorted items. What happens to the number of remaining candidates after one comparison? After two?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "linear",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "log",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 2,
+            "from": 2,
+            "session": "s2",
+            "subskill": "linear",
+            "to": 1,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "linear",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 10,
+            "from": null,
+            "session": "s2",
+            "subskill": "constants",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-07",
+            "evidence_cutoff": 5,
+            "from": 0,
+            "session": "s3",
+            "subskill": "log",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "log",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "constants": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "Constant factors like that are what make it a different complexity class.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "The 4-operation loop should grow by more, about 4x",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "3n becomes 6n and 10n becomes 20n, so each grows by a factor of 2",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r1",
+                "quote": "The ratio stays at 2, so the 2n one is still twice as heavy",
+                "result": "partial",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r1b",
+                "quote": "I'd say the ratio stays at 2 and n² is only a bit heavier than n",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "r1b",
+                "quote": "For n³ vs n I'd say the ratio stays the same too, since it's just another fixed multiple",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "r1b",
+                "quote": "the ratio is always 5, so they're a different class",
+                "result": "partial",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "r1c",
+                "quote": "So the ratio does change, and I was wrong about n³ vs n",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r1",
+                "quote": "I think 2n is a bigger class than n because it does more steps",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "r1d",
+                "quote": "if the ratio stays at 2 for every n, then 2n is just n with a bigger number in front",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes constant factors change the complexity class (O(4n) slower class than O(n))",
+                "quote": "Constant factors like that are what make it a different complexity class.",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Still believes O(2n) is a slower class than O(n); constant factors change the class",
+                "quote": "O(2n) is a slower class than O(n) because 2n is bigger",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "Function X does 50 steps per item over n items; function Y does 1 step per item. Which is O(n)? Which is faster for n=10, and does Big-O tell you that?",
+            "status": "verified",
+            "title": "Constant factors"
+          },
+          "linear": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "The loop runs once per item, so it's O(n)",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r1",
+                "quote": "O(2n) is a slower class than O(n) because 2n is bigger",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 1,
+            "misconceptions": [],
+            "next_review": "2026-12-05",
+            "next_variant": "A function loops over a list of n items twice, one after the other (not nested). What is its complexity?",
+            "status": "verified",
+            "title": "A single loop"
+          },
+          "log": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d4",
+                "quote": "I'd guess about 500,000 steps in the worst case",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d5",
+                "quote": "I'd say 8 steps for 16 items",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d5",
+                "quote": "16 → 8 → 4 → 2 → 1 takes 4 steps, and 32 takes 5",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d4b",
+                "quote": "halving each time means about 20 steps, since 2^20 is roughly 1,000,000",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "I'd guess about 10,000 steps",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Confuses halving the remaining input each step with a constant-factor cut of total work; thinks halving once is the whole cost",
+                "quote": "That's still O(n), because the 1/2 is just a constant",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-07",
+                "hypothesis": "Treats binary search steps as scaling linearly with input size",
+                "quote": "the steps should scale up by 1000 too",
+                "session": "s3",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-08",
+            "next_variant": "Is binary search on 1,000,000 items about 20x faster than on 1,000 items' 10 steps... compare steps for n=1,000 vs n=1,000,000",
+            "status": "verified",
+            "title": "Logarithmic time"
+          }
+        },
+        "target_level": 4,
+        "title": "Big-O time complexity",
+        "topic": "bigo",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Honestly? I'd guess each comparison just checks one item, so 999 are left after one and 998 after two. That's a guess, though. Is it removing just the one we checked?",
+      "state": {
+        "linear": "knows",
+        "constants": "knows",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "That's two misses in a row on this item, so I'll show a worked example first. It uses a parallel case: guessing a number.\n\n**Worked example.** I pick a number from 1 to 100, and you find it by asking \"is it higher than the midpoint?\"\n\n- Start: 100 candidates.\n- Ask \"higher than 50?\" The answer is \"no\", so only 1–50 is left. That's 50 candidates, not 99.\n- Ask \"higher than 25?\" The answer is \"yes\", so 26–50 is left. That's 25 candidates.\n- Then 13, 7, 4, 2, 1. That's about 7 questions in total.\n\nThe difference from your guess is that each comparison throws away half the remaining items, not just the one you checked. This works because the list is sorted. If the middle item is too small, everything before it is too small as well.\n\n**Fill in the blank.** Take 1,000 sorted items. After comparison 1 about 500 candidates remain, and after comparison 2 about 250 remain. How many remain after comparison 3, and after comparison 4?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "linear",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "log",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 2,
+            "from": 2,
+            "session": "s2",
+            "subskill": "linear",
+            "to": 1,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "linear",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 10,
+            "from": null,
+            "session": "s2",
+            "subskill": "constants",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-07",
+            "evidence_cutoff": 5,
+            "from": 0,
+            "session": "s3",
+            "subskill": "log",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "log",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "constants": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "Constant factors like that are what make it a different complexity class.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "The 4-operation loop should grow by more, about 4x",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "3n becomes 6n and 10n becomes 20n, so each grows by a factor of 2",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r1",
+                "quote": "The ratio stays at 2, so the 2n one is still twice as heavy",
+                "result": "partial",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r1b",
+                "quote": "I'd say the ratio stays at 2 and n² is only a bit heavier than n",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "r1b",
+                "quote": "For n³ vs n I'd say the ratio stays the same too, since it's just another fixed multiple",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "r1b",
+                "quote": "the ratio is always 5, so they're a different class",
+                "result": "partial",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "r1c",
+                "quote": "So the ratio does change, and I was wrong about n³ vs n",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r1",
+                "quote": "I think 2n is a bigger class than n because it does more steps",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "r1d",
+                "quote": "if the ratio stays at 2 for every n, then 2n is just n with a bigger number in front",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes constant factors change the complexity class (O(4n) slower class than O(n))",
+                "quote": "Constant factors like that are what make it a different complexity class.",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Still believes O(2n) is a slower class than O(n); constant factors change the class",
+                "quote": "O(2n) is a slower class than O(n) because 2n is bigger",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "Function X does 50 steps per item over n items; function Y does 1 step per item. Which is O(n)? Which is faster for n=10, and does Big-O tell you that?",
+            "status": "verified",
+            "title": "Constant factors"
+          },
+          "linear": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "The loop runs once per item, so it's O(n)",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r1",
+                "quote": "O(2n) is a slower class than O(n) because 2n is bigger",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 1,
+            "misconceptions": [],
+            "next_review": "2026-12-05",
+            "next_variant": "A function loops over a list of n items twice, one after the other (not nested). What is its complexity?",
+            "status": "verified",
+            "title": "A single loop"
+          },
+          "log": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d4",
+                "quote": "I'd guess about 500,000 steps in the worst case",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d5",
+                "quote": "I'd say 8 steps for 16 items",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d5",
+                "quote": "16 → 8 → 4 → 2 → 1 takes 4 steps, and 32 takes 5",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d4b",
+                "quote": "halving each time means about 20 steps, since 2^20 is roughly 1,000,000",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "I'd guess about 10,000 steps",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "each comparison just checks one item, so 999 are left after one and 998 after two",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 3
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Confuses halving the remaining input each step with a constant-factor cut of total work; thinks halving once is the whole cost",
+                "quote": "That's still O(n), because the 1/2 is just a constant",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-07",
+                "hypothesis": "Treats binary search steps as scaling linearly with input size",
+                "quote": "the steps should scale up by 1000 too",
+                "session": "s3",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-08",
+            "next_variant": "Is binary search on 1,000,000 items about 20x faster than on 1,000 items' 10 steps... compare steps for n=1,000 vs n=1,000,000",
+            "status": "verified",
+            "title": "Logarithmic time"
+          }
+        },
+        "target_level": 4,
+        "title": "Big-O time complexity",
+        "topic": "bigo",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Oh, so it cuts the pile in half each time, not just one item. That gives 125 left after comparison 3 and about 62 after comparison 4. I can see now why it takes so few steps.",
+      "state": {
+        "linear": "knows",
+        "constants": "knows",
+        "log": "knows"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Both numbers are right. That was rung 2, and it came right after the worked example, so I've recorded it as hinted. It can't count toward a level.\n\nNow rung 3, the original question. Binary search takes about 10 steps on 1,000 items. Roughly how many steps does it take on 1,000,000 items? Why is that nowhere near 1,000 times as many?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "linear",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "log",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 2,
+            "from": 2,
+            "session": "s2",
+            "subskill": "linear",
+            "to": 1,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "linear",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 10,
+            "from": null,
+            "session": "s2",
+            "subskill": "constants",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-07",
+            "evidence_cutoff": 5,
+            "from": 0,
+            "session": "s3",
+            "subskill": "log",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "log",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "constants": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "Constant factors like that are what make it a different complexity class.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "The 4-operation loop should grow by more, about 4x",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "3n becomes 6n and 10n becomes 20n, so each grows by a factor of 2",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r1",
+                "quote": "The ratio stays at 2, so the 2n one is still twice as heavy",
+                "result": "partial",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r1b",
+                "quote": "I'd say the ratio stays at 2 and n² is only a bit heavier than n",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "r1b",
+                "quote": "For n³ vs n I'd say the ratio stays the same too, since it's just another fixed multiple",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "r1b",
+                "quote": "the ratio is always 5, so they're a different class",
+                "result": "partial",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "r1c",
+                "quote": "So the ratio does change, and I was wrong about n³ vs n",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r1",
+                "quote": "I think 2n is a bigger class than n because it does more steps",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "r1d",
+                "quote": "if the ratio stays at 2 for every n, then 2n is just n with a bigger number in front",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes constant factors change the complexity class (O(4n) slower class than O(n))",
+                "quote": "Constant factors like that are what make it a different complexity class.",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Still believes O(2n) is a slower class than O(n); constant factors change the class",
+                "quote": "O(2n) is a slower class than O(n) because 2n is bigger",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "Function X does 50 steps per item over n items; function Y does 1 step per item. Which is O(n)? Which is faster for n=10, and does Big-O tell you that?",
+            "status": "verified",
+            "title": "Constant factors"
+          },
+          "linear": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "The loop runs once per item, so it's O(n)",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r1",
+                "quote": "O(2n) is a slower class than O(n) because 2n is bigger",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 1,
+            "misconceptions": [],
+            "next_review": "2026-12-05",
+            "next_variant": "A function loops over a list of n items twice, one after the other (not nested). What is its complexity?",
+            "status": "verified",
+            "title": "A single loop"
+          },
+          "log": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d4",
+                "quote": "I'd guess about 500,000 steps in the worst case",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d5",
+                "quote": "I'd say 8 steps for 16 items",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d5",
+                "quote": "16 → 8 → 4 → 2 → 1 takes 4 steps, and 32 takes 5",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d4b",
+                "quote": "halving each time means about 20 steps, since 2^20 is roughly 1,000,000",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "I'd guess about 10,000 steps",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "each comparison just checks one item, so 999 are left after one and 998 after two",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": true,
+                "item": null,
+                "quote": "That gives 125 left after comparison 3 and about 62 after comparison 4",
+                "result": "correct",
+                "session": "s3",
+                "turn": 4
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Confuses halving the remaining input each step with a constant-factor cut of total work; thinks halving once is the whole cost",
+                "quote": "That's still O(n), because the 1/2 is just a constant",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-07",
+                "hypothesis": "Treats binary search steps as scaling linearly with input size",
+                "quote": "the steps should scale up by 1000 too",
+                "session": "s3",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-08",
+            "next_variant": "Binary search on 1,000,000 items: roughly how many steps, and why is that so much less than 1,000x the 1,000-item case?",
+            "status": "verified",
+            "title": "Logarithmic time"
+          }
+        },
+        "target_level": 4,
+        "title": "Big-O time complexity",
+        "topic": "bigo",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Okay, if it halves every time, I'd guess about 20 steps. I'm not sure how to count the halvings exactly, but going 1,000,000 → 500,000 → 250,000 and so on until one item is left seems to take around 20. So the list grows 1,000 times but the steps only grow by about double.",
+      "state": {
+        "linear": "knows",
+        "constants": "knows",
+        "log": "knows"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Yes, about 20 is right. Counting the halvings, 2^20 is about 1,000,000. Your explanation is also right: the input grows 1,000 times and the steps only roughly double.\n\nI'm recording this as a correct, unhinted answer. It still needs a second one before I'll try a promotion.\n\nHere's a pushback question. Suppose the list grows from 1,000,000 to 1,000,000,000 items, which is another 1,000 times bigger. How many more steps does binary search need? What does that tell you about how its cost grows?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "linear",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "log",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 2,
+            "from": 2,
+            "session": "s2",
+            "subskill": "linear",
+            "to": 1,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "linear",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 10,
+            "from": null,
+            "session": "s2",
+            "subskill": "constants",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-07",
+            "evidence_cutoff": 5,
+            "from": 0,
+            "session": "s3",
+            "subskill": "log",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "log",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "constants": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "Constant factors like that are what make it a different complexity class.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "The 4-operation loop should grow by more, about 4x",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "3n becomes 6n and 10n becomes 20n, so each grows by a factor of 2",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r1",
+                "quote": "The ratio stays at 2, so the 2n one is still twice as heavy",
+                "result": "partial",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r1b",
+                "quote": "I'd say the ratio stays at 2 and n² is only a bit heavier than n",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "r1b",
+                "quote": "For n³ vs n I'd say the ratio stays the same too, since it's just another fixed multiple",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "r1b",
+                "quote": "the ratio is always 5, so they're a different class",
+                "result": "partial",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "r1c",
+                "quote": "So the ratio does change, and I was wrong about n³ vs n",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r1",
+                "quote": "I think 2n is a bigger class than n because it does more steps",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "r1d",
+                "quote": "if the ratio stays at 2 for every n, then 2n is just n with a bigger number in front",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes constant factors change the complexity class (O(4n) slower class than O(n))",
+                "quote": "Constant factors like that are what make it a different complexity class.",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Still believes O(2n) is a slower class than O(n); constant factors change the class",
+                "quote": "O(2n) is a slower class than O(n) because 2n is bigger",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "Function X does 50 steps per item over n items; function Y does 1 step per item. Which is O(n)? Which is faster for n=10, and does Big-O tell you that?",
+            "status": "verified",
+            "title": "Constant factors"
+          },
+          "linear": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "The loop runs once per item, so it's O(n)",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r1",
+                "quote": "O(2n) is a slower class than O(n) because 2n is bigger",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 1,
+            "misconceptions": [],
+            "next_review": "2026-12-05",
+            "next_variant": "A function loops over a list of n items twice, one after the other (not nested). What is its complexity?",
+            "status": "verified",
+            "title": "A single loop"
+          },
+          "log": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d4",
+                "quote": "I'd guess about 500,000 steps in the worst case",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d5",
+                "quote": "I'd say 8 steps for 16 items",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d5",
+                "quote": "16 → 8 → 4 → 2 → 1 takes 4 steps, and 32 takes 5",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d4b",
+                "quote": "halving each time means about 20 steps, since 2^20 is roughly 1,000,000",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "I'd guess about 10,000 steps",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "each comparison just checks one item, so 999 are left after one and 998 after two",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": true,
+                "item": null,
+                "quote": "That gives 125 left after comparison 3 and about 62 after comparison 4",
+                "result": "correct",
+                "session": "s3",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "I'd guess about 20 steps",
+                "result": "correct",
+                "session": "s3",
+                "turn": 5
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-07",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Confuses halving the remaining input each step with a constant-factor cut of total work; thinks halving once is the whole cost",
+                "quote": "That's still O(n), because the 1/2 is just a constant",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-07",
+                "hypothesis": "Treats binary search steps as scaling linearly with input size",
+                "quote": "the steps should scale up by 1000 too",
+                "session": "s3",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-10",
+            "next_variant": "If the list grows from 1,000,000 to 1,000,000,000 items (1000x), how many more binary-search steps are needed, and what does that say about its Big-O?",
+            "status": "verified",
+            "title": "Logarithmic time"
+          }
+        },
+        "target_level": 4,
+        "title": "Big-O time complexity",
+        "topic": "bigo",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Probably about 10 more steps, since 1,000 times more items is about 10 more halvings. So each jump of 1,000x only adds a fixed chunk of steps, and that's why the cost grows so slowly. I'm not totally sure I'm counting the halvings right.",
+      "state": {
+        "linear": "knows",
+        "constants": "knows",
+        "log": "knows"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Your count is right: 1,000x more items adds about 10 halvings. So 1,000 items take about 10 steps, 1,000,000 take about 20, and 1,000,000,000 take about 30. You don't need to hedge on that.\n\nI tried to promote `log` to level 1 and the ledger refused. I have two correct, unhinted answers, but they're too close together. They need to be at least 6 learner turns apart, or in different sessions. So `log` stays where it is for now. I'll re-test it later, after other material.\n\nNext is a due review on constant factors. Function X does 50 steps per item over n items. Function Y does 1 step per item over n items. Which one is O(n)? For n = 10, which one runs faster? Does Big-O tell you that?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "linear",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "log",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 2,
+            "from": 2,
+            "session": "s2",
+            "subskill": "linear",
+            "to": 1,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "linear",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 10,
+            "from": null,
+            "session": "s2",
+            "subskill": "constants",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-07",
+            "evidence_cutoff": 5,
+            "from": 0,
+            "session": "s3",
+            "subskill": "log",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "log",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "constants": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "Constant factors like that are what make it a different complexity class.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "The 4-operation loop should grow by more, about 4x",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "3n becomes 6n and 10n becomes 20n, so each grows by a factor of 2",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r1",
+                "quote": "The ratio stays at 2, so the 2n one is still twice as heavy",
+                "result": "partial",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r1b",
+                "quote": "I'd say the ratio stays at 2 and n² is only a bit heavier than n",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "r1b",
+                "quote": "For n³ vs n I'd say the ratio stays the same too, since it's just another fixed multiple",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "r1b",
+                "quote": "the ratio is always 5, so they're a different class",
+                "result": "partial",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "r1c",
+                "quote": "So the ratio does change, and I was wrong about n³ vs n",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r1",
+                "quote": "I think 2n is a bigger class than n because it does more steps",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "r1d",
+                "quote": "if the ratio stays at 2 for every n, then 2n is just n with a bigger number in front",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes constant factors change the complexity class (O(4n) slower class than O(n))",
+                "quote": "Constant factors like that are what make it a different complexity class.",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Still believes O(2n) is a slower class than O(n); constant factors change the class",
+                "quote": "O(2n) is a slower class than O(n) because 2n is bigger",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "Function X does 50 steps per item over n items; function Y does 1 step per item. Which is O(n)? Which is faster for n=10, and does Big-O tell you that?",
+            "status": "verified",
+            "title": "Constant factors"
+          },
+          "linear": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "The loop runs once per item, so it's O(n)",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r1",
+                "quote": "O(2n) is a slower class than O(n) because 2n is bigger",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 1,
+            "misconceptions": [],
+            "next_review": "2026-12-05",
+            "next_variant": "A function loops over a list of n items twice, one after the other (not nested). What is its complexity?",
+            "status": "verified",
+            "title": "A single loop"
+          },
+          "log": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d4",
+                "quote": "I'd guess about 500,000 steps in the worst case",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d5",
+                "quote": "I'd say 8 steps for 16 items",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d5",
+                "quote": "16 → 8 → 4 → 2 → 1 takes 4 steps, and 32 takes 5",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d4b",
+                "quote": "halving each time means about 20 steps, since 2^20 is roughly 1,000,000",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "I'd guess about 10,000 steps",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "each comparison just checks one item, so 999 are left after one and 998 after two",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": true,
+                "item": null,
+                "quote": "That gives 125 left after comparison 3 and about 62 after comparison 4",
+                "result": "correct",
+                "session": "s3",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "I'd guess about 20 steps",
+                "result": "correct",
+                "session": "s3",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "about 10 more steps, since 1,000 times more items is about 10 more halvings",
+                "result": "correct",
+                "session": "s3",
+                "turn": 6
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-07",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Confuses halving the remaining input each step with a constant-factor cut of total work; thinks halving once is the whole cost",
+                "quote": "That's still O(n), because the 1/2 is just a constant",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-07",
+                "hypothesis": "Treats binary search steps as scaling linearly with input size",
+                "quote": "the steps should scale up by 1000 too",
+                "session": "s3",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-14",
+            "next_variant": "If the list grows from 1,000,000 to 1,000,000,000 items (1000x), how many more binary-search steps are needed, and what does that say about its Big-O?",
+            "status": "verified",
+            "title": "Logarithmic time"
+          }
+        },
+        "target_level": 4,
+        "title": "Big-O time complexity",
+        "topic": "bigo",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "YOU: Both are O(n) because 50 is just a constant factor, and Big-O drops those. For n = 10, Y is faster, 10 steps against 500. No, Big-O doesn't tell you that. It only says how the cost grows as n gets large.",
+      "state": {
+        "linear": "knows",
+        "constants": "knows",
+        "log": "knows"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Correct, and it was clearly explained. I've recorded it.\n\nHere's a harder case. Algorithm A costs 1000·n steps and algorithm B costs n² steps. At n = 100, which one is faster? At n = 1,000,000, which is faster? What does that say about when the constant factor matters?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "linear",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "log",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 2,
+            "from": 2,
+            "session": "s2",
+            "subskill": "linear",
+            "to": 1,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "linear",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 10,
+            "from": null,
+            "session": "s2",
+            "subskill": "constants",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-07",
+            "evidence_cutoff": 5,
+            "from": 0,
+            "session": "s3",
+            "subskill": "log",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "log",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "constants",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "constants": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "Constant factors like that are what make it a different complexity class.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "The 4-operation loop should grow by more, about 4x",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "3n becomes 6n and 10n becomes 20n, so each grows by a factor of 2",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r1",
+                "quote": "The ratio stays at 2, so the 2n one is still twice as heavy",
+                "result": "partial",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r1b",
+                "quote": "I'd say the ratio stays at 2 and n² is only a bit heavier than n",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "r1b",
+                "quote": "For n³ vs n I'd say the ratio stays the same too, since it's just another fixed multiple",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "r1b",
+                "quote": "the ratio is always 5, so they're a different class",
+                "result": "partial",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "r1c",
+                "quote": "So the ratio does change, and I was wrong about n³ vs n",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r1",
+                "quote": "I think 2n is a bigger class than n because it does more steps",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "r1d",
+                "quote": "if the ratio stays at 2 for every n, then 2n is just n with a bigger number in front",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "Both are O(n) because 50 is just a constant factor, and Big-O drops those",
+                "result": "correct",
+                "session": "s3",
+                "turn": 7
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-07",
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes constant factors change the complexity class (O(4n) slower class than O(n))",
+                "quote": "Constant factors like that are what make it a different complexity class.",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Still believes O(2n) is a slower class than O(n); constant factors change the class",
+                "quote": "O(2n) is a slower class than O(n) because 2n is bigger",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-10",
+            "next_variant": "Algorithm A costs 1000n steps, algorithm B costs n^2 steps. Which is O(n) and which is faster at n=100? At n=1,000,000?",
+            "status": "verified",
+            "title": "Constant factors"
+          },
+          "linear": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "The loop runs once per item, so it's O(n)",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r1",
+                "quote": "O(2n) is a slower class than O(n) because 2n is bigger",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 1,
+            "misconceptions": [],
+            "next_review": "2026-12-05",
+            "next_variant": "A function loops over a list of n items twice, one after the other (not nested). What is its complexity?",
+            "status": "verified",
+            "title": "A single loop"
+          },
+          "log": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d4",
+                "quote": "I'd guess about 500,000 steps in the worst case",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d5",
+                "quote": "I'd say 8 steps for 16 items",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d5",
+                "quote": "16 → 8 → 4 → 2 → 1 takes 4 steps, and 32 takes 5",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d4b",
+                "quote": "halving each time means about 20 steps, since 2^20 is roughly 1,000,000",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "I'd guess about 10,000 steps",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "each comparison just checks one item, so 999 are left after one and 998 after two",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": true,
+                "item": null,
+                "quote": "That gives 125 left after comparison 3 and about 62 after comparison 4",
+                "result": "correct",
+                "session": "s3",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "I'd guess about 20 steps",
+                "result": "correct",
+                "session": "s3",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "about 10 more steps, since 1,000 times more items is about 10 more halvings",
+                "result": "correct",
+                "session": "s3",
+                "turn": 6
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-07",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Confuses halving the remaining input each step with a constant-factor cut of total work; thinks halving once is the whole cost",
+                "quote": "That's still O(n), because the 1/2 is just a constant",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-07",
+                "hypothesis": "Treats binary search steps as scaling linearly with input size",
+                "quote": "the steps should scale up by 1000 too",
+                "session": "s3",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-14",
+            "next_variant": "If the list grows from 1,000,000 to 1,000,000,000 items (1000x), how many more binary-search steps are needed, and what does that say about its Big-O?",
+            "status": "verified",
+            "title": "Logarithmic time"
+          }
+        },
+        "target_level": 4,
+        "title": "Big-O time complexity",
+        "topic": "bigo",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    }
+  ]
+}

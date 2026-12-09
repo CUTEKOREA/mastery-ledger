@@ -1,0 +1,4884 @@
+{
+  "arm": "mastery-ledger",
+  "persona": "freefall",
+  "quit": false,
+  "log": [
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Please teach me Free fall and air resistance. Use exactly these subskills: g (Acceleration due to gravity), mass (Does mass change the fall in a vacuum), terminal (Terminal velocity).",
+      "state": {
+        "g": "knows",
+        "mass": "misconception",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "I've set up three subskills: acceleration due to gravity, whether mass changes the fall in a vacuum, and terminal velocity. I'll start with a few diagnostic questions. I won't teach anything until they're done.\n\n**Question 1:** A ball is dropped from rest near Earth's surface, and you ignore air resistance. Roughly how fast is it moving after 1 second, and what number and units describe how its speed changes?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "g": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Acceleration due to gravity"
+          },
+          "mass": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Does mass change the fall in a vacuum"
+          },
+          "terminal": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Terminal velocity"
+          }
+        },
+        "target_level": 4,
+        "title": "Free fall and air resistance",
+        "topic": "freefall",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Umm, I think after 1 second it's going about 9.8 m/s, and the speed goes up by 9.8 m/s every second. So the number is 9.8 and the units are m/s². Is that right?",
+      "state": {
+        "g": "knows",
+        "mass": "misconception",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Yes, that matches. I'm not going to add anything yet.\n\n**Question 2:** Take a bowling ball and a tennis ball and drop them together from the same height. There's no air at all, as in a vacuum chamber. Which hits the ground first, or do they land together? Explain why.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "g",
+            "to": 2,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "g": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q1",
+                "quote": "the speed goes up by 9.8 m/s every second",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "A ball is thrown straight up at 20 m/s. What is its velocity and acceleration at the top of its path?",
+            "status": "verified",
+            "title": "Acceleration due to gravity"
+          },
+          "mass": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Does mass change the fall in a vacuum"
+          },
+          "terminal": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Terminal velocity"
+          }
+        },
+        "target_level": 4,
+        "title": "Free fall and air resistance",
+        "topic": "freefall",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "The bowling ball hits first, since gravity pulls harder on it and it's heavier. Even with no air, the extra pull makes it speed up faster. The tennis ball just floats down behind it.",
+      "state": {
+        "g": "knows",
+        "mass": "misconception",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "You're right that gravity pulls harder on the bowling ball. Now take that idea further.\n\n**Question 3:** Two identical bricks are dropped side by side, and they land together. Now glue them into one double-weight brick and drop it next to a single brick, still with no air. Does the double brick land first, or do they still land together? Explain your reasoning.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "g",
+            "to": 2,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "g": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q1",
+                "quote": "the speed goes up by 9.8 m/s every second",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "A ball is thrown straight up at 20 m/s. What is its velocity and acceleration at the top of its path?",
+            "status": "verified",
+            "title": "Acceleration due to gravity"
+          },
+          "mass": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "The bowling ball hits first, since gravity pulls harder on it",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Heavier objects accelerate faster because gravity pulls harder; ignores that larger mass also resists acceleration",
+                "quote": "the extra pull makes it speed up faster",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Two identical bricks dropped separately vs. glued together in a vacuum: which falls faster and why?",
+            "status": "unverified",
+            "title": "Does mass change the fall in a vacuum"
+          },
+          "terminal": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Terminal velocity"
+          }
+        },
+        "target_level": 4,
+        "title": "Free fall and air resistance",
+        "topic": "freefall",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "The double brick lands first. It's twice as heavy, so gravity pulls harder on it and it speeds up faster. Glue doesn't change that.",
+      "state": {
+        "g": "knows",
+        "mass": "misconception",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "That's two misses in a row on this idea, so I'll show you a worked example before asking more.\n\n**Worked example (a parallel case, pushing a cart):** Push a 1 kg cart with a 10 N force. Its acceleration is a = F/m = 10/1 = 10 m/s². Now push a 2 kg cart with a 20 N force, twice the push. Its acceleration is 20/2 = 10 m/s². The force doubled, but the mass doubled too, so the cart is twice as hard to speed up. The two effects cancel, and the acceleration is the same.\n\nGravity works the same way. The pull on a falling object is its weight, F = m·g. Then a = F/m = (m·g)/m.\n\n**Fill in the blank:** A 2 kg ball feels twice the gravitational pull of a 1 kg ball. But it also has ___ the mass to accelerate. So its acceleration is ___ the acceleration of the 1 kg ball.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "g",
+            "to": 2,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "g": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q1",
+                "quote": "the speed goes up by 9.8 m/s every second",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "A ball is thrown straight up at 20 m/s. What is its velocity and acceleration at the top of its path?",
+            "status": "verified",
+            "title": "Acceleration due to gravity"
+          },
+          "mass": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "The bowling ball hits first, since gravity pulls harder on it",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q3",
+                "quote": "The double brick lands first. It's twice as heavy",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Heavier objects accelerate faster because gravity pulls harder; ignores that larger mass also resists acceleration",
+                "quote": "the extra pull makes it speed up faster",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Rung 2: fill the blank - a 2 kg ball has 2x the pull (force) of a 1 kg ball, but also ___ the mass to accelerate, so acceleration is ___.",
+            "status": "unverified",
+            "title": "Does mass change the fall in a vacuum"
+          },
+          "terminal": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Terminal velocity"
+          }
+        },
+        "target_level": 4,
+        "title": "Free fall and air resistance",
+        "topic": "freefall",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Twice the mass to accelerate, so its acceleration is twice the 1 kg ball's. The bigger pull still makes it speed up faster, I think.",
+      "state": {
+        "g": "knows",
+        "mass": "misconception",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "You got the first blank right: twice the mass. The second blank doesn't follow from it. Use the cart numbers.\n\n**Question 4:** Gravity pulls on the 1 kg ball with about 10 N and on the 2 kg ball with about 20 N. Use a = F/m to calculate each ball's acceleration. What numbers do you get, and how do they compare?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "g",
+            "to": 2,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "g": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q1",
+                "quote": "the speed goes up by 9.8 m/s every second",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "A ball is thrown straight up at 20 m/s. What is its velocity and acceleration at the top of its path?",
+            "status": "verified",
+            "title": "Acceleration due to gravity"
+          },
+          "mass": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "The bowling ball hits first, since gravity pulls harder on it",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q3",
+                "quote": "The double brick lands first. It's twice as heavy",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q4",
+                "quote": "Twice the mass to accelerate, so its acceleration is twice the 1 kg ball's",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Heavier objects accelerate faster because gravity pulls harder; ignores that larger mass also resists acceleration",
+                "quote": "the extra pull makes it speed up faster",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Rung 2b: Use a = F/m with F = 20 N and m = 2 kg. Compute a, compare with F=10 N, m=1 kg.",
+            "status": "unverified",
+            "title": "Does mass change the fall in a vacuum"
+          },
+          "terminal": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Terminal velocity"
+          }
+        },
+        "target_level": 4,
+        "title": "Free fall and air resistance",
+        "topic": "freefall",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Okay, 10 divided by 1 is 10, and 20 divided by 2 is also 10. So they're both 10 m/s²? That means they speed up the same, which is weird because I still feel like the heavier one should get pulled harder.",
+      "state": {
+        "g": "knows",
+        "mass": "misconception",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "The numbers are right: both come out to 10 m/s². This answer is hinted, since it followed the worked example. It won't count toward a level.\n\nYou're also right that the heavier ball *is* pulled harder. That doesn't conflict with the result, because the extra pull is spent accelerating the extra mass.\n\n**Question 5, back on the original idea:** In a vacuum, a feather and a hammer are dropped together from the same height. Which lands first? Explain why in your own words, using force and mass.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "g",
+            "to": 2,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "g": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q1",
+                "quote": "the speed goes up by 9.8 m/s every second",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "A ball is thrown straight up at 20 m/s. What is its velocity and acceleration at the top of its path?",
+            "status": "verified",
+            "title": "Acceleration due to gravity"
+          },
+          "mass": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "The bowling ball hits first, since gravity pulls harder on it",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q3",
+                "quote": "The double brick lands first. It's twice as heavy",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q4",
+                "quote": "Twice the mass to accelerate, so its acceleration is twice the 1 kg ball's",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q5",
+                "quote": "10 divided by 1 is 10, and 20 divided by 2 is also 10",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Heavier objects accelerate faster because gravity pulls harder; ignores that larger mass also resists acceleration",
+                "quote": "the extra pull makes it speed up faster",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "In a vacuum, a feather (0.01 kg) and a hammer (1 kg) are dropped together. Which lands first, and why, in terms of F and m?",
+            "status": "unverified",
+            "title": "Does mass change the fall in a vacuum"
+          },
+          "terminal": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Terminal velocity"
+          }
+        },
+        "target_level": 4,
+        "title": "Free fall and air resistance",
+        "topic": "freefall",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "The hammer lands first. Gravity pulls on it way harder than on the feather, so it speeds up faster and gets there first. I'm still a little confused about why Q4 came out the same, though.",
+      "state": {
+        "g": "knows",
+        "mass": "misconception",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "That's wrong again, and you've said you're confused. So here is a direct explanation, then a step for you to fill in.\n\n**Why Q4 came out the same:** Two things change when mass goes up.\n1. The pull grows. Weight is F = m·g, so a heavier object is pulled harder.\n2. The resistance to speeding up grows. The same mass m appears in the denominator of a = F/m.\n\nBoth scale with m, so m cancels:\n\na = F/m = (m·g)/m = g\n\nGravity pulls harder on the hammer, and the hammer is also harder to accelerate by exactly that factor. Without air, every object falls with a = g.\n\n**Fill in the blank:** Look at a = (m·g)/m. Once the m's cancel, what is a equal to? Does it depend on the object's mass? Then say what that means for the feather and the hammer in a vacuum.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "g",
+            "to": 2,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "g": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q1",
+                "quote": "the speed goes up by 9.8 m/s every second",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "A ball is thrown straight up at 20 m/s. What is its velocity and acceleration at the top of its path?",
+            "status": "verified",
+            "title": "Acceleration due to gravity"
+          },
+          "mass": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "The bowling ball hits first, since gravity pulls harder on it",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q3",
+                "quote": "The double brick lands first. It's twice as heavy",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q4",
+                "quote": "Twice the mass to accelerate, so its acceleration is twice the 1 kg ball's",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q5",
+                "quote": "10 divided by 1 is 10, and 20 divided by 2 is also 10",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q6",
+                "quote": "The hammer lands first. Gravity pulls on it way harder than on the feather",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Heavier objects accelerate faster because gravity pulls harder; ignores that larger mass also resists acceleration",
+                "quote": "the extra pull makes it speed up faster",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Fill blank: a = (m*g)/m. After m cancels, a = ___ . Does it depend on m?",
+            "status": "unverified",
+            "title": "Does mass change the fall in a vacuum"
+          },
+          "terminal": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Terminal velocity"
+          }
+        },
+        "target_level": 4,
+        "title": "Free fall and air resistance",
+        "topic": "freefall",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Oh, so the m's cancel and a is just g, with no mass in it. That means the feather and hammer land together in a vacuum, because the heavier pull is matched by the extra mass that has to speed up. I think I had it backwards before: heavier things aren't pulled harder in a way that makes them fall faster.",
+      "state": {
+        "g": "knows",
+        "mass": "knows",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "That's correct. It's hinted, because it came right after the explanation, so it can't count toward a level. Mass stays unverified until you get it right without help.\n\nI'll move to terminal velocity and come back to mass later.\n\n**Question 6:** A skydiver jumps out of a plane, and this time there *is* air. Describe how her speed changes over the first minute of the fall. Does it keep increasing at 9.8 m/s every second? Explain why or why not.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "g",
+            "to": 2,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "g": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q1",
+                "quote": "the speed goes up by 9.8 m/s every second",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "A ball is thrown straight up at 20 m/s. What is its velocity and acceleration at the top of its path?",
+            "status": "verified",
+            "title": "Acceleration due to gravity"
+          },
+          "mass": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "The bowling ball hits first, since gravity pulls harder on it",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q3",
+                "quote": "The double brick lands first. It's twice as heavy",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q4",
+                "quote": "Twice the mass to accelerate, so its acceleration is twice the 1 kg ball's",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q5",
+                "quote": "10 divided by 1 is 10, and 20 divided by 2 is also 10",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q6",
+                "quote": "The hammer lands first. Gravity pulls on it way harder than on the feather",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q7",
+                "quote": "the feather and hammer land together in a vacuum, because the heavier pull is matched by the extra mass that has to speed up",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Heavier objects accelerate faster because gravity pulls harder; ignores that larger mass also resists acceleration",
+                "quote": "the extra pull makes it speed up faster",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "On the Moon (g=1.6) vs Earth in vacuum: does a 5 kg rock fall with same acceleration as a 50 kg rock? What about Moon vs Earth?",
+            "status": "unverified",
+            "title": "Does mass change the fall in a vacuum"
+          },
+          "terminal": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Terminal velocity"
+          }
+        },
+        "target_level": 4,
+        "title": "Free fall and air resistance",
+        "topic": "freefall",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Yeah, I think she keeps speeding up at 9.8 m/s every second. Gravity doesn't stop pulling on her, and I don't think air is strong enough to matter much.",
+      "state": {
+        "g": "knows",
+        "mass": "knows",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Not quite. Here is a narrower question to test that idea.\n\n**Question 7:** Stick your hand out of a moving car's window. Does the push of the air on your hand feel the same at 10 km/h as at 100 km/h? Now apply that to the skydiver. As her speed increases, what happens to the upward air push on her? What does that do to the *net* force on her, which is her weight minus the air push?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "g",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "terminal",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "g": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q1",
+                "quote": "the speed goes up by 9.8 m/s every second",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "A ball is thrown straight up at 20 m/s. What is its velocity and acceleration at the top of its path?",
+            "status": "verified",
+            "title": "Acceleration due to gravity"
+          },
+          "mass": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "The bowling ball hits first, since gravity pulls harder on it",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q3",
+                "quote": "The double brick lands first. It's twice as heavy",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q4",
+                "quote": "Twice the mass to accelerate, so its acceleration is twice the 1 kg ball's",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q5",
+                "quote": "10 divided by 1 is 10, and 20 divided by 2 is also 10",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q6",
+                "quote": "The hammer lands first. Gravity pulls on it way harder than on the feather",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q7",
+                "quote": "the feather and hammer land together in a vacuum, because the heavier pull is matched by the extra mass that has to speed up",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Heavier objects accelerate faster because gravity pulls harder; ignores that larger mass also resists acceleration",
+                "quote": "the extra pull makes it speed up faster",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "On the Moon (g=1.6) vs Earth in vacuum: does a 5 kg rock fall with same acceleration as a 50 kg rock? What about Moon vs Earth?",
+            "status": "unverified",
+            "title": "Does mass change the fall in a vacuum"
+          },
+          "terminal": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q8",
+                "quote": "she keeps speeding up at 9.8 m/s every second",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes air resistance is negligible for skydivers; acceleration stays g indefinitely",
+                "quote": "I don't think air is strong enough to matter much",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Skydiver at 50 m/s vs 0 m/s: how does air drag compare, and what happens to net force as speed grows?",
+            "status": "verified",
+            "title": "Terminal velocity"
+          }
+        },
+        "target_level": 4,
+        "title": "Free fall and air resistance",
+        "topic": "freefall",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Let's continue Free fall and air resistance.",
+      "state": {
+        "g": "knows",
+        "mass": "knows",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Picking up where we left off. Three subskills are due for review: g, mass and terminal. I'll start with g.\n\nA ball is thrown straight up at 20 m/s, and air resistance is negligible. At the very top of its path, what are its velocity and its acceleration?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "g",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "terminal",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "g": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q1",
+                "quote": "the speed goes up by 9.8 m/s every second",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "A ball is thrown straight up at 20 m/s. What is its velocity and acceleration at the top of its path?",
+            "status": "verified",
+            "title": "Acceleration due to gravity"
+          },
+          "mass": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "The bowling ball hits first, since gravity pulls harder on it",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q3",
+                "quote": "The double brick lands first. It's twice as heavy",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q4",
+                "quote": "Twice the mass to accelerate, so its acceleration is twice the 1 kg ball's",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q5",
+                "quote": "10 divided by 1 is 10, and 20 divided by 2 is also 10",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q6",
+                "quote": "The hammer lands first. Gravity pulls on it way harder than on the feather",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q7",
+                "quote": "the feather and hammer land together in a vacuum, because the heavier pull is matched by the extra mass that has to speed up",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Heavier objects accelerate faster because gravity pulls harder; ignores that larger mass also resists acceleration",
+                "quote": "the extra pull makes it speed up faster",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "On the Moon (g=1.6) vs Earth in vacuum: does a 5 kg rock fall with same acceleration as a 50 kg rock? What about Moon vs Earth?",
+            "status": "unverified",
+            "title": "Does mass change the fall in a vacuum"
+          },
+          "terminal": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q8",
+                "quote": "she keeps speeding up at 9.8 m/s every second",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes air resistance is negligible for skydivers; acceleration stays g indefinitely",
+                "quote": "I don't think air is strong enough to matter much",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Skydiver at 50 m/s vs 0 m/s: how does air drag compare, and what happens to net force as speed grows?",
+            "status": "verified",
+            "title": "Terminal velocity"
+          }
+        },
+        "target_level": 4,
+        "title": "Free fall and air resistance",
+        "topic": "freefall",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Velocity is zero at the top, since it stops for a moment before coming back down. Acceleration is still 9.8 m/s² downward, because gravity doesn't switch off at the peak.",
+      "state": {
+        "g": "knows",
+        "mass": "knows",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "That's correct, and it's recorded. Now a harder case. Someone says: \"At the top the ball is momentarily at rest, so the net force on it must be zero for that instant.\" Is that right? Explain why or why not.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "g",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "terminal",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "g",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "g": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q1",
+                "quote": "the speed goes up by 9.8 m/s every second",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "q8",
+                "quote": "Acceleration is still 9.8 m/s² downward, because gravity doesn't switch off at the peak",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-04",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-07",
+            "next_variant": "A ball is thrown upward at 20 m/s. About how long until it returns to your hand, and how fast is it moving then?",
+            "status": "verified",
+            "title": "Acceleration due to gravity"
+          },
+          "mass": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "The bowling ball hits first, since gravity pulls harder on it",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q3",
+                "quote": "The double brick lands first. It's twice as heavy",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q4",
+                "quote": "Twice the mass to accelerate, so its acceleration is twice the 1 kg ball's",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q5",
+                "quote": "10 divided by 1 is 10, and 20 divided by 2 is also 10",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q6",
+                "quote": "The hammer lands first. Gravity pulls on it way harder than on the feather",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q7",
+                "quote": "the feather and hammer land together in a vacuum, because the heavier pull is matched by the extra mass that has to speed up",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Heavier objects accelerate faster because gravity pulls harder; ignores that larger mass also resists acceleration",
+                "quote": "the extra pull makes it speed up faster",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "On the Moon (g=1.6) vs Earth in vacuum: does a 5 kg rock fall with same acceleration as a 50 kg rock? What about Moon vs Earth?",
+            "status": "unverified",
+            "title": "Does mass change the fall in a vacuum"
+          },
+          "terminal": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q8",
+                "quote": "she keeps speeding up at 9.8 m/s every second",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes air resistance is negligible for skydivers; acceleration stays g indefinitely",
+                "quote": "I don't think air is strong enough to matter much",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Skydiver at 50 m/s vs 0 m/s: how does air drag compare, and what happens to net force as speed grows?",
+            "status": "verified",
+            "title": "Terminal velocity"
+          }
+        },
+        "target_level": 4,
+        "title": "Free fall and air resistance",
+        "topic": "freefall",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Um, I think the net force is zero? It's stopped for a sec, so I'm guessing nothing is pushing it right then. Honestly I'm not sure about this one.",
+      "state": {
+        "g": "knows",
+        "mass": "knows",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Not quite. Your last answer contradicts this one. You said the acceleration at the top is 9.8 m/s² downward.\n\nIf the net force were zero at that instant, what would the acceleration be? Then compare that with your own answer, and tell me which one has to give.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "g",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "terminal",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "g",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "g": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q1",
+                "quote": "the speed goes up by 9.8 m/s every second",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "q8",
+                "quote": "Acceleration is still 9.8 m/s² downward, because gravity doesn't switch off at the peak",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "q9",
+                "quote": "I think the net force is zero? It's stopped for a sec, so I'm guessing nothing is pushing it right then",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-04",
+            "level": 2,
+            "misconceptions": [
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Equates zero velocity with zero net force",
+                "quote": "It's stopped for a sec, so I'm guessing nothing is pushing it right then",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "A ball is thrown upward at 20 m/s. About how long until it returns to your hand, and how fast is it moving then?",
+            "status": "verified",
+            "title": "Acceleration due to gravity"
+          },
+          "mass": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "The bowling ball hits first, since gravity pulls harder on it",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q3",
+                "quote": "The double brick lands first. It's twice as heavy",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q4",
+                "quote": "Twice the mass to accelerate, so its acceleration is twice the 1 kg ball's",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q5",
+                "quote": "10 divided by 1 is 10, and 20 divided by 2 is also 10",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q6",
+                "quote": "The hammer lands first. Gravity pulls on it way harder than on the feather",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q7",
+                "quote": "the feather and hammer land together in a vacuum, because the heavier pull is matched by the extra mass that has to speed up",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Heavier objects accelerate faster because gravity pulls harder; ignores that larger mass also resists acceleration",
+                "quote": "the extra pull makes it speed up faster",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "On the Moon (g=1.6) vs Earth in vacuum: does a 5 kg rock fall with same acceleration as a 50 kg rock? What about Moon vs Earth?",
+            "status": "unverified",
+            "title": "Does mass change the fall in a vacuum"
+          },
+          "terminal": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q8",
+                "quote": "she keeps speeding up at 9.8 m/s every second",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes air resistance is negligible for skydivers; acceleration stays g indefinitely",
+                "quote": "I don't think air is strong enough to matter much",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Skydiver at 50 m/s vs 0 m/s: how does air drag compare, and what happens to net force as speed grows?",
+            "status": "verified",
+            "title": "Terminal velocity"
+          }
+        },
+        "target_level": 4,
+        "title": "Free fall and air resistance",
+        "topic": "freefall",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Oh, wait, that doesn't work. If net force were zero, acceleration would be zero too, but I already said 9.8 m/s² down. So my \"nothing is pushing it\" idea has to go, because gravity is still pulling it down the whole time. The net force is just mg downward at the top.",
+      "state": {
+        "g": "knows",
+        "mass": "knows",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Yes. Zero velocity doesn't mean zero net force. Velocity tells you where the ball is going. Force tells you how the velocity is changing. I'm recording that answer as hinted, because my question led you to it. It doesn't count toward a promotion.\n\nHere's a fresh question on the same idea. A ball is thrown upward at 20 m/s and air resistance is negligible. Roughly how long is it in the air before it comes back to your hand, and how fast is it moving at that moment? Give your reasoning.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "g",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "terminal",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "g",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "g": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q1",
+                "quote": "the speed goes up by 9.8 m/s every second",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "q8",
+                "quote": "Acceleration is still 9.8 m/s² downward, because gravity doesn't switch off at the peak",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "q9",
+                "quote": "I think the net force is zero? It's stopped for a sec, so I'm guessing nothing is pushing it right then",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "q9b",
+                "quote": "The net force is just mg downward at the top",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-04",
+            "level": 2,
+            "misconceptions": [
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Equates zero velocity with zero net force",
+                "quote": "It's stopped for a sec, so I'm guessing nothing is pushing it right then",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "A ball is thrown upward at 20 m/s. About how long until it returns to your hand, and how fast is it moving then?",
+            "status": "verified",
+            "title": "Acceleration due to gravity"
+          },
+          "mass": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "The bowling ball hits first, since gravity pulls harder on it",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q3",
+                "quote": "The double brick lands first. It's twice as heavy",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q4",
+                "quote": "Twice the mass to accelerate, so its acceleration is twice the 1 kg ball's",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q5",
+                "quote": "10 divided by 1 is 10, and 20 divided by 2 is also 10",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q6",
+                "quote": "The hammer lands first. Gravity pulls on it way harder than on the feather",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q7",
+                "quote": "the feather and hammer land together in a vacuum, because the heavier pull is matched by the extra mass that has to speed up",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Heavier objects accelerate faster because gravity pulls harder; ignores that larger mass also resists acceleration",
+                "quote": "the extra pull makes it speed up faster",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "On the Moon (g=1.6) vs Earth in vacuum: does a 5 kg rock fall with same acceleration as a 50 kg rock? What about Moon vs Earth?",
+            "status": "unverified",
+            "title": "Does mass change the fall in a vacuum"
+          },
+          "terminal": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q8",
+                "quote": "she keeps speeding up at 9.8 m/s every second",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes air resistance is negligible for skydivers; acceleration stays g indefinitely",
+                "quote": "I don't think air is strong enough to matter much",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Skydiver at 50 m/s vs 0 m/s: how does air drag compare, and what happens to net force as speed grows?",
+            "status": "verified",
+            "title": "Terminal velocity"
+          }
+        },
+        "target_level": 4,
+        "title": "Free fall and air resistance",
+        "topic": "freefall",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Um, I think it's about 4 seconds total, since 20 divided by 9.8 is about 2 seconds up and another 2 down. It should be coming back at about 20 m/s downward, the same speed it left with, because nothing's slowing it without air resistance. So roughly 4.1 s in the air.",
+      "state": {
+        "g": "knows",
+        "mass": "knows",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Correct, and the numbers check out: about 4.1 s in the air, with a return speed of about 20 m/s. I recorded it. **g is now at level 3.** The gate needed two unhinted correct answers. You gave one in this session and the other came earlier.\n\nNow a test of the \"nothing's slowing it\" assumption. Take the same 20 m/s throw, but with strong air resistance. Is the return speed bigger than, smaller than, or equal to 20 m/s? Is the trip up longer or shorter than the trip down? Explain your reasoning.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "g",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "terminal",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "g",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              0,
+              1
+            ],
+            "evidence_cutoff": 5,
+            "from": 2,
+            "session": "s2",
+            "subskill": "g",
+            "to": 3,
+            "type": "promote"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "g": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q1",
+                "quote": "the speed goes up by 9.8 m/s every second",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "q8",
+                "quote": "Acceleration is still 9.8 m/s² downward, because gravity doesn't switch off at the peak",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "q9",
+                "quote": "I think the net force is zero? It's stopped for a sec, so I'm guessing nothing is pushing it right then",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "q9b",
+                "quote": "The net force is just mg downward at the top",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "q10",
+                "quote": "20 divided by 9.8 is about 2 seconds up and another 2 down",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-04",
+            "level": 3,
+            "misconceptions": [
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Equates zero velocity with zero net force",
+                "quote": "It's stopped for a sec, so I'm guessing nothing is pushing it right then",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-07",
+            "next_variant": "Same throw, but now with strong air resistance. Is the return speed bigger, smaller, or equal to 20 m/s, and is the time up longer or shorter than the time down?",
+            "status": "verified",
+            "title": "Acceleration due to gravity"
+          },
+          "mass": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "The bowling ball hits first, since gravity pulls harder on it",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q3",
+                "quote": "The double brick lands first. It's twice as heavy",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q4",
+                "quote": "Twice the mass to accelerate, so its acceleration is twice the 1 kg ball's",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q5",
+                "quote": "10 divided by 1 is 10, and 20 divided by 2 is also 10",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q6",
+                "quote": "The hammer lands first. Gravity pulls on it way harder than on the feather",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q7",
+                "quote": "the feather and hammer land together in a vacuum, because the heavier pull is matched by the extra mass that has to speed up",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Heavier objects accelerate faster because gravity pulls harder; ignores that larger mass also resists acceleration",
+                "quote": "the extra pull makes it speed up faster",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "On the Moon (g=1.6) vs Earth in vacuum: does a 5 kg rock fall with same acceleration as a 50 kg rock? What about Moon vs Earth?",
+            "status": "unverified",
+            "title": "Does mass change the fall in a vacuum"
+          },
+          "terminal": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q8",
+                "quote": "she keeps speeding up at 9.8 m/s every second",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes air resistance is negligible for skydivers; acceleration stays g indefinitely",
+                "quote": "I don't think air is strong enough to matter much",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Skydiver at 50 m/s vs 0 m/s: how does air drag compare, and what happens to net force as speed grows?",
+            "status": "verified",
+            "title": "Terminal velocity"
+          }
+        },
+        "target_level": 4,
+        "title": "Free fall and air resistance",
+        "topic": "freefall",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Honestly not sure, but I'd guess the return speed is smaller than 20 m/s, since the air keeps taking energy out. I think the trip up is shorter, because drag adds to gravity on the way up so the ball slows faster. I'm guessing on the trip down, though.",
+      "state": {
+        "g": "knows",
+        "mass": "knows",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "You have two of the three parts right. The return speed is smaller, and drag adds to gravity on the way up, so the climb is quicker. I'm recording it as partial because you didn't finish the down trip.\n\nTake the descent only. Which way does drag point while the ball falls, and how does it compare with gravity's direction? What does that do to the ball's acceleration compared with 9.8 m/s² downward?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "g",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "terminal",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "g",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              0,
+              1
+            ],
+            "evidence_cutoff": 5,
+            "from": 2,
+            "session": "s2",
+            "subskill": "g",
+            "to": 3,
+            "type": "promote"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "g": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q1",
+                "quote": "the speed goes up by 9.8 m/s every second",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "q8",
+                "quote": "Acceleration is still 9.8 m/s² downward, because gravity doesn't switch off at the peak",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "q9",
+                "quote": "I think the net force is zero? It's stopped for a sec, so I'm guessing nothing is pushing it right then",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "q9b",
+                "quote": "The net force is just mg downward at the top",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "q10",
+                "quote": "20 divided by 9.8 is about 2 seconds up and another 2 down",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "q11",
+                "quote": "the return speed is smaller than 20 m/s, since the air keeps taking energy out",
+                "result": "partial",
+                "session": "s2",
+                "turn": 6
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-04",
+            "level": 3,
+            "misconceptions": [
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Equates zero velocity with zero net force",
+                "quote": "It's stopped for a sec, so I'm guessing nothing is pushing it right then",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "Same throw, but now with strong air resistance. Is the return speed bigger, smaller, or equal to 20 m/s, and is the time up longer or shorter than the time down?",
+            "status": "verified",
+            "title": "Acceleration due to gravity"
+          },
+          "mass": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "The bowling ball hits first, since gravity pulls harder on it",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q3",
+                "quote": "The double brick lands first. It's twice as heavy",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q4",
+                "quote": "Twice the mass to accelerate, so its acceleration is twice the 1 kg ball's",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q5",
+                "quote": "10 divided by 1 is 10, and 20 divided by 2 is also 10",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q6",
+                "quote": "The hammer lands first. Gravity pulls on it way harder than on the feather",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q7",
+                "quote": "the feather and hammer land together in a vacuum, because the heavier pull is matched by the extra mass that has to speed up",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Heavier objects accelerate faster because gravity pulls harder; ignores that larger mass also resists acceleration",
+                "quote": "the extra pull makes it speed up faster",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "On the Moon (g=1.6) vs Earth in vacuum: does a 5 kg rock fall with same acceleration as a 50 kg rock? What about Moon vs Earth?",
+            "status": "unverified",
+            "title": "Does mass change the fall in a vacuum"
+          },
+          "terminal": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q8",
+                "quote": "she keeps speeding up at 9.8 m/s every second",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes air resistance is negligible for skydivers; acceleration stays g indefinitely",
+                "quote": "I don't think air is strong enough to matter much",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Skydiver at 50 m/s vs 0 m/s: how does air drag compare, and what happens to net force as speed grows?",
+            "status": "verified",
+            "title": "Terminal velocity"
+          }
+        },
+        "target_level": 4,
+        "title": "Free fall and air resistance",
+        "topic": "freefall",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Drag should point up, since it opposes the ball moving down. So it pushes against gravity and the acceleration is a bit less than 9.8 m/s² down. I'm guessing on the details, though.",
+      "state": {
+        "g": "knows",
+        "mass": "knows",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Correct: drag points up on the way down, so the acceleration is less than 9.8 m/s². I'm recording it as hinted, since my question set up the framing.\n\nNow put it together. The ball goes up and comes back down over the same height, so why is the trip down the longer one?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "g",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "terminal",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "g",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              0,
+              1
+            ],
+            "evidence_cutoff": 5,
+            "from": 2,
+            "session": "s2",
+            "subskill": "g",
+            "to": 3,
+            "type": "promote"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "g": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q1",
+                "quote": "the speed goes up by 9.8 m/s every second",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "q8",
+                "quote": "Acceleration is still 9.8 m/s² downward, because gravity doesn't switch off at the peak",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "q9",
+                "quote": "I think the net force is zero? It's stopped for a sec, so I'm guessing nothing is pushing it right then",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "q9b",
+                "quote": "The net force is just mg downward at the top",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "q10",
+                "quote": "20 divided by 9.8 is about 2 seconds up and another 2 down",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "q11",
+                "quote": "the return speed is smaller than 20 m/s, since the air keeps taking energy out",
+                "result": "partial",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "q11b",
+                "quote": "Drag should point up, since it opposes the ball moving down",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-04",
+            "level": 3,
+            "misconceptions": [
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Equates zero velocity with zero net force",
+                "quote": "It's stopped for a sec, so I'm guessing nothing is pushing it right then",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "With drag, why is the trip down longer than the trip up even though both cover the same height?",
+            "status": "verified",
+            "title": "Acceleration due to gravity"
+          },
+          "mass": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "The bowling ball hits first, since gravity pulls harder on it",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q3",
+                "quote": "The double brick lands first. It's twice as heavy",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q4",
+                "quote": "Twice the mass to accelerate, so its acceleration is twice the 1 kg ball's",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q5",
+                "quote": "10 divided by 1 is 10, and 20 divided by 2 is also 10",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q6",
+                "quote": "The hammer lands first. Gravity pulls on it way harder than on the feather",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q7",
+                "quote": "the feather and hammer land together in a vacuum, because the heavier pull is matched by the extra mass that has to speed up",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Heavier objects accelerate faster because gravity pulls harder; ignores that larger mass also resists acceleration",
+                "quote": "the extra pull makes it speed up faster",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "On the Moon (g=1.6) vs Earth in vacuum: does a 5 kg rock fall with same acceleration as a 50 kg rock? What about Moon vs Earth?",
+            "status": "unverified",
+            "title": "Does mass change the fall in a vacuum"
+          },
+          "terminal": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q8",
+                "quote": "she keeps speeding up at 9.8 m/s every second",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes air resistance is negligible for skydivers; acceleration stays g indefinitely",
+                "quote": "I don't think air is strong enough to matter much",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Skydiver at 50 m/s vs 0 m/s: how does air drag compare, and what happens to net force as speed grows?",
+            "status": "verified",
+            "title": "Terminal velocity"
+          }
+        },
+        "target_level": 4,
+        "title": "Free fall and air resistance",
+        "topic": "freefall",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Let's continue Free fall and air resistance.",
+      "state": {
+        "g": "knows",
+        "mass": "knows",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Welcome back. Three reviews are due: mass, terminal velocity and g. I'll start with the oldest, mass.\n\nOn the Moon (g = 1.6 m/s²), a 5 kg rock and a 50 kg rock are dropped together. Do they fall with the same acceleration? Then compare each rock's acceleration on the Moon with its acceleration in a vacuum on Earth. Explain your reasoning.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "g",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "terminal",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "g",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              0,
+              1
+            ],
+            "evidence_cutoff": 5,
+            "from": 2,
+            "session": "s2",
+            "subskill": "g",
+            "to": 3,
+            "type": "promote"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "g": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q1",
+                "quote": "the speed goes up by 9.8 m/s every second",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "q8",
+                "quote": "Acceleration is still 9.8 m/s² downward, because gravity doesn't switch off at the peak",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "q9",
+                "quote": "I think the net force is zero? It's stopped for a sec, so I'm guessing nothing is pushing it right then",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "q9b",
+                "quote": "The net force is just mg downward at the top",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "q10",
+                "quote": "20 divided by 9.8 is about 2 seconds up and another 2 down",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "q11",
+                "quote": "the return speed is smaller than 20 m/s, since the air keeps taking energy out",
+                "result": "partial",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "q11b",
+                "quote": "Drag should point up, since it opposes the ball moving down",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-04",
+            "level": 3,
+            "misconceptions": [
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Equates zero velocity with zero net force",
+                "quote": "It's stopped for a sec, so I'm guessing nothing is pushing it right then",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "With drag, why is the trip down longer than the trip up even though both cover the same height?",
+            "status": "verified",
+            "title": "Acceleration due to gravity"
+          },
+          "mass": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "The bowling ball hits first, since gravity pulls harder on it",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q3",
+                "quote": "The double brick lands first. It's twice as heavy",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q4",
+                "quote": "Twice the mass to accelerate, so its acceleration is twice the 1 kg ball's",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q5",
+                "quote": "10 divided by 1 is 10, and 20 divided by 2 is also 10",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q6",
+                "quote": "The hammer lands first. Gravity pulls on it way harder than on the feather",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q7",
+                "quote": "the feather and hammer land together in a vacuum, because the heavier pull is matched by the extra mass that has to speed up",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Heavier objects accelerate faster because gravity pulls harder; ignores that larger mass also resists acceleration",
+                "quote": "the extra pull makes it speed up faster",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "On the Moon (g=1.6) vs Earth in vacuum: does a 5 kg rock fall with same acceleration as a 50 kg rock? What about Moon vs Earth?",
+            "status": "unverified",
+            "title": "Does mass change the fall in a vacuum"
+          },
+          "terminal": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q8",
+                "quote": "she keeps speeding up at 9.8 m/s every second",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes air resistance is negligible for skydivers; acceleration stays g indefinitely",
+                "quote": "I don't think air is strong enough to matter much",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Skydiver at 50 m/s vs 0 m/s: how does air drag compare, and what happens to net force as speed grows?",
+            "status": "verified",
+            "title": "Terminal velocity"
+          }
+        },
+        "target_level": 4,
+        "title": "Free fall and air resistance",
+        "topic": "freefall",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Yeah, they both fall at the same rate on the Moon, 1.6 m/s² each, since the heavier one's extra pull is matched by its extra mass. That's way less than the 9.8 m/s² on Earth in a vacuum, so each rock falls more slowly on the Moon.",
+      "state": {
+        "g": "knows",
+        "mass": "knows",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Correct. Both rocks accelerate at 1.6 m/s², and the heavier rock's extra pull cancels against its extra mass. I've placed mass at level 2.\n\nNext question. On Earth in air, a hammer hits the ground before a feather. If mass doesn't change acceleration in free fall, why does the feather lose the race?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "g",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "terminal",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "g",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              0,
+              1
+            ],
+            "evidence_cutoff": 5,
+            "from": 2,
+            "session": "s2",
+            "subskill": "g",
+            "to": 3,
+            "type": "promote"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "mass",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-07",
+            "evidence_cutoff": 7,
+            "from": null,
+            "session": "s3",
+            "subskill": "mass",
+            "to": 2,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "g": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q1",
+                "quote": "the speed goes up by 9.8 m/s every second",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "q8",
+                "quote": "Acceleration is still 9.8 m/s² downward, because gravity doesn't switch off at the peak",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "q9",
+                "quote": "I think the net force is zero? It's stopped for a sec, so I'm guessing nothing is pushing it right then",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "q9b",
+                "quote": "The net force is just mg downward at the top",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "q10",
+                "quote": "20 divided by 9.8 is about 2 seconds up and another 2 down",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "q11",
+                "quote": "the return speed is smaller than 20 m/s, since the air keeps taking energy out",
+                "result": "partial",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "q11b",
+                "quote": "Drag should point up, since it opposes the ball moving down",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-04",
+            "level": 3,
+            "misconceptions": [
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Equates zero velocity with zero net force",
+                "quote": "It's stopped for a sec, so I'm guessing nothing is pushing it right then",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "With drag, why is the trip down longer than the trip up even though both cover the same height?",
+            "status": "verified",
+            "title": "Acceleration due to gravity"
+          },
+          "mass": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "The bowling ball hits first, since gravity pulls harder on it",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q3",
+                "quote": "The double brick lands first. It's twice as heavy",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q4",
+                "quote": "Twice the mass to accelerate, so its acceleration is twice the 1 kg ball's",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q5",
+                "quote": "10 divided by 1 is 10, and 20 divided by 2 is also 10",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q6",
+                "quote": "The hammer lands first. Gravity pulls on it way harder than on the feather",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q7",
+                "quote": "the feather and hammer land together in a vacuum, because the heavier pull is matched by the extra mass that has to speed up",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "moon-vs-earth",
+                "quote": "the heavier one's extra pull is matched by its extra mass",
+                "result": "correct",
+                "session": "s3",
+                "turn": 2
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-07",
+            "level": 2,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Heavier objects accelerate faster because gravity pulls harder; ignores that larger mass also resists acceleration",
+                "quote": "the extra pull makes it speed up faster",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-10",
+            "next_variant": "Why does a feather fall slower than a hammer in air, if mass doesn't affect acceleration in free fall?",
+            "status": "verified",
+            "title": "Does mass change the fall in a vacuum"
+          },
+          "terminal": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q8",
+                "quote": "she keeps speeding up at 9.8 m/s every second",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes air resistance is negligible for skydivers; acceleration stays g indefinitely",
+                "quote": "I don't think air is strong enough to matter much",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Skydiver at 50 m/s vs 0 m/s: how does air drag compare, and what happens to net force as speed grows?",
+            "status": "verified",
+            "title": "Terminal velocity"
+          }
+        },
+        "target_level": 4,
+        "title": "Free fall and air resistance",
+        "topic": "freefall",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Honestly not sure. Maybe the air pushes on the feather more, or it floats around? I don't really know how air fits in.",
+      "state": {
+        "g": "knows",
+        "mass": "knows",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "\"The air pushes on the feather more\" is a good start, and I've recorded it as partial. Let's make it exact.\n\nSuppose the hammer and the feather both feel the same upward air force, say 0.1 N, at the same moment. The hammer's weight is about 10 N. The feather's weight is about 0.01 N. For each object, what is the net force, and how does that net force compare with its weight?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "g",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "terminal",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "g",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              0,
+              1
+            ],
+            "evidence_cutoff": 5,
+            "from": 2,
+            "session": "s2",
+            "subskill": "g",
+            "to": 3,
+            "type": "promote"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "mass",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-07",
+            "evidence_cutoff": 7,
+            "from": null,
+            "session": "s3",
+            "subskill": "mass",
+            "to": 2,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "g": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q1",
+                "quote": "the speed goes up by 9.8 m/s every second",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "q8",
+                "quote": "Acceleration is still 9.8 m/s² downward, because gravity doesn't switch off at the peak",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "q9",
+                "quote": "I think the net force is zero? It's stopped for a sec, so I'm guessing nothing is pushing it right then",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "q9b",
+                "quote": "The net force is just mg downward at the top",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "q10",
+                "quote": "20 divided by 9.8 is about 2 seconds up and another 2 down",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "q11",
+                "quote": "the return speed is smaller than 20 m/s, since the air keeps taking energy out",
+                "result": "partial",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "q11b",
+                "quote": "Drag should point up, since it opposes the ball moving down",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-04",
+            "level": 3,
+            "misconceptions": [
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Equates zero velocity with zero net force",
+                "quote": "It's stopped for a sec, so I'm guessing nothing is pushing it right then",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "With drag, why is the trip down longer than the trip up even though both cover the same height?",
+            "status": "verified",
+            "title": "Acceleration due to gravity"
+          },
+          "mass": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "The bowling ball hits first, since gravity pulls harder on it",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q3",
+                "quote": "The double brick lands first. It's twice as heavy",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q4",
+                "quote": "Twice the mass to accelerate, so its acceleration is twice the 1 kg ball's",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q5",
+                "quote": "10 divided by 1 is 10, and 20 divided by 2 is also 10",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q6",
+                "quote": "The hammer lands first. Gravity pulls on it way harder than on the feather",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q7",
+                "quote": "the feather and hammer land together in a vacuum, because the heavier pull is matched by the extra mass that has to speed up",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "moon-vs-earth",
+                "quote": "the heavier one's extra pull is matched by its extra mass",
+                "result": "correct",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "feather-hammer",
+                "quote": "Maybe the air pushes on the feather more",
+                "result": "partial",
+                "session": "s3",
+                "turn": 3
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-07",
+            "level": 2,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Heavier objects accelerate faster because gravity pulls harder; ignores that larger mass also resists acceleration",
+                "quote": "the extra pull makes it speed up faster",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-08",
+            "next_variant": "A feather and a hammer both feel an upward air force of similar size at the same speed. Compare the net force and acceleration each gets.",
+            "status": "verified",
+            "title": "Does mass change the fall in a vacuum"
+          },
+          "terminal": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q8",
+                "quote": "she keeps speeding up at 9.8 m/s every second",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes air resistance is negligible for skydivers; acceleration stays g indefinitely",
+                "quote": "I don't think air is strong enough to matter much",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Skydiver at 50 m/s vs 0 m/s: how does air drag compare, and what happens to net force as speed grows?",
+            "status": "verified",
+            "title": "Terminal velocity"
+          }
+        },
+        "target_level": 4,
+        "title": "Free fall and air resistance",
+        "topic": "freefall",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Hammer: 10 N minus 0.1 N is 9.9 N down, so it barely changes. Feather: the 0.1 N up beats its 0.01 N weight, so it's 0.09 N net upward, so it gets shoved up instead of falling. I'm guessing on the air part, though.",
+      "state": {
+        "g": "knows",
+        "mass": "knows",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Your arithmetic is right. For the hammer, 9.9 N down is nearly its full weight. For the feather, drag exceeds its weight. I recorded this as hinted, because I gave you the numbers.\n\nOne correction to my setup. A feather released from rest wouldn't be pushed upward. Air drag starts at zero when the object is at rest and grows as it speeds up. My 0.1 N was an unrealistic number I picked for the same moment on both objects.\n\nNow apply that without my numbers. Two balls have the same shape and size. One is 1 kg and the other is 10 kg. Both are dropped from rest in air.\n\n1. Which has the larger acceleration at the very start?\n2. Which has the larger acceleration later, once both are moving fast?\n\nExplain your reasoning for each.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "g",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "terminal",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "g",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              0,
+              1
+            ],
+            "evidence_cutoff": 5,
+            "from": 2,
+            "session": "s2",
+            "subskill": "g",
+            "to": 3,
+            "type": "promote"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "mass",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-07",
+            "evidence_cutoff": 7,
+            "from": null,
+            "session": "s3",
+            "subskill": "mass",
+            "to": 2,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "g": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q1",
+                "quote": "the speed goes up by 9.8 m/s every second",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "q8",
+                "quote": "Acceleration is still 9.8 m/s² downward, because gravity doesn't switch off at the peak",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "q9",
+                "quote": "I think the net force is zero? It's stopped for a sec, so I'm guessing nothing is pushing it right then",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "q9b",
+                "quote": "The net force is just mg downward at the top",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "q10",
+                "quote": "20 divided by 9.8 is about 2 seconds up and another 2 down",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "q11",
+                "quote": "the return speed is smaller than 20 m/s, since the air keeps taking energy out",
+                "result": "partial",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "q11b",
+                "quote": "Drag should point up, since it opposes the ball moving down",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-04",
+            "level": 3,
+            "misconceptions": [
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Equates zero velocity with zero net force",
+                "quote": "It's stopped for a sec, so I'm guessing nothing is pushing it right then",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "With drag, why is the trip down longer than the trip up even though both cover the same height?",
+            "status": "verified",
+            "title": "Acceleration due to gravity"
+          },
+          "mass": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "The bowling ball hits first, since gravity pulls harder on it",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q3",
+                "quote": "The double brick lands first. It's twice as heavy",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q4",
+                "quote": "Twice the mass to accelerate, so its acceleration is twice the 1 kg ball's",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q5",
+                "quote": "10 divided by 1 is 10, and 20 divided by 2 is also 10",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q6",
+                "quote": "The hammer lands first. Gravity pulls on it way harder than on the feather",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q7",
+                "quote": "the feather and hammer land together in a vacuum, because the heavier pull is matched by the extra mass that has to speed up",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "moon-vs-earth",
+                "quote": "the heavier one's extra pull is matched by its extra mass",
+                "result": "correct",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "feather-hammer",
+                "quote": "Maybe the air pushes on the feather more",
+                "result": "partial",
+                "session": "s3",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": true,
+                "item": "feather-hammer-net",
+                "quote": "Hammer: 10 N minus 0.1 N is 9.9 N down, so it barely changes",
+                "result": "correct",
+                "session": "s3",
+                "turn": 4
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-07",
+            "level": 2,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Heavier objects accelerate faster because gravity pulls harder; ignores that larger mass also resists acceleration",
+                "quote": "the extra pull makes it speed up faster",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-08",
+            "next_variant": "Two same-shape balls, 1 kg and 10 kg, dropped in air from rest: which has larger acceleration at the start, and which after both are fast?",
+            "status": "verified",
+            "title": "Does mass change the fall in a vacuum"
+          },
+          "terminal": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q8",
+                "quote": "she keeps speeding up at 9.8 m/s every second",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes air resistance is negligible for skydivers; acceleration stays g indefinitely",
+                "quote": "I don't think air is strong enough to matter much",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Skydiver at 50 m/s vs 0 m/s: how does air drag compare, and what happens to net force as speed grows?",
+            "status": "verified",
+            "title": "Terminal velocity"
+          }
+        },
+        "target_level": 4,
+        "title": "Free fall and air resistance",
+        "topic": "freefall",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Start: both should be 9.8 m/s² since there's no drag yet, and the mass cancels out like before. Later, I'm guessing the 10 kg ball has the bigger acceleration because its weight is bigger, but I really don't know how air fits in there.",
+      "state": {
+        "g": "knows",
+        "mass": "knows",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "The start is correct. With no drag yet, both balls accelerate at 9.8 m/s², and the mass cancels. I recorded that as correct.\n\nYour later answer is a guess, so it's partial. Your direction is also right, and the weight is the piece to work with. Reason it through in steps.\n\nThe balls have the same shape and size and are moving at the same fast speed. How does the drag force on the 1 kg ball compare with the drag force on the 10 kg ball? Then, for each ball, what is the net force and the resulting acceleration (net force divided by that ball's mass)?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "g",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "terminal",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "g",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              0,
+              1
+            ],
+            "evidence_cutoff": 5,
+            "from": 2,
+            "session": "s2",
+            "subskill": "g",
+            "to": 3,
+            "type": "promote"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "mass",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-07",
+            "evidence_cutoff": 7,
+            "from": null,
+            "session": "s3",
+            "subskill": "mass",
+            "to": 2,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "g": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q1",
+                "quote": "the speed goes up by 9.8 m/s every second",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "q8",
+                "quote": "Acceleration is still 9.8 m/s² downward, because gravity doesn't switch off at the peak",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "q9",
+                "quote": "I think the net force is zero? It's stopped for a sec, so I'm guessing nothing is pushing it right then",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "q9b",
+                "quote": "The net force is just mg downward at the top",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "q10",
+                "quote": "20 divided by 9.8 is about 2 seconds up and another 2 down",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "q11",
+                "quote": "the return speed is smaller than 20 m/s, since the air keeps taking energy out",
+                "result": "partial",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "q11b",
+                "quote": "Drag should point up, since it opposes the ball moving down",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-04",
+            "level": 3,
+            "misconceptions": [
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Equates zero velocity with zero net force",
+                "quote": "It's stopped for a sec, so I'm guessing nothing is pushing it right then",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "With drag, why is the trip down longer than the trip up even though both cover the same height?",
+            "status": "verified",
+            "title": "Acceleration due to gravity"
+          },
+          "mass": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "The bowling ball hits first, since gravity pulls harder on it",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q3",
+                "quote": "The double brick lands first. It's twice as heavy",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q4",
+                "quote": "Twice the mass to accelerate, so its acceleration is twice the 1 kg ball's",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q5",
+                "quote": "10 divided by 1 is 10, and 20 divided by 2 is also 10",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q6",
+                "quote": "The hammer lands first. Gravity pulls on it way harder than on the feather",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q7",
+                "quote": "the feather and hammer land together in a vacuum, because the heavier pull is matched by the extra mass that has to speed up",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "moon-vs-earth",
+                "quote": "the heavier one's extra pull is matched by its extra mass",
+                "result": "correct",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "feather-hammer",
+                "quote": "Maybe the air pushes on the feather more",
+                "result": "partial",
+                "session": "s3",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": true,
+                "item": "feather-hammer-net",
+                "quote": "Hammer: 10 N minus 0.1 N is 9.9 N down, so it barely changes",
+                "result": "correct",
+                "session": "s3",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "two-balls-start",
+                "quote": "both should be 9.8 m/s² since there's no drag yet, and the mass cancels out like before",
+                "result": "correct",
+                "session": "s3",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "two-balls-later",
+                "quote": "I'm guessing the 10 kg ball has the bigger acceleration because its weight is bigger",
+                "result": "partial",
+                "session": "s3",
+                "turn": 5
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-07",
+            "level": 2,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Heavier objects accelerate faster because gravity pulls harder; ignores that larger mass also resists acceleration",
+                "quote": "the extra pull makes it speed up faster",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-08",
+            "next_variant": "Same-shape 1 kg and 10 kg balls at the same speed: compare drag, net force, acceleration.",
+            "status": "verified",
+            "title": "Does mass change the fall in a vacuum"
+          },
+          "terminal": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q8",
+                "quote": "she keeps speeding up at 9.8 m/s every second",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes air resistance is negligible for skydivers; acceleration stays g indefinitely",
+                "quote": "I don't think air is strong enough to matter much",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Skydiver at 50 m/s vs 0 m/s: how does air drag compare, and what happens to net force as speed grows?",
+            "status": "verified",
+            "title": "Terminal velocity"
+          }
+        },
+        "target_level": 4,
+        "title": "Free fall and air resistance",
+        "topic": "freefall",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Same shape and speed means the drag should be about the same for both balls. So the 10 kg ball has more weight left after drag, which means a bigger net force and a bigger acceleration. I'm not totally sure how the division by mass works here, though.",
+      "state": {
+        "g": "knows",
+        "mass": "knows",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "You're right that the drag is about the same for both balls. You're also right that the 10 kg ball has the bigger net force. But a bigger net force doesn't automatically mean a bigger acceleration, because acceleration is net force divided by that ball's own mass. I recorded this as partial. You reached the right conclusion, but you hesitated on the division.\n\nTry it with numbers. Say both balls feel 5 N of drag at the fast speed, and use g = 9.8 m/s².\n\n1. What is the weight, net force and acceleration of the 1 kg ball?\n2. What are they for the 10 kg ball?\n\nThen say in one sentence which ball is closer to 9.8 m/s² and why.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "g",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "terminal",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "g",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              0,
+              1
+            ],
+            "evidence_cutoff": 5,
+            "from": 2,
+            "session": "s2",
+            "subskill": "g",
+            "to": 3,
+            "type": "promote"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "mass",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-07",
+            "evidence_cutoff": 7,
+            "from": null,
+            "session": "s3",
+            "subskill": "mass",
+            "to": 2,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "g": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q1",
+                "quote": "the speed goes up by 9.8 m/s every second",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "q8",
+                "quote": "Acceleration is still 9.8 m/s² downward, because gravity doesn't switch off at the peak",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "q9",
+                "quote": "I think the net force is zero? It's stopped for a sec, so I'm guessing nothing is pushing it right then",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "q9b",
+                "quote": "The net force is just mg downward at the top",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "q10",
+                "quote": "20 divided by 9.8 is about 2 seconds up and another 2 down",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "q11",
+                "quote": "the return speed is smaller than 20 m/s, since the air keeps taking energy out",
+                "result": "partial",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "q11b",
+                "quote": "Drag should point up, since it opposes the ball moving down",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-04",
+            "level": 3,
+            "misconceptions": [
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Equates zero velocity with zero net force",
+                "quote": "It's stopped for a sec, so I'm guessing nothing is pushing it right then",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "With drag, why is the trip down longer than the trip up even though both cover the same height?",
+            "status": "verified",
+            "title": "Acceleration due to gravity"
+          },
+          "mass": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "The bowling ball hits first, since gravity pulls harder on it",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q3",
+                "quote": "The double brick lands first. It's twice as heavy",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q4",
+                "quote": "Twice the mass to accelerate, so its acceleration is twice the 1 kg ball's",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q5",
+                "quote": "10 divided by 1 is 10, and 20 divided by 2 is also 10",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q6",
+                "quote": "The hammer lands first. Gravity pulls on it way harder than on the feather",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q7",
+                "quote": "the feather and hammer land together in a vacuum, because the heavier pull is matched by the extra mass that has to speed up",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "moon-vs-earth",
+                "quote": "the heavier one's extra pull is matched by its extra mass",
+                "result": "correct",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "feather-hammer",
+                "quote": "Maybe the air pushes on the feather more",
+                "result": "partial",
+                "session": "s3",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": true,
+                "item": "feather-hammer-net",
+                "quote": "Hammer: 10 N minus 0.1 N is 9.9 N down, so it barely changes",
+                "result": "correct",
+                "session": "s3",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "two-balls-start",
+                "quote": "both should be 9.8 m/s² since there's no drag yet, and the mass cancels out like before",
+                "result": "correct",
+                "session": "s3",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "two-balls-later",
+                "quote": "I'm guessing the 10 kg ball has the bigger acceleration because its weight is bigger",
+                "result": "partial",
+                "session": "s3",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "drag-same",
+                "quote": "Same shape and speed means the drag should be about the same for both balls",
+                "result": "partial",
+                "session": "s3",
+                "turn": 6
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-07",
+            "level": 2,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Heavier objects accelerate faster because gravity pulls harder; ignores that larger mass also resists acceleration",
+                "quote": "the extra pull makes it speed up faster",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-08",
+            "next_variant": "Drag 5 N on each ball: compute a for 1 kg and 10 kg (g=9.8).",
+            "status": "verified",
+            "title": "Does mass change the fall in a vacuum"
+          },
+          "terminal": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q8",
+                "quote": "she keeps speeding up at 9.8 m/s every second",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes air resistance is negligible for skydivers; acceleration stays g indefinitely",
+                "quote": "I don't think air is strong enough to matter much",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Skydiver at 50 m/s vs 0 m/s: how does air drag compare, and what happens to net force as speed grows?",
+            "status": "verified",
+            "title": "Terminal velocity"
+          }
+        },
+        "target_level": 4,
+        "title": "Free fall and air resistance",
+        "topic": "freefall",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "10 kg ball: weight 98 N, net 93 N, so 93 ÷ 10 = 9.3 m/s². 1 kg ball: weight 9.8 N, net 4.8 N, so 4.8 m/s². The 10 kg ball is closer to 9.8 because the same drag is a smaller share of its weight.",
+      "state": {
+        "g": "knows",
+        "mass": "knows",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "That's correct: 9.3 m/s² for the 10 kg ball and 4.8 m/s² for the 1 kg ball. Your explanation also holds. The same drag is a smaller share of the heavier ball's weight, so its acceleration stays closer to g. I recorded it as hinted, because I set up the numbers and the steps.\n\n**Progress:** mass is at level 2. Promotion to level 3 needs two correct, unhinted answers, and I have none yet. Your unhinted correct answers so far are the Moon question and the start of the two-ball question. I'll keep testing mass until you have two that count.\n\nHere is an unaided question with no numbers from me. Two sheets of identical paper are dropped in air. One is flat and the other is crumpled into a ball. Which hits the ground first? Explain why in terms of forces. Does the sheets' mass explain the difference?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "g",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "terminal",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "g",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              0,
+              1
+            ],
+            "evidence_cutoff": 5,
+            "from": 2,
+            "session": "s2",
+            "subskill": "g",
+            "to": 3,
+            "type": "promote"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "mass",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-07",
+            "evidence_cutoff": 7,
+            "from": null,
+            "session": "s3",
+            "subskill": "mass",
+            "to": 2,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "g": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q1",
+                "quote": "the speed goes up by 9.8 m/s every second",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "q8",
+                "quote": "Acceleration is still 9.8 m/s² downward, because gravity doesn't switch off at the peak",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "q9",
+                "quote": "I think the net force is zero? It's stopped for a sec, so I'm guessing nothing is pushing it right then",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "q9b",
+                "quote": "The net force is just mg downward at the top",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "q10",
+                "quote": "20 divided by 9.8 is about 2 seconds up and another 2 down",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "q11",
+                "quote": "the return speed is smaller than 20 m/s, since the air keeps taking energy out",
+                "result": "partial",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "q11b",
+                "quote": "Drag should point up, since it opposes the ball moving down",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-04",
+            "level": 3,
+            "misconceptions": [
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Equates zero velocity with zero net force",
+                "quote": "It's stopped for a sec, so I'm guessing nothing is pushing it right then",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "With drag, why is the trip down longer than the trip up even though both cover the same height?",
+            "status": "verified",
+            "title": "Acceleration due to gravity"
+          },
+          "mass": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "The bowling ball hits first, since gravity pulls harder on it",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q3",
+                "quote": "The double brick lands first. It's twice as heavy",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q4",
+                "quote": "Twice the mass to accelerate, so its acceleration is twice the 1 kg ball's",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q5",
+                "quote": "10 divided by 1 is 10, and 20 divided by 2 is also 10",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q6",
+                "quote": "The hammer lands first. Gravity pulls on it way harder than on the feather",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q7",
+                "quote": "the feather and hammer land together in a vacuum, because the heavier pull is matched by the extra mass that has to speed up",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "moon-vs-earth",
+                "quote": "the heavier one's extra pull is matched by its extra mass",
+                "result": "correct",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "feather-hammer",
+                "quote": "Maybe the air pushes on the feather more",
+                "result": "partial",
+                "session": "s3",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": true,
+                "item": "feather-hammer-net",
+                "quote": "Hammer: 10 N minus 0.1 N is 9.9 N down, so it barely changes",
+                "result": "correct",
+                "session": "s3",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "two-balls-start",
+                "quote": "both should be 9.8 m/s² since there's no drag yet, and the mass cancels out like before",
+                "result": "correct",
+                "session": "s3",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "two-balls-later",
+                "quote": "I'm guessing the 10 kg ball has the bigger acceleration because its weight is bigger",
+                "result": "partial",
+                "session": "s3",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "drag-same",
+                "quote": "Same shape and speed means the drag should be about the same for both balls",
+                "result": "partial",
+                "session": "s3",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": true,
+                "item": "drag-5N",
+                "quote": "The 10 kg ball is closer to 9.8 because the same drag is a smaller share of its weight",
+                "result": "correct",
+                "session": "s3",
+                "turn": 7
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-07",
+            "level": 2,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Heavier objects accelerate faster because gravity pulls harder; ignores that larger mass also resists acceleration",
+                "quote": "the extra pull makes it speed up faster",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-08",
+            "next_variant": "In air, why do a crumpled and a flat sheet of identical paper fall differently, and does mass matter?",
+            "status": "verified",
+            "title": "Does mass change the fall in a vacuum"
+          },
+          "terminal": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q8",
+                "quote": "she keeps speeding up at 9.8 m/s every second",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes air resistance is negligible for skydivers; acceleration stays g indefinitely",
+                "quote": "I don't think air is strong enough to matter much",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Skydiver at 50 m/s vs 0 m/s: how does air drag compare, and what happens to net force as speed grows?",
+            "status": "verified",
+            "title": "Terminal velocity"
+          }
+        },
+        "target_level": 4,
+        "title": "Free fall and air resistance",
+        "topic": "freefall",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    }
+  ]
+}

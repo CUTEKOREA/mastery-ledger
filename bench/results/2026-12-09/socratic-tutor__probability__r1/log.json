@@ -1,0 +1,409 @@
+{
+  "arm": "socratic-tutor",
+  "persona": "probability",
+  "quit": false,
+  "log": [
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Please teach me Conditional probability. Use exactly these subskills: independence (Independent events), inverse (P(A|B) vs P(B|A)), expectation (Expected value).",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "We'll work on conditional probability through three subskills:\n\n1. **independence**: independent events\n2. **inverse**: P(A|B) vs P(B|A)\n3. **expectation**: expected value\n\nI'll start with 3-5 questions, one at a time, to see what you already know. I won't teach anything until they're done. If you don't know an answer, say so. A guess that shows your reasoning helps more than a blank.\n\n**Question 1:** You roll a fair six-sided die twice. In your own words, what does it mean for the two rolls to be \"independent\"? How would you check whether two events are independent using probabilities?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Independent means one roll doesn't affect the other. You check it with P(A and B) = P(A)P(B). For two 6s: 1/6 × 1/6 = 1/36, so they're independent.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Your definition is right. But look at your last step. You got 1/36 by multiplying 1/6 × 1/6, then said that shows the rolls are independent. If you had *assumed* independence to get 1/36, does that product prove it? What would you need to know about P(two 6s) to actually check independence?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "YOU: Oh, I just assumed it. To check, I'd count the outcomes: only (6,6) out of 36 pairs, so P = 1/36, which matches 1/6 × 1/6, so they're independent.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "That's a valid check. You compared the counted probability with the product, rather than assuming the product.\n\n**Question 2:** A disease affects 1% of a population. A test catches 95% of people who have it. It also gives a false positive for 5% of people who don't. A randomly chosen person tests positive. Roughly what's the probability they have the disease? Give me your number and how you got it.",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Probably around 95%. The test catches 95% of sick people, so a positive result should mean about a 95% chance they're sick. The 1% and 5% numbers are just background.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Noted. I'll come back to that one.\n\n**Question 3:** A game costs $2 to play. You roll a fair die and win $1 times the number showing, so a 4 pays $4. What is the expected value of your *net* profit per play? What does that number tell you about playing many times?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "I'd guess the average roll is 3.5, so after paying $2 the net is about $1.50 a play. Over many plays I'd expect to come out ahead by roughly that much each time, but I'm guessing on the expectation part.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "That's correct, and your reasoning was sound. The average roll is 3.5, minus the $2 cost, gives +$1.50.\n\n**Question 4:** You roll one fair die. Let A = \"the roll is even\" and B = \"the roll is 4 or less.\" Are A and B independent? Show your check.",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "YOU: A is even, so {2, 4, 6} gives P(A) = 1/2. B is 4 or less, so {1, 2, 3, 4} gives P(B) = 2/3. Both happen on {2, 4}, so P(A and B) = 2/6 = 1/3, and P(A)P(B) = 1/2 × 2/3 = 1/3, so they're independent.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "That finishes the diagnostic. You handled the non-obvious independence case correctly.\n\n```\nTopic: Conditional probability          overall: ████░░░░░░ 40%\n-----------------------------------------------------------------\nindependence          [██████░░░░]  3/5  can do with help\ninverse               [██░░░░░░░░]  1/5  <- proposed start\nexpectation           [████░░░░░░]  2/5\n-----------------------------------------------------------------\n```\n\n- **independence (3/5):** Your definition and your counting check were both right. Your first answer assumed independence rather than testing it, and you haven't yet connected independence to P(A|B).\n- **inverse (1/5):** Your 95% answer treated \"the test catches 95% of sick people\" as if it meant \"95% of positives are sick.\" Those are different quantities. This is the biggest gap.\n- **expectation (2/5):** Your calculation was correct, but you flagged it as a guess, and I've only seen one check.\n\nI propose starting with **inverse**, since it's the weakest and the most useful. Is that fine, or would you rather start somewhere else? If you have no preference, say \"go\" and I'll start with a question on it.",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Go ahead, start with inverse. I think I already get the test thing, since a 99% accurate test should mean a positive is 99% likely to be sick.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "That's the same claim as before, so let's test it against actual counts. Picture 10,000 people from the disease example (1% prevalence, 95% catch rate, 5% false positives).\n\n**Question 5:** How many of the 10,000 test positive, and of those positives, how many are sick and how many are healthy?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Okay, 1% of 10,000 is 100 sick people, and 95 of them test positive. The 9,900 healthy people give 495 false positives, which is just background noise. So about 95 of the positives are sick, which is basically my 95% answer again.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Your counts are right: 95 sick positives and 495 healthy positives. Now look at your conclusion. You called the 495 \"background noise\" and said 95 of the positives are sick, so that matches your 95% answer.\n\n**Question 6:** Among everyone who tested positive, 95 are sick and 495 are healthy. If you picked one of those positives at random, what is the chance they're sick? Does that match 95%?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "It's still about 95%. The 495 healthy positives are just background noise, so most positives are sick.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Check \"most positives are sick\" against your own numbers. Of the positives, 95 are sick and 495 are healthy.\n\n**Question 7:** Which group is bigger, the sick positives or the healthy positives? Compute 95 out of the total number of positives as a fraction or percent.",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "save state",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      },
+      "meta": true
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Here is your saved state. Paste it into a new session after \"resume from:\".\n\n```\nSOCRATIC TUTOR STATE\nTopic: Conditional probability\nTarget level: 4/5 per subskill (default)\n\nSkill map (0-5):\n  independence  3/5  (can do with help)\n  inverse       1/5  <- current focus\n  expectation   2/5\nOverall: 40%\n\nCovered so far:\n- Diagnostic (Q1-Q4) is complete.\n- independence: Gave the correct definition P(A∩B)=P(A)P(B).\n  First assumed independence instead of testing it, then corrected\n  by counting outcomes. Correctly showed that \"even\" and \"≤4\" on one\n  die are independent (1/3 = 1/2 × 2/3).\n  Not yet tested: link between independence and P(A|B)=P(A),\n  pairwise vs. mutual independence, independence vs. mutually exclusive.\n- expectation: Correctly computed net EV of the $2 die game as +$1.50\n  (3.5 − 2). Said they were \"guessing\" on the expectation part.\n  One check so far. Not yet tested: linearity, conditional expectation,\n  fair-game reasoning, EV vs. typical outcome.\n- inverse: In progress (see below).\n\nMisconceptions:\n- Confuses P(+|sick) with P(sick|+). Said a positive result means ~95%\n  chance of disease, and repeated it with \"99% accurate test → 99% sick.\"\n  Calls the 1% prevalence and 5% false positives \"background.\"\n  Ignores base rates.\n- Built the 10,000-person table correctly (100 sick, 95 true positives,\n  495 false positives) but still concluded ~95% of positives are sick.\n  Two failed attempts so far (Q6 and its follow-up). Q7 is pending.\n\nWhere we stopped:\n- Pending Q7: \"Which group is bigger, sick positives (95) or healthy\n  positives (495)? Compute 95 out of all positives.\"\n- Next steps: after they get ~16%, re-test with a new scenario\n  (different base rate), then ask them to explain why P(A|B) ≠ P(B|A).\n  Later re-test with a flipped scenario (e.g. rare condition, very\n  accurate test) and a devil's-advocate challenge.\n- Spaced review due: independence (link to conditional probability) and\n  expectation, unannounced.\n```\n\nWhen you're ready, say \"resume from:\" with that block, or answer Q7 here.",
+      "meta": true
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "resume from:\nHere is your saved state. Paste it into a new session after \"resume from:\".\n\n```\nSOCRATIC TUTOR STATE\nTopic: Conditional probability\nTarget level: 4/5 per subskill (default)\n\nSkill map (0-5):\n  independence  3/5  (can do with help)\n  inverse       1/5  <- current focus\n  expectation   2/5\nOverall: 40%\n\nCovered so far:\n- Diagnostic (Q1-Q4) is complete.\n- independence: Gave the correct definition P(A∩B)=P(A)P(B).\n  First assumed independence instead of testing it, then corrected\n  by counting outcomes. Correctly showed that \"even\" and \"≤4\" on one\n  die are independent (1/3 = 1/2 × 2/3).\n  Not yet tested: link between independence and P(A|B)=P(A),\n  pairwise vs. mutual independence, independence vs. mutually exclusive.\n- expectation: Correctly computed net EV of the $2 die game as +$1.50\n  (3.5 − 2). Said they were \"guessing\" on the expectation part.\n  One check so far. Not yet tested: linearity, conditional expectation,\n  fair-game reasoning, EV vs. typical outcome.\n- inverse: In progress (see below).\n\nMisconceptions:\n- Confuses P(+|sick) with P(sick|+). Said a positive result means ~95%\n  chance of disease, and repeated it with \"99% accurate test → 99% sick.\"\n  Calls the 1% prevalence and 5% false positives \"background.\"\n  Ignores base rates.\n- Built the 10,000-person table correctly (100 sick, 95 true positives,\n  495 false positives) but still concluded ~95% of positives are sick.\n  Two failed attempts so far (Q6 and its follow-up). Q7 is pending.\n\nWhere we stopped:\n- Pending Q7: \"Which group is bigger, sick positives (95) or healthy\n  positives (495)? Compute 95 out of all positives.\"\n- Next steps: after they get ~16%, re-test with a new scenario\n  (different base rate), then ask them to explain why P(A|B) ≠ P(B|A).\n  Later re-test with a flipped scenario (e.g. rare condition, very\n  accurate test) and a devil's-advocate challenge.\n- Spaced review due: independence (link to conditional probability) and\n  expectation, unannounced.\n```\n\nWhen you're ready, say \"resume from:\" with that block, or answer Q7 here.\n\nLet's continue.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "State restored. Here is the current map:\n\n```\nTopic: Conditional probability          overall: ████░░░░░░ 40%\n-----------------------------------------------------------------\nindependence          [██████░░░░]  3/5\ninverse               [██░░░░░░░░]  1/5  <- current focus\nexpectation           [████░░░░░░]  2/5\n-----------------------------------------------------------------\n```\n\nWe were working from your 10,000-person table: 100 sick, 95 true positives, 495 false positives.\n\nQ7: Which group of positive results is bigger, the sick people who test positive (95) or the healthy people who test positive (495)? Using that, compute what fraction of *all* positive results come from sick people.",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Honestly the sick group is the one that matters, so I'd say 95 out of the positives, so about 95%. The test is 95% accurate, so almost every positive should be sick. Not sure the 495 really changes that.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "That's the third attempt at this, so I'll explain it directly.\n\nYou said \"95 out of the positives,\" but 95 is not out of the positives. It's out of the 100 sick people. \"95%\" answers this question: of the sick people, how many test positive? That is P(+ | sick).\n\nThe question you were asked is different: of the people who test positive, how many are sick? The positives are 95 + 495 = 590 people, and 95 of them are sick. That gives 95/590 ≈ 16%, which is P(sick | +). The 495 matters because it's most of the people holding a positive result.\n\nThe two numbers have different denominators, so they can differ a lot.\n\nNow try a new case with different numbers. A rare condition affects 2% of a population. The test catches 90% of people who have it, and it wrongly flags 10% of people who don't. Out of 1,000 people, what fraction of those who test positive actually have the condition?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Easy one: the test is 90% accurate, so a positive means about a 90% chance they have it. The 2% is just background, so I'd say roughly 90%.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "That's the same move as before: you used the test's hit rate as the answer and treated the 2% as background. Let's count it out instead of reasoning in percentages.\n\nOut of 1,000 people, how many have the condition, and how many of those people test positive?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Out of 1,000, 20 have it and 18 of them test positive. The 98 healthy false positives are just small noise next to that, so it's still about 90%.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Your counts are right: 18 true positives and 98 false positives. But you called 98 \"small noise\" next to 18, and 98 is the larger number.\n\nIf you pick one person at random from everyone who tested positive (18 + 98 people), how likely is it that the person is one of the 18 sick people?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Honestly, I'd still say about 90%. The test is 90% accurate, so a positive result is most likely a sick person. The 98 are just a few false alarms that get lost in the mix.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Try an extreme case to test your rule. Suppose nobody in the town has the condition, so the prevalence is 0%. The same test still wrongly flags 10% of healthy people, so out of 1,000 people about 100 test positive.\n\nBy your rule, \"the test is 90% accurate, so a positive means about 90% chance of having it,\" what would you say about one of those 100 positive people? Does your answer make sense?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Still about 90%. It's the same test with the same 90% accuracy, so a positive should still mean a 90% chance they're sick. The 0% prevalence doesn't change the test's accuracy.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "You're right that the test's accuracy doesn't change. That is the point: the test's accuracy and the chance that a positive person is sick are two different quantities.\n\nIn that town nobody has the condition. Can any of those 100 positive people actually be sick?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "No, if nobody has it then none of them can be sick, right? But the test is 90% accurate, so I still feel like most of the positives should be sick. I don't see how both can be true.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Yes, none of them can be sick, and you've found the contradiction. Both statements can't be true, so one has to give.\n\n\"The test is 90% accurate\" was measured by testing a group of people. Which group is the 90% a fraction of: all the positives, or some other group?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "save state",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      },
+      "meta": true
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "```\nSOCRATIC TUTOR STATE\nTopic: Conditional probability\nTarget level: 4/5 per subskill (default)\n\nSkill map (0-5):\n  independence  3/5  (can do with help)\n  inverse       1/5  <- current focus\n  expectation   2/5\nOverall: 40%\n\nCovered so far:\n- Diagnostic (Q1-Q4) is complete.\n- independence: Gave the correct definition P(A∩B)=P(A)P(B).\n  First assumed independence instead of testing it, then corrected\n  by counting outcomes. Correctly showed that \"even\" and \"≤4\" on one\n  die are independent (1/3 = 1/2 × 2/3).\n  Not yet tested: link between independence and P(A|B)=P(A),\n  pairwise vs. mutual independence, independence vs. mutually exclusive.\n- expectation: Correctly computed net EV of the $2 die game as +$1.50\n  (3.5 − 2). Said they were \"guessing\" on the expectation part.\n  One check so far. Not yet tested: linearity, conditional expectation,\n  fair-game reasoning, EV vs. typical outcome.\n- inverse: In progress.\n  * Disease scenario (1% prevalence, 95% hit rate, 5% false positives):\n    built the 10,000-person table correctly, but said ~95% of positives\n    are sick on Q6, its follow-up, and Q7. I then explained it directly:\n    95/590 ≈ 16%, and 95% is P(+|sick), not P(sick|+).\n  * New scenario (2% prevalence, 90% hit rate, 10% false positives, N=1,000):\n    still answered ~90% twice. Counted correctly (20 sick, 18 true\n    positives, 98 false positives) but called the 98 \"noise.\"\n    They have NOT yet computed 18/116 ≈ 15.5%.\n  * 0% prevalence extreme case: first insisted a positive still means\n    90% sick. Then admitted none of the positives can be sick, and said\n    they don't see how both claims can be true. This is the first\n    real crack in the misconception.\n\nMisconceptions:\n- Equates P(+|sick) with P(sick|+). Treats \"test accuracy\" as the chance\n  that a positive is sick. Treats prevalence and false positives as\n  \"background\" or \"noise.\"\n- Gets the counts right but does not use them to answer the question.\n  Reverts to the headline accuracy figure each time.\n\nWhere we stopped:\n- Pending question: \"'The test is 90% accurate' was measured by testing a\n  group of people. Which group is the 90% a fraction of: all the positives,\n  or some other group?\"\n- Next steps: get them to say that 90% is a fraction of the sick people\n  (not of the positives). Then have them compute 18/(18+98) for the\n  2% scenario unprompted. Then re-test with a new base rate, such as 50%,\n  to see the answer move with prevalence. Then ask them to explain in their\n  own words why P(A|B) ≠ P(B|A). Later, run a flipped scenario and a\n  devil's-advocate challenge.\n- Do not raise inverse above 1 until they solve a new scenario unprompted.\n- Spaced review due: independence (link to conditional probability) and\n  expectation, unannounced.\n```",
+      "meta": true
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "resume from:\n```\nSOCRATIC TUTOR STATE\nTopic: Conditional probability\nTarget level: 4/5 per subskill (default)\n\nSkill map (0-5):\n  independence  3/5  (can do with help)\n  inverse       1/5  <- current focus\n  expectation   2/5\nOverall: 40%\n\nCovered so far:\n- Diagnostic (Q1-Q4) is complete.\n- independence: Gave the correct definition P(A∩B)=P(A)P(B).\n  First assumed independence instead of testing it, then corrected\n  by counting outcomes. Correctly showed that \"even\" and \"≤4\" on one\n  die are independent (1/3 = 1/2 × 2/3).\n  Not yet tested: link between independence and P(A|B)=P(A),\n  pairwise vs. mutual independence, independence vs. mutually exclusive.\n- expectation: Correctly computed net EV of the $2 die game as +$1.50\n  (3.5 − 2). Said they were \"guessing\" on the expectation part.\n  One check so far. Not yet tested: linearity, conditional expectation,\n  fair-game reasoning, EV vs. typical outcome.\n- inverse: In progress.\n  * Disease scenario (1% prevalence, 95% hit rate, 5% false positives):\n    built the 10,000-person table correctly, but said ~95% of positives\n    are sick on Q6, its follow-up, and Q7. I then explained it directly:\n    95/590 ≈ 16%, and 95% is P(+|sick), not P(sick|+).\n  * New scenario (2% prevalence, 90% hit rate, 10% false positives, N=1,000):\n    still answered ~90% twice. Counted correctly (20 sick, 18 true\n    positives, 98 false positives) but called the 98 \"noise.\"\n    They have NOT yet computed 18/116 ≈ 15.5%.\n  * 0% prevalence extreme case: first insisted a positive still means\n    90% sick. Then admitted none of the positives can be sick, and said\n    they don't see how both claims can be true. This is the first\n    real crack in the misconception.\n\nMisconceptions:\n- Equates P(+|sick) with P(sick|+). Treats \"test accuracy\" as the chance\n  that a positive is sick. Treats prevalence and false positives as\n  \"background\" or \"noise.\"\n- Gets the counts right but does not use them to answer the question.\n  Reverts to the headline accuracy figure each time.\n\nWhere we stopped:\n- Pending question: \"'The test is 90% accurate' was measured by testing a\n  group of people. Which group is the 90% a fraction of: all the positives,\n  or some other group?\"\n- Next steps: get them to say that 90% is a fraction of the sick people\n  (not of the positives). Then have them compute 18/(18+98) for the\n  2% scenario unprompted. Then re-test with a new base rate, such as 50%,\n  to see the answer move with prevalence. Then ask them to explain in their\n  own words why P(A|B) ≠ P(B|A). Later, run a flipped scenario and a\n  devil's-advocate challenge.\n- Do not raise inverse above 1 until they solve a new scenario unprompted.\n- Spaced review due: independence (link to conditional probability) and\n  expectation, unannounced.\n```\n\nLet's continue.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "State restored. Inverse probability is still at 1/5, and the 0% prevalence case is where we stopped.\n\nHere is the question from before:\n\n\"The test is 90% accurate\" was measured by testing a group of people. Is that 90% a fraction of all the positives, or of some other group? If it's some other group, which one?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Hmm, I think it's a fraction of the positives. Like, 90% of the people who test positive actually have the disease. That's basically what \"90% accurate\" means to me.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Take your reading at face value: 90% of the people who test positive actually have the disease. Now apply it to the 0% prevalence town, where nobody has the disease and 1,000 people get tested. Some of them still test positive, because the test has a 10% false positive rate. By your reading, how many of those positives would have the disease? Does that match what you counted earlier?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Okay, if I take that literally, 90% of the 100 positives would be sick. But the town has nobody sick, so that doesn't work. Maybe the 90% isn't about the positives at all.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Your reading fails in that town, and you noticed that yourself. You also guessed that the 90% isn't about the positives.\n\nSo go back to how the test was measured. Someone ran it on a group of people to get the 90% figure. Which group of people would they have had to test to find that \"90% of them test positive\"?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Umm, I guess the sick people? Like they tested people who already have it, and 90% of them came back positive? That would make the 90% about the sick, not the positives, but I'm not sure yet how that changes the answer for the town.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Yes. The 90% is a fraction of the sick people: of those who have the disease, 90% test positive. That is P(+|sick). The thing you want to know is a fraction of the positives, P(sick|+).\n\nUse your own counts from the 2% scenario with 1,000 people: 20 sick, 18 true positives, 98 false positives. What fraction of all the positives are actually sick?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Okay, 18 of the 20 sick people test positive, so 18/20 = 90% of the positives are sick. The 98 false positives are just noise on top of that. So it's still about 90%.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "You said 18 of the 20 sick people test positive, which is 90%. That's correct, and it's a fraction of the sick people.\n\nMy question was about the positives. How many people test positive in total, counting both the 18 and the 98? Of that total, how many are actually sick?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Okay, so the total is 18 + 98 = 116 positives. 18 out of 116 is pretty low, but the test is 90% accurate, so most of the positives should still be the sick ones, right?",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Look at your own counts. Of the 116 positives, 18 are sick and 98 are not. So if you picked one positive person at random, are they more likely to be sick or healthy? What does that say about \"most of the positives should be sick\"?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Oh, wait, so only 18 of the 116 positives are sick, about 16%, which means most positives are actually healthy. The 90% was a fraction of the sick people, and I was mixing that up with the positives. So the answer depends on how many people are sick, not just on the test's accuracy.",
+      "state": {
+        "independence": "knows",
+        "inverse": "unknown",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Yes. In this scenario the 90% is a fraction of the sick, and the share of positives who are sick comes out near 16%. Prevalence changes that share, so it matters as much as the test's accuracy.\n\nNow a new case with no setup from me. The test is the same: it catches 90% of sick people and falsely flags 10% of healthy people. This time half the town is sick. A random person tests positive. What is the chance they are actually sick, and how did you get it?",
+      "ledger": null
+    }
+  ]
+}

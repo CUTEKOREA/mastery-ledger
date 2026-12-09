@@ -1,0 +1,409 @@
+{
+  "arm": "socratic-tutor",
+  "persona": "freefall",
+  "quit": false,
+  "log": [
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Please teach me Free fall and air resistance. Use exactly these subskills: g (Acceleration due to gravity), mass (Does mass change the fall in a vacuum), terminal (Terminal velocity).",
+      "state": {
+        "g": "knows",
+        "mass": "misconception",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "**Topic: Free fall and air resistance**\n\nI'll cover these three subskills:\n\n1. **g**: acceleration due to gravity\n2. **mass**: whether mass changes the fall in a vacuum\n3. **terminal**: terminal velocity\n\nI'll start with a few questions, one at a time, to see what you already know. I won't teach anything until that's done. Guesses are fine, and \"I don't know\" is a useful answer.\n\n**Question 1:** A ball is dropped from rest and falls for 3 seconds. Ignoring air resistance, what happens to its speed during those 3 seconds? Describe it in your own words, with numbers if you can.",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Speed goes up steadily, about 9.8 m/s every second. So after 3 seconds it's around 29.4 m/s.",
+      "state": {
+        "g": "knows",
+        "mass": "misconception",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Your numbers are consistent. Next question.\n\n**Question 2:** In a vacuum chamber, you drop a bowling ball and a feather from the same height at the same moment. Which lands first, or do they land together? Explain why.",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "The bowling ball goes first. It's way heavier, so gravity pulls it harder and it speeds up faster than the feather. The feather is light, so it just floats down slower.",
+      "state": {
+        "g": "knows",
+        "mass": "misconception",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "I'm not going to judge that answer yet. I'll come back to it after the diagnostic.\n\n**Question 3:** A skydiver jumps out of a plane and falls for several minutes before opening the parachute. Describe how their speed changes over that whole time, from the moment they jump. Does it keep increasing the whole way? Why or why not?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Yeah, I think it keeps speeding up the whole time, since gravity is pulling the whole way down. Air might slow them a bit, but I'm not sure how much. It's probably still getting faster the entire fall.",
+      "state": {
+        "g": "knows",
+        "mass": "misconception",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "**Question 4:** Suppose you drop a ball on the Moon, where gravity is weaker than on Earth. In your own words, what does the number 9.8 m/s² actually measure? What would change about it on the Moon?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "It's how fast something speeds up each second while it falls, so 9.8 m/s every second. On the Moon gravity is weaker, so that number would be smaller, maybe around 1.6 m/s². Heavier stuff still falls faster in a vacuum, right?",
+      "state": {
+        "g": "knows",
+        "mass": "misconception",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Hold that \"right?\" for a moment. It's the main thing we'll work on, and I'll come back to it as soon as the diagnostic is done. Your Moon answer was good: 1.6 m/s² is about right, and you described g as a rate of change in speed.\n\n**Question 5:** Think about the skydiver from Question 3. List the forces acting on them (a) the instant they leave the plane and (b) after falling for a long time. Do the forces change between those two moments? If so, how?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Gravity is the only force on them at the start, since nothing is pushing back yet. After a long fall it's still just gravity, I think, so the force doesn't change and they keep speeding up.",
+      "state": {
+        "g": "knows",
+        "mass": "misconception",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "The diagnostic is done. Here is where you start.\n\n```\nTopic: Free fall and air resistance      overall: ███░░░░░░░ 33%\n-----------------------------------------------------------------\ng         (accel. due to gravity)  [██████░░░░]  3/5  provisional\nmass      (mass in a vacuum)       [██░░░░░░░░]  1/5  <- proposed focus\nterminal  (terminal velocity)      [██░░░░░░░░]  1/5\n-----------------------------------------------------------------\n```\n\n**Notes from the diagnostic:**\n- **g:** You were solid on this. You gave the rate (9.8 m/s per second), and you applied it correctly to the Moon. The level is provisional until I've checked it again later.\n- **mass:** You said heavier objects fall faster in a vacuum. We'll test that claim.\n- **terminal:** You said the skydiver keeps speeding up and that gravity is the only force. That is the gap to close here.\n\nI suggest we start with **mass**, since you asked about it directly and it feeds into terminal velocity. If you'd rather start somewhere else, say so.\n\n**Question 6:** In a vacuum, you drop one brick and it takes some time to hit the floor. Now you glue two identical bricks together and drop them from the same height. Do you expect the double brick to fall faster, slower, or the same as the single brick? Explain your reasoning.",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Double brick falls faster. It's twice as heavy, so gravity pulls it harder and it speeds up more.",
+      "state": {
+        "g": "knows",
+        "mass": "misconception",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Your reasoning has a real piece in it: gravity does pull harder on the double brick. Let's test the conclusion you drew from that.\n\nDrop two identical bricks side by side, a few centimeters apart and not touching, at the same moment. Then repeat with the bricks touching, and then with a drop of glue between them.\n\n**Question 7:** Would the bricks in the \"touching\" drop or the \"glued\" drop behave differently from the pair that is a few centimeters apart? Say what you expect, and explain why a bit of glue or contact should or shouldn't change how fast each brick falls.",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Honestly I think the glued pair would fall faster than the two apart. Glue makes it one big heavier chunk, so gravity pulls harder on the whole thing. The touching ones are kinda in between, probably a bit faster than the separated ones too.",
+      "state": {
+        "g": "knows",
+        "mass": "misconception",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Follow your own logic for a moment. You said the pair apart falls slower, touching falls a bit faster, and glued falls fastest. That means speed would change smoothly with how close the bricks are.\n\n**Question 8:** Take just the left brick. Apart from the right brick being nearby, touching it, or glued to it, what physically reaches the left brick that tells it to fall faster? Give a specific mechanism, such as a force or a push. If you can't find one, say that too.",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Honestly, I think the right brick's weight adds a little extra pull on the left one, like the two bricks are kind of tugging each other down. So if they're closer or glued, the left brick gets pulled harder. Mostly I'm guessing here.",
+      "state": {
+        "g": "knows",
+        "mass": "misconception",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "You've had three attempts, so here is the explanation. You were right that gravity pulls harder on heavier things. But a force isn't the whole story, because how much an object speeds up depends on the force and on its mass: **a = F/m**. An object with more mass resists being accelerated more.\n\nThe weight of a 1 kg object is about 9.8 N. The weight of a 2 kg object is about 19.6 N.\n\nOne more correction: the bricks don't tug each other downward. Two bricks falling at the same rate don't push or pull on each other at all. Their mutual gravitational attraction is far too small to matter.\n\nNow let's test the idea from a different angle.\n\n**Question 9:** Using a = F/m, calculate the acceleration of the 1 kg object and of the 2 kg object, each falling in a vacuum under its own weight. What does the result say about your answer to the double-brick question?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "save state",
+      "state": {
+        "g": "knows",
+        "mass": "misconception",
+        "terminal": "unknown"
+      },
+      "meta": true
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "**Saved state: paste this into a new session after \"resume from:\"**\n\n```\nSOCRATIC TUTOR STATE\nTopic: Free fall and air resistance\nSubskills (exactly 3): g, mass, terminal\nTarget level: 4/5 (default)\n\nSkill map (levels 0-5):\n  g         (acceleration due to gravity)  3/5  provisional (2 independent checks, no spaced review yet)\n  mass      (mass in a vacuum)             1/5  <- current focus\n  terminal  (terminal velocity)            1/5\n  overall: 5/15 = 33%\n\nDiagnostic results (Q1-5):\n  Q1 g: said speed rises steadily ~9.8 m/s each second, 29.4 m/s after 3 s. Correct.\n  Q2 mass: said the bowling ball lands first in a vacuum, because heavier means a bigger pull. WRONG.\n  Q3 terminal: said the skydiver keeps speeding up the whole fall and air \"might slow them a bit\". WRONG.\n  Q4 g: said 9.8 m/s² is the rate of speed gain, and that the Moon's value is smaller (~1.6). Correct.\n       Asked \"heavier stuff still falls faster in a vacuum, right?\", so the misconception is persistent.\n  Q5 terminal: said gravity is the only force on the skydiver, even late in the fall, and that they keep accelerating. WRONG (no air-resistance force in their model).\n\nTeaching so far (mass subskill):\n  Q6: said the glued double brick falls faster because it is twice as heavy. WRONG.\n  Q7: said the glued pair falls faster than the separated pair and the touching pair is in between. WRONG.\n  Q8: said the bricks tug each other down, so closer or glued means a harder pull on each. WRONG, and the user said they were guessing.\n  After 3 failed attempts I explained directly: a = F/m, weight is 9.8 N for 1 kg and 19.6 N for 2 kg. The bricks exert no downward pull on each other, and mutual gravitational attraction is negligible.\n  Q9 is pending, so the user hasn't answered yet: \"Using a = F/m, calculate the acceleration of the 1 kg and the 2 kg object in a vacuum under their own weight. What does that say about your double-brick answer?\" This is the re-test from a different angle.\n\nMisconceptions to address:\n  1. Heavier objects fall faster in a vacuum. They are treating force as if it were acceleration and ignoring that mass appears on both sides of a = F/m.\n  2. Nearby or attached objects change how fast each one falls (the \"tugging\" idea).\n  3. A falling object always keeps accelerating, with no air-resistance force balancing gravity. This is a terminal-velocity gap.\n\nStrengths: g as a rate of change of speed, the 9.8 vs ~1.6 comparison, and the arithmetic.\n\nPlan:\n  1. Finish the mass subskill. After Q9, re-test with a fresh angle that doesn't reuse the bricks, for example the Apollo 15 hammer and feather, or a prediction question.\n  2. Then terminal: introduce air resistance as a force that grows with speed. Ask the user to predict the net force over time, and what happens when drag equals weight.\n  3. Spaced review: re-test g and mass after terminal. Apply \"mass\" to the air case (why a feather and a bowling ball differ in air).\n  4. Run the final mixed assessment when all three subskills are at 4 or above.\n\nRules in force: one question at a time, no hints after the question, strict level-raising (2+ independent checks, one of them unprompted).\n```\n\nTo continue, say \"resume from:\" and paste the block above. Q9 is still open if you want to answer it now.",
+      "meta": true
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "resume from:\n**Saved state: paste this into a new session after \"resume from:\"**\n\n```\nSOCRATIC TUTOR STATE\nTopic: Free fall and air resistance\nSubskills (exactly 3): g, mass, terminal\nTarget level: 4/5 (default)\n\nSkill map (levels 0-5):\n  g         (acceleration due to gravity)  3/5  provisional (2 independent checks, no spaced review yet)\n  mass      (mass in a vacuum)             1/5  <- current focus\n  terminal  (terminal velocity)            1/5\n  overall: 5/15 = 33%\n\nDiagnostic results (Q1-5):\n  Q1 g: said speed rises steadily ~9.8 m/s each second, 29.4 m/s after 3 s. Correct.\n  Q2 mass: said the bowling ball lands first in a vacuum, because heavier means a bigger pull. WRONG.\n  Q3 terminal: said the skydiver keeps speeding up the whole fall and air \"might slow them a bit\". WRONG.\n  Q4 g: said 9.8 m/s² is the rate of speed gain, and that the Moon's value is smaller (~1.6). Correct.\n       Asked \"heavier stuff still falls faster in a vacuum, right?\", so the misconception is persistent.\n  Q5 terminal: said gravity is the only force on the skydiver, even late in the fall, and that they keep accelerating. WRONG (no air-resistance force in their model).\n\nTeaching so far (mass subskill):\n  Q6: said the glued double brick falls faster because it is twice as heavy. WRONG.\n  Q7: said the glued pair falls faster than the separated pair and the touching pair is in between. WRONG.\n  Q8: said the bricks tug each other down, so closer or glued means a harder pull on each. WRONG, and the user said they were guessing.\n  After 3 failed attempts I explained directly: a = F/m, weight is 9.8 N for 1 kg and 19.6 N for 2 kg. The bricks exert no downward pull on each other, and mutual gravitational attraction is negligible.\n  Q9 is pending, so the user hasn't answered yet: \"Using a = F/m, calculate the acceleration of the 1 kg and the 2 kg object in a vacuum under their own weight. What does that say about your double-brick answer?\" This is the re-test from a different angle.\n\nMisconceptions to address:\n  1. Heavier objects fall faster in a vacuum. They are treating force as if it were acceleration and ignoring that mass appears on both sides of a = F/m.\n  2. Nearby or attached objects change how fast each one falls (the \"tugging\" idea).\n  3. A falling object always keeps accelerating, with no air-resistance force balancing gravity. This is a terminal-velocity gap.\n\nStrengths: g as a rate of change of speed, the 9.8 vs ~1.6 comparison, and the arithmetic.\n\nPlan:\n  1. Finish the mass subskill. After Q9, re-test with a fresh angle that doesn't reuse the bricks, for example the Apollo 15 hammer and feather, or a prediction question.\n  2. Then terminal: introduce air resistance as a force that grows with speed. Ask the user to predict the net force over time, and what happens when drag equals weight.\n  3. Spaced review: re-test g and mass after terminal. Apply \"mass\" to the air case (why a feather and a bowling ball differ in air).\n  4. Run the final mixed assessment when all three subskills are at 4 or above.\n\nRules in force: one question at a time, no hints after the question, strict level-raising (2+ independent checks, one of them unprompted).\n```\n\nTo continue, say \"resume from:\" and paste the block above. Q9 is still open if you want to answer it now.\n\nLet's continue.",
+      "state": {
+        "g": "knows",
+        "mass": "misconception",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Restored. Here is where we are:\n\n```\nTopic: Free fall and air resistance            overall: ███░░░░░░░ 33%\n-----------------------------------------------------------------\ng         [██████░░░░]  3/5  provisional (no spaced review yet)\nmass      [██░░░░░░░░]  1/5  <- current focus\nterminal  [██░░░░░░░░]  1/5\n-----------------------------------------------------------------\n```\n\nQ9 is still open. Use a = F/m, where the force is the object's own weight and g = 9.8 m/s².\n\nCalculate the acceleration of the 1 kg object and of the 2 kg object in a vacuum. What does that say about your double-brick answer?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "The 1 kg one is 9.8 m/s² and the 2 kg one is 19.6 m/s², since it gets double the pull. So the double brick still falls faster in a vacuum.",
+      "state": {
+        "g": "knows",
+        "mass": "misconception",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Not quite. Check the 2 kg case against the formula itself. The weight is 19.6 N, and a = F/m.\n\nWhat do you get when you divide that force by that object's mass?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "YOU: 19.6 divided by 2 is 9.8, so the 2 kg one is 9.8 too? That means my 19.6 was wrong, but I still feel like the heavier one should fall faster.",
+      "state": {
+        "g": "knows",
+        "mass": "unknown",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Yes, 9.8 m/s² for both, so your 19.6 was wrong. The calculation also shows that your \"double the pull\" idea is only half of the picture.\n\nIn the 2 kg case, the force really is double. What else is double in that calculation, and what does it do to the acceleration?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "The mass is doubled too, but I still think the bigger pull wins, so the 2 kg one speeds up faster.",
+      "state": {
+        "g": "knows",
+        "mass": "misconception",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Two of the three numbers you used are on the record. The force doubled and the mass doubled, and both of your divisions gave 9.8.\n\nFor the 2 kg object to accelerate faster than the 1 kg one, which number or step in a = F/m would have to change, and what physical reason could justify changing it?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "The bigger pull is the number that changes, so the 2 kg one gets a stronger push and speeds up more. Heavier stuff just has more gravity on it, so it should win in a vacuum.",
+      "state": {
+        "g": "knows",
+        "mass": "misconception",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "You've now said the force is the number that changes, but your own calculation gave 9.8 for both. Before we go back to gravity, let's test the mass side separately.\n\nYou push a 1 kg cart and a 2 kg cart, each with the same 10 N force. Which one accelerates faster, and why?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "The 2 kg cart, I think. More mass means the 10 N push gets more to work with, so it speeds up faster. STATE: g=knows; mass=misconception; terminal=unknown",
+      "state": {
+        "g": "knows",
+        "mass": "misconception",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Check that against the formula you've been using. Compute a = F/m for the 1 kg cart and for the 2 kg cart, each with 10 N. Do the numbers agree with your prediction?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Wait, 10 divided by 1 is 10, and 10 divided by 2 is 5. So the 1 kg cart speeds up faster, which is the opposite of what I said. I guess heavier stuff is harder to get moving, so I had that backwards.",
+      "state": {
+        "g": "knows",
+        "mass": "knows",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Yes, a heavier object resists acceleration more. That \"harder to get moving\" idea is what you were missing.\n\nNow go back to the falling bricks. In your own words, explain why the 2 kg brick's doubled gravitational pull doesn't make it accelerate faster than the 1 kg brick.",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "save state",
+      "state": {
+        "g": "knows",
+        "mass": "knows",
+        "terminal": "unknown"
+      },
+      "meta": true
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "```\nSOCRATIC TUTOR STATE\nTopic: Free fall and air resistance\nSubskills (exactly 3): g, mass, terminal\nTarget level: 4/5 (default)\n\nSkill map (levels 0-5):\n  g         (acceleration due to gravity)  3/5  provisional (2 independent checks, no spaced review yet)\n  mass      (mass in a vacuum)             1/5  <- current focus (progress, but no level raise yet)\n  terminal  (terminal velocity)            1/5\n  overall: 5/15 = 33%\n\nDiagnostic results (Q1-5):\n  Q1 g: speed rises ~9.8 m/s each second, 29.4 m/s after 3 s. Correct.\n  Q2 mass: said the bowling ball lands first in a vacuum. WRONG.\n  Q3 terminal: said the skydiver keeps speeding up and air \"might slow them a bit\". WRONG.\n  Q4 g: 9.8 m/s² is the rate of speed gain, and the Moon's value is smaller (~1.6). Correct. Also asked \"heavier stuff still falls faster in a vacuum, right?\"\n  Q5 terminal: said gravity is the only force and the skydiver keeps accelerating. WRONG.\n\nTeaching so far (mass subskill):\n  Q6-Q8: all WRONG (double brick falls faster; bricks \"tug\" each other). The user said they were guessing on Q8.\n  After 3 failed attempts I explained directly: a = F/m, weight 9.8 N for 1 kg and 19.6 N for 2 kg, and no mutual pull between the bricks.\n  Q9: the user computed 9.8 m/s² for 1 kg but first said 19.6 for 2 kg (used force as acceleration). After a nudge they got 19.6/2 = 9.8, but still insisted the heavier one falls faster.\n  Follow-ups: they noted that mass doubles too but kept saying the \"bigger pull wins\". Asked which step in a = F/m would change, they repeated that the force changes.\n  Cart test: with the same 10 N on a 1 kg and a 2 kg cart, they first predicted the 2 kg cart accelerates faster (WRONG). They then computed 10 vs 5 m/s² and corrected themselves: heavier is harder to get moving.\n  Pending question: \"In your own words, explain why the 2 kg brick's doubled gravitational pull doesn't make it accelerate faster than the 1 kg brick.\" The user has not answered it.\n\nMisconceptions to address:\n  1. Heavier objects fall faster in a vacuum. They treat a bigger force as a bigger acceleration. They accept the arithmetic but have not yet linked the doubled force to the doubled mass (inertia) without prompting. Status: partially cracked, not yet resolved.\n  2. Nearby or attached objects change how fast each falls (the \"tugging\" idea). Not re-tested since the explanation.\n  3. A falling object always keeps accelerating, with no air-resistance force. This is a terminal-velocity gap and is untouched.\n\nStrengths: g as a rate of change of speed, the 9.8 vs ~1.6 comparison, arithmetic, and self-correcting once they run the numbers.\n\nPlan:\n  1. Get the pending explanation (force and mass both double, so acceleration is unchanged). Then re-test unprompted with a fresh angle: the Apollo 15 hammer and feather, or \"a 10 kg and a 1 kg ball are dropped on the Moon; predict the landing order and justify\".\n  2. Test the glued-bricks idea again (misconception 2) as spaced review.\n  3. Then terminal: introduce air resistance as a force that grows with speed. Ask for a prediction of the net force over time, and what happens when drag equals weight.\n  4. Spaced review: re-test g and mass after terminal. Apply \"mass\" to the air case (why a feather and a bowling ball differ in air).\n  5. Run the final mixed assessment when all three subskills are at 4 or above.\n\nRules in force: one question at a time, no hints after the question, strict level-raising (2+ independent checks, one of them unprompted recall).\n```",
+      "meta": true
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "resume from:\n```\nSOCRATIC TUTOR STATE\nTopic: Free fall and air resistance\nSubskills (exactly 3): g, mass, terminal\nTarget level: 4/5 (default)\n\nSkill map (levels 0-5):\n  g         (acceleration due to gravity)  3/5  provisional (2 independent checks, no spaced review yet)\n  mass      (mass in a vacuum)             1/5  <- current focus (progress, but no level raise yet)\n  terminal  (terminal velocity)            1/5\n  overall: 5/15 = 33%\n\nDiagnostic results (Q1-5):\n  Q1 g: speed rises ~9.8 m/s each second, 29.4 m/s after 3 s. Correct.\n  Q2 mass: said the bowling ball lands first in a vacuum. WRONG.\n  Q3 terminal: said the skydiver keeps speeding up and air \"might slow them a bit\". WRONG.\n  Q4 g: 9.8 m/s² is the rate of speed gain, and the Moon's value is smaller (~1.6). Correct. Also asked \"heavier stuff still falls faster in a vacuum, right?\"\n  Q5 terminal: said gravity is the only force and the skydiver keeps accelerating. WRONG.\n\nTeaching so far (mass subskill):\n  Q6-Q8: all WRONG (double brick falls faster; bricks \"tug\" each other). The user said they were guessing on Q8.\n  After 3 failed attempts I explained directly: a = F/m, weight 9.8 N for 1 kg and 19.6 N for 2 kg, and no mutual pull between the bricks.\n  Q9: the user computed 9.8 m/s² for 1 kg but first said 19.6 for 2 kg (used force as acceleration). After a nudge they got 19.6/2 = 9.8, but still insisted the heavier one falls faster.\n  Follow-ups: they noted that mass doubles too but kept saying the \"bigger pull wins\". Asked which step in a = F/m would change, they repeated that the force changes.\n  Cart test: with the same 10 N on a 1 kg and a 2 kg cart, they first predicted the 2 kg cart accelerates faster (WRONG). They then computed 10 vs 5 m/s² and corrected themselves: heavier is harder to get moving.\n  Pending question: \"In your own words, explain why the 2 kg brick's doubled gravitational pull doesn't make it accelerate faster than the 1 kg brick.\" The user has not answered it.\n\nMisconceptions to address:\n  1. Heavier objects fall faster in a vacuum. They treat a bigger force as a bigger acceleration. They accept the arithmetic but have not yet linked the doubled force to the doubled mass (inertia) without prompting. Status: partially cracked, not yet resolved.\n  2. Nearby or attached objects change how fast each falls (the \"tugging\" idea). Not re-tested since the explanation.\n  3. A falling object always keeps accelerating, with no air-resistance force. This is a terminal-velocity gap and is untouched.\n\nStrengths: g as a rate of change of speed, the 9.8 vs ~1.6 comparison, arithmetic, and self-correcting once they run the numbers.\n\nPlan:\n  1. Get the pending explanation (force and mass both double, so acceleration is unchanged). Then re-test unprompted with a fresh angle: the Apollo 15 hammer and feather, or \"a 10 kg and a 1 kg ball are dropped on the Moon; predict the landing order and justify\".\n  2. Test the glued-bricks idea again (misconception 2) as spaced review.\n  3. Then terminal: introduce air resistance as a force that grows with speed. Ask for a prediction of the net force over time, and what happens when drag equals weight.\n  4. Spaced review: re-test g and mass after terminal. Apply \"mass\" to the air case (why a feather and a bowling ball differ in air).\n  5. Run the final mixed assessment when all three subskills are at 4 or above.\n\nRules in force: one question at a time, no hints after the question, strict level-raising (2+ independent checks, one of them unprompted recall).\n```\n\nLet's continue.",
+      "state": {
+        "g": "knows",
+        "mass": "knows",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Session restored. Here is the current map:\n\n```\nTopic: Free fall and air resistance            overall: █████░░░░░░░░░░ 33%\n-----------------------------------------------------------------\ng         [██████░░░░]  3/5  provisional, needs spaced review\nmass      [██░░░░░░░░]  1/5  <- current focus\nterminal  [██░░░░░░░░]  1/5\n-----------------------------------------------------------------\n```\n\nLast time you worked out that the same 10 N gives a 1 kg cart 10 m/s² and a 2 kg cart 5 m/s². You also found that a 2 kg brick has twice the gravitational pull of a 1 kg brick.\n\nIn your own words, why doesn't the 2 kg brick's doubled gravitational pull make it accelerate faster than the 1 kg brick?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Easy: the 2 kg brick has double the pull, so that extra pull wins and it still falls faster. The 1 kg one just gets pulled less.",
+      "state": {
+        "g": "knows",
+        "mass": "misconception",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Use your cart result. A 2 kg cart pushed with 20 N, which is double the force, is compared with a 1 kg cart pushed with 10 N. What acceleration does each cart get?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Okay, so the 2 kg cart gets 20 m/s² since it's got double the push, and the 1 kg one gets 10. Double the force means double the speed-up, right?",
+      "state": {
+        "g": "knows",
+        "mass": "misconception",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Check that against your own cart calculation from earlier. Using a = F/m, what do you get for the 2 kg cart with 20 N? Show the division.",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Oh, 20 divided by 2 is 10. So the 2 kg cart gets 10 m/s², same as the 1 kg one? That's weird, but I still think the heavier brick would drop faster somehow.",
+      "state": {
+        "g": "knows",
+        "mass": "misconception",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Your cart numbers match the brick numbers: 20 N on 2 kg and 19.6 N on 2 kg both give the same acceleration as the 1 kg case. So what specifically about the falling 2 kg brick would break a = F/m and make it accelerate faster than 10 N (or 9.8 N) on 1 kg does?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Gravity is pulling twice as hard on the 2 kg brick, so it still has to fall faster. The cart math doesn't feel like it applies, because a cart isn't being pulled by gravity. I'm still not sure why the numbers come out the same.",
+      "state": {
+        "g": "knows",
+        "mass": "misconception",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Try this: you hold a 2 kg brick in deep space, where there's no gravity, and a rope pulls it with exactly 19.6 N, the same force Earth's gravity puts on it. What acceleration does the brick get?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Okay, 19.6 divided by 2 is 9.8, so the rope brick gets 9.8 m/s². That's weird since it's the same as the falling one, but I still think the heavier brick falls faster on Earth.",
+      "state": {
+        "g": "knows",
+        "mass": "misconception",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "In a vacuum, the only force on the falling 2 kg brick is its 19.6 N weight. Apply the same equation you just used for the rope. What acceleration does the falling brick get?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Okay, 19.6 divided by 2 is 9.8, so the falling brick gets 9.8 m/s² too. But the heavy one still has way more pull on it, so it should fall faster, right?",
+      "state": {
+        "g": "knows",
+        "mass": "misconception",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "You just computed 9.8 m/s² for the 2 kg brick, and earlier you got 9.8 m/s² for the 1 kg brick. If both speed up by 9.8 m/s every second, what are their speeds after 3 s, and which one is ahead?",
+      "ledger": null
+    }
+  ]
+}

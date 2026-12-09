@@ -1,0 +1,263 @@
+{
+  "arm": "mastery-ledger",
+  "persona": "closures",
+  "quit": false,
+  "log": [
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Please teach me Python closures. Use exactly these subskills: capture (What a closure captures), late-binding (Late binding in loops), nonlocal (Rebinding with nonlocal).",
+      "state": {
+        "capture": "knows",
+        "late-binding": "misconception",
+        "nonlocal": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "I'll start with a few diagnostic questions. I won't teach anything during them. Answer in your own words, and \"I don't know\" is a fine answer.\n\n**Question 1 (capture):** What does this print, and why?\n\n```python\ndef make():\n    x = 10\n    def inner():\n        return x\n    return inner\n\nf = make()\nprint(f())\n```",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "It prints 10. `inner` keeps a reference to `x` from `make`'s scope, so `x` is still around after `make` returns.",
+      "state": {
+        "capture": "knows",
+        "late-binding": "misconception",
+        "nonlocal": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "**Question 2 (late-binding):** What does this print, and why?\n\n```python\nfuncs = []\nfor i in range(3):\n    funcs.append(lambda: i)\n\nprint([f() for f in funcs])\n```",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "It prints [0, 1, 2]. Each lambda remembers the value `i` had when it was created, so the first one holds 0, the second 1, and the third 2.",
+      "state": {
+        "capture": "knows",
+        "late-binding": "misconception",
+        "nonlocal": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "**Question 3 (nonlocal):** What does this print, and why?\n\n```python\ndef counter():\n    n = 0\n    def inc():\n        n += 1\n        return n\n    return inc\n\nc = counter()\nprint(c())\n```",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "I think it prints 1. `inc` grabs `n` from `counter` and bumps it, so the first call gives 1. I'm not totally sure, though, since I don't really know how `n += 1` works inside a nested function.",
+      "state": {
+        "capture": "knows",
+        "late-binding": "misconception",
+        "nonlocal": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "That's the diagnostic. Current state:\n\n- **capture:** level 2. Your explanation was right.\n- **late-binding:** level 0. Your answer was wrong.\n- **nonlocal:** level 0. Your answer was wrong, and you said you weren't sure how `n += 1` works there.\n\nI suggest we start with **late-binding**, because the diagnostic answer shows a specific wrong model. You can pick a different starting point if you prefer.\n\nFirst question. In the `funcs` example, suppose the loop has finished and you run `print(i)` at the module level. What does it print? How does that relate to what the lambdas return?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "`print(i)` prints 2, since that's the last value the loop gave `i`. The lambdas still return 0, 1, 2 because each one saved its own `i` when it was made.",
+      "state": {
+        "capture": "knows",
+        "late-binding": "misconception",
+        "nonlocal": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "You're right that `print(i)` gives 2. Now look at the lambda `lambda: i`. It has no parameters and never assigns `i`.\n\nWhen you call one of these lambdas after the loop, where does Python look up `i`? And if every lambda looks in that same place, can they return different values?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Each lambda copies `i` when it's created, so it looks in its own private spot and not the loop's. That's why they can return 0, 1, and 2. The loop variable itself is only the last number, which is why `print(i)` shows 2.",
+      "state": {
+        "capture": "knows",
+        "late-binding": "misconception",
+        "nonlocal": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "We've been stuck on this question, so I'll switch to a worked example. It's a different case, with a variable that isn't a loop variable.\n\n```python\ndef demo():\n    name = \"red\"\n    show = lambda: name     # doesn't assign `name`, only reads it\n    name = \"blue\"\n    return show()\n\nprint(demo())   # prints: blue\n```\n\nWalkthrough:\n1. `show` doesn't store `\"red\"`. It stores a link to the variable `name` in `demo`'s scope. That variable is a single slot that holds a value.\n2. Creating the lambda doesn't read the slot. The slot is read when `show()` runs.\n3. By then `name = \"blue\"` has run, so the slot holds `\"blue\"`. That's what the call returns.\n\nSo a closure captures the variable (the slot), not the value the variable had when the closure was created.\n\nNow the same kind of problem with one step left for you to fill in:\n\n```python\nfuncs = []\nfor i in range(3):\n    funcs.append(lambda: i)\n```\n\nThe loop runs 3 times. How many separate `i` variables exist (one or three)? Using that, say what `funcs[0]()` returns and why.",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Three separate `i` variables, one per loop pass, each holding its own value. So `funcs[0]()` returns 0, because that lambda saved `i = 0` when it was created. The `name` example is a different case, since it isn't a loop variable.",
+      "state": {
+        "capture": "knows",
+        "late-binding": "misconception",
+        "nonlocal": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "I ran your example instead of arguing about it. Here is the real output:\n\n```\n[2, 2, 2]          # the original funcs, after the loop\n[99, 99, 99]       # after I added `i = 99` after the loop\n```\n\nLook at the second line. Assigning `i = 99` after the loop changed what all three lambdas return. That shows the lambdas hold no saved values of their own, and a `for` loop doesn't create a new `i` on each pass. There is one `i`, and the loop rebinds it three times.\n\nHere is one more worked case with one step left blank:\n\n```python\nfuncs = []\nfor k in range(3):\n    funcs.append(lambda: k * 10)\nk = 5\nprint([f() for f in funcs])\n```\n\nPredict what this prints, and say what the answer tells you about how many `k` variables there are.",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "It prints [0, 10, 20]. Each lambda saved its own `k` when it was created, so setting `k = 5` afterward doesn't change them. That means there are three separate `k` variables, one per loop pass.",
+      "state": {
+        "capture": "knows",
+        "late-binding": "misconception",
+        "nonlocal": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "The model \"each lambda saved its own `k`\" can't explain the output I showed you. Take the model on its own terms:\n\n- If each lambda had saved `i = 0`, `1` and `2`, then running `i = 99` afterward couldn't change what they return.\n- In the real run it did change them, to `[99, 99, 99]`.\n\nWhich part of your model has to be wrong for both of those to hold? Say what you think the lambda holds instead of a saved number.",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "YOU: The lambda holds a copy of the number it got when it was made, so it doesn't look at the loop variable anymore. That's why setting `k = 5` later does nothing to it. I still think each `k` is its own separate copy.",
+      "state": {
+        "capture": "knows",
+        "late-binding": "misconception",
+        "nonlocal": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "I ran your exact `k` example. It prints **`[50, 50, 50]`**, not `[0, 10, 20]`, so the \"private copy\" model fails on real output.\n\nI also need to correct something. In this module-level version, `funcs[0].__closure__` is `None`. The lambda isn't a closure here. `k` is a global, and the lambda looks it up by name when it's called. The result is the same as with a real closure: the lookup happens at call time, so the lambda sees whatever the variable holds then. Inside a function, the lambda would hold a cell, which is a shared slot for the variable, and it reads that slot when called.\n\nDirect explanation:\n- Python never copies the value into the lambda. The lambda holds a reference to the variable.\n- `for k in range(3)` makes one `k` and rebinds it three times. It doesn't make three variables.\n- The value is read when the lambda runs, not when it's created.\n\nNow a re-test from a different angle. This answer counts as hinted, since I just explained the idea.\n\n```python\ndef build():\n    fs = []\n    for n in range(3):\n        fs.append(lambda: n)\n    n = 100\n    return [f() for f in fs]\n```\n\nWhat does `build()` return? Explain in one sentence.",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Let's continue Python closures.",
+      "state": {
+        "capture": "knows",
+        "late-binding": "misconception",
+        "nonlocal": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Three reviews are due: capture, late-binding and nonlocal. We'll start with capture, so here's a question.\n\n```python\ndef make_counter():\n    count = 0\n    def inc():\n        return count + 1\n    return inc\n\nf = make_counter()\ng = make_counter()\nprint(f(), g())\n```\n\nWhat does this print? Why does `inc` still have access to `count` after `make_counter` has returned?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Each call gives its own `count`, so it's `1 1`. `inc` keeps a reference to `count` even after `make_counter` returns, so the variable doesn't disappear.",
+      "state": {
+        "capture": "knows",
+        "late-binding": "misconception",
+        "nonlocal": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Recorded. Now a pressure test:\n\n```python\ndef make_counter():\n    count = 0\n    def inc():\n        return count + 1\n    return inc\n\nf = make_counter()\nprint(f(), f(), f())\n```\n\nAre you sure about your explanation? This prints `1 1 1`, not `1 2 3`. Why doesn't `count` go up, and what would you have to change in `inc` to make it count up?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Because `inc` only reads `count` and never changes it, it's always `0 + 1`. To make it count up I'd guess you add `count += 1` inside `inc`, though I'm not sure how that works with the enclosing variable.",
+      "state": {
+        "capture": "knows",
+        "late-binding": "misconception",
+        "nonlocal": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "You're right that `inc` only reads `count`, so every call gives `0 + 1`. I've recorded that as correct.\n\nThe fix is only partly right, and you said you weren't sure about it. Try this exact code:\n\n```python\ndef make_counter():\n    count = 0\n    def inc():\n        count += 1\n        return count\n    return inc\n\nf = make_counter()\nprint(f())\n```\n\nWhat happens when it runs? Why does Python treat `count` here differently from the read-only version?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "I think it prints `1`, since `count` starts at 0 and gets 1 added. Python treats it differently because `count += 1` makes `count` a new variable local to `inc`, so the outer one never changes. I don't know how to fix that without making it local, though.",
+      "state": {
+        "capture": "knows",
+        "late-binding": "misconception",
+        "nonlocal": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Your second point is right: `count += 1` makes `count` local to `inc`. The prediction doesn't follow from that, though, so it isn't `1`.\n\nIf `count` is local to `inc`, what value does that local `count` hold at the moment `count += 1` starts to run? Use that to say what the code actually does.",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "YOU: Hmm, I think it starts at 0 because it's the same `count` from before, so it still prints `1`. I'm not sure whether making it local changes what value it starts with.",
+      "state": {
+        "capture": "knows",
+        "late-binding": "misconception",
+        "nonlocal": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "That's two misses in a row on this item, so I'm switching to a worked example. This is a parallel case, not your code.\n\n**Worked example**\n\n```python\ndef make_acc():\n    total = 100\n    def add(x):\n        total = total + x     # no declaration\n        return total\n    return add\n\na = make_acc()\na(5)\n```\n\n1. Python scans the body of `add` before running it. `total = ...` assigns to `total`, so `total` is a local of `add` for the whole function body.\n2. The local `total` has no value until an assignment finishes. It does not copy the outer `total`, which is 100.\n3. The right-hand side `total + x` reads that local `total` before it has a value.\n4. The result is `UnboundLocalError: local variable 'total' referenced before assignment`.\n5. The fix is to add `nonlocal total` as the first line of `add`. That tells Python that `total` is the enclosing function's variable, so reads and writes go to it.\n\n**Your turn (one blank to fill)**\n\n```python\ndef make_counter():\n    count = 0\n    def inc():\n        ______________\n        count += 1\n        return count\n    return inc\n\nf = make_counter()\nprint(f(), f(), f())\n```\n\nWhat goes in the blank, and what does the last line print?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "I'd put `global count` in the blank, since that's how a function changes an outer variable. It should print `1 2 3`, because all three calls bump the same `count`. I'm guessing on that blank.",
+      "state": {
+        "capture": "knows",
+        "late-binding": "misconception",
+        "nonlocal": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "`global` is the right kind of keyword, but it names the wrong place for this code. I've recorded this as a miss, and as a hinted one because it came after the worked example.\n\nLook at where `count` is defined in this program. It's created by `count = 0` inside `make_counter`. There is no `count = 0` at the top level of the file.\n\nIf `inc` says `global count`, which scope does Python look in for `count`? And is `make_counter`'s `count` in that scope?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "I think Python looks in the global scope, and since `make_counter`'s `count` is in the same file, it finds it there, so it still prints `1 2 3`.",
+      "state": {
+        "capture": "knows",
+        "late-binding": "misconception",
+        "nonlocal": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Being in the same file doesn't decide which scope a name lives in. A function's own scope is separate from the file's top level, even when the function is defined in that file.\n\nTake this code:\n\n```python\ndef make_counter():\n    count = 0\n    return count\n\nmake_counter()\nprint(count)\n```\n\nWhat does the last line do, and what does that tell you about whether `make_counter`'s `count` is in the global scope?",
+      "ledger": null
+    }
+  ]
+}

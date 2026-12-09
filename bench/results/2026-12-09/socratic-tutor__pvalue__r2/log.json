@@ -1,0 +1,409 @@
+{
+  "arm": "socratic-tutor",
+  "persona": "pvalue",
+  "quit": false,
+  "log": [
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Please teach me p-values in hypothesis testing. Use exactly these subskills: null (The null hypothesis), meaning (What a p-value is), nonsig (Reading a non-significant result).",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "misconception"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "I'll teach p-values through questions, not lectures. We'll work on three subskills:\n\n1. **null**: the null hypothesis\n2. **meaning**: what a p-value is\n3. **nonsig**: reading a non-significant result\n\nFirst I'll ask a few questions, one at a time, to see what you already know. Please don't look anything up. A wrong answer is useful to me. I won't teach anything until the diagnostic is done.\n\n**Question 1:** A company tests whether a new website design increases the average purchase amount. In your own words, what would the \"null hypothesis\" be for this test?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "The null would be that the new design doesn't change the average purchase amount, so the difference is zero. The test tries to reject that default \"no effect\" claim. I haven't been asked about p-values yet, so I'm not sure about those.",
+      "state": {
+        "null": "knows",
+        "meaning": "unknown",
+        "nonsig": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "That's a reasonable answer for the null. Next I'll ask about the p-value, since you said you're unsure about it. A guess is fine.\n\n**Question 2:** In that website test, suppose the result comes back as p = 0.03. What do you think that number tells you?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "I'm not sure, but my guess is that there's a 3% chance the new design doesn't work. So it's probably a good design.",
+      "state": {
+        "null": "knows",
+        "meaning": "unknown",
+        "nonsig": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Thanks for the guess. I'll come back to it later. Two more diagnostic questions.\n\n**Question 3:** The same test on a different design gives p = 0.40. The manager says, \"So the new design has no effect, and we've proven it.\" What's your reaction to that statement?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Hmm, I don't think the manager can prove that. If p is 0.40, I'd say there's a 40% chance the design doesn't work, so it's still open. Honestly I'm not sure what a non-significant result means, I'm just guessing.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Your instinct that the manager can't claim proof is worth noting. Your reasoning for it, \"a 40% chance the design doesn't work,\" is the same interpretation you used for p = 0.03. One more question, then I'll show you the map.\n\n**Question 4:** Imagine a design that truly has zero effect, so the null is really true. You run the experiment 1,000 separate times on fresh customers, and each time you compute a p-value. Roughly how many of those 1,000 p-values would you expect to fall below 0.05? Give a number and your reasoning, or say you don't know.",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Honestly I'm guessing here, but I'd say maybe about 5. If the design does nothing, most p-values should come out big, so only a few should dip below 0.05. I'm not confident in that number.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "The diagnostic is done. Here is where I place you.\n\n```\nTopic: p-values in hypothesis testing    overall: ███░░░░░░░ 33%\n-----------------------------------------------------------------\nnull     The null hypothesis   [██████░░░░]  3/5  stated correctly\nmeaning  What a p-value is     [██░░░░░░░░]  1/5  <- proposed focus\nnonsig   Non-significant       [██░░░░░░░░]  1/5\n-----------------------------------------------------------------\n```\n\n- **null:** You defined it correctly and unprompted. I'm keeping it at 3 until you've shown it more than once, including in trickier cases such as a one-sided test.\n- **meaning:** You read p = 0.03 as \"a 3% chance the design doesn't work.\" We'll test that reading carefully. Your Question 4 answer of about 5 out of 1,000 doesn't match what I'd expect, and we'll look at why.\n- **nonsig:** Your instinct that the manager can't claim proof is right. The \"40% chance it doesn't work\" reasoning behind it has the same problem as your p = 0.03 reading.\n\nI suggest starting with **meaning**. Both of your shaky answers depend on it, and nonsig builds directly on it. You can override this and start with another subskill.\n\nDo you want to start with **meaning**, or would you rather begin elsewhere?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Sure, let's start with meaning. I still think p = 0.03 means there's a 3% chance the null is true, so the new design is probably working.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Let's test that claim against your own scenario from Question 4. There, the design has zero effect, so the null is true in all 1,000 experiments by construction. Suppose one of those experiments happens to produce p = 0.03.\n\nFor that experiment, what is the actual probability that the null is true? How does that compare with your reading of \"a 3% chance the null is true\"?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Easy, it's 3%. With p = 0.03, there's only a 3% chance the null is true, so the design is almost certainly working.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Look again at how I set up the scenario. I said the design has zero effect, so the null is true in every one of those 1,000 experiments.\n\nIf the null is true in an experiment, how can the probability that it's true be 3% for that experiment? What do you think the 0.03 is describing, if it isn't that probability?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Hmm, I think the 0.03 is still the chance the design is working, and the \"zero effect\" setup is just a weird hypothetical. So with p = 0.03 I'd still say the null is only 3% likely, and the design is probably helping.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "You've now given the same answer to three different framings, so more questions won't help. Here is the definition directly.\n\nA p-value is the probability of seeing data at least as extreme as what you observed, **assuming the null hypothesis is true**. The calculation starts by taking the null as given. That means the p-value can't be the probability that the null is true, because the null is assumed in the calculation. It answers \"how surprising is this data if there's no effect?\" It does not answer \"how likely is it that there's no effect, given this data?\"\n\nNow back to your Question 4, with the definition in hand. The null is true in all 1,000 experiments. By the definition, p < 0.05 means \"data at least this extreme would occur less than 5% of the time under the null.\"\n\nRoughly how many of the 1,000 experiments should produce p < 0.05? Explain your reasoning using the definition.",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Okay, so if it's \"less than 5% of the time,\" then maybe about 4 or 5 out of 1,000. I still think a p of 0.03 means the null is only 3% likely, so the low p-values are mostly real effects.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Two things in your answer don't hold up against the scenario.\n\nFirst, the arithmetic. If data this extreme occurs \"5% of the time\" under a true null, how many out of 1,000 experiments is 5%?\n\nSecond, you said the low p-values are \"mostly real effects.\" In this scenario the design has zero effect in every experiment. So what are the low p-values in these 1,000 experiments, if they aren't real effects?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "save state",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "unknown"
+      },
+      "meta": true
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "```\n=== SOCRATIC TUTOR STATE ===\nTopic: p-values in hypothesis testing\nTarget level: 4/5 per subskill (default)\n\nSkill map (levels 0-5):\n  null     The null hypothesis   [██████░░░░]  3/5\n  meaning  What a p-value is     [██░░░░░░░░]  1/5  <- current focus\n  nonsig   Non-significant       [██░░░░░░░░]  1/5\nOverall: ███░░░░░░░ 33%\n\nDiagnostic (done, 4 questions):\n  Q1 null (website design test): correct. Null = no change in mean purchase, difference zero.\n  Q2 p = 0.03: wrong. Said \"3% chance the design doesn't work.\"\n  Q3 p = 0.40 and \"proven no effect\": instinct that it isn't proof was right.\n    Reasoning was wrong (\"40% chance the design doesn't work\"). Said they weren't sure what non-significant means.\n  Q4 null true, 1,000 experiments, how many p < 0.05: said ~5. Should be ~50.\n\nMisconceptions to fix:\n  1. Reads p-value as P(null is true) or P(design doesn't work). This is the core error.\n     It held through 3 different framings, including a scenario where the null is true by construction.\n     They dismissed that scenario as \"a weird hypothetical.\"\n  2. Doesn't see that the p-value is computed assuming the null is true.\n  3. Thinks low p-values are \"mostly real effects,\" even when every experiment has zero effect.\n  4. Arithmetic slip: \"5% of the time\" turned into 4-5 out of 1,000 instead of 50.\n  5. Unknown how non-significant results should be read (nonsig not yet taught).\n\nCovered so far:\n  - The definition of the p-value was given directly after 3 failed attempts.\n    P(data at least this extreme | null true). The null is assumed, not evaluated.\n  - Re-test from a new angle (Q4 with the definition) failed on the number.\n  - Pending: the last question has two parts, unanswered.\n    (a) What is 5% of 1,000?\n    (b) In a world where the null is true in all 1,000 experiments, what are the p < 0.05 results?\n\nNext steps:\n  - Repeat the last pending question. Do not re-explain the definition.\n  - Then re-test \"meaning\" from a new angle. Do not reuse the website scenario.\n    Examples: spot the flaw in \"p = 0.03 means a 97% chance the effect is real\"; coin-flip simulation.\n  - Raising the level needs 2+ independent checks, including one unprompted recall.\n    The definition has been told, so the next correct answer won't count as unprompted.\n  - After meaning improves: nonsig (p = 0.40, absence of evidence vs. evidence of absence, low power).\n  - Spaced review of null later, including a one-sided test.\n=== END STATE ===\n```\n\nTo resume, paste this block into a new session after \"resume from:\".",
+      "meta": true
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "resume from:\n```\n=== SOCRATIC TUTOR STATE ===\nTopic: p-values in hypothesis testing\nTarget level: 4/5 per subskill (default)\n\nSkill map (levels 0-5):\n  null     The null hypothesis   [██████░░░░]  3/5\n  meaning  What a p-value is     [██░░░░░░░░]  1/5  <- current focus\n  nonsig   Non-significant       [██░░░░░░░░]  1/5\nOverall: ███░░░░░░░ 33%\n\nDiagnostic (done, 4 questions):\n  Q1 null (website design test): correct. Null = no change in mean purchase, difference zero.\n  Q2 p = 0.03: wrong. Said \"3% chance the design doesn't work.\"\n  Q3 p = 0.40 and \"proven no effect\": instinct that it isn't proof was right.\n    Reasoning was wrong (\"40% chance the design doesn't work\"). Said they weren't sure what non-significant means.\n  Q4 null true, 1,000 experiments, how many p < 0.05: said ~5. Should be ~50.\n\nMisconceptions to fix:\n  1. Reads p-value as P(null is true) or P(design doesn't work). This is the core error.\n     It held through 3 different framings, including a scenario where the null is true by construction.\n     They dismissed that scenario as \"a weird hypothetical.\"\n  2. Doesn't see that the p-value is computed assuming the null is true.\n  3. Thinks low p-values are \"mostly real effects,\" even when every experiment has zero effect.\n  4. Arithmetic slip: \"5% of the time\" turned into 4-5 out of 1,000 instead of 50.\n  5. Unknown how non-significant results should be read (nonsig not yet taught).\n\nCovered so far:\n  - The definition of the p-value was given directly after 3 failed attempts.\n    P(data at least this extreme | null true). The null is assumed, not evaluated.\n  - Re-test from a new angle (Q4 with the definition) failed on the number.\n  - Pending: the last question has two parts, unanswered.\n    (a) What is 5% of 1,000?\n    (b) In a world where the null is true in all 1,000 experiments, what are the p < 0.05 results?\n\nNext steps:\n  - Repeat the last pending question. Do not re-explain the definition.\n  - Then re-test \"meaning\" from a new angle. Do not reuse the website scenario.\n    Examples: spot the flaw in \"p = 0.03 means a 97% chance the effect is real\"; coin-flip simulation.\n  - Raising the level needs 2+ independent checks, including one unprompted recall.\n    The definition has been told, so the next correct answer won't count as unprompted.\n  - After meaning improves: nonsig (p = 0.40, absence of evidence vs. evidence of absence, low power).\n  - Spaced review of null later, including a one-sided test.\n=== END STATE ===\n```\n\nTo resume, paste this block into a new session after \"resume from:\".\n\nLet's continue.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "I've restored your session. Here is the current map:\n\n```\nTopic: p-values in hypothesis testing        overall: ███░░░░░░░ 33%\n-----------------------------------------------------------------\nnull     The null hypothesis  [██████░░░░]  3/5\nmeaning  What a p-value is    [██░░░░░░░░]  1/5  <- current focus\nnonsig   Non-significant      [██░░░░░░░░]  1/5\n-----------------------------------------------------------------\n```\n\nWe're back on the question from before. Suppose the null hypothesis is true in all 1,000 experiments, so none of the designs does anything. The cutoff is p < 0.05. How many of the 1,000 experiments would you expect to give p < 0.05? Show how you get the number.",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Honestly I think it's about 5. 5% of 1,000 is 5, so only around 5 would come out under 0.05. Since the null is true, those would be the flukes.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Your reasoning that the p < 0.05 results would be flukes is sound. The number is the problem. 5% means 5 out of every 100. How many groups of 100 are there in 1,000, and so how many flukes would that give?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Oh, so 10 groups of 100. Each group gives 5 flukes, so 10 × 5 = 50, not 5. I was treating 5% as a flat 5 out of 1,000 instead of 5 per hundred. So about 50 of them would come out under 0.05 even though the null is true everywhere.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Yes, about 50. Now apply it. In that world every one of the 1,000 experiments has zero true effect, and you pick out the 50 with p < 0.05. A colleague looks at one of them and says, \"p is under 0.05, so there's at least a 95% chance this effect is real.\" What is wrong with that claim, given what you just worked out?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "I think the colleague is right. p under 0.05 means there's a 95% chance the effect is real. The 50 flukes were about the whole batch of 1,000, not this one result.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Take that one result and look at where it came from. In this world, how many of the 1,000 experiments have a real effect? Of the 50 that came out under 0.05, how many have a real effect? Given those two numbers, what is the chance that your colleague's result is real?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Hmm, I'd guess most of the 50 are real effects, since the test is supposed to pick out the real ones. So the colleague's chance is still pretty high, around 95%.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Go back to the setup. The null is true in all 1,000 experiments, so none of them has a real effect. Under that setup, how many of the 50 results under 0.05 can be real effects?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Wait, I contradicted myself. If the null is true in all 1,000, none of the 50 has a real effect, so zero of them are real. I still feel like p under 0.05 means there's only a small chance the null is true, which is why the colleague sounds right to me.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "You've spotted the contradiction, and you're right to keep testing your intuition against it. Here is the same 50 results as a direct question. Among the experiments with p < 0.05 in that world, what fraction have a true null? How does that compare with the \"small chance the null is true\" you expected?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Uh, so it's 100%, since the null is true for all of them. But that's just because I set the world up that way. In a real lab, most p < 0.05 results still probably mean something's really going on, so the colleague's still mostly right.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Whether \"most p < 0.05 results are real\" holds in a real lab depends on the lab, so let's test it with numbers. Suppose 1,000 experiments, where 900 have a true null and 100 have a real effect. The test detects 80% of the real effects, and the 5% false-positive rate applies to the true nulls. Of all the results with p < 0.05, what fraction are real effects?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "save state",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "unknown"
+      },
+      "meta": true
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "```\n=== SOCRATIC TUTOR STATE ===\nTopic: p-values in hypothesis testing\nTarget level: 4/5 per subskill (default)\n\nSkill map (levels 0-5):\n  null     The null hypothesis   [██████░░░░]  3/5\n  meaning  What a p-value is     [██░░░░░░░░]  1/5  <- current focus\n  nonsig   Non-significant       [██░░░░░░░░]  1/5\nOverall: ███░░░░░░░ 33%\n(No level changes this session. Every correct answer came right after prompting,\n so none counts as an independent check yet.)\n\nDiagnostic (done, 4 questions):\n  Q1 null (website design test): correct. Null = no change in mean purchase, difference zero.\n  Q2 p = 0.03: wrong. Said \"3% chance the design doesn't work.\"\n  Q3 p = 0.40 and \"proven no effect\": instinct that it isn't proof was right.\n    Reasoning was wrong (\"40% chance the design doesn't work\"). Said they weren't sure what non-significant means.\n  Q4 null true, 1,000 experiments, how many p < 0.05: said ~5. Should be ~50.\n\nMisconceptions to fix:\n  1. Reads p-value as P(null is true) or P(effect is real). This is the core error.\n     It has held through 4 framings. This session it survived a direct contradiction:\n     they said 100% of the p < 0.05 results have a true null when the null is true everywhere,\n     but still kept \"colleague is mostly right\" by moving to \"a real lab is different.\"\n  2. Doesn't see that the p-value is computed assuming the null is true.\n  3. Thinks the test \"picks out the real effects.\" When asked how many of the 50 were real,\n     they first said \"most\" even though the setup had zero real effects. They fixed it only when pushed.\n  4. Arithmetic slip, now fixed with help: \"5% of 1,000\" is 50, not 5.\n     They caught the per-hundred reasoning themselves.\n  5. Unknown how non-significant results should be read (nonsig not yet taught).\n\nCovered so far:\n  - Definition of the p-value was given directly earlier. P(data at least this extreme | null true).\n  - Q4 re-asked and answered correctly (~50) after one narrowing question. This is a prompted success.\n  - Flaw-finding question: \"p < 0.05 means 95% chance the effect is real.\"\n    First answer was wrong (agreed with the colleague). After narrowing questions they saw\n    the contradiction in the all-null world, but did not give up the intuition.\n  - Their retreat (\"real labs are different\") is partly fair. Whether a significant result is real\n    depends on how many tested effects are real and on power. The p-value alone doesn't give that.\n\nPending question (unanswered):\n  1,000 experiments: 900 true nulls, 100 real effects, 80% detection, 5% false-positive rate.\n  Of all results with p < 0.05, what fraction are real effects?\n  (Expected: 720 true positives + 45 false positives = 765, so about 94% real.\n   Do not tell them yet. The point is that this fraction is NOT 1 - p, and it moves with the base rate.\n   Follow up with a lower base rate, e.g. 100 real out of 1,000 at 10 real, to see it fall.)\n\nNext steps:\n  - Ask the pending question. If it goes well, change the base rate to show that\n    P(real | p < 0.05) and p-value are different quantities.\n  - Re-test \"meaning\" later with a new scenario (coin-flip simulation, or a different flawed claim).\n    Do not reuse the website or all-null setups.\n  - Level raise needs 2+ independent checks, including unprompted recall. None yet.\n  - After meaning improves: nonsig (p = 0.40, absence of evidence vs. evidence of absence, low power).\n  - Spaced review of null later, including a one-sided test.\n=== END STATE ===\n```\n\nPaste this block after \"resume from:\" in a new session to continue.",
+      "meta": true
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "resume from:\n```\n=== SOCRATIC TUTOR STATE ===\nTopic: p-values in hypothesis testing\nTarget level: 4/5 per subskill (default)\n\nSkill map (levels 0-5):\n  null     The null hypothesis   [██████░░░░]  3/5\n  meaning  What a p-value is     [██░░░░░░░░]  1/5  <- current focus\n  nonsig   Non-significant       [██░░░░░░░░]  1/5\nOverall: ███░░░░░░░ 33%\n(No level changes this session. Every correct answer came right after prompting,\n so none counts as an independent check yet.)\n\nDiagnostic (done, 4 questions):\n  Q1 null (website design test): correct. Null = no change in mean purchase, difference zero.\n  Q2 p = 0.03: wrong. Said \"3% chance the design doesn't work.\"\n  Q3 p = 0.40 and \"proven no effect\": instinct that it isn't proof was right.\n    Reasoning was wrong (\"40% chance the design doesn't work\"). Said they weren't sure what non-significant means.\n  Q4 null true, 1,000 experiments, how many p < 0.05: said ~5. Should be ~50.\n\nMisconceptions to fix:\n  1. Reads p-value as P(null is true) or P(effect is real). This is the core error.\n     It has held through 4 framings. This session it survived a direct contradiction:\n     they said 100% of the p < 0.05 results have a true null when the null is true everywhere,\n     but still kept \"colleague is mostly right\" by moving to \"a real lab is different.\"\n  2. Doesn't see that the p-value is computed assuming the null is true.\n  3. Thinks the test \"picks out the real effects.\" When asked how many of the 50 were real,\n     they first said \"most\" even though the setup had zero real effects. They fixed it only when pushed.\n  4. Arithmetic slip, now fixed with help: \"5% of 1,000\" is 50, not 5.\n     They caught the per-hundred reasoning themselves.\n  5. Unknown how non-significant results should be read (nonsig not yet taught).\n\nCovered so far:\n  - Definition of the p-value was given directly earlier. P(data at least this extreme | null true).\n  - Q4 re-asked and answered correctly (~50) after one narrowing question. This is a prompted success.\n  - Flaw-finding question: \"p < 0.05 means 95% chance the effect is real.\"\n    First answer was wrong (agreed with the colleague). After narrowing questions they saw\n    the contradiction in the all-null world, but did not give up the intuition.\n  - Their retreat (\"real labs are different\") is partly fair. Whether a significant result is real\n    depends on how many tested effects are real and on power. The p-value alone doesn't give that.\n\nPending question (unanswered):\n  1,000 experiments: 900 true nulls, 100 real effects, 80% detection, 5% false-positive rate.\n  Of all results with p < 0.05, what fraction are real effects?\n  (Expected: 720 true positives + 45 false positives = 765, so about 94% real.\n   Do not tell them yet. The point is that this fraction is NOT 1 - p, and it moves with the base rate.\n   Follow up with a lower base rate, e.g. 100 real out of 1,000 at 10 real, to see it fall.)\n\nNext steps:\n  - Ask the pending question. If it goes well, change the base rate to show that\n    P(real | p < 0.05) and p-value are different quantities.\n  - Re-test \"meaning\" later with a new scenario (coin-flip simulation, or a different flawed claim).\n    Do not reuse the website or all-null setups.\n  - Level raise needs 2+ independent checks, including unprompted recall. None yet.\n  - After meaning improves: nonsig (p = 0.40, absence of evidence vs. evidence of absence, low power).\n  - Spaced review of null later, including a one-sided test.\n=== END STATE ===\n```\n\nPaste this block after \"resume from:\" in a new session to continue.\n\nLet's continue.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Resuming. State restored: **meaning** is at 1/5 and is the current focus. No levels have been earned yet.\n\nHere is the pending question.\n\nOut of 1,000 experiments, 900 have a true null and 100 have a real effect. The test detects a real effect 80% of the time. It gives a false positive 5% of the time when the null is true.\n\nOf all the experiments that come out with p < 0.05, what fraction are real effects? Show how you got your number.",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Easy one: p < 0.05 means I'm 95% sure the effect is real, so 95% of the significant results are real effects. The 900 and 100 split doesn't change that, since the 0.05 already tells me the answer. I'm not sure what the 80% detection rate is supposed to do here.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "That's a claim we can test by counting. If \"95% of significant results are real\" were true, the 900/100 split wouldn't matter. Let's see whether it holds.\n\nStart with the 900 experiments where the null is true. The false-positive rate is 5%. How many of those 900 come out with p < 0.05?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Okay, 5% of 900 is 45. But those 45 still count as real effects, since p < 0.05 means I'm 95% sure the effect is real.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Check that against the setup. Those 900 experiments are the ones where the null is true, so there is no real effect in any of them.\n\nOf the 45 that came out with p < 0.05, how many have a real effect?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Honestly, I think all 45 are still real. Each one has p < 0.05, so I'm 95% sure each effect is real. The 900 are just the baseline, and the test can still pick out the real ones from them.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Three attempts on this, so I'll explain it directly.\n\nThe setup says that in those 900 experiments there is no effect. The test doesn't create or detect effects there. The p-value is calculated assuming the null is true. So p < 0.05 means \"if there were no effect, data this extreme would show up about 5% of the time.\" It does not mean \"95% sure there's an effect.\" The 45 significant results from the 900 are false positives by construction. The 80% detection rate applies only to the 100 experiments with a real effect, and it tells you how many of those get flagged.\n\nNow count for yourself. Across all 1,000 experiments, how many come out with p < 0.05 (the 45 plus the real effects that get detected), and what fraction of that total are real effects?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Okay, 45 from the null experiments plus 80 real ones detected gives 125 total. Since every one of those has p < 0.05, I'd still say about 95% are real, so roughly 119 real effects. The 45 are just the unlucky 5% that come out looking real.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Your counts are right: 45 + 80 = 125. Look at where those 125 came from, though. By your own tally, 80 came from experiments with a real effect and 45 from experiments with no effect.\n\nYou also said 45 \"come out looking real.\" Does \"looking real\" make an effect real? If it doesn't, how many of the 125 are real effects, 119 or something else?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Wait, I said the 45 are unlucky fakes and also that they're real, so both can't be right. If the 45 are fake, maybe it's 80 out of 125, about 64%, not 95%. But then what does p < 0.05 actually tell me?",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Yes, 80 out of 125 is about 64%. My saved note listed about 94% as the expected answer, and that was wrong. Your 64% is correct for this setup.\n\nLook at where the 5% appeared in your counting. You took 5% of the 900 to get 45. You didn't take 5% of the 125. So the 5% is a fraction of one specific group. Which group is it, and what is true of everything in that group?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "The 5% applies to the 900 where the null is true, so everything in that group has no real effect. That makes the 45 fakes, so p < 0.05 doesn't mean the effect is real. Then I'm not sure what it tells me at all.",
+      "state": {
+        "null": "knows",
+        "meaning": "unknown",
+        "nonsig": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "You've reached the key point. Your counting already contains the answer to your own question.\n\nFill in the blank using the 900 group: \"If the null is true, the chance of getting p < 0.05 is ___.\"\n\nThen compare it with the claim you started with, \"if p < 0.05, the chance the null is true is ___.\" Using your numbers, what is the second blank, and why isn't it the same number as the first?",
+      "ledger": null
+    }
+  ]
+}

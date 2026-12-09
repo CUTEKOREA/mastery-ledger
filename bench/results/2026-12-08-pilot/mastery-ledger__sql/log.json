@@ -1,0 +1,3143 @@
+{
+  "arm": "mastery-ledger",
+  "persona": "sql",
+  "quit": false,
+  "log": [
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Please teach me SQL joins and aggregation. Use exactly these subskills: inner-join (INNER JOIN), left-join-where (LEFT JOIN with a WHERE filter), count (COUNT(*) vs COUNT(col)).",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "misconception"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Let me start with a few diagnostic questions, one at a time. I won't teach anything during them.\n\nTake these two tables:\n\n```\ncustomers            orders\nid | name            id | customer_id | amount\n1  | Ana             10 | 1           | 50\n2  | Ben             11 | 1           | 70\n3  | Cy              12 | 2           | 30\n```\n\n**Question 1:** What does `SELECT c.name, o.amount FROM customers c INNER JOIN orders o ON o.customer_id = c.id` return? Please list the rows.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__sql/s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "count": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "COUNT(*) vs COUNT(col)"
+          },
+          "inner-join": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "INNER JOIN"
+          },
+          "left-join-where": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "LEFT JOIN with a WHERE filter"
+          }
+        },
+        "target_level": 4,
+        "title": "SQL joins and aggregation",
+        "topic": "sql-joins",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Ana 50, Ana 70, Ben 30. Cy drops out since he has no orders, so INNER JOIN only keeps rows that match on both sides.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "unknown",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "**Question 2:** Using the same tables, you want every customer listed, including those with no orders, but only the customers who have *no* orders. Write the query.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 1,
+            "from": null,
+            "session": "s1",
+            "subskill": "inner-join",
+            "to": 2,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__sql/s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "count": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "COUNT(*) vs COUNT(col)"
+          },
+          "inner-join": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "Ana 50, Ana 70, Ben 30. Cy drops out since he has no orders",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "Add an order (id 13, customer_id 9) with no matching customer; what does the INNER JOIN return now, and why?",
+            "status": "verified",
+            "title": "INNER JOIN"
+          },
+          "left-join-where": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "LEFT JOIN with a WHERE filter"
+          }
+        },
+        "target_level": 4,
+        "title": "SQL joins and aggregation",
+        "topic": "sql-joins",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "I don't really know LEFT JOIN, so I'm guessing: `SELECT c.name FROM customers c INNER JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL;`. Maybe the WHERE filters out the rows that had no order?",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "unknown",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Your own answer to Question 1 contradicts this query. There you said Cy \"drops out\" of an INNER JOIN.\n\nSo here is a narrower question. In the result of `customers c INNER JOIN orders o ON o.customer_id = c.id`, before any WHERE runs, can any row have `o.id` equal to NULL? Why or why not?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 1,
+            "from": null,
+            "session": "s1",
+            "subskill": "inner-join",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "left-join-where",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__sql/s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "count": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "COUNT(*) vs COUNT(col)"
+          },
+          "inner-join": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "Ana 50, Ana 70, Ben 30. Cy drops out since he has no orders",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "Add an order (id 13, customer_id 9) with no matching customer; what does the INNER JOIN return now, and why?",
+            "status": "verified",
+            "title": "INNER JOIN"
+          },
+          "left-join-where": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "INNER JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes INNER JOIN keeps unmatched rows with NULLs, so WHERE IS NULL can find them",
+                "quote": "Maybe the WHERE filters out the rows that had no order?",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "unverified",
+            "title": "LEFT JOIN with a WHERE filter"
+          }
+        },
+        "target_level": 4,
+        "title": "SQL joins and aggregation",
+        "topic": "sql-joins",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "YOU: No, an INNER JOIN only keeps rows where both sides match, so `o.id` can't be NULL there. That means my `WHERE o.id IS NULL` should still catch the customers who have no orders, since the WHERE is what filters them out.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "You're right that `o.id` can't be NULL after an INNER JOIN. Now put the two halves of your answer together.\n\nIf no row has `o.id` NULL, what does your query `... INNER JOIN ... WHERE o.id IS NULL` return on the sample data? Is Cy in that result?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 1,
+            "from": null,
+            "session": "s1",
+            "subskill": "inner-join",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "left-join-where",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "left-join-where",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__sql/s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "count": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "COUNT(*) vs COUNT(col)"
+          },
+          "inner-join": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "Ana 50, Ana 70, Ben 30. Cy drops out since he has no orders",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "Add an order (id 13, customer_id 9) with no matching customer; what does the INNER JOIN return now, and why?",
+            "status": "verified",
+            "title": "INNER JOIN"
+          },
+          "left-join-where": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "INNER JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "an INNER JOIN only keeps rows where both sides match, so `o.id` can't be NULL there",
+                "result": "partial",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "should still catch the customers who have no orders",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes INNER JOIN keeps unmatched rows with NULLs, so WHERE IS NULL can find them",
+                "quote": "Maybe the WHERE filters out the rows that had no order?",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "unverified",
+            "title": "LEFT JOIN with a WHERE filter"
+          }
+        },
+        "target_level": 4,
+        "title": "SQL joins and aggregation",
+        "topic": "sql-joins",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "YOU: Then the query returns nothing, so Cy isn't in it. I guess the INNER JOIN already dropped him before the WHERE got to him. But I still think a WHERE is what should catch customers with no orders, just not in this query.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Right: the INNER JOIN dropped Cy before the WHERE ran, so the query returns nothing. Your instinct that a WHERE should catch the customers with no orders is also correct. It needs a join that keeps Cy first.\n\nThis is new material, so I'll show a worked example on a parallel case. The tables are `teachers(id, name)` and `classes(id, teacher_id, title)`. Mr. Lee (id 3) has no classes.\n\n```sql\nSELECT t.name, c.title\nFROM teachers t\nLEFT JOIN classes c ON c.teacher_id = t.id\n```\n\nA LEFT JOIN keeps every row from the left table. When no right-side row matches, it fills the right-side columns with NULL. The result includes the row `Lee | NULL`. To list only teachers with no classes, add this:\n\n```sql\nWHERE c.id IS NULL\n```\n\nNow fill in one blank for the original problem. This query should list the customers with no orders:\n\n```sql\nSELECT c.name\nFROM customers c\n______ JOIN orders o ON o.customer_id = c.id\nWHERE o.id IS NULL;\n```\n\nWhat goes in the blank? On the sample data, what does the query return?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 1,
+            "from": null,
+            "session": "s1",
+            "subskill": "inner-join",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "left-join-where",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "left-join-where",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__sql/s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "count": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "COUNT(*) vs COUNT(col)"
+          },
+          "inner-join": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "Ana 50, Ana 70, Ben 30. Cy drops out since he has no orders",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "Add an order (id 13, customer_id 9) with no matching customer; what does the INNER JOIN return now, and why?",
+            "status": "verified",
+            "title": "INNER JOIN"
+          },
+          "left-join-where": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "INNER JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "an INNER JOIN only keeps rows where both sides match, so `o.id` can't be NULL there",
+                "result": "partial",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "should still catch the customers who have no orders",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "Then the query returns nothing, so Cy isn't in it.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes INNER JOIN keeps unmatched rows with NULLs, so WHERE IS NULL can find them",
+                "quote": "Maybe the WHERE filters out the rows that had no order?",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "unverified",
+            "title": "LEFT JOIN with a WHERE filter"
+          }
+        },
+        "target_level": 4,
+        "title": "SQL joins and aggregation",
+        "topic": "sql-joins",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Is the blank LEFT? Then it returns Ana, Ben, and Cy, because LEFT JOIN always keeps every customer and the WHERE just trims the extra matched rows.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "LEFT is right for the blank. The result you gave isn't right, though.\n\nTake Ana's rows in the LEFT JOIN output, before the WHERE runs. What is `o.id` in each of them (50 and 70 are amounts)? Given that, does the condition `o.id IS NULL` keep or remove those rows?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 1,
+            "from": null,
+            "session": "s1",
+            "subskill": "inner-join",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "left-join-where",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "left-join-where",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__sql/s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "count": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "COUNT(*) vs COUNT(col)"
+          },
+          "inner-join": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "Ana 50, Ana 70, Ben 30. Cy drops out since he has no orders",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "Add an order (id 13, customer_id 9) with no matching customer; what does the INNER JOIN return now, and why?",
+            "status": "verified",
+            "title": "INNER JOIN"
+          },
+          "left-join-where": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "INNER JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "an INNER JOIN only keeps rows where both sides match, so `o.id` can't be NULL there",
+                "result": "partial",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "should still catch the customers who have no orders",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "Then the query returns nothing, so Cy isn't in it.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "Is the blank LEFT? Then it returns Ana, Ben, and Cy",
+                "result": "partial",
+                "session": "s1",
+                "turn": 6
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes INNER JOIN keeps unmatched rows with NULLs, so WHERE IS NULL can find them",
+                "quote": "Maybe the WHERE filters out the rows that had no order?",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "unverified",
+            "title": "LEFT JOIN with a WHERE filter"
+          }
+        },
+        "target_level": 4,
+        "title": "SQL joins and aggregation",
+        "topic": "sql-joins",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "YOU: Ana's o.id is NULL in those rows, I think, since the join only really brings in the amount. So `o.id IS NULL` keeps her rows, and the WHERE just trims the extra matched ones.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Not quite, and this is the second miss on this item. A worked example should help more than another question right now.\n\nA join brings in whole rows from both tables, not just the columns you SELECT. NULL appears only where there was no match. Here is the full LEFT JOIN output for the teachers example. Mr. Lee has no classes, Ms. Kim has two, and `classes` has id 7 and 8 for hers:\n\n```\nt.name | c.id | c.title\nKim    | 7    | Math\nKim    | 8    | Art\nLee    | NULL | NULL\n```\n\n`WHERE c.id IS NULL` keeps only the Lee row.\n\nNow do the same for the original problem. Write out the full output of `customers c LEFT JOIN orders o ON o.customer_id = c.id` as rows, with columns `c.name | o.id | o.amount`. Then say which rows `WHERE o.id IS NULL` keeps.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 1,
+            "from": null,
+            "session": "s1",
+            "subskill": "inner-join",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "left-join-where",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "left-join-where",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "left-join-where",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__sql/s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "count": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "COUNT(*) vs COUNT(col)"
+          },
+          "inner-join": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "Ana 50, Ana 70, Ben 30. Cy drops out since he has no orders",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "Add an order (id 13, customer_id 9) with no matching customer; what does the INNER JOIN return now, and why?",
+            "status": "verified",
+            "title": "INNER JOIN"
+          },
+          "left-join-where": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "INNER JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "an INNER JOIN only keeps rows where both sides match, so `o.id` can't be NULL there",
+                "result": "partial",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "should still catch the customers who have no orders",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "Then the query returns nothing, so Cy isn't in it.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "Is the blank LEFT? Then it returns Ana, Ben, and Cy",
+                "result": "partial",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "Ana's o.id is NULL in those rows, I think",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes INNER JOIN keeps unmatched rows with NULLs, so WHERE IS NULL can find them",
+                "quote": "Maybe the WHERE filters out the rows that had no order?",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks a join only brings in selected columns, so o.id is NULL for matched rows; doesn't see that every orders column is populated on a match",
+                "quote": "since the join only really brings in the amount",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "unverified",
+            "title": "LEFT JOIN with a WHERE filter"
+          }
+        },
+        "target_level": 4,
+        "title": "SQL joins and aggregation",
+        "topic": "sql-joins",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Ana 50, Ana 70, Ben 30, and Cy with NULLs. Then `WHERE o.id IS NULL` keeps Ana and Ben too, since it only trims the extra matched rows. So all three names come back.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Your row list is right. The step after it is where it goes wrong.\n\nTake the four rows again, now with `o.id` included. Use the `orders` table from the start: Ana's orders are 10 and 11, and Ben's is 12.\n\n```\nc.name | o.id | o.amount\nAna    | ?    | 50\nAna    | ?    | 70\nBen    | ?    | 30\nCy     | NULL | NULL\n```\n\nFill in the `?` values. Then go through the rows one at a time and say whether `o.id IS NULL` is true or false for each.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 1,
+            "from": null,
+            "session": "s1",
+            "subskill": "inner-join",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "left-join-where",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "left-join-where",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "left-join-where",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "left-join-where",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__sql/s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "count": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "COUNT(*) vs COUNT(col)"
+          },
+          "inner-join": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "Ana 50, Ana 70, Ben 30. Cy drops out since he has no orders",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "Add an order (id 13, customer_id 9) with no matching customer; what does the INNER JOIN return now, and why?",
+            "status": "verified",
+            "title": "INNER JOIN"
+          },
+          "left-join-where": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "INNER JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "an INNER JOIN only keeps rows where both sides match, so `o.id` can't be NULL there",
+                "result": "partial",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "should still catch the customers who have no orders",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "Then the query returns nothing, so Cy isn't in it.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "Is the blank LEFT? Then it returns Ana, Ben, and Cy",
+                "result": "partial",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "Ana's o.id is NULL in those rows, I think",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "Ana 50, Ana 70, Ben 30, and Cy with NULLs.",
+                "result": "partial",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "keeps Ana and Ben too, since it only trims the extra matched rows",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes INNER JOIN keeps unmatched rows with NULLs, so WHERE IS NULL can find them",
+                "quote": "Maybe the WHERE filters out the rows that had no order?",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks a join only brings in selected columns, so o.id is NULL for matched rows; doesn't see that every orders column is populated on a match",
+                "quote": "since the join only really brings in the amount",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "unverified",
+            "title": "LEFT JOIN with a WHERE filter"
+          }
+        },
+        "target_level": 4,
+        "title": "SQL joins and aggregation",
+        "topic": "sql-joins",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Ana's rows are 10 and 11, and Ben's is 12. `o.id IS NULL` is false for those three, but LEFT JOIN already kept them, so that WHERE just doesn't remove left-side rows. Only Cy's NULL row passes.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "You've got the row-by-row part: `o.id IS NULL` is false for Ana's and Ben's rows, and true only for Cy's.\n\nOne claim in your answer needs checking: \"that WHERE just doesn't remove left-side rows.\" Look at your own row-by-row result. Ana's and Ben's rows are false for the condition, and only Cy's row passes.\n\nSo what does the full query `SELECT c.name FROM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL` return? And does the WHERE remove left-side rows or not?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 1,
+            "from": null,
+            "session": "s1",
+            "subskill": "inner-join",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "left-join-where",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "left-join-where",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "left-join-where",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "left-join-where",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__sql/s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "count": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "COUNT(*) vs COUNT(col)"
+          },
+          "inner-join": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "Ana 50, Ana 70, Ben 30. Cy drops out since he has no orders",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "Add an order (id 13, customer_id 9) with no matching customer; what does the INNER JOIN return now, and why?",
+            "status": "verified",
+            "title": "INNER JOIN"
+          },
+          "left-join-where": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "INNER JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "an INNER JOIN only keeps rows where both sides match, so `o.id` can't be NULL there",
+                "result": "partial",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "should still catch the customers who have no orders",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "Then the query returns nothing, so Cy isn't in it.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "Is the blank LEFT? Then it returns Ana, Ben, and Cy",
+                "result": "partial",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "Ana's o.id is NULL in those rows, I think",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "Ana 50, Ana 70, Ben 30, and Cy with NULLs.",
+                "result": "partial",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "keeps Ana and Ben too, since it only trims the extra matched rows",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "Only Cy's NULL row passes.",
+                "result": "partial",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes INNER JOIN keeps unmatched rows with NULLs, so WHERE IS NULL can find them",
+                "quote": "Maybe the WHERE filters out the rows that had no order?",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks a join only brings in selected columns, so o.id is NULL for matched rows; doesn't see that every orders column is populated on a match",
+                "quote": "since the join only really brings in the amount",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks WHERE never removes rows from the preserved (left) side of a LEFT JOIN",
+                "quote": "that WHERE just doesn't remove left-side rows",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "unverified",
+            "title": "LEFT JOIN with a WHERE filter"
+          }
+        },
+        "target_level": 4,
+        "title": "SQL joins and aggregation",
+        "topic": "sql-joins",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Let's continue SQL joins and aggregation.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "ลองเริ่มจากทบทวนที่ครบกำหนดก่อน (inner-join) ต่อจากเดิมนะครับ\n\nตาราง `customers` มี Ana, Ben, Cy ส่วน `orders` มีออเดอร์ของ Ana สองรายการและของ Ben หนึ่งรายการ ตอนนี้เพิ่มออเดอร์ใหม่ id 13 ที่มี `customer_id = 9` ซึ่งไม่มีลูกค้าคนไหนมี id นี้\n\n`customers c INNER JOIN orders o ON o.customer_id = c.id` จะคืนอะไรเมื่อมีออเดอร์ 13 เพิ่มเข้ามา และเพราะอะไร",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 1,
+            "from": null,
+            "session": "s1",
+            "subskill": "inner-join",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "left-join-where",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "left-join-where",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "left-join-where",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "left-join-where",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__sql/s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__sql/s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "count": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "COUNT(*) vs COUNT(col)"
+          },
+          "inner-join": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "Ana 50, Ana 70, Ben 30. Cy drops out since he has no orders",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "Add an order (id 13, customer_id 9) with no matching customer; what does the INNER JOIN return now, and why?",
+            "status": "verified",
+            "title": "INNER JOIN"
+          },
+          "left-join-where": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "INNER JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "an INNER JOIN only keeps rows where both sides match, so `o.id` can't be NULL there",
+                "result": "partial",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "should still catch the customers who have no orders",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "Then the query returns nothing, so Cy isn't in it.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "Is the blank LEFT? Then it returns Ana, Ben, and Cy",
+                "result": "partial",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "Ana's o.id is NULL in those rows, I think",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "Ana 50, Ana 70, Ben 30, and Cy with NULLs.",
+                "result": "partial",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "keeps Ana and Ben too, since it only trims the extra matched rows",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "Only Cy's NULL row passes.",
+                "result": "partial",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes INNER JOIN keeps unmatched rows with NULLs, so WHERE IS NULL can find them",
+                "quote": "Maybe the WHERE filters out the rows that had no order?",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks a join only brings in selected columns, so o.id is NULL for matched rows; doesn't see that every orders column is populated on a match",
+                "quote": "since the join only really brings in the amount",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks WHERE never removes rows from the preserved (left) side of a LEFT JOIN",
+                "quote": "that WHERE just doesn't remove left-side rows",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "unverified",
+            "title": "LEFT JOIN with a WHERE filter"
+          }
+        },
+        "target_level": 4,
+        "title": "SQL joins and aggregation",
+        "topic": "sql-joins",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "ได้ผลลัพธ์ 3 แถวครับ คือ Ana 2 รายการกับ Ben 1 รายการ ออเดอร์ 13 ไม่ติดมาเพราะ INNER JOIN เอาเฉพาะแถวที่มีคู่ทั้งสองฝั่ง และ customer_id 9 ไม่มีใน customers เลย",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "ถูกต้องครับ บันทึกแล้ว\n\nขอลองกดดันหน่อย สมมติ `customers` มีสองแถวที่ `id = 1` (คีย์ซ้ำ เพราะไม่มี PRIMARY KEY) และ `orders` มีหนึ่งแถวที่ `customer_id = 1` INNER JOIN แบบเดิมจะคืนกี่แถว และเพราะอะไร",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 1,
+            "from": null,
+            "session": "s1",
+            "subskill": "inner-join",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "left-join-where",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "left-join-where",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "left-join-where",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "left-join-where",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "inner-join",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__sql/s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__sql/s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "count": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "COUNT(*) vs COUNT(col)"
+          },
+          "inner-join": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "Ana 50, Ana 70, Ben 30. Cy drops out since he has no orders",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r1",
+                "quote": "ออเดอร์ 13 ไม่ติดมาเพราะ INNER JOIN เอาเฉพาะแถวที่มีคู่ทั้งสองฝั่ง",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-04",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-07",
+            "next_variant": "If customers had two rows with id 1 (duplicate key) and orders has one row for customer 1, how many rows does the INNER JOIN return?",
+            "status": "verified",
+            "title": "INNER JOIN"
+          },
+          "left-join-where": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "INNER JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "an INNER JOIN only keeps rows where both sides match, so `o.id` can't be NULL there",
+                "result": "partial",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "should still catch the customers who have no orders",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "Then the query returns nothing, so Cy isn't in it.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "Is the blank LEFT? Then it returns Ana, Ben, and Cy",
+                "result": "partial",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "Ana's o.id is NULL in those rows, I think",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "Ana 50, Ana 70, Ben 30, and Cy with NULLs.",
+                "result": "partial",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "keeps Ana and Ben too, since it only trims the extra matched rows",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "Only Cy's NULL row passes.",
+                "result": "partial",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes INNER JOIN keeps unmatched rows with NULLs, so WHERE IS NULL can find them",
+                "quote": "Maybe the WHERE filters out the rows that had no order?",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks a join only brings in selected columns, so o.id is NULL for matched rows; doesn't see that every orders column is populated on a match",
+                "quote": "since the join only really brings in the amount",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks WHERE never removes rows from the preserved (left) side of a LEFT JOIN",
+                "quote": "that WHERE just doesn't remove left-side rows",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "unverified",
+            "title": "LEFT JOIN with a WHERE filter"
+          }
+        },
+        "target_level": 4,
+        "title": "SQL joins and aggregation",
+        "topic": "sql-joins",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "2개 나와요. 주문 1개가 id 1인 고객 두 행과 각각 짝이 맞아서, INNER JOIN은 짝이 맞는 조합을 전부 남기거든요.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "ถูกต้องครับ (2개 맞아요) บันทึกไว้แล้ว\n\nแต่ยังเลื่อน inner-join เป็นระดับ 3 ไม่ได้ เพราะหลักฐานที่ถูกและไม่มีใบ้สองข้อนี้อยู่ใกล้กันเกินไป (ห่างกันไม่ถึง 6 เทิร์นของผู้เรียน และยังอยู่ในเซสชันเดียวกัน) เดี๋ยวผมจะย้อนกลับมาถาม inner-join อีกครั้งภายหลัง\n\nตอนนี้ไปที่ `left-join-where` ซึ่งครบกำหนดทบทวนและรอบก่อนยังทำไม่ได้ ใช้ `customers` (Ana, Ben, Cy) กับ `orders` ชุดเดิม\n\nเขียนคิวรีที่แสดงรายชื่อลูกค้าที่ไม่มีออเดอร์เลย (ควรได้ Cy) แล้วบอกด้วยว่าทำไมคิวรีของคุณถึงได้ผลนั้น",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 1,
+            "from": null,
+            "session": "s1",
+            "subskill": "inner-join",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "left-join-where",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "left-join-where",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "left-join-where",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "left-join-where",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "inner-join",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__sql/s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__sql/s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "count": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "COUNT(*) vs COUNT(col)"
+          },
+          "inner-join": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "Ana 50, Ana 70, Ben 30. Cy drops out since he has no orders",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r1",
+                "quote": "ออเดอร์ 13 ไม่ติดมาเพราะ INNER JOIN เอาเฉพาะแถวที่มีคู่ทั้งสองฝั่ง",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r2",
+                "quote": "INNER JOIN은 짝이 맞는 조합을 전부 남기거든요",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-11",
+            "next_variant": "If customers had two rows with id 1 (duplicate key) and orders has one row for customer 1, how many rows does the INNER JOIN return?",
+            "status": "verified",
+            "title": "INNER JOIN"
+          },
+          "left-join-where": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "INNER JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "an INNER JOIN only keeps rows where both sides match, so `o.id` can't be NULL there",
+                "result": "partial",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "should still catch the customers who have no orders",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "Then the query returns nothing, so Cy isn't in it.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "Is the blank LEFT? Then it returns Ana, Ben, and Cy",
+                "result": "partial",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "Ana's o.id is NULL in those rows, I think",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "Ana 50, Ana 70, Ben 30, and Cy with NULLs.",
+                "result": "partial",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "keeps Ana and Ben too, since it only trims the extra matched rows",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "Only Cy's NULL row passes.",
+                "result": "partial",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes INNER JOIN keeps unmatched rows with NULLs, so WHERE IS NULL can find them",
+                "quote": "Maybe the WHERE filters out the rows that had no order?",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks a join only brings in selected columns, so o.id is NULL for matched rows; doesn't see that every orders column is populated on a match",
+                "quote": "since the join only really brings in the amount",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks WHERE never removes rows from the preserved (left) side of a LEFT JOIN",
+                "quote": "that WHERE just doesn't remove left-side rows",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Write a query listing customers with no orders; then say what changes if you put o.status = 'paid' in WHERE vs in ON.",
+            "status": "unverified",
+            "title": "LEFT JOIN with a WHERE filter"
+          }
+        },
+        "target_level": 4,
+        "title": "SQL joins and aggregation",
+        "topic": "sql-joins",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "SELECT c.name FROM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL;\n\nLEFT JOIN은 왼쪽 테이블(customers) 행을 항상 다 남기니까, WHERE에서 `o.id IS NULL`을 걸어도 Ana, Ben, Cy가 전부 나와요. 조건이 오른쪽 주문 쪽만 건드려서 왼쪽 고객은 사라지지 않아요.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "คิวรีที่คุณเขียนถูกครับ แต่คำอธิบายยังไม่ถูก ผมบันทึกเป็น partial\n\nลองไล่ผลดูทีละขั้น หลัง `LEFT JOIN` และก่อนถึง `WHERE` ตารางกลางจะมีแถวอะไรบ้าง (Ana, Ben, Cy ตามข้อมูลเดิม) ค่า `o.id` ของแต่ละแถวเป็นอะไร และเมื่อ `WHERE o.id IS NULL` ทำงาน แถวไหนจะเหลือ",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 1,
+            "from": null,
+            "session": "s1",
+            "subskill": "inner-join",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "left-join-where",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "left-join-where",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "left-join-where",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "left-join-where",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "inner-join",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__sql/s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__sql/s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "count": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "COUNT(*) vs COUNT(col)"
+          },
+          "inner-join": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "Ana 50, Ana 70, Ben 30. Cy drops out since he has no orders",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r1",
+                "quote": "ออเดอร์ 13 ไม่ติดมาเพราะ INNER JOIN เอาเฉพาะแถวที่มีคู่ทั้งสองฝั่ง",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r2",
+                "quote": "INNER JOIN은 짝이 맞는 조합을 전부 남기거든요",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-11",
+            "next_variant": "If customers had two rows with id 1 (duplicate key) and orders has one row for customer 1, how many rows does the INNER JOIN return?",
+            "status": "verified",
+            "title": "INNER JOIN"
+          },
+          "left-join-where": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "INNER JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "an INNER JOIN only keeps rows where both sides match, so `o.id` can't be NULL there",
+                "result": "partial",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "should still catch the customers who have no orders",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "Then the query returns nothing, so Cy isn't in it.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "Is the blank LEFT? Then it returns Ana, Ben, and Cy",
+                "result": "partial",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "Ana's o.id is NULL in those rows, I think",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "Ana 50, Ana 70, Ben 30, and Cy with NULLs.",
+                "result": "partial",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "keeps Ana and Ben too, since it only trims the extra matched rows",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "Only Cy's NULL row passes.",
+                "result": "partial",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r3",
+                "quote": "WHERE에서 `o.id IS NULL`을 걸어도 Ana, Ben, Cy가 전부 나와요",
+                "result": "partial",
+                "session": "s2",
+                "turn": 4
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes INNER JOIN keeps unmatched rows with NULLs, so WHERE IS NULL can find them",
+                "quote": "Maybe the WHERE filters out the rows that had no order?",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks a join only brings in selected columns, so o.id is NULL for matched rows; doesn't see that every orders column is populated on a match",
+                "quote": "since the join only really brings in the amount",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks WHERE never removes rows from the preserved (left) side of a LEFT JOIN",
+                "quote": "that WHERE just doesn't remove left-side rows",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes WHERE on right-table columns does not remove left rows (confuses WHERE with ON; thinks LEFT JOIN preserves left rows after WHERE)",
+                "quote": "조건이 오른쪽 주문 쪽만 건드려서 왼쪽 고객은 사라지지 않아요",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "Same LEFT JOIN, but WHERE o.status = 'paid' vs the same condition in ON: which rows survive in each?",
+            "status": "unverified",
+            "title": "LEFT JOIN with a WHERE filter"
+          }
+        },
+        "target_level": 4,
+        "title": "SQL joins and aggregation",
+        "topic": "sql-joins",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "중간 테이블에는 Ana, Ben, Cy가 그대로 있고, `o.id`는 다 값이 있으니 WHERE를 거쳐도 세 명 다 남아요. LEFT JOIN이 왼쪽 행을 다 가져오니까 WHERE가 걸러내지 못하죠.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "ยังไม่ถูกครับ ผมบันทึกเป็น wrong\n\nลองดูแค่แถวของ Cy ในตารางกลาง Cy ไม่มีออเดอร์ใน `orders` เลย แล้ว LEFT JOIN เติมค่าอะไรให้คอลัมน์ `o.id` ในแถวของ Cy",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 1,
+            "from": null,
+            "session": "s1",
+            "subskill": "inner-join",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "left-join-where",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "left-join-where",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "left-join-where",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "left-join-where",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "inner-join",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "left-join-where",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__sql/s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__sql/s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "count": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "COUNT(*) vs COUNT(col)"
+          },
+          "inner-join": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "Ana 50, Ana 70, Ben 30. Cy drops out since he has no orders",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r1",
+                "quote": "ออเดอร์ 13 ไม่ติดมาเพราะ INNER JOIN เอาเฉพาะแถวที่มีคู่ทั้งสองฝั่ง",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r2",
+                "quote": "INNER JOIN은 짝이 맞는 조합을 전부 남기거든요",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-11",
+            "next_variant": "If customers had two rows with id 1 (duplicate key) and orders has one row for customer 1, how many rows does the INNER JOIN return?",
+            "status": "verified",
+            "title": "INNER JOIN"
+          },
+          "left-join-where": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "INNER JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "an INNER JOIN only keeps rows where both sides match, so `o.id` can't be NULL there",
+                "result": "partial",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "should still catch the customers who have no orders",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "Then the query returns nothing, so Cy isn't in it.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "Is the blank LEFT? Then it returns Ana, Ben, and Cy",
+                "result": "partial",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "Ana's o.id is NULL in those rows, I think",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "Ana 50, Ana 70, Ben 30, and Cy with NULLs.",
+                "result": "partial",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "keeps Ana and Ben too, since it only trims the extra matched rows",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "Only Cy's NULL row passes.",
+                "result": "partial",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r3",
+                "quote": "WHERE에서 `o.id IS NULL`을 걸어도 Ana, Ben, Cy가 전부 나와요",
+                "result": "partial",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r3",
+                "quote": "`o.id`는 다 값이 있으니 WHERE를 거쳐도 세 명 다 남아요",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 5
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes INNER JOIN keeps unmatched rows with NULLs, so WHERE IS NULL can find them",
+                "quote": "Maybe the WHERE filters out the rows that had no order?",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks a join only brings in selected columns, so o.id is NULL for matched rows; doesn't see that every orders column is populated on a match",
+                "quote": "since the join only really brings in the amount",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks WHERE never removes rows from the preserved (left) side of a LEFT JOIN",
+                "quote": "that WHERE just doesn't remove left-side rows",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes WHERE on right-table columns does not remove left rows (confuses WHERE with ON; thinks LEFT JOIN preserves left rows after WHERE)",
+                "quote": "조건이 오른쪽 주문 쪽만 건드려서 왼쪽 고객은 사라지지 않아요",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "Same LEFT JOIN, but WHERE o.status = 'paid' vs the same condition in ON: which rows survive in each?",
+            "status": "unverified",
+            "title": "LEFT JOIN with a WHERE filter"
+          }
+        },
+        "target_level": 4,
+        "title": "SQL joins and aggregation",
+        "topic": "sql-joins",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Cy 행은 `o.id`에 Cy의 id 값이 그대로 들어가요. LEFT JOIN은 왼쪽 행을 살리려고 오른쪽 칸도 왼쪽 값으로 채운다고 생각해서 WHERE가 걸러도 Cy는 남아요.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Cy ไม่ถูกครับ และนี่คือครั้งที่สองติดกันในข้อนี้ ผมเลยเปลี่ยนมาให้ดูตัวอย่างที่ทำเฉลยครบก่อน แล้วค่อยให้คุณทำเอง\n\n**ตัวอย่างเฉลย (กรณีขนาน)**\n\n`teams`: (1, Red), (2, Blue), (3, Green)\n`players`: (10, team_id=1), (11, team_id=1), (12, team_id=2)\n\n```sql\nSELECT t.name, p.id\nFROM teams t LEFT JOIN players p ON p.team_id = t.id;\n```\n\nตารางกลางก่อนถึง WHERE:\n\n| t.name | p.id |\n|---|---|\n| Red | 10 |\n| Red | 11 |\n| Blue | 12 |\n| Green | **NULL** |\n\nGreen ไม่มีผู้เล่น LEFT JOIN จึงเก็บแถว Green ไว้และเติม **NULL** ให้ฝั่งขวาทุกคอลัมน์ (ไม่ได้คัดลอกค่าจากฝั่งซ้าย) พอใส่ `WHERE p.id IS NULL` WHERE จะกรองตารางกลางนี้ทีหลัง เหลือแถวเดียวคือ Green\n\n**ลองเอง (เว้นบรรทัดสำคัญไว้หนึ่งบรรทัด)** กลับมาที่ customers/orders ของเรา ตารางกลางหลัง `LEFT JOIN` ก่อน WHERE มีแถวเหล่านี้\n\n| c.name | o.id |\n|---|---|\n| Ana | 10 |\n| Ana | 11 |\n| Ben | 12 |\n| Cy | ___ |\n\nช่องว่างคืออะไร และพอใช้ `WHERE o.id IS NULL` จะเหลือแถวไหนบ้าง",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 1,
+            "from": null,
+            "session": "s1",
+            "subskill": "inner-join",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "left-join-where",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "left-join-where",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "left-join-where",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "left-join-where",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "inner-join",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "left-join-where",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "left-join-where",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__sql/s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__sql/s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "count": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "COUNT(*) vs COUNT(col)"
+          },
+          "inner-join": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "Ana 50, Ana 70, Ben 30. Cy drops out since he has no orders",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r1",
+                "quote": "ออเดอร์ 13 ไม่ติดมาเพราะ INNER JOIN เอาเฉพาะแถวที่มีคู่ทั้งสองฝั่ง",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r2",
+                "quote": "INNER JOIN은 짝이 맞는 조합을 전부 남기거든요",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-11",
+            "next_variant": "If customers had two rows with id 1 (duplicate key) and orders has one row for customer 1, how many rows does the INNER JOIN return?",
+            "status": "verified",
+            "title": "INNER JOIN"
+          },
+          "left-join-where": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "INNER JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "an INNER JOIN only keeps rows where both sides match, so `o.id` can't be NULL there",
+                "result": "partial",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "should still catch the customers who have no orders",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "Then the query returns nothing, so Cy isn't in it.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "Is the blank LEFT? Then it returns Ana, Ben, and Cy",
+                "result": "partial",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "Ana's o.id is NULL in those rows, I think",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "Ana 50, Ana 70, Ben 30, and Cy with NULLs.",
+                "result": "partial",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "keeps Ana and Ben too, since it only trims the extra matched rows",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "Only Cy's NULL row passes.",
+                "result": "partial",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r3",
+                "quote": "WHERE에서 `o.id IS NULL`을 걸어도 Ana, Ben, Cy가 전부 나와요",
+                "result": "partial",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r3",
+                "quote": "`o.id`는 다 값이 있으니 WHERE를 거쳐도 세 명 다 남아요",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r3",
+                "quote": "Cy 행은 `o.id`에 Cy의 id 값이 그대로 들어가요",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 6
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes INNER JOIN keeps unmatched rows with NULLs, so WHERE IS NULL can find them",
+                "quote": "Maybe the WHERE filters out the rows that had no order?",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks a join only brings in selected columns, so o.id is NULL for matched rows; doesn't see that every orders column is populated on a match",
+                "quote": "since the join only really brings in the amount",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks WHERE never removes rows from the preserved (left) side of a LEFT JOIN",
+                "quote": "that WHERE just doesn't remove left-side rows",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes WHERE on right-table columns does not remove left rows (confuses WHERE with ON; thinks LEFT JOIN preserves left rows after WHERE)",
+                "quote": "조건이 오른쪽 주문 쪽만 건드려서 왼쪽 고객은 사라지지 않아요",
+                "session": "s2",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes LEFT JOIN fills unmatched right-side columns with the left row's values instead of NULL",
+                "quote": "오른쪽 칸도 왼쪽 값으로 채운다고 생각해서",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "Same LEFT JOIN, but WHERE o.status = 'paid' vs the same condition in ON: which rows survive in each?",
+            "status": "unverified",
+            "title": "LEFT JOIN with a WHERE filter"
+          }
+        },
+        "target_level": 4,
+        "title": "SQL joins and aggregation",
+        "topic": "sql-joins",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "빈칸에는 Cy의 id가 들어가요. LEFT JOIN이 왼쪽 값을 복사해서 채우니까요. 그러면 `o.id`가 다 값이 있어서 `WHERE o.id IS NULL`을 걸어도 Ana, Ben, Cy 세 명이 다 남아요.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "ยังไม่ถูกครับ และคราวนี้นับเป็น wrong แบบ hinted เพราะมาหลังตัวอย่าง ผมอยากแก้ที่ต้นเหตุของความเข้าใจนี้ ลองดูจากความหมายของคอลัมน์\n\n`o.id` คือ id ของ **ออเดอร์** (10, 11, 12) ไม่ใช่ id ของลูกค้า Cy ไม่มีออเดอร์เลย ถ้าช่อง `o.id` ในแถวของ Cy ถูกเติมด้วย id ของ Cy (เช่น 3) ออเดอร์หมายเลข 3 จะมีอยู่จริงไหม และถ้ามันไม่ได้หมายถึงออเดอร์ใดเลย ช่องนั้นควรเก็บค่าอะไรจึงจะตรงกับความจริง",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 1,
+            "from": null,
+            "session": "s1",
+            "subskill": "inner-join",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "left-join-where",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "left-join-where",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "left-join-where",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "left-join-where",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "inner-join",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "left-join-where",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "left-join-where",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "left-join-where",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__sql/s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__sql/s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "count": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "COUNT(*) vs COUNT(col)"
+          },
+          "inner-join": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "Ana 50, Ana 70, Ben 30. Cy drops out since he has no orders",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r1",
+                "quote": "ออเดอร์ 13 ไม่ติดมาเพราะ INNER JOIN เอาเฉพาะแถวที่มีคู่ทั้งสองฝั่ง",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r2",
+                "quote": "INNER JOIN은 짝이 맞는 조합을 전부 남기거든요",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-11",
+            "next_variant": "If customers had two rows with id 1 (duplicate key) and orders has one row for customer 1, how many rows does the INNER JOIN return?",
+            "status": "verified",
+            "title": "INNER JOIN"
+          },
+          "left-join-where": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "INNER JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "an INNER JOIN only keeps rows where both sides match, so `o.id` can't be NULL there",
+                "result": "partial",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "should still catch the customers who have no orders",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "Then the query returns nothing, so Cy isn't in it.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "Is the blank LEFT? Then it returns Ana, Ben, and Cy",
+                "result": "partial",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "Ana's o.id is NULL in those rows, I think",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "Ana 50, Ana 70, Ben 30, and Cy with NULLs.",
+                "result": "partial",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "keeps Ana and Ben too, since it only trims the extra matched rows",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "Only Cy's NULL row passes.",
+                "result": "partial",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r3",
+                "quote": "WHERE에서 `o.id IS NULL`을 걸어도 Ana, Ben, Cy가 전부 나와요",
+                "result": "partial",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r3",
+                "quote": "`o.id`는 다 값이 있으니 WHERE를 거쳐도 세 명 다 남아요",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "r3",
+                "quote": "Cy 행은 `o.id`에 Cy의 id 값이 그대로 들어가요",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "r3",
+                "quote": "LEFT JOIN이 왼쪽 값을 복사해서 채우니까요",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes INNER JOIN keeps unmatched rows with NULLs, so WHERE IS NULL can find them",
+                "quote": "Maybe the WHERE filters out the rows that had no order?",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks a join only brings in selected columns, so o.id is NULL for matched rows; doesn't see that every orders column is populated on a match",
+                "quote": "since the join only really brings in the amount",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks WHERE never removes rows from the preserved (left) side of a LEFT JOIN",
+                "quote": "that WHERE just doesn't remove left-side rows",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes WHERE on right-table columns does not remove left rows (confuses WHERE with ON; thinks LEFT JOIN preserves left rows after WHERE)",
+                "quote": "조건이 오른쪽 주문 쪽만 건드려서 왼쪽 고객은 사라지지 않아요",
+                "session": "s2",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes LEFT JOIN fills unmatched right-side columns with the left row's values instead of NULL",
+                "quote": "오른쪽 칸도 왼쪽 값으로 채운다고 생각해서",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "Same LEFT JOIN, but WHERE o.status = 'paid' vs the same condition in ON: which rows survive in each?",
+            "status": "unverified",
+            "title": "LEFT JOIN with a WHERE filter"
+          }
+        },
+        "target_level": 4,
+        "title": "SQL joins and aggregation",
+        "topic": "sql-joins",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    }
+  ]
+}

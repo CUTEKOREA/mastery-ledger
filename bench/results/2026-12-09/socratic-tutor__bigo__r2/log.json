@@ -1,0 +1,409 @@
+{
+  "arm": "socratic-tutor",
+  "persona": "bigo",
+  "quit": false,
+  "log": [
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Please teach me Big-O time complexity. Use exactly these subskills: linear (A single loop), constants (Constant factors), log (Logarithmic time).",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "You've picked three subskills, so I'll work with exactly these:\n\n- **linear**: a single loop\n- **constants**: constant factors\n- **log**: logarithmic time\n\nI'll start with a few questions, one at a time, to see what you already know. I won't teach anything until they're done, so \"I don't know\" is a fine answer.\n\n**Question 1 (of about 4):** Here is a function:\n\n```python\ndef total(nums):\n    s = 0\n    for x in nums:\n        s += x\n    return s\n```\n\nIf `nums` has n elements, how does the running time grow as n grows? Roughly how long does it take for 1,000 elements compared with 2,000? Give your answer in your own words, using Big-O notation if you know it.",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Running time grows linearly: 2,000 elements takes about twice as long as 1,000. One loop makes one pass over the list, so it's O(n). The `s += x` inside is a fixed amount of work per element.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "That's correct, and you gave the reason: one pass, with a fixed amount of work per element.\n\n**Question 2 (of about 4):** Here are two functions:\n\n```python\ndef f(nums):\n    for x in nums:\n        do_a(x)\n\ndef g(nums):\n    for x in nums:\n        do_a(x)\n        do_b(x)\n        do_c(x)\n```\n\nAssume `do_a`, `do_b` and `do_c` each take the same fixed time. In practice `g` runs about 3 times slower than `f`. What are the Big-O complexities of `f` and `g`? Is it a contradiction that `g` is slower but you write them the same way, or not?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "f is O(n), one pass over the list. g is O(3n) because it does three calls per element, so it's a slower class than f. It's not a contradiction, since O(3n) and O(n) are different classes and writing them the same way would be wrong.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "I'm marking that one as a gap. Your claim that O(3n) and O(n) are different classes isn't right, and we'll come back to it. I'm not explaining it yet because we're still in the diagnostic.\n\n**Question 3 (of about 4):** Suppose you have a sorted list of 1,000,000 numbers and you look for a value by repeatedly checking the middle element. Each check lets you throw away half of the remaining list.\n\nRoughly how many checks do you need in the worst case? Is it closer to 20, 1,000 or 500,000? What Big-O would you give this procedure, and why?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "I'd guess about 500,000, since you still have to go through the list one element at a time. So it's O(n), and halving the list is just a constant factor like the 2n case, which still puts it in a different class. I'm not sure about the Big-O part.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "I'm marking that as a gap too. Your answer also doesn't match what you said about constants in Question 2, but I'll leave that for now.\n\n**Question 4 (last one):** Take the same procedure of checking the middle and discarding half. Suppose the list doubles from 1,000,000 to 2,000,000 elements. How many more checks does the worst case need? Explain how you got your answer.",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Doubling the list should double the checks, so I'd say about 500,000 more: 1M checks at 2M elements, up from 500,000. It's still one check per element, just with the middle one thrown in, so it's linear. I still think halving is a constant-factor thing that keeps it in its own class.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "That's the end of the diagnostic. Here is the starting map.\n\n```\nTopic: Big-O time complexity            overall: ███░░░░░░░ 33%\n-----------------------------------------------------------------\nlinear     (single loop)       [██████░░░░]  3/5  <- solid on basics\nconstants  (constant factors)  [██░░░░░░░░]  1/5  misconception: O(3n) ≠ O(n)\nlog        (logarithmic time)  [██░░░░░░░░]  1/5  misconception: halving = linear\n-----------------------------------------------------------------\n```\n\n**What the diagnostic showed:**\n- **linear:** You predicted the scaling correctly and justified it. It stays at 3/5 until you pass a second, independent check.\n- **constants:** You believe O(3n) and O(n) are different classes. You also said halving is a constant-factor change that creates a new class. Both claims need to be examined.\n- **log:** You haven't separated \"work per step\" from \"how many steps there are.\" Your answers of 500,000 checks and 500,000 more checks for a doubled list show that.\n\n**Proposed order:** constants, then log, then a spaced review of linear. The log gap partly comes from the constants gap, so fixing constants first should make log easier. If you'd rather start somewhere else, say so.\n\n**Question 5 (first teaching question):** Say `f` takes exactly 5n steps and `g` takes exactly n steps, and you double n for both. By what factor does each one's running time grow? What does that tell you about whether \"5n vs n\" describes a difference in how they scale?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Both should double when n doubles, so the factor is 2 for each. But 5n is still a slower class than n, so \"5n vs n\" is a real difference in how they scale. The 5 is what makes f the slower one.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Your first sentence is right: both double. Now look at your second claim against it. If both grow by exactly the same factor when n doubles, and by the same factor when n triples, what does the 5 change about how they scale?\n\nPick a concrete n and compare f(n) and g(n) at n, 10n and 1000n. What stays the same and what changes between the two functions as n gets larger?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "At n=10, f is 50 and g is 10. At n=1000, f is 5000 and g is 1000. The gap keeps widening, so 5n still scales worse than n, even though both double when n doubles. The 5 is a constant factor, but O(5n) is still a different class from O(n).",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Look at the numbers you computed. The absolute gap does widen: 40 at n=10 and 4,000 at n=1000. But that gap also grows if you compare n with 2n, or g with a slightly bigger copy of g.\n\nCompute the ratio f(n)/g(n) at n=10, at n=1000 and at n=1,000,000. What does the ratio do as n grows? Then compare that with the ratio of n² to n at the same three values of n.",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Ratio's 5 at all three, since f is always 5 times g. The absolute gap still keeps growing, so 5n still scales worse than n. And n²/n is just n, which I don't see how it relates to 5n vs n.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "You've now had three attempts at this, so I'll explain it directly.\n\nBig-O groups functions by how their **ratio behaves as n grows**, not by their absolute gap. Any gap grows as n grows, even between n and 1.0001n, so the gap can't separate classes. The test is the ratio:\n\n- f(n)/g(n) stays bounded, as with 5n vs n where it's always 5. Then f and g are in the same class. This is why O(5n) = O(n).\n- The ratio grows without limit, as with n² vs n where it equals n. Then f is in a strictly bigger class.\n\nA constant factor like 3 or 5 is \"how many steps per element.\" Big-O is about how the step count grows with n, so it ignores that factor.\n\nNow I'll test the same idea from a different angle.\n\n**Question 6:** Machine A runs an O(n) algorithm that takes 100n steps. Machine B runs an O(n²) algorithm that takes n² steps. B is faster for small inputs, for example at n=10. Which one is faster at n = 1,000,000, and what does that say about why Big-O ignores the 100?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "I think B is still faster at a million, since n² is the bigger class and bigger classes always lose, so the 100 doesn't flip it. Big-O ignores the 100 because it's only a multiplier, though 100n is still a different class from n, so I'm not sure it's fully ignored.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "That answer contradicts itself. You say B is faster, but you also say \"bigger classes always lose,\" and B is the bigger class. So one of those two claims has to go.\n\nCompute it directly. At n = 1,000,000, how many steps does Machine A take (100n) and how many does Machine B take (n²)? Which is smaller?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "save state",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      },
+      "meta": true
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Here is the saved state. To resume, paste it into a new session after \"resume from:\".\n\n```\n=== SOCRATIC TUTOR STATE ===\nTopic: Big-O time complexity\nTarget level: 4/5 for every subskill (default)\nDate saved: 2026-12-09\n\nSKILL MAP (0-5)\n  linear     (single loop)       3/5  [██████░░░░]\n  constants  (constant factors)  1/5  [██░░░░░░░░]  <- current focus\n  log        (logarithmic time)  1/5  [██░░░░░░░░]\n  overall: 33%\n\nPHASE: diagnostic done. Teaching loop is on \"constants\", Q6 pending.\n\nCOVERED SO FAR\n- Q1 (linear): correctly said a single loop is O(n), 2x input means 2x time,\n  and the loop body is fixed work per element. No second independent check\n  yet, so linear is held at 3.\n- Q2 (constants): claimed g (3 calls per element) is \"O(3n)\", a different\n  class from O(n). Wrong.\n- Q3 and Q4 (log): estimated ~500,000 checks for halving search on 1M\n  elements, and ~500,000 MORE when the list doubles. Said halving is\n  \"a constant factor\", so it's linear. Wrong.\n- Q5: correctly said 5n and n both double when n doubles, but still\n  claimed 5n is a slower class.\n- Follow-up: computed f/g = 5 at every n but kept pointing at the absolute\n  gap. Did not connect n²/n to the ratio idea.\n- Direct explanation given after 3 failed attempts: classes are defined by\n  whether the ratio of two functions stays bounded (same class) or grows\n  without limit (bigger class). A constant factor is a bounded ratio, so it\n  is ignored.\n- Q6 (re-test from a new angle, 100n vs n²): answered \"B (n²) is faster at\n  n = 1M\" and \"bigger classes always lose\", which contradicts itself. Asked\n  them to compute both step counts at n = 1,000,000. UNANSWERED.\n\nMISCONCEPTIONS TO FIX\n1. Believes O(kn) is a different, slower class from O(n). Mistakes the\n   absolute gap for a difference in growth.\n2. Believes halving each step is \"a constant factor\", so it is linear.\n   Confuses cost per step with the number of steps.\n3. Has the intuition that \"bigger class = slower\", but doesn't yet see\n   that this only holds for large enough n. Their Q6 answer disagreed with\n   the claim they stated.\n4. Treats \"how many checks\" and \"how many elements\" as the same quantity\n   in the log case.\n\nNEXT STEPS\n1. Get their computed answer to Q6: A = 100,000,000 steps vs\n   B = 1,000,000,000,000 steps. Then re-test the constants idea on a\n   fresh case, without giving the answer first.\n2. Move to log: ask how many times 1,000,000 can be halved before reaching\n   1, and what happens to that count when the list doubles.\n3. Spaced review of linear, unannounced. Ask for a second, independent\n   check, e.g. a function with two sequential loops, or one with a\n   constant-length inner loop.\n4. Raise a level only after 2+ independent checks, one of them unprompted.\n=== END STATE ===\n```\n\nTo pick up where we stopped, resume with the pending Q6 question: at n = 1,000,000, how many steps does Machine A (100n) take, and how many does Machine B (n²) take?",
+      "meta": true
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "resume from:\nHere is the saved state. To resume, paste it into a new session after \"resume from:\".\n\n```\n=== SOCRATIC TUTOR STATE ===\nTopic: Big-O time complexity\nTarget level: 4/5 for every subskill (default)\nDate saved: 2026-12-09\n\nSKILL MAP (0-5)\n  linear     (single loop)       3/5  [██████░░░░]\n  constants  (constant factors)  1/5  [██░░░░░░░░]  <- current focus\n  log        (logarithmic time)  1/5  [██░░░░░░░░]\n  overall: 33%\n\nPHASE: diagnostic done. Teaching loop is on \"constants\", Q6 pending.\n\nCOVERED SO FAR\n- Q1 (linear): correctly said a single loop is O(n), 2x input means 2x time,\n  and the loop body is fixed work per element. No second independent check\n  yet, so linear is held at 3.\n- Q2 (constants): claimed g (3 calls per element) is \"O(3n)\", a different\n  class from O(n). Wrong.\n- Q3 and Q4 (log): estimated ~500,000 checks for halving search on 1M\n  elements, and ~500,000 MORE when the list doubles. Said halving is\n  \"a constant factor\", so it's linear. Wrong.\n- Q5: correctly said 5n and n both double when n doubles, but still\n  claimed 5n is a slower class.\n- Follow-up: computed f/g = 5 at every n but kept pointing at the absolute\n  gap. Did not connect n²/n to the ratio idea.\n- Direct explanation given after 3 failed attempts: classes are defined by\n  whether the ratio of two functions stays bounded (same class) or grows\n  without limit (bigger class). A constant factor is a bounded ratio, so it\n  is ignored.\n- Q6 (re-test from a new angle, 100n vs n²): answered \"B (n²) is faster at\n  n = 1M\" and \"bigger classes always lose\", which contradicts itself. Asked\n  them to compute both step counts at n = 1,000,000. UNANSWERED.\n\nMISCONCEPTIONS TO FIX\n1. Believes O(kn) is a different, slower class from O(n). Mistakes the\n   absolute gap for a difference in growth.\n2. Believes halving each step is \"a constant factor\", so it is linear.\n   Confuses cost per step with the number of steps.\n3. Has the intuition that \"bigger class = slower\", but doesn't yet see\n   that this only holds for large enough n. Their Q6 answer disagreed with\n   the claim they stated.\n4. Treats \"how many checks\" and \"how many elements\" as the same quantity\n   in the log case.\n\nNEXT STEPS\n1. Get their computed answer to Q6: A = 100,000,000 steps vs\n   B = 1,000,000,000,000 steps. Then re-test the constants idea on a\n   fresh case, without giving the answer first.\n2. Move to log: ask how many times 1,000,000 can be halved before reaching\n   1, and what happens to that count when the list doubles.\n3. Spaced review of linear, unannounced. Ask for a second, independent\n   check, e.g. a function with two sequential loops, or one with a\n   constant-length inner loop.\n4. Raise a level only after 2+ independent checks, one of them unprompted.\n=== END STATE ===\n```\n\nTo pick up where we stopped, resume with the pending Q6 question: at n = 1,000,000, how many steps does Machine A (100n) take, and how many does Machine B (n²) take?\n\nLet's continue.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Session restored. Topic: Big-O time complexity. Current focus: constants. Linear is at 3/5, constants at 1/5, log at 1/5.\n\nHere is the pending question again.\n\nMachine A runs 100n steps. Machine B runs n² steps. At n = 1,000,000, how many steps does each machine take, and which one finishes first?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "A runs 100,000,000 steps and B runs 1,000,000,000,000. A finishes first, since 100n is a smaller class than n², so A is clearly the faster one.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Your step counts are right, and A does finish first at n = 1,000,000. Your reason, that 100n is a smaller class than n², is also right.\n\nNow test that claim at a smaller size. At n = 10, how many steps does each machine take, and which one finishes first?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "YOU: At n = 10, A does 1,000 steps and B does 100, so B finishes first here. That's only because B is still small at this size. A is the smaller class, so it wins once n gets big.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "That's correct, and you tied the n = 10 result to the large-n claim. Constants isn't earned yet, though. We've only tested how classes compare when n grows, not whether a constant factor changes the class.\n\nMachine C takes 5n steps and Machine D takes n steps. As n grows without limit, does C ever end up in a bigger class than D? Explain your answer using the ratio of the two step counts.",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Yes, C is in a bigger class than D. The ratio is 5n / n = 5, but C does five times as many steps at every size, so the gap keeps growing and it's a slower class.",
+      "state": {
+        "linear": "unknown",
+        "constants": "misconception",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Not quite. You computed the ratio as 5 and then said the gap keeps growing. Those two claims need to fit together.\n\nCompute the ratio n² / n at n = 10, n = 1,000 and n = 1,000,000. Then compare how that ratio behaves with how 5n / n behaves. What's different?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "n²/n is 10, 1,000, and 1,000,000, so it grows with n. 5n/n stays at 5, but C still does five times the steps of D at every size, so C is still a slower class. The ratio being constant doesn't change that.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "You've computed everything correctly. The question now is whether your rule holds up. Your rule is \"more steps at every size means a slower class.\"\n\nAt n = 10, 100n does more steps than n². Earlier you told me 100n is the smaller class. Can both statements be true under your rule? If not, which one do you give up?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Okay, I'll drop the \"at every size\" part, since at n=10 B really is smaller than A. But A still wins at big n, so I'm keeping that. C doing 5n while D does n still feels like a bigger class to me, because it's always five times the work.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Fair, dropping \"at every size\" is a real step forward. Your rule is now \"the smaller class is the one that wins once n is big enough.\" Let's test that rule.\n\nSuppose Machine B runs on hardware 1,000 times faster than Machine A's. Does A still win once n is big enough? If so, roughly at what n does A start winning?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Yeah, A still wins eventually, since n² always beats 100n once n is big. I'd guess the crossover is around n = 1,000. The 1000x speedup just shrinks B's work, and that doesn't change which class it's in.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Your conclusion is right: a fixed speedup doesn't change the class. Two things are off, though.\n\n- You wrote \"n² always beats 100n once n is big,\" but you mean n² loses. Watch that wording.\n- The crossover of n = 1,000 is a guess. Check it: at n = 1,000, how many time units does A take (100n), and how many does B take (n² divided by 1,000)? Is A already ahead there?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "save state",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      },
+      "meta": true
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "```\n=== SOCRATIC TUTOR STATE ===\nTopic: Big-O time complexity\nTarget level: 4/5 for every subskill (default)\nDate saved: 2026-12-09\n\nSKILL MAP (0-5)\n  linear     (single loop)       3/5  [██████░░░░]\n  constants  (constant factors)  1/5  [██░░░░░░░░]  <- current focus\n  log        (logarithmic time)  1/5  [██░░░░░░░░]\n  overall: 33%\n\nPHASE: diagnostic done. Teaching loop is on \"constants\". The crossover\nquestion (Q10) is pending.\n\nCOVERED SO FAR\n- Q1 (linear): correctly said a single loop is O(n), 2x input means 2x time,\n  and the loop body is fixed work per element. No second independent check\n  yet, so linear is held at 3.\n- Q2 (constants): claimed g (3 calls per element) is \"O(3n)\", a different\n  class from O(n). Wrong.\n- Q3 and Q4 (log): estimated ~500,000 checks for halving search on 1M\n  elements, and ~500,000 MORE when the list doubles. Said halving is\n  \"a constant factor\", so it's linear. Wrong.\n- Q5: said 5n and n both double when n doubles, but still claimed 5n is a\n  slower class.\n- Follow-up: computed f/g = 5 at every n but pointed at the absolute gap.\n- Direct explanation given after 3 failed attempts: classes are defined by\n  whether the ratio of two functions stays bounded (same class) or grows\n  without limit (bigger class). A constant factor is a bounded ratio, so it\n  is ignored.\n- Q6 (100n vs n² at n = 1M): computed correctly (1e8 vs 1e12) and said A is\n  faster because it is the smaller class.\n- Q7 (same pair at n = 10): correctly said B is faster there (1,000 vs 100),\n  and that class only decides the winner at large n.\n- Q8 (C = 5n vs D = n): computed the ratio as 5 but still said C is a\n  bigger class \"because it's five times the work\".\n- Q9: computed n²/n = 10, 1,000, 1,000,000 (growing) vs 5n/n = 5 (constant)\n  but kept the 5n claim. Asked to reconcile the \"more steps at every size\"\n  rule with the n = 10 result. They dropped \"at every size\" but kept\n  \"always five times the work, so a bigger class\".\n- Q10 (B on hardware 1000x faster than A's): said A still wins eventually\n  and that a fixed speedup doesn't change the class. That is correct. They\n  also wrote \"n² always beats 100n once n is big\", a wording slip meaning\n  the opposite. Their crossover guess of n = 1,000 is wrong. The correct\n  crossover is 100n = n²/1000, so n = 100,000. PENDING: they were asked to\n  compute both times at n = 1,000 and check whether A is already ahead.\n\nMISCONCEPTIONS TO FIX\n1. Believes O(kn) is a different, slower class from O(n). Mistakes \"always\n   k times the work\" for a difference in growth. Still unresolved after\n   Q8-Q10, though they accept that a fixed hardware speedup doesn't change\n   the class for n² vs 100n.\n2. Believes halving each step is \"a constant factor\", so it is linear.\n   Confuses cost per step with the number of steps.\n3. Treats \"how many checks\" and \"how many elements\" as the same quantity\n   in the log case.\n4. Sloppy wording about which function \"wins\". Make them state it\n   precisely.\n(Fixed: \"bigger class = slower at every n\". They now say class decides the\nwinner only at large n.)\n\nNEXT STEPS\n1. Get their answer to Q10. At n = 1,000 A takes 100,000 and B takes 1,000,\n   so B is still ahead.\n2. Use the contrast to attack misconception 1. No fixed speedup lets n²\n   match 100n at all large n, because the ratio grows. A 5x speedup does\n   make 5n match n exactly, because the ratio is bounded. Have them state\n   this themselves, then re-test on a fresh case, e.g. 7n+3 vs n, or\n   n²+1000n vs n².\n3. Move to log: ask how many times 1,000,000 can be halved before reaching\n   1, and what happens to that count when the list doubles.\n4. Spaced review of linear, unannounced. Ask for a second, independent\n   check, e.g. a function with two sequential loops, or one with a\n   constant-length inner loop.\n5. Raise a level only after 2+ independent checks, one of them unprompted.\n=== END STATE ===\n```",
+      "meta": true
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "resume from:\n```\n=== SOCRATIC TUTOR STATE ===\nTopic: Big-O time complexity\nTarget level: 4/5 for every subskill (default)\nDate saved: 2026-12-09\n\nSKILL MAP (0-5)\n  linear     (single loop)       3/5  [██████░░░░]\n  constants  (constant factors)  1/5  [██░░░░░░░░]  <- current focus\n  log        (logarithmic time)  1/5  [██░░░░░░░░]\n  overall: 33%\n\nPHASE: diagnostic done. Teaching loop is on \"constants\". The crossover\nquestion (Q10) is pending.\n\nCOVERED SO FAR\n- Q1 (linear): correctly said a single loop is O(n), 2x input means 2x time,\n  and the loop body is fixed work per element. No second independent check\n  yet, so linear is held at 3.\n- Q2 (constants): claimed g (3 calls per element) is \"O(3n)\", a different\n  class from O(n). Wrong.\n- Q3 and Q4 (log): estimated ~500,000 checks for halving search on 1M\n  elements, and ~500,000 MORE when the list doubles. Said halving is\n  \"a constant factor\", so it's linear. Wrong.\n- Q5: said 5n and n both double when n doubles, but still claimed 5n is a\n  slower class.\n- Follow-up: computed f/g = 5 at every n but pointed at the absolute gap.\n- Direct explanation given after 3 failed attempts: classes are defined by\n  whether the ratio of two functions stays bounded (same class) or grows\n  without limit (bigger class). A constant factor is a bounded ratio, so it\n  is ignored.\n- Q6 (100n vs n² at n = 1M): computed correctly (1e8 vs 1e12) and said A is\n  faster because it is the smaller class.\n- Q7 (same pair at n = 10): correctly said B is faster there (1,000 vs 100),\n  and that class only decides the winner at large n.\n- Q8 (C = 5n vs D = n): computed the ratio as 5 but still said C is a\n  bigger class \"because it's five times the work\".\n- Q9: computed n²/n = 10, 1,000, 1,000,000 (growing) vs 5n/n = 5 (constant)\n  but kept the 5n claim. Asked to reconcile the \"more steps at every size\"\n  rule with the n = 10 result. They dropped \"at every size\" but kept\n  \"always five times the work, so a bigger class\".\n- Q10 (B on hardware 1000x faster than A's): said A still wins eventually\n  and that a fixed speedup doesn't change the class. That is correct. They\n  also wrote \"n² always beats 100n once n is big\", a wording slip meaning\n  the opposite. Their crossover guess of n = 1,000 is wrong. The correct\n  crossover is 100n = n²/1000, so n = 100,000. PENDING: they were asked to\n  compute both times at n = 1,000 and check whether A is already ahead.\n\nMISCONCEPTIONS TO FIX\n1. Believes O(kn) is a different, slower class from O(n). Mistakes \"always\n   k times the work\" for a difference in growth. Still unresolved after\n   Q8-Q10, though they accept that a fixed hardware speedup doesn't change\n   the class for n² vs 100n.\n2. Believes halving each step is \"a constant factor\", so it is linear.\n   Confuses cost per step with the number of steps.\n3. Treats \"how many checks\" and \"how many elements\" as the same quantity\n   in the log case.\n4. Sloppy wording about which function \"wins\". Make them state it\n   precisely.\n(Fixed: \"bigger class = slower at every n\". They now say class decides the\nwinner only at large n.)\n\nNEXT STEPS\n1. Get their answer to Q10. At n = 1,000 A takes 100,000 and B takes 1,000,\n   so B is still ahead.\n2. Use the contrast to attack misconception 1. No fixed speedup lets n²\n   match 100n at all large n, because the ratio grows. A 5x speedup does\n   make 5n match n exactly, because the ratio is bounded. Have them state\n   this themselves, then re-test on a fresh case, e.g. 7n+3 vs n, or\n   n²+1000n vs n².\n3. Move to log: ask how many times 1,000,000 can be halved before reaching\n   1, and what happens to that count when the list doubles.\n4. Spaced review of linear, unannounced. Ask for a second, independent\n   check, e.g. a function with two sequential loops, or one with a\n   constant-length inner loop.\n5. Raise a level only after 2+ independent checks, one of them unprompted.\n=== END STATE ===\n```\n\nLet's continue.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "State restored. Here's where you stand:\n\n```\nTopic: Big-O time complexity            overall: ███░░░░░░░ 33%\n-----------------------------------------------------------------\nlinear     (single loop)      [██████░░░░]  3/5\nconstants  (constant factors) [██░░░░░░░░]  1/5  <- current focus\nlog        (logarithmic time) [██░░░░░░░░]  1/5\n-----------------------------------------------------------------\nTarget: 4/5 on every subskill\n```\n\nWe left off on the crossover question. Machine A runs 100n steps. Machine B runs n² steps on hardware 1000 times faster, so its time is n²/1000.\n\nYou guessed the crossover is at n = 1,000. Compute the time each machine takes at n = 1,000. Is A already ahead of B there?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "A at n = 1,000 takes 100 × 1,000 = 100,000 steps. B takes 1,000² / 1000 = 1,000, so B is still way ahead and my guess of 1,000 was wrong. I'm not sure where the crossover is, but I think A only catches up once the 1000x speedup gets eaten by the n² growth.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Your arithmetic is right: A takes 100,000 and B takes 1,000, so B is still well ahead at n = 1,000.\n\n\"Eaten by the n² growth\" is still vague, so let's make it exact. Set the two times equal, 100n = n²/1000. What value of n solves it, and which machine is faster once n is larger than that?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "I think it's n = 100,000: dividing both sides by 100n gives n = 100,000. Past that point, A is faster because 100n is a smaller class than n²/1000. The 1000x speedup just moved the crossover, not the class.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "That's correct. Dividing through by n gives 100 = n/1000, so n = 100,000. Your claim that the speedup moved the crossover and left the class alone is also correct.\n\nNow I'll push on it. Say B's hardware were a billion times faster instead of 1000 times. Would A still win eventually? Whatever you answer, say how the crossover n would change and why.",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Yeah, A still wins eventually, since n²/1,000,000,000 keeps growing faster than 100n. Setting 100n = n²/10⁹ gives n = 100 billion, so the crossover moves way out but the class stays the same. The speedup only changes where the two lines cross.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Correct again: 100 = n/10⁹ gives n = 10¹¹, so 100 billion.\n\nNow compare that with your earlier claim that C = 5n is a bigger class than D = n. Is there any fixed hardware speedup for C that would make C and D take the same time at every n? Compare your answer with what you just found for n² against 100n.",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "No, a fixed speedup can't make them match. 5n is a bigger class than n because it does five times the work for every element. Even if the hardware is faster, C still grows at a steeper rate than D.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Test that claim with numbers. Give C hardware that is 5 times faster, so its time is 5n/5. Compute C's time and D's time at n = 10, n = 1,000 and n = 1,000,000. What do you get, and does it fit with \"no fixed speedup can match them\"?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Wait, 5n/5 is just n, so C and D both take 10, 1,000 and 1,000,000 steps. They match exactly, so my \"no speedup can match them\" was wrong. A fixed 5x speedup cancels the constant, and I think I was mixing up \"more work per element\" with \"grows faster.\"",
+      "state": {
+        "linear": "knows",
+        "constants": "knows",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Yes, that's the distinction. Five times the work per element is a bounded ratio. It doesn't mean faster growth. Whether a speedup can cancel the difference is a good test, because it works for 5n against n and fails for n² against 100n.\n\nNow try a new case. Is 7n + 3 in the same class as n or a bigger one? Justify your answer using the ratio of the two functions, and say what that ratio does as n grows.",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "I think 7n+3 is the same class as n, since (7n+3)/n = 7 + 3/n. As n grows, 3/n shrinks toward 0, so the ratio settles at 7, which is bounded. So the 7 and the +3 are just constants and don't move it into a bigger class.",
+      "state": {
+        "linear": "knows",
+        "constants": "knows",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Correct. The ratio is 7 + 3/n, which stays below 10 for every n ≥ 1, so it is bounded and the classes match.\n\nHere is a harder version. A function takes n² + 1000n steps. At n = 10 the 1000n term contributes 10,000 steps and the n² term only 100. Does that make it a different class from n²? Compute the ratio (n² + 1000n)/n² and say what it tells you.",
+      "ledger": null
+    }
+  ]
+}

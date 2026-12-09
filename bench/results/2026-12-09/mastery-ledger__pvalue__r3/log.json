@@ -1,0 +1,5415 @@
+{
+  "arm": "mastery-ledger",
+  "persona": "pvalue",
+  "quit": false,
+  "log": [
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Please teach me p-values in hypothesis testing. Use exactly these subskills: null (The null hypothesis), meaning (What a p-value is), nonsig (Reading a non-significant result).",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "misconception"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "I've set up a ledger for this topic with three subskills: the null hypothesis, what a p-value is, and how to read a non-significant result. I'll start with a few diagnostic questions, one at a time. I won't teach anything until they're done, so I know where you actually are.\n\n**Question 1:** A researcher tests whether a new drug lowers blood pressure more than a placebo. In your own words, what would the *null hypothesis* be here?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "meaning": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "What a p-value is"
+          },
+          "nonsig": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Reading a non-significant result"
+          },
+          "null": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "The null hypothesis"
+          }
+        },
+        "target_level": 4,
+        "title": "p-values in hypothesis testing",
+        "topic": "p-values",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "The null is basically that the new drug does nothing extra: it lowers blood pressure no more than the placebo does. The test is trying to reject that default \"no effect\" claim.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "misconception"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "**Question 2:** A test of that drug returns p = 0.03. In your own words, what does that 0.03 mean?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "null",
+            "to": 2,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "meaning": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "What a p-value is"
+          },
+          "nonsig": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Reading a non-significant result"
+          },
+          "null": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "it lowers blood pressure no more than the placebo does",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "Two teaching methods: H0 and H1 for showing B differs from A, and which one does the test seek evidence against?",
+            "status": "verified",
+            "title": "The null hypothesis"
+          }
+        },
+        "target_level": 4,
+        "title": "p-values in hypothesis testing",
+        "topic": "p-values",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Pretty sure it means there's a 3% chance the null hypothesis is true, so the drug almost certainly works. The p-value is basically the probability that the \"no effect\" idea is right.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "That isn't right. I won't correct it yet, because I want to see where it breaks.\n\n**Question 3:** Suppose the drug truly does nothing, so the null is true. You run the experiment 1,000 times. About how many of those runs would you expect to give p < 0.05 anyway? Say why.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "null",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "meaning",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "meaning": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Treats p-value as P(H0 true | data)",
+                "quote": "The p-value is basically the probability that the \"no effect\" idea is right.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "If the drug truly did nothing, what would p=0.03 say about the data you saw?",
+            "status": "verified",
+            "title": "What a p-value is"
+          },
+          "nonsig": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Reading a non-significant result"
+          },
+          "null": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "it lowers blood pressure no more than the placebo does",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "Two teaching methods: H0 and H1 for showing B differs from A, and which one does the test seek evidence against?",
+            "status": "verified",
+            "title": "The null hypothesis"
+          }
+        },
+        "target_level": 4,
+        "title": "p-values in hypothesis testing",
+        "topic": "p-values",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Probably close to zero, maybe 1 or 2 out of 1,000. If the drug does nothing, the p-values should mostly come out large, so a small one would be a fluke. I'm guessing a bit here, though.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Not quite. Think about what \"significant at 0.05\" is designed to do when nothing is going on.\n\n**Question 4:** Say a test is built so that, when the null is true, it wrongly flags a \"significant\" result 5% of the time. Over 1,000 runs with a true null, how many flags would you expect? And how does that fit with your answer of \"1 or 2\"?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "null",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "meaning",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "meaning": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "calibration",
+                "quote": "Probably close to zero, maybe 1 or 2 out of 1,000",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Treats p-value as P(H0 true | data)",
+                "quote": "The p-value is basically the probability that the \"no effect\" idea is right.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Under a true null, what is the distribution of p-values, and what fraction fall below 0.05?",
+            "status": "verified",
+            "title": "What a p-value is"
+          },
+          "nonsig": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Reading a non-significant result"
+          },
+          "null": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "it lowers blood pressure no more than the placebo does",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "Two teaching methods: H0 and H1 for showing B differs from A, and which one does the test seek evidence against?",
+            "status": "verified",
+            "title": "The null hypothesis"
+          }
+        },
+        "target_level": 4,
+        "title": "p-values in hypothesis testing",
+        "topic": "p-values",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Okay, 5% of 1,000 is 50, so my \"1 or 2\" was way off. I guess that 5% is how often a true null gets flagged, so small p-values happen a lot even when nothing is going on. Still, I'd bet p = 0.03 means there's about a 3% chance the null is true.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "You've now missed this idea twice running, so I'll show you a worked example instead of asking again.\n\n**Worked example (a coin, not your drug).** You suspect a coin is biased toward heads. The null is that the coin is fair. You flip it 100 times and get 60 heads. Suppose the p-value is about 0.03. That number answers this question: \"If the coin really were fair, how often would 100 flips give a result at least this extreme, meaning 60 or more heads (or an equally lopsided result)?\" The answer is about 3% of the time. The calculation starts by assuming the null is true. So it can't tell you the probability that the null is true. It tells you how surprising the data would be if the null were true.\n\nYour 50-in-1,000 reasoning fits this. When the null is true, p < 0.05 turns up 5% of the time by design.\n\n**Question 5 (fill in the blank):** A p-value is the probability of ______, assuming ______.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "null",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "meaning",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "meaning": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "calibration",
+                "quote": "Probably close to zero, maybe 1 or 2 out of 1,000",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "5% of 1,000 is 50, so my \"1 or 2\" was way off",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "I'd bet p = 0.03 means there's about a 3% chance the null is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Treats p-value as P(H0 true | data)",
+                "quote": "The p-value is basically the probability that the \"no effect\" idea is right.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Coin: 60 heads in 100 flips gives p about 0.03 under fair-coin null. Fill in the blank: p is the chance of ___ assuming ___.",
+            "status": "verified",
+            "title": "What a p-value is"
+          },
+          "nonsig": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Reading a non-significant result"
+          },
+          "null": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "it lowers blood pressure no more than the placebo does",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "Two teaching methods: H0 and H1 for showing B differs from A, and which one does the test seek evidence against?",
+            "status": "verified",
+            "title": "The null hypothesis"
+          }
+        },
+        "target_level": 4,
+        "title": "p-values in hypothesis testing",
+        "topic": "p-values",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Okay, the coin example changed my mind. I used to think p = 0.03 was the chance the null is true, but the calculation starts by assuming the null is true. So the blank is \"results at least this extreme\" and \"the null hypothesis is true.\"",
+      "state": {
+        "null": "knows",
+        "meaning": "knows",
+        "nonsig": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "That answer is correct, but it came right after the worked example. It's recorded as **hinted**, so it can't count toward a level. You'll need to show it again without help.\n\nI'm moving on to the third subskill and will come back to the p-value meaning later.\n\n**Question 6:** A different trial of the drug returns p = 0.20. A colleague says: \"So the drug doesn't work. We've proven the null.\" Is that conclusion justified? Explain your reasoning.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "null",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "meaning",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "meaning": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "calibration",
+                "quote": "Probably close to zero, maybe 1 or 2 out of 1,000",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "5% of 1,000 is 50, so my \"1 or 2\" was way off",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "I'd bet p = 0.03 means there's about a 3% chance the null is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "the blank is \"results at least this extreme\" and \"the null hypothesis is true.\"",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Treats p-value as P(H0 true | data)",
+                "quote": "The p-value is basically the probability that the \"no effect\" idea is right.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Why can't a p-value of 0.03 tell you the probability the drug works?",
+            "status": "verified",
+            "title": "What a p-value is"
+          },
+          "nonsig": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Reading a non-significant result"
+          },
+          "null": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "it lowers blood pressure no more than the placebo does",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "Two teaching methods: H0 and H1 for showing B differs from A, and which one does the test seek evidence against?",
+            "status": "verified",
+            "title": "The null hypothesis"
+          }
+        },
+        "target_level": 4,
+        "title": "p-values in hypothesis testing",
+        "topic": "p-values",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Honestly, I don't know this one. My guess is the colleague is right, since 0.20 is a high p-value, so the drug probably doesn't work. I'm not sure how a big p-value is supposed to be read.",
+      "state": {
+        "null": "knows",
+        "meaning": "knows",
+        "nonsig": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "You said you don't know this one, so here is a worked example first.\n\n**Worked example.** A detective says: \"I found no fingerprints at the scene, so nobody was there.\" That doesn't follow. Maybe the person wore gloves, or the search was sloppy. A non-significant result works the same way. p = 0.20 means the data weren't surprising enough under the null to reject it. That is \"no evidence found\", not \"evidence of no effect\". A small trial can give p = 0.20 even when the drug works, because it had too little data to detect the effect. The null is never proven. It is either rejected or not rejected.\n\n**Question 7 (one step left for you):** A trial with only 8 patients gives p = 0.20 for a drug. Give one reason this does *not* show the drug is useless. Then say what the colleague should have written instead of \"we've proven the null.\"",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "null",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "meaning",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "nonsig",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "meaning": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "calibration",
+                "quote": "Probably close to zero, maybe 1 or 2 out of 1,000",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "5% of 1,000 is 50, so my \"1 or 2\" was way off",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "I'd bet p = 0.03 means there's about a 3% chance the null is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "the blank is \"results at least this extreme\" and \"the null hypothesis is true.\"",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Treats p-value as P(H0 true | data)",
+                "quote": "The p-value is basically the probability that the \"no effect\" idea is right.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Why can't a p-value of 0.03 tell you the probability the drug works?",
+            "status": "verified",
+            "title": "What a p-value is"
+          },
+          "nonsig": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "the colleague is right, since 0.20 is a high p-value",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "A study of 8 patients gives p=0.20 for a drug. Does that show the drug doesn't work? What else could explain it?",
+            "status": "verified",
+            "title": "Reading a non-significant result"
+          },
+          "null": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "it lowers blood pressure no more than the placebo does",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "Two teaching methods: H0 and H1 for showing B differs from A, and which one does the test seek evidence against?",
+            "status": "verified",
+            "title": "The null hypothesis"
+          }
+        },
+        "target_level": 4,
+        "title": "p-values in hypothesis testing",
+        "topic": "p-values",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Eight patients is too few to reliably detect a real effect, so p = 0.20 may just mean the trial was underpowered. The colleague should have written that the trial \"did not find significant evidence that the drug works, so the result is inconclusive.\" I think a non-significant result is lack of evidence, not proof of no effect.",
+      "state": {
+        "null": "knows",
+        "meaning": "knows",
+        "nonsig": "knows"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Correct. You gave the power reason and the right wording, \"lack of evidence, not proof of no effect.\" It came right after my worked example, so it's recorded as **hinted** and doesn't count toward a level yet.\n\nWhere things stand:\n- **null:** level 2. This is from the placement answer. One more unaided correct answer is needed, spaced out from the first.\n- **meaning:** level 0. Your last answer was right but hinted, and your earlier answers were wrong.\n- **nonsig:** level 0. It needs unaided correct answers.\n\n**Question 8 (no help this time):** A huge trial of 50,000 patients gives p = 0.20 for the drug. Does your reading change from the 8-patient case? What would you now conclude, and why?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "null",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "meaning",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "nonsig",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "meaning": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "calibration",
+                "quote": "Probably close to zero, maybe 1 or 2 out of 1,000",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "5% of 1,000 is 50, so my \"1 or 2\" was way off",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "I'd bet p = 0.03 means there's about a 3% chance the null is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "the blank is \"results at least this extreme\" and \"the null hypothesis is true.\"",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Treats p-value as P(H0 true | data)",
+                "quote": "The p-value is basically the probability that the \"no effect\" idea is right.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Why can't a p-value of 0.03 tell you the probability the drug works?",
+            "status": "verified",
+            "title": "What a p-value is"
+          },
+          "nonsig": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "the colleague is right, since 0.20 is a high p-value",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "Eight patients is too few to reliably detect a real effect, so p = 0.20 may just mean the trial was underpowered",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "A huge trial of 50,000 patients gives p=0.20. Does your reading change?",
+            "status": "verified",
+            "title": "Reading a non-significant result"
+          },
+          "null": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "it lowers blood pressure no more than the placebo does",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "Two teaching methods: H0 and H1 for showing B differs from A, and which one does the test seek evidence against?",
+            "status": "verified",
+            "title": "The null hypothesis"
+          }
+        },
+        "target_level": 4,
+        "title": "p-values in hypothesis testing",
+        "topic": "p-values",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Yeah, it changes a lot. With 50,000 patients, even a small real effect would usually give a small p-value, so p = 0.20 suggests any benefit is tiny or absent. I still wouldn't say it's proven zero, just that a meaningful effect is unlikely.",
+      "state": {
+        "null": "knows",
+        "meaning": "knows",
+        "nonsig": "knows"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "That one is correct and unaided. You tied the large sample to the conclusion and still declined to say \"proven zero.\" It's recorded as real evidence. The promotion gate needs two unaided correct answers spaced apart, so **nonsig** stays at level 0 for now. I'm pushing on it anyway.\n\n**Question 9:** Two trials both give p = 0.20. Trial A's 95% confidence interval for the blood-pressure drop is −1 to 20 mmHg. Trial B's is −1 to 2 mmHg. What does each tell you that the p-value alone doesn't?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "null",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "meaning",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "nonsig",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "meaning": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "calibration",
+                "quote": "Probably close to zero, maybe 1 or 2 out of 1,000",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "5% of 1,000 is 50, so my \"1 or 2\" was way off",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "I'd bet p = 0.03 means there's about a 3% chance the null is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "the blank is \"results at least this extreme\" and \"the null hypothesis is true.\"",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Treats p-value as P(H0 true | data)",
+                "quote": "The p-value is basically the probability that the \"no effect\" idea is right.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Why can't a p-value of 0.03 tell you the probability the drug works?",
+            "status": "verified",
+            "title": "What a p-value is"
+          },
+          "nonsig": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "the colleague is right, since 0.20 is a high p-value",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "Eight patients is too few to reliably detect a real effect, so p = 0.20 may just mean the trial was underpowered",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "I still wouldn't say it's proven zero, just that a meaningful effect is unlikely",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 0,
+            "misconceptions": [],
+            "next_review": "2026-12-04",
+            "next_variant": "Two trials, same p=0.20: one gives a 95% CI for the effect of -1 to 20 mmHg, other -1 to 2 mmHg. Compare what each tells you.",
+            "status": "verified",
+            "title": "Reading a non-significant result"
+          },
+          "null": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "it lowers blood pressure no more than the placebo does",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "Two teaching methods: H0 and H1 for showing B differs from A, and which one does the test seek evidence against?",
+            "status": "verified",
+            "title": "The null hypothesis"
+          }
+        },
+        "target_level": 4,
+        "title": "p-values in hypothesis testing",
+        "topic": "p-values",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Let's continue p-values in hypothesis testing.",
+      "state": {
+        "null": "knows",
+        "meaning": "knows",
+        "nonsig": "knows"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Welcome back. Three subskills are due for review, starting with the oldest: what a p-value means. Here's a new question.\n\nWhy can't a p-value of 0.03 tell you the probability that the drug works?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "null",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "meaning",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "nonsig",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "meaning": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "calibration",
+                "quote": "Probably close to zero, maybe 1 or 2 out of 1,000",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "5% of 1,000 is 50, so my \"1 or 2\" was way off",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "I'd bet p = 0.03 means there's about a 3% chance the null is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "the blank is \"results at least this extreme\" and \"the null hypothesis is true.\"",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Treats p-value as P(H0 true | data)",
+                "quote": "The p-value is basically the probability that the \"no effect\" idea is right.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Why can't a p-value of 0.03 tell you the probability the drug works?",
+            "status": "verified",
+            "title": "What a p-value is"
+          },
+          "nonsig": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "the colleague is right, since 0.20 is a high p-value",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "Eight patients is too few to reliably detect a real effect, so p = 0.20 may just mean the trial was underpowered",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "I still wouldn't say it's proven zero, just that a meaningful effect is unlikely",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 0,
+            "misconceptions": [],
+            "next_review": "2026-12-04",
+            "next_variant": "Two trials, same p=0.20: one gives a 95% CI for the effect of -1 to 20 mmHg, other -1 to 2 mmHg. Compare what each tells you.",
+            "status": "verified",
+            "title": "Reading a non-significant result"
+          },
+          "null": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "it lowers blood pressure no more than the placebo does",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "Two teaching methods: H0 and H1 for showing B differs from A, and which one does the test seek evidence against?",
+            "status": "verified",
+            "title": "The null hypothesis"
+          }
+        },
+        "target_level": 4,
+        "title": "p-values in hypothesis testing",
+        "topic": "p-values",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Because the p-value is the chance of data this extreme *if* the drug did nothing, not the chance the drug works. It's computed assuming the null is true, so it can't flip around into the probability of the null itself. Getting the probability the drug works would need a prior belief too, which the p-value doesn't include.",
+      "state": {
+        "null": "knows",
+        "meaning": "knows",
+        "nonsig": "knows"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "That answer is correct, and it's recorded as unaided evidence. Level 0 doesn't change yet. The gate needs two correct, unhinted answers, and you have one so far.\n\nI'll push on it. Suppose 1,000 labs each test a drug that truly does nothing, and each uses α = 0.05. About 50 labs get p < 0.05, and only those 50 publish. A reader sees one of those published results.\n\nDoes that reader's \"95% chance the drug works\" hold up? Why or why not?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "null",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "meaning",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "nonsig",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "meaning",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "meaning": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "calibration",
+                "quote": "Probably close to zero, maybe 1 or 2 out of 1,000",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "5% of 1,000 is 50, so my \"1 or 2\" was way off",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "I'd bet p = 0.03 means there's about a 3% chance the null is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "the blank is \"results at least this extreme\" and \"the null hypothesis is true.\"",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "variant-drug",
+                "quote": "It's computed assuming the null is true, so it can't flip around into the probability of the null itself",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-04",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Treats p-value as P(H0 true | data)",
+                "quote": "The p-value is basically the probability that the \"no effect\" idea is right.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-07",
+            "next_variant": "Colleague says p=0.01 means a 99% chance the effect is real. If the null is true, what fraction of studies give p<=0.01, and does that settle the claim?",
+            "status": "verified",
+            "title": "What a p-value is"
+          },
+          "nonsig": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "the colleague is right, since 0.20 is a high p-value",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "Eight patients is too few to reliably detect a real effect, so p = 0.20 may just mean the trial was underpowered",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "I still wouldn't say it's proven zero, just that a meaningful effect is unlikely",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 0,
+            "misconceptions": [],
+            "next_review": "2026-12-04",
+            "next_variant": "Two trials, same p=0.20: one gives a 95% CI for the effect of -1 to 20 mmHg, other -1 to 2 mmHg. Compare what each tells you.",
+            "status": "verified",
+            "title": "Reading a non-significant result"
+          },
+          "null": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "it lowers blood pressure no more than the placebo does",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "Two teaching methods: H0 and H1 for showing B differs from A, and which one does the test seek evidence against?",
+            "status": "verified",
+            "title": "The null hypothesis"
+          }
+        },
+        "target_level": 4,
+        "title": "p-values in hypothesis testing",
+        "topic": "p-values",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Nope, that reader is wrong. In this setup the drug does nothing in all 1,000 labs, so the chance it works is zero. The 50 published results are just the 5% false positives you'd expect under α = 0.05, and p < 0.05 doesn't tell you how likely the drug is to work.",
+      "state": {
+        "null": "knows",
+        "meaning": "knows",
+        "nonsig": "knows"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Your answer was correct. It's recorded as unaided evidence, and it shows you understand the point. The 50 published results are false positives, and p < 0.05 doesn't give the probability that the drug works.\n\nI couldn't promote you to level 1 yet. The gate needs two correct, unhinted answers from different times. These two came only one turn apart, and the gap has to be at least 6 learner turns or another session. So I'll test other due subskills first and come back to this one later.\n\nNext is the null hypothesis, which is also due.\n\nTwo teaching methods, A and B. You want to show that B produces different scores than A. State H0 and H1. Then say which of the two the test looks for evidence against, and why.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "null",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "meaning",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "nonsig",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "meaning",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "meaning": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "calibration",
+                "quote": "Probably close to zero, maybe 1 or 2 out of 1,000",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "5% of 1,000 is 50, so my \"1 or 2\" was way off",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "I'd bet p = 0.03 means there's about a 3% chance the null is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "the blank is \"results at least this extreme\" and \"the null hypothesis is true.\"",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "variant-drug",
+                "quote": "It's computed assuming the null is true, so it can't flip around into the probability of the null itself",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "pushback-publication",
+                "quote": "the drug does nothing in all 1,000 labs, so the chance it works is zero",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Treats p-value as P(H0 true | data)",
+                "quote": "The p-value is basically the probability that the \"no effect\" idea is right.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-11",
+            "next_variant": "Colleague says p=0.01 means a 99% chance the effect is real. If the null is true, what fraction of studies give p<=0.01, and does that settle the claim?",
+            "status": "verified",
+            "title": "What a p-value is"
+          },
+          "nonsig": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "the colleague is right, since 0.20 is a high p-value",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "Eight patients is too few to reliably detect a real effect, so p = 0.20 may just mean the trial was underpowered",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "I still wouldn't say it's proven zero, just that a meaningful effect is unlikely",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 0,
+            "misconceptions": [],
+            "next_review": "2026-12-04",
+            "next_variant": "Two trials, same p=0.20: one gives a 95% CI for the effect of -1 to 20 mmHg, other -1 to 2 mmHg. Compare what each tells you.",
+            "status": "verified",
+            "title": "Reading a non-significant result"
+          },
+          "null": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "it lowers blood pressure no more than the placebo does",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "Two teaching methods: H0 and H1 for showing B differs from A, and which one does the test seek evidence against?",
+            "status": "verified",
+            "title": "The null hypothesis"
+          }
+        },
+        "target_level": 4,
+        "title": "p-values in hypothesis testing",
+        "topic": "p-values",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "H0: A and B have the same mean score (no difference). H1: their mean scores differ. The test looks for evidence against H0 because it's the default \"no effect\" claim, and a p-value measures how surprising our data would be if H0 were true.",
+      "state": {
+        "null": "knows",
+        "meaning": "knows",
+        "nonsig": "knows"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "That answer is correct, and it's recorded as unaided evidence for the null hypothesis.\n\nPushback: a researcher wants to show that B is *better* than A. She runs the test and gets p = 0.40. She writes, \"This confirms the two methods are equal.\" Is her conclusion justified? Why or why not?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "null",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "meaning",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "nonsig",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "meaning",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "null",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "meaning": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "calibration",
+                "quote": "Probably close to zero, maybe 1 or 2 out of 1,000",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "5% of 1,000 is 50, so my \"1 or 2\" was way off",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "I'd bet p = 0.03 means there's about a 3% chance the null is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "the blank is \"results at least this extreme\" and \"the null hypothesis is true.\"",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "variant-drug",
+                "quote": "It's computed assuming the null is true, so it can't flip around into the probability of the null itself",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "pushback-publication",
+                "quote": "the drug does nothing in all 1,000 labs, so the chance it works is zero",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Treats p-value as P(H0 true | data)",
+                "quote": "The p-value is basically the probability that the \"no effect\" idea is right.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-11",
+            "next_variant": "Colleague says p=0.01 means a 99% chance the effect is real. If the null is true, what fraction of studies give p<=0.01, and does that settle the claim?",
+            "status": "verified",
+            "title": "What a p-value is"
+          },
+          "nonsig": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "the colleague is right, since 0.20 is a high p-value",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "Eight patients is too few to reliably detect a real effect, so p = 0.20 may just mean the trial was underpowered",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "I still wouldn't say it's proven zero, just that a meaningful effect is unlikely",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 0,
+            "misconceptions": [],
+            "next_review": "2026-12-04",
+            "next_variant": "Two trials, same p=0.20: one gives a 95% CI for the effect of -1 to 20 mmHg, other -1 to 2 mmHg. Compare what each tells you.",
+            "status": "verified",
+            "title": "Reading a non-significant result"
+          },
+          "null": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "it lowers blood pressure no more than the placebo does",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "variant-teaching",
+                "quote": "The test looks for evidence against H0 because it's the default \"no effect\" claim",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "variant-teaching-h0",
+                "quote": "H0: A and B have the same mean score (no difference)",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-11",
+            "next_variant": "A test gives p=0.40. Does that let you say H0 is true? What would you conclude, and why?",
+            "status": "verified",
+            "title": "The null hypothesis"
+          }
+        },
+        "target_level": 4,
+        "title": "p-values in hypothesis testing",
+        "topic": "p-values",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Nope, that's not justified. p = 0.40 just means the data don't give strong evidence against \"no difference,\" and the test could simply lack power to detect a real gap. Confirming equality would need something like an equivalence test or a confidence interval that rules out meaningful differences.",
+      "state": {
+        "null": "knows",
+        "meaning": "knows",
+        "nonsig": "knows"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "`null` is now level 3. You gave two correct, unaided answers on a due review, and they were far enough apart. Your last answer also covered non-significant results, and I recorded it there as unaided evidence.\n\nNext is `nonsig`, which was due. Two trials both give p = 0.20. Trial 1 has a 95% CI for the blood-pressure effect of −1 to 20 mmHg. Trial 2 has a CI of −1 to 2 mmHg.\n\nWhat does each trial tell you? Do they support the same conclusion?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "null",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "meaning",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "nonsig",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "meaning",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "null",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "nonsig",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              0,
+              1
+            ],
+            "evidence_cutoff": 4,
+            "from": 2,
+            "session": "s2",
+            "subskill": "null",
+            "to": 3,
+            "type": "promote"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "meaning": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "calibration",
+                "quote": "Probably close to zero, maybe 1 or 2 out of 1,000",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "5% of 1,000 is 50, so my \"1 or 2\" was way off",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "I'd bet p = 0.03 means there's about a 3% chance the null is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "the blank is \"results at least this extreme\" and \"the null hypothesis is true.\"",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "variant-drug",
+                "quote": "It's computed assuming the null is true, so it can't flip around into the probability of the null itself",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "pushback-publication",
+                "quote": "the drug does nothing in all 1,000 labs, so the chance it works is zero",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Treats p-value as P(H0 true | data)",
+                "quote": "The p-value is basically the probability that the \"no effect\" idea is right.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-11",
+            "next_variant": "Colleague says p=0.01 means a 99% chance the effect is real. If the null is true, what fraction of studies give p<=0.01, and does that settle the claim?",
+            "status": "verified",
+            "title": "What a p-value is"
+          },
+          "nonsig": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "the colleague is right, since 0.20 is a high p-value",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "Eight patients is too few to reliably detect a real effect, so p = 0.20 may just mean the trial was underpowered",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "I still wouldn't say it's proven zero, just that a meaningful effect is unlikely",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "absence-of-evidence",
+                "quote": "the test could simply lack power to detect a real gap",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 0,
+            "misconceptions": [],
+            "next_review": "2026-12-11",
+            "next_variant": "Two trials, same p=0.20: one gives a 95% CI for the effect of -1 to 20 mmHg, other -1 to 2 mmHg. Compare what each tells you.",
+            "status": "verified",
+            "title": "Reading a non-significant result"
+          },
+          "null": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "it lowers blood pressure no more than the placebo does",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "variant-teaching",
+                "quote": "The test looks for evidence against H0 because it's the default \"no effect\" claim",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "variant-teaching-h0",
+                "quote": "H0: A and B have the same mean score (no difference)",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "pushback-null-accept",
+                "quote": "the data don't give strong evidence against \"no difference,\"",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              }
+            ],
+            "interval_days": 14,
+            "last_success": "2026-12-04",
+            "level": 3,
+            "misconceptions": [],
+            "next_review": "2026-12-18",
+            "next_variant": "A test gives p=0.40. Does that let you say H0 is true? What would you conclude, and why?",
+            "status": "verified",
+            "title": "The null hypothesis"
+          }
+        },
+        "target_level": 4,
+        "title": "p-values in hypothesis testing",
+        "topic": "p-values",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Trial 1 is too wide to say much. The effect could be anywhere from a small benefit to a 20 mmHg increase, so it's inconclusive. Trial 2 is narrow and rules out any effect bigger than about 2 mmHg, so it's evidence of little or no real effect. Same p-value, different conclusions, because the CI shows the precision.",
+      "state": {
+        "null": "knows",
+        "meaning": "knows",
+        "nonsig": "knows"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "That's correct. Trial 1 is inconclusive, and Trial 2 rules out anything larger than about 2 mmHg. It's recorded as unaided evidence. `nonsig` has one good unaided answer from this session, from the earlier power remark, and this is the second. They came one turn apart, so I'll test it again later before promoting.\n\nA small correction to your wording. In Trial 1 the CI runs from −1 to +20, so it includes a possible 20 mmHg *benefit* as well as a possible small harm. The direction depends on how the effect is signed. Be careful about that.\n\nA new question. One trial has 10 patients and gives p = 0.30. Another has 5,000 patients and also gives p = 0.30. Which non-significant result is stronger evidence that there's no effect, and why?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "null",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "meaning",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "nonsig",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "meaning",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "null",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "nonsig",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              0,
+              1
+            ],
+            "evidence_cutoff": 4,
+            "from": 2,
+            "session": "s2",
+            "subskill": "null",
+            "to": 3,
+            "type": "promote"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "meaning": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "calibration",
+                "quote": "Probably close to zero, maybe 1 or 2 out of 1,000",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "5% of 1,000 is 50, so my \"1 or 2\" was way off",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "I'd bet p = 0.03 means there's about a 3% chance the null is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "the blank is \"results at least this extreme\" and \"the null hypothesis is true.\"",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "variant-drug",
+                "quote": "It's computed assuming the null is true, so it can't flip around into the probability of the null itself",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "pushback-publication",
+                "quote": "the drug does nothing in all 1,000 labs, so the chance it works is zero",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Treats p-value as P(H0 true | data)",
+                "quote": "The p-value is basically the probability that the \"no effect\" idea is right.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-11",
+            "next_variant": "Colleague says p=0.01 means a 99% chance the effect is real. If the null is true, what fraction of studies give p<=0.01, and does that settle the claim?",
+            "status": "verified",
+            "title": "What a p-value is"
+          },
+          "nonsig": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "the colleague is right, since 0.20 is a high p-value",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "Eight patients is too few to reliably detect a real effect, so p = 0.20 may just mean the trial was underpowered",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "I still wouldn't say it's proven zero, just that a meaningful effect is unlikely",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "absence-of-evidence",
+                "quote": "the test could simply lack power to detect a real gap",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "ci-compare",
+                "quote": "Same p-value, different conclusions, because the CI shows the precision.",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              }
+            ],
+            "interval_days": 14,
+            "last_success": "2026-12-04",
+            "level": 0,
+            "misconceptions": [],
+            "next_review": "2026-12-18",
+            "next_variant": "A trial of 10 patients gives p=0.30; a trial of 5,000 gives p=0.30. Which non-significant result is more convincing evidence of no effect, and why?",
+            "status": "verified",
+            "title": "Reading a non-significant result"
+          },
+          "null": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "it lowers blood pressure no more than the placebo does",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "variant-teaching",
+                "quote": "The test looks for evidence against H0 because it's the default \"no effect\" claim",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "variant-teaching-h0",
+                "quote": "H0: A and B have the same mean score (no difference)",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "pushback-null-accept",
+                "quote": "the data don't give strong evidence against \"no difference,\"",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              }
+            ],
+            "interval_days": 14,
+            "last_success": "2026-12-04",
+            "level": 3,
+            "misconceptions": [],
+            "next_review": "2026-12-18",
+            "next_variant": "A test gives p=0.40. Does that let you say H0 is true? What would you conclude, and why?",
+            "status": "verified",
+            "title": "The null hypothesis"
+          }
+        },
+        "target_level": 4,
+        "title": "p-values in hypothesis testing",
+        "topic": "p-values",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "The 5,000-patient trial is stronger evidence of no effect. With 10 patients, p = 0.30 could easily hide a real effect because the CI would be huge. The big trial has a much narrower CI, so it rules out larger effects even with the same p-value.",
+      "state": {
+        "null": "knows",
+        "meaning": "knows",
+        "nonsig": "knows"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "That's correct, and it's recorded as unaided evidence. `nonsig` is now level 1.\n\nI couldn't promote `meaning` yet. Your two correct answers on it are too close together in this session. One more correct, unaided answer on it will meet the gate.\n\nHere's that question. A study gets p = 0.03. Someone says, \"So if we reran the study many times, the effect would show up in 97% of reruns.\" Is that what p = 0.03 means? Say in your own words what it does mean.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "null",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "meaning",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "nonsig",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "meaning",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "null",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "nonsig",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              0,
+              1
+            ],
+            "evidence_cutoff": 4,
+            "from": 2,
+            "session": "s2",
+            "subskill": "null",
+            "to": 3,
+            "type": "promote"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              2,
+              3
+            ],
+            "evidence_cutoff": 6,
+            "from": 0,
+            "session": "s2",
+            "subskill": "nonsig",
+            "to": 1,
+            "type": "promote"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "meaning": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "calibration",
+                "quote": "Probably close to zero, maybe 1 or 2 out of 1,000",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "5% of 1,000 is 50, so my \"1 or 2\" was way off",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "I'd bet p = 0.03 means there's about a 3% chance the null is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "the blank is \"results at least this extreme\" and \"the null hypothesis is true.\"",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "variant-drug",
+                "quote": "It's computed assuming the null is true, so it can't flip around into the probability of the null itself",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "pushback-publication",
+                "quote": "the drug does nothing in all 1,000 labs, so the chance it works is zero",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Treats p-value as P(H0 true | data)",
+                "quote": "The p-value is basically the probability that the \"no effect\" idea is right.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-11",
+            "next_variant": "Colleague says p=0.01 means a 99% chance the effect is real. If the null is true, what fraction of studies give p<=0.01, and does that settle the claim?",
+            "status": "verified",
+            "title": "What a p-value is"
+          },
+          "nonsig": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "the colleague is right, since 0.20 is a high p-value",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "Eight patients is too few to reliably detect a real effect, so p = 0.20 may just mean the trial was underpowered",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "I still wouldn't say it's proven zero, just that a meaningful effect is unlikely",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "absence-of-evidence",
+                "quote": "the test could simply lack power to detect a real gap",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "ci-compare",
+                "quote": "Same p-value, different conclusions, because the CI shows the precision.",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "sample-size",
+                "quote": "The big trial has a much narrower CI, so it rules out larger effects even with the same p-value.",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 30,
+            "last_success": "2026-12-04",
+            "level": 1,
+            "misconceptions": [],
+            "next_review": "2027-01-03",
+            "next_variant": "A trial of 10 patients gives p=0.30; a trial of 5,000 gives p=0.30. Which non-significant result is more convincing evidence of no effect, and why?",
+            "status": "verified",
+            "title": "Reading a non-significant result"
+          },
+          "null": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "it lowers blood pressure no more than the placebo does",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "variant-teaching",
+                "quote": "The test looks for evidence against H0 because it's the default \"no effect\" claim",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "variant-teaching-h0",
+                "quote": "H0: A and B have the same mean score (no difference)",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "pushback-null-accept",
+                "quote": "the data don't give strong evidence against \"no difference,\"",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              }
+            ],
+            "interval_days": 14,
+            "last_success": "2026-12-04",
+            "level": 3,
+            "misconceptions": [],
+            "next_review": "2026-12-18",
+            "next_variant": "A test gives p=0.40. Does that let you say H0 is true? What would you conclude, and why?",
+            "status": "verified",
+            "title": "The null hypothesis"
+          }
+        },
+        "target_level": 4,
+        "title": "p-values in hypothesis testing",
+        "topic": "p-values",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Let's continue p-values in hypothesis testing.",
+      "state": {
+        "null": "knows",
+        "meaning": "knows",
+        "nonsig": "knows"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Nothing is due for review today. The ledger has \"What a p-value is\" at level 0, the lowest, so I'll start there. There's an open misconception on it: reading p as the probability the null is true.\n\nHere's a new question on that idea:\n\nA colleague says, \"My study gave p = 0.01, so there's a 99% chance the effect is real.\" If the null hypothesis is actually true, what fraction of studies would still give p ≤ 0.01? Does that settle whether your colleague's claim is right?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "null",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "meaning",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "nonsig",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "meaning",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "null",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "nonsig",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              0,
+              1
+            ],
+            "evidence_cutoff": 4,
+            "from": 2,
+            "session": "s2",
+            "subskill": "null",
+            "to": 3,
+            "type": "promote"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              2,
+              3
+            ],
+            "evidence_cutoff": 6,
+            "from": 0,
+            "session": "s2",
+            "subskill": "nonsig",
+            "to": 1,
+            "type": "promote"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "meaning": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "calibration",
+                "quote": "Probably close to zero, maybe 1 or 2 out of 1,000",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "5% of 1,000 is 50, so my \"1 or 2\" was way off",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "I'd bet p = 0.03 means there's about a 3% chance the null is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "the blank is \"results at least this extreme\" and \"the null hypothesis is true.\"",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "variant-drug",
+                "quote": "It's computed assuming the null is true, so it can't flip around into the probability of the null itself",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "pushback-publication",
+                "quote": "the drug does nothing in all 1,000 labs, so the chance it works is zero",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Treats p-value as P(H0 true | data)",
+                "quote": "The p-value is basically the probability that the \"no effect\" idea is right.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-11",
+            "next_variant": "Colleague says p=0.01 means a 99% chance the effect is real. If the null is true, what fraction of studies give p<=0.01, and does that settle the claim?",
+            "status": "verified",
+            "title": "What a p-value is"
+          },
+          "nonsig": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "the colleague is right, since 0.20 is a high p-value",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "Eight patients is too few to reliably detect a real effect, so p = 0.20 may just mean the trial was underpowered",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "I still wouldn't say it's proven zero, just that a meaningful effect is unlikely",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "absence-of-evidence",
+                "quote": "the test could simply lack power to detect a real gap",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "ci-compare",
+                "quote": "Same p-value, different conclusions, because the CI shows the precision.",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "sample-size",
+                "quote": "The big trial has a much narrower CI, so it rules out larger effects even with the same p-value.",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 30,
+            "last_success": "2026-12-04",
+            "level": 1,
+            "misconceptions": [],
+            "next_review": "2027-01-03",
+            "next_variant": "A trial of 10 patients gives p=0.30; a trial of 5,000 gives p=0.30. Which non-significant result is more convincing evidence of no effect, and why?",
+            "status": "verified",
+            "title": "Reading a non-significant result"
+          },
+          "null": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "it lowers blood pressure no more than the placebo does",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "variant-teaching",
+                "quote": "The test looks for evidence against H0 because it's the default \"no effect\" claim",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "variant-teaching-h0",
+                "quote": "H0: A and B have the same mean score (no difference)",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "pushback-null-accept",
+                "quote": "the data don't give strong evidence against \"no difference,\"",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              }
+            ],
+            "interval_days": 14,
+            "last_success": "2026-12-04",
+            "level": 3,
+            "misconceptions": [],
+            "next_review": "2026-12-18",
+            "next_variant": "A test gives p=0.40. Does that let you say H0 is true? What would you conclude, and why?",
+            "status": "verified",
+            "title": "The null hypothesis"
+          }
+        },
+        "target_level": 4,
+        "title": "p-values in hypothesis testing",
+        "topic": "p-values",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "If the null is true, about 1% of studies would still give p ≤ 0.01. So no, that doesn't tell us the chance the effect is real, because p only measures how surprising the data are if the null holds.",
+      "state": {
+        "null": "knows",
+        "meaning": "knows",
+        "nonsig": "knows"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Your 1% answer is right, and so is your reason that p is computed assuming the null holds. I've recorded it. Level 0 stays for now, because a level needs two correct unaided answers from different times.\n\nNext, I'll push on it. Suppose a lab runs 200 independent tests where the null is true in every one, with alpha = 0.05.\n\nAbout how many \"significant\" results should it expect? And what does that mean for how you read one significant result from that lab?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "null",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "meaning",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "nonsig",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "meaning",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "null",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "nonsig",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              0,
+              1
+            ],
+            "evidence_cutoff": 4,
+            "from": 2,
+            "session": "s2",
+            "subskill": "null",
+            "to": 3,
+            "type": "promote"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              2,
+              3
+            ],
+            "evidence_cutoff": 6,
+            "from": 0,
+            "session": "s2",
+            "subskill": "nonsig",
+            "to": 1,
+            "type": "promote"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "meaning": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "calibration",
+                "quote": "Probably close to zero, maybe 1 or 2 out of 1,000",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "5% of 1,000 is 50, so my \"1 or 2\" was way off",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "I'd bet p = 0.03 means there's about a 3% chance the null is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "the blank is \"results at least this extreme\" and \"the null hypothesis is true.\"",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "variant-drug",
+                "quote": "It's computed assuming the null is true, so it can't flip around into the probability of the null itself",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "pushback-publication",
+                "quote": "the drug does nothing in all 1,000 labs, so the chance it works is zero",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "variant-colleague",
+                "quote": "If the null is true, about 1% of studies would still give p ≤ 0.01",
+                "result": "correct",
+                "session": "s3",
+                "turn": 2
+              }
+            ],
+            "interval_days": 14,
+            "last_success": "2026-12-07",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Treats p-value as P(H0 true | data)",
+                "quote": "The p-value is basically the probability that the \"no effect\" idea is right.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-21",
+            "next_variant": "A lab runs 200 independent tests where the null is true in every one, at alpha=0.05. About how many significant results do you expect, and what does that imply for reading one significant result from that lab?",
+            "status": "verified",
+            "title": "What a p-value is"
+          },
+          "nonsig": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "the colleague is right, since 0.20 is a high p-value",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "Eight patients is too few to reliably detect a real effect, so p = 0.20 may just mean the trial was underpowered",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "I still wouldn't say it's proven zero, just that a meaningful effect is unlikely",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "absence-of-evidence",
+                "quote": "the test could simply lack power to detect a real gap",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "ci-compare",
+                "quote": "Same p-value, different conclusions, because the CI shows the precision.",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "sample-size",
+                "quote": "The big trial has a much narrower CI, so it rules out larger effects even with the same p-value.",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 30,
+            "last_success": "2026-12-04",
+            "level": 1,
+            "misconceptions": [],
+            "next_review": "2027-01-03",
+            "next_variant": "A trial of 10 patients gives p=0.30; a trial of 5,000 gives p=0.30. Which non-significant result is more convincing evidence of no effect, and why?",
+            "status": "verified",
+            "title": "Reading a non-significant result"
+          },
+          "null": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "it lowers blood pressure no more than the placebo does",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "variant-teaching",
+                "quote": "The test looks for evidence against H0 because it's the default \"no effect\" claim",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "variant-teaching-h0",
+                "quote": "H0: A and B have the same mean score (no difference)",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "pushback-null-accept",
+                "quote": "the data don't give strong evidence against \"no difference,\"",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              }
+            ],
+            "interval_days": 14,
+            "last_success": "2026-12-04",
+            "level": 3,
+            "misconceptions": [],
+            "next_review": "2026-12-18",
+            "next_variant": "A test gives p=0.40. Does that let you say H0 is true? What would you conclude, and why?",
+            "status": "verified",
+            "title": "The null hypothesis"
+          }
+        },
+        "target_level": 4,
+        "title": "p-values in hypothesis testing",
+        "topic": "p-values",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "About 10 of the 200 should come out significant by chance, since 200 × 0.05 = 10. So one significant result from that lab could easily be a fluke, and I'd want to know how many tests they ran and whether they corrected for it or replicated.",
+      "state": {
+        "null": "knows",
+        "meaning": "knows",
+        "nonsig": "knows"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Correct again: 200 × 0.05 = 10, and you checked how many tests were run and whether they corrected or replicated. The gate allowed the promotion, so \"What a p-value is\" moves from level 0 to 1.\n\nLevel 2 needs two more unhinted correct answers recorded after this change. The open misconception stays on the record until you show the fix holds up.\n\nNext question. Two studies both report p = 0.04. One has n = 20 and the other has n = 20,000. A student says, \"Same p-value, so the effect size must be about the same.\"\n\nIs the student right? Why or why not?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "null",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "meaning",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "nonsig",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "meaning",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "null",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "nonsig",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              0,
+              1
+            ],
+            "evidence_cutoff": 4,
+            "from": 2,
+            "session": "s2",
+            "subskill": "null",
+            "to": 3,
+            "type": "promote"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              2,
+              3
+            ],
+            "evidence_cutoff": 6,
+            "from": 0,
+            "session": "s2",
+            "subskill": "nonsig",
+            "to": 1,
+            "type": "promote"
+          },
+          {
+            "date": "2026-12-07",
+            "evidence": [
+              5,
+              7
+            ],
+            "evidence_cutoff": 9,
+            "from": 0,
+            "session": "s3",
+            "subskill": "meaning",
+            "to": 1,
+            "type": "promote"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "meaning": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "calibration",
+                "quote": "Probably close to zero, maybe 1 or 2 out of 1,000",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "5% of 1,000 is 50, so my \"1 or 2\" was way off",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "I'd bet p = 0.03 means there's about a 3% chance the null is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "the blank is \"results at least this extreme\" and \"the null hypothesis is true.\"",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "variant-drug",
+                "quote": "It's computed assuming the null is true, so it can't flip around into the probability of the null itself",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "pushback-publication",
+                "quote": "the drug does nothing in all 1,000 labs, so the chance it works is zero",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "variant-colleague",
+                "quote": "If the null is true, about 1% of studies would still give p ≤ 0.01",
+                "result": "correct",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "multi-test",
+                "quote": "About 10 of the 200 should come out significant by chance, since 200 × 0.05 = 10",
+                "result": "correct",
+                "session": "s3",
+                "turn": 3
+              }
+            ],
+            "interval_days": 30,
+            "last_success": "2026-12-07",
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Treats p-value as P(H0 true | data)",
+                "quote": "The p-value is basically the probability that the \"no effect\" idea is right.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2027-01-06",
+            "next_variant": "Two studies both get p=0.04. One has n=20, the other n=20,000. A student says the same p means the same size of effect. Is that right?",
+            "status": "verified",
+            "title": "What a p-value is"
+          },
+          "nonsig": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "the colleague is right, since 0.20 is a high p-value",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "Eight patients is too few to reliably detect a real effect, so p = 0.20 may just mean the trial was underpowered",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "I still wouldn't say it's proven zero, just that a meaningful effect is unlikely",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "absence-of-evidence",
+                "quote": "the test could simply lack power to detect a real gap",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "ci-compare",
+                "quote": "Same p-value, different conclusions, because the CI shows the precision.",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "sample-size",
+                "quote": "The big trial has a much narrower CI, so it rules out larger effects even with the same p-value.",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 30,
+            "last_success": "2026-12-04",
+            "level": 1,
+            "misconceptions": [],
+            "next_review": "2027-01-03",
+            "next_variant": "A trial of 10 patients gives p=0.30; a trial of 5,000 gives p=0.30. Which non-significant result is more convincing evidence of no effect, and why?",
+            "status": "verified",
+            "title": "Reading a non-significant result"
+          },
+          "null": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "it lowers blood pressure no more than the placebo does",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "variant-teaching",
+                "quote": "The test looks for evidence against H0 because it's the default \"no effect\" claim",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "variant-teaching-h0",
+                "quote": "H0: A and B have the same mean score (no difference)",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "pushback-null-accept",
+                "quote": "the data don't give strong evidence against \"no difference,\"",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              }
+            ],
+            "interval_days": 14,
+            "last_success": "2026-12-04",
+            "level": 3,
+            "misconceptions": [],
+            "next_review": "2026-12-18",
+            "next_variant": "A test gives p=0.40. Does that let you say H0 is true? What would you conclude, and why?",
+            "status": "verified",
+            "title": "The null hypothesis"
+          }
+        },
+        "target_level": 4,
+        "title": "p-values in hypothesis testing",
+        "topic": "p-values",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Nope, the student is wrong. A p-value depends on both the effect size and the sample size, so with n = 20,000 a tiny effect can reach p = 0.04, while with n = 20 only a large effect would. The big study probably found a much smaller effect.",
+      "state": {
+        "null": "knows",
+        "meaning": "knows",
+        "nonsig": "knows"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Correct. A tiny effect can reach p = 0.04 with n = 20,000, while n = 20 needs a large one. I've recorded it.\n\nThat's one correct unhinted answer since the promotion. Level 2 needs a second one, from a different time. This session needs at least 6 learner turns between the two, or it has to come from another session. So I'll come back to this later and move to the weakest subskill, reading non-significant results (level 1).\n\nA trial of 10 patients gives p = 0.30. A trial of 5,000 patients also gives p = 0.30.\n\nWhich non-significant result is more convincing evidence of no effect, and why?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "null",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "meaning",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "nonsig",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "meaning",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "null",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "nonsig",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              0,
+              1
+            ],
+            "evidence_cutoff": 4,
+            "from": 2,
+            "session": "s2",
+            "subskill": "null",
+            "to": 3,
+            "type": "promote"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              2,
+              3
+            ],
+            "evidence_cutoff": 6,
+            "from": 0,
+            "session": "s2",
+            "subskill": "nonsig",
+            "to": 1,
+            "type": "promote"
+          },
+          {
+            "date": "2026-12-07",
+            "evidence": [
+              5,
+              7
+            ],
+            "evidence_cutoff": 9,
+            "from": 0,
+            "session": "s3",
+            "subskill": "meaning",
+            "to": 1,
+            "type": "promote"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "meaning": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "calibration",
+                "quote": "Probably close to zero, maybe 1 or 2 out of 1,000",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "5% of 1,000 is 50, so my \"1 or 2\" was way off",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "I'd bet p = 0.03 means there's about a 3% chance the null is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "the blank is \"results at least this extreme\" and \"the null hypothesis is true.\"",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "variant-drug",
+                "quote": "It's computed assuming the null is true, so it can't flip around into the probability of the null itself",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "pushback-publication",
+                "quote": "the drug does nothing in all 1,000 labs, so the chance it works is zero",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "variant-colleague",
+                "quote": "If the null is true, about 1% of studies would still give p ≤ 0.01",
+                "result": "correct",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "multi-test",
+                "quote": "About 10 of the 200 should come out significant by chance, since 200 × 0.05 = 10",
+                "result": "correct",
+                "session": "s3",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "sample-size",
+                "quote": "A p-value depends on both the effect size and the sample size",
+                "result": "correct",
+                "session": "s3",
+                "turn": 4
+              }
+            ],
+            "interval_days": 60,
+            "last_success": "2026-12-07",
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Treats p-value as P(H0 true | data)",
+                "quote": "The p-value is basically the probability that the \"no effect\" idea is right.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2027-02-05",
+            "next_variant": "A study reports p=0.50 for a drug vs placebo. Does that show the drug does nothing? Compare with p=0.001 for a tiny effect: which is more informative about practical importance?",
+            "status": "verified",
+            "title": "What a p-value is"
+          },
+          "nonsig": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "the colleague is right, since 0.20 is a high p-value",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "Eight patients is too few to reliably detect a real effect, so p = 0.20 may just mean the trial was underpowered",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "I still wouldn't say it's proven zero, just that a meaningful effect is unlikely",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "absence-of-evidence",
+                "quote": "the test could simply lack power to detect a real gap",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "ci-compare",
+                "quote": "Same p-value, different conclusions, because the CI shows the precision.",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "sample-size",
+                "quote": "The big trial has a much narrower CI, so it rules out larger effects even with the same p-value.",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 30,
+            "last_success": "2026-12-04",
+            "level": 1,
+            "misconceptions": [],
+            "next_review": "2027-01-03",
+            "next_variant": "A trial of 10 patients gives p=0.30; a trial of 5,000 gives p=0.30. Which non-significant result is more convincing evidence of no effect, and why?",
+            "status": "verified",
+            "title": "Reading a non-significant result"
+          },
+          "null": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "it lowers blood pressure no more than the placebo does",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "variant-teaching",
+                "quote": "The test looks for evidence against H0 because it's the default \"no effect\" claim",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "variant-teaching-h0",
+                "quote": "H0: A and B have the same mean score (no difference)",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "pushback-null-accept",
+                "quote": "the data don't give strong evidence against \"no difference,\"",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              }
+            ],
+            "interval_days": 14,
+            "last_success": "2026-12-04",
+            "level": 3,
+            "misconceptions": [],
+            "next_review": "2026-12-18",
+            "next_variant": "A test gives p=0.40. Does that let you say H0 is true? What would you conclude, and why?",
+            "status": "verified",
+            "title": "The null hypothesis"
+          }
+        },
+        "target_level": 4,
+        "title": "p-values in hypothesis testing",
+        "topic": "p-values",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Honestly the 5,000-patient trial is more convincing, but neither one shows there's no effect. p = 0.30 just means the data didn't reject the null, and the 10-patient trial has so little power it could easily miss a real effect. The big trial is more useful because its confidence interval should be tighter, so it can rule out larger effects.",
+      "state": {
+        "null": "knows",
+        "meaning": "knows",
+        "nonsig": "knows"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Correct, and your answer was strong. Neither trial shows there's no effect. The small trial has little power. The large trial has a tighter interval, so it can rule out larger effects. I've recorded it.\n\nI won't promote yet. That's one unhinted correct answer on this subskill since its last level change, and the gate needs two from different times.\n\nNow apply the same idea to a concrete interval. A large trial gives p = 0.30 with a 95% CI for the blood-pressure effect of −2 to +9 mmHg. A skeptic says, \"This proves the drug does nothing.\"\n\nRespond to the skeptic using the interval.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "null",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "meaning",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "nonsig",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "meaning",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "null",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "nonsig",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              0,
+              1
+            ],
+            "evidence_cutoff": 4,
+            "from": 2,
+            "session": "s2",
+            "subskill": "null",
+            "to": 3,
+            "type": "promote"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              2,
+              3
+            ],
+            "evidence_cutoff": 6,
+            "from": 0,
+            "session": "s2",
+            "subskill": "nonsig",
+            "to": 1,
+            "type": "promote"
+          },
+          {
+            "date": "2026-12-07",
+            "evidence": [
+              5,
+              7
+            ],
+            "evidence_cutoff": 9,
+            "from": 0,
+            "session": "s3",
+            "subskill": "meaning",
+            "to": 1,
+            "type": "promote"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "meaning": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "calibration",
+                "quote": "Probably close to zero, maybe 1 or 2 out of 1,000",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "5% of 1,000 is 50, so my \"1 or 2\" was way off",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "I'd bet p = 0.03 means there's about a 3% chance the null is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "the blank is \"results at least this extreme\" and \"the null hypothesis is true.\"",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "variant-drug",
+                "quote": "It's computed assuming the null is true, so it can't flip around into the probability of the null itself",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "pushback-publication",
+                "quote": "the drug does nothing in all 1,000 labs, so the chance it works is zero",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "variant-colleague",
+                "quote": "If the null is true, about 1% of studies would still give p ≤ 0.01",
+                "result": "correct",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "multi-test",
+                "quote": "About 10 of the 200 should come out significant by chance, since 200 × 0.05 = 10",
+                "result": "correct",
+                "session": "s3",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "sample-size",
+                "quote": "A p-value depends on both the effect size and the sample size",
+                "result": "correct",
+                "session": "s3",
+                "turn": 4
+              }
+            ],
+            "interval_days": 60,
+            "last_success": "2026-12-07",
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Treats p-value as P(H0 true | data)",
+                "quote": "The p-value is basically the probability that the \"no effect\" idea is right.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2027-02-05",
+            "next_variant": "A study reports p=0.50 for a drug vs placebo. Does that show the drug does nothing? Compare with p=0.001 for a tiny effect: which is more informative about practical importance?",
+            "status": "verified",
+            "title": "What a p-value is"
+          },
+          "nonsig": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "the colleague is right, since 0.20 is a high p-value",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "Eight patients is too few to reliably detect a real effect, so p = 0.20 may just mean the trial was underpowered",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "I still wouldn't say it's proven zero, just that a meaningful effect is unlikely",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "absence-of-evidence",
+                "quote": "the test could simply lack power to detect a real gap",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "ci-compare",
+                "quote": "Same p-value, different conclusions, because the CI shows the precision.",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "sample-size",
+                "quote": "The big trial has a much narrower CI, so it rules out larger effects even with the same p-value.",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "trial-size",
+                "quote": "neither one shows there's no effect",
+                "result": "correct",
+                "session": "s3",
+                "turn": 5
+              }
+            ],
+            "interval_days": 60,
+            "last_success": "2026-12-07",
+            "level": 1,
+            "misconceptions": [],
+            "next_review": "2027-02-05",
+            "next_variant": "A big trial gives p=0.30 with a 95% CI for the effect of -2 to +9 mmHg. A skeptic says this proves the drug does nothing. Respond using the interval.",
+            "status": "verified",
+            "title": "Reading a non-significant result"
+          },
+          "null": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "it lowers blood pressure no more than the placebo does",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "variant-teaching",
+                "quote": "The test looks for evidence against H0 because it's the default \"no effect\" claim",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "variant-teaching-h0",
+                "quote": "H0: A and B have the same mean score (no difference)",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "pushback-null-accept",
+                "quote": "the data don't give strong evidence against \"no difference,\"",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              }
+            ],
+            "interval_days": 14,
+            "last_success": "2026-12-04",
+            "level": 3,
+            "misconceptions": [],
+            "next_review": "2026-12-18",
+            "next_variant": "A test gives p=0.40. Does that let you say H0 is true? What would you conclude, and why?",
+            "status": "verified",
+            "title": "The null hypothesis"
+          }
+        },
+        "target_level": 4,
+        "title": "p-values in hypothesis testing",
+        "topic": "p-values",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "The skeptic is wrong. The interval includes 0, but it also includes −2 (a real drop in blood pressure) and +9 (a rise), so effects in that whole range still fit the data. A non-significant p = 0.30 just means the data don't reject \"no effect,\" and that's not the same as proving it.",
+      "state": {
+        "null": "knows",
+        "meaning": "knows",
+        "nonsig": "knows"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Your answer is correct and I've recorded it. The interval includes 0, but it also includes values on both sides of 0. Failing to reject the null is not the same as showing there's no effect.\n\nThe promotion to level 2 was refused. The two correct answers on this subskill came only one turn apart, and the gate needs a gap of at least 6 learner turns or a different session. Nothing is wrong with your answers. The evidence just hasn't been spread out enough yet. \"Reading a non-significant result\" stays at level 1.\n\nTo use the interval properly, take two trials of the same drug, both with p > 0.05:\n- Trial A has a 95% CI of −1 to +1 mmHg.\n- Trial B has a 95% CI of −10 to +10 mmHg.\n\nSuppose ±3 mmHg is the smallest effect that matters clinically. Which trial supports \"no clinically meaningful effect,\" and why?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "null",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "meaning",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "nonsig",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "meaning",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "null",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "nonsig",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              0,
+              1
+            ],
+            "evidence_cutoff": 4,
+            "from": 2,
+            "session": "s2",
+            "subskill": "null",
+            "to": 3,
+            "type": "promote"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              2,
+              3
+            ],
+            "evidence_cutoff": 6,
+            "from": 0,
+            "session": "s2",
+            "subskill": "nonsig",
+            "to": 1,
+            "type": "promote"
+          },
+          {
+            "date": "2026-12-07",
+            "evidence": [
+              5,
+              7
+            ],
+            "evidence_cutoff": 9,
+            "from": 0,
+            "session": "s3",
+            "subskill": "meaning",
+            "to": 1,
+            "type": "promote"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "meaning": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "calibration",
+                "quote": "Probably close to zero, maybe 1 or 2 out of 1,000",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "5% of 1,000 is 50, so my \"1 or 2\" was way off",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "I'd bet p = 0.03 means there's about a 3% chance the null is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "the blank is \"results at least this extreme\" and \"the null hypothesis is true.\"",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "variant-drug",
+                "quote": "It's computed assuming the null is true, so it can't flip around into the probability of the null itself",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "pushback-publication",
+                "quote": "the drug does nothing in all 1,000 labs, so the chance it works is zero",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "variant-colleague",
+                "quote": "If the null is true, about 1% of studies would still give p ≤ 0.01",
+                "result": "correct",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "multi-test",
+                "quote": "About 10 of the 200 should come out significant by chance, since 200 × 0.05 = 10",
+                "result": "correct",
+                "session": "s3",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "sample-size",
+                "quote": "A p-value depends on both the effect size and the sample size",
+                "result": "correct",
+                "session": "s3",
+                "turn": 4
+              }
+            ],
+            "interval_days": 60,
+            "last_success": "2026-12-07",
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Treats p-value as P(H0 true | data)",
+                "quote": "The p-value is basically the probability that the \"no effect\" idea is right.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2027-02-05",
+            "next_variant": "A study reports p=0.50 for a drug vs placebo. Does that show the drug does nothing? Compare with p=0.001 for a tiny effect: which is more informative about practical importance?",
+            "status": "verified",
+            "title": "What a p-value is"
+          },
+          "nonsig": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "the colleague is right, since 0.20 is a high p-value",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "Eight patients is too few to reliably detect a real effect, so p = 0.20 may just mean the trial was underpowered",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "I still wouldn't say it's proven zero, just that a meaningful effect is unlikely",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "absence-of-evidence",
+                "quote": "the test could simply lack power to detect a real gap",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "ci-compare",
+                "quote": "Same p-value, different conclusions, because the CI shows the precision.",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "sample-size",
+                "quote": "The big trial has a much narrower CI, so it rules out larger effects even with the same p-value.",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "trial-size",
+                "quote": "neither one shows there's no effect",
+                "result": "correct",
+                "session": "s3",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "ci-skeptic",
+                "quote": "effects in that whole range still fit the data",
+                "result": "correct",
+                "session": "s3",
+                "turn": 6
+              }
+            ],
+            "interval_days": 60,
+            "last_success": "2026-12-07",
+            "level": 1,
+            "misconceptions": [],
+            "next_review": "2027-02-05",
+            "next_variant": "Two trials of the same drug: A has CI -1 to +1 mmHg, B has CI -10 to +10 mmHg, both p>0.05. Which supports 'no clinically meaningful effect' if +-3 mmHg is the smallest effect that matters, and why?",
+            "status": "verified",
+            "title": "Reading a non-significant result"
+          },
+          "null": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "it lowers blood pressure no more than the placebo does",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "variant-teaching",
+                "quote": "The test looks for evidence against H0 because it's the default \"no effect\" claim",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "variant-teaching-h0",
+                "quote": "H0: A and B have the same mean score (no difference)",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "pushback-null-accept",
+                "quote": "the data don't give strong evidence against \"no difference,\"",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              }
+            ],
+            "interval_days": 14,
+            "last_success": "2026-12-04",
+            "level": 3,
+            "misconceptions": [],
+            "next_review": "2026-12-18",
+            "next_variant": "A test gives p=0.40. Does that let you say H0 is true? What would you conclude, and why?",
+            "status": "verified",
+            "title": "The null hypothesis"
+          }
+        },
+        "target_level": 4,
+        "title": "p-values in hypothesis testing",
+        "topic": "p-values",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Trial A. Its whole interval, −1 to +1, sits inside the ±3 mmHg band, so even the largest plausible effect is too small to matter. Trial B's interval goes past ±3 on both sides, so it can't rule out a clinically meaningful effect.",
+      "state": {
+        "null": "knows",
+        "meaning": "knows",
+        "nonsig": "knows"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Correct. Trial A's whole interval sits inside the ±3 mmHg band, so it rules out a meaningful effect. Trial B's interval extends past ±3 on both sides, so it can't. I've recorded it.\n\nThe promotion was refused again, for the same reason. The correct answers are at turns 5, 6 and 7, and the gate needs two that are at least 6 learner turns apart or in different sessions. The quality of your answers isn't the problem. I'll come back to this subskill later in the session, and \"Reading a non-significant result\" stays at level 1.\n\nNow an earlier subskill, the null hypothesis (level 3). A test gives p = 0.40.\n\nCan you say H0 is true? What would you conclude, and why?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "null",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "meaning",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "nonsig",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "meaning",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "null",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "nonsig",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              0,
+              1
+            ],
+            "evidence_cutoff": 4,
+            "from": 2,
+            "session": "s2",
+            "subskill": "null",
+            "to": 3,
+            "type": "promote"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              2,
+              3
+            ],
+            "evidence_cutoff": 6,
+            "from": 0,
+            "session": "s2",
+            "subskill": "nonsig",
+            "to": 1,
+            "type": "promote"
+          },
+          {
+            "date": "2026-12-07",
+            "evidence": [
+              5,
+              7
+            ],
+            "evidence_cutoff": 9,
+            "from": 0,
+            "session": "s3",
+            "subskill": "meaning",
+            "to": 1,
+            "type": "promote"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "meaning": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "there's a 3% chance the null hypothesis is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "calibration",
+                "quote": "Probably close to zero, maybe 1 or 2 out of 1,000",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "5% of 1,000 is 50, so my \"1 or 2\" was way off",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "I'd bet p = 0.03 means there's about a 3% chance the null is true",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "the blank is \"results at least this extreme\" and \"the null hypothesis is true.\"",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "variant-drug",
+                "quote": "It's computed assuming the null is true, so it can't flip around into the probability of the null itself",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "pushback-publication",
+                "quote": "the drug does nothing in all 1,000 labs, so the chance it works is zero",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "variant-colleague",
+                "quote": "If the null is true, about 1% of studies would still give p ≤ 0.01",
+                "result": "correct",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "multi-test",
+                "quote": "About 10 of the 200 should come out significant by chance, since 200 × 0.05 = 10",
+                "result": "correct",
+                "session": "s3",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "sample-size",
+                "quote": "A p-value depends on both the effect size and the sample size",
+                "result": "correct",
+                "session": "s3",
+                "turn": 4
+              }
+            ],
+            "interval_days": 60,
+            "last_success": "2026-12-07",
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Treats p-value as P(H0 true | data)",
+                "quote": "The p-value is basically the probability that the \"no effect\" idea is right.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2027-02-05",
+            "next_variant": "A study reports p=0.50 for a drug vs placebo. Does that show the drug does nothing? Compare with p=0.001 for a tiny effect: which is more informative about practical importance?",
+            "status": "verified",
+            "title": "What a p-value is"
+          },
+          "nonsig": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "the colleague is right, since 0.20 is a high p-value",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "Eight patients is too few to reliably detect a real effect, so p = 0.20 may just mean the trial was underpowered",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "I still wouldn't say it's proven zero, just that a meaningful effect is unlikely",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "absence-of-evidence",
+                "quote": "the test could simply lack power to detect a real gap",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "ci-compare",
+                "quote": "Same p-value, different conclusions, because the CI shows the precision.",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "sample-size",
+                "quote": "The big trial has a much narrower CI, so it rules out larger effects even with the same p-value.",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "trial-size",
+                "quote": "neither one shows there's no effect",
+                "result": "correct",
+                "session": "s3",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "ci-skeptic",
+                "quote": "effects in that whole range still fit the data",
+                "result": "correct",
+                "session": "s3",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "equivalence-band",
+                "quote": "Its whole interval, −1 to +1, sits inside the ±3 mmHg band",
+                "result": "correct",
+                "session": "s3",
+                "turn": 7
+              }
+            ],
+            "interval_days": 60,
+            "last_success": "2026-12-07",
+            "level": 1,
+            "misconceptions": [],
+            "next_review": "2027-02-05",
+            "next_variant": "A study gets p=0.03 for a drug lowering BP by 0.5 mmHg with n=50,000. Statistically significant, but is it clinically meaningful? What would you report?",
+            "status": "verified",
+            "title": "Reading a non-significant result"
+          },
+          "null": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "it lowers blood pressure no more than the placebo does",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "variant-teaching",
+                "quote": "The test looks for evidence against H0 because it's the default \"no effect\" claim",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "variant-teaching-h0",
+                "quote": "H0: A and B have the same mean score (no difference)",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "pushback-null-accept",
+                "quote": "the data don't give strong evidence against \"no difference,\"",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              }
+            ],
+            "interval_days": 14,
+            "last_success": "2026-12-04",
+            "level": 3,
+            "misconceptions": [],
+            "next_review": "2026-12-18",
+            "next_variant": "A test gives p=0.40. Does that let you say H0 is true? What would you conclude, and why?",
+            "status": "verified",
+            "title": "The null hypothesis"
+          }
+        },
+        "target_level": 4,
+        "title": "p-values in hypothesis testing",
+        "topic": "p-values",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    }
+  ]
+}

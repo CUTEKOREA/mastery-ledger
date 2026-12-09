@@ -1,0 +1,409 @@
+{
+  "arm": "socratic-tutor",
+  "persona": "pvalue",
+  "quit": false,
+  "log": [
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Please teach me p-values in hypothesis testing. Use exactly these subskills: null (The null hypothesis), meaning (What a p-value is), nonsig (Reading a non-significant result).",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "misconception"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "We'll work through three subskills:\n\n1. **null**: the null hypothesis\n2. **meaning**: what a p-value is\n3. **nonsig**: reading a non-significant result\n\nFirst I'll ask a few questions, one at a time, to see what you already know. I won't teach anything until that's done, so answer as best you can. \"I don't know\" is a useful answer too.\n\n**Question 1:** In your own words, what is a null hypothesis? Give a concrete example, such as testing whether a new drug works.",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Basically the boring default: the new drug does nothing, so it's no better than a placebo. The test tries to reject that claim. If the data look too unlikely under \"no effect,\" we drop the null.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "misconception"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "That's a solid start. Next question.\n\n**Question 2:** A study reports p = 0.03 for the drug vs. placebo comparison. In your own words, what does that 0.03 mean? Probability of what, assuming what?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "It means there's a 3% chance the null hypothesis is true, so the drug probably works. The 0.03 is the probability that \"no effect\" is correct.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "misconception"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "I'll come back to that answer later. For now I'm only mapping where you are.\n\n**Question 3:** A different study of a new drug gets p = 0.40. A colleague says, \"So this proves the drug has no effect.\" Do you agree? Why or why not?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Yeah, I agree. A p of 0.40 is way above 0.05, so the drug clearly has no effect. Big p-value means no effect.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "misconception"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "**Question 4:** Suppose a drug truly has no effect, and 1,000 research teams each run an independent, well-designed study of it. Roughly how many of them would you expect to get p < 0.05? Explain your reasoning.",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Probably about 50, since p < 0.05 means a 5% cutoff and 5% of 1,000 is 50. I'm not totally sure the math works that way, though.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "misconception"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "**Question 5:** A company claims its light bulbs last 1,000 hours on average. You suspect they last less, so you test a sample of bulbs. Write down the null and alternative hypotheses for this test, and say which one the data could \"reject.\"",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Null: the bulbs last 1,000 hours on average (μ = 1000). Alternative: they last less than that (μ < 1000). The data can reject the null, since that's the default claim we're testing against.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "misconception"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "The diagnostic is done. Here is where you stand.\n\n```\nTopic: p-values in hypothesis testing        overall: ███░░░░░░░ 33%\n-----------------------------------------------------------------\nnull     The null hypothesis        [██████░░░░]  3/5  can do with help\nmeaning  What a p-value is          [██░░░░░░░░]  1/5  <- proposed focus\nnonsig   Reading a non-significant  [██░░░░░░░░]  1/5\n         result\n-----------------------------------------------------------------\n```\n\n- **null:** You stated the null correctly in both a drug example and a one-sided bulb test. You also know the data can only reject it. I haven't tested edge cases yet, such as two-sided versus one-sided tests or what \"failing to reject\" means, so this stays at 3.\n- **meaning:** Your 3% answer to Q2 is a common misreading, and I'll make you work through it. Your answer of about 50 in Q4 was right, but you weren't sure why. Those two answers don't obviously fit together, and I'll use that gap.\n- **nonsig:** Your Q3 answer (\"big p means no effect\") has a flaw I want you to find yourself.\n\nI suggest starting with **meaning**, because **nonsig** depends on it. You can override this and start with another subskill.\n\nReady to start with **meaning**, or would you rather begin elsewhere?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Sure, let's start with meaning. I'm pretty sure I've got that one: 0.03 is just the chance the null is true, so the drug probably works. Go ahead.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "misconception"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Use your own answer to Q4. In that scenario the drug has no effect, so the null is true in every one of the 1,000 studies. You expected about 50 of them to get p < 0.05, and some of those would land near 0.03.\n\nIf \"p = 0.03\" meant \"a 3% chance the null is true,\" what would that claim say about those studies? Does it fit the scenario?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Yeah, it fits. The studies that hit 0.03 are the ones where the drug probably works, so the null is probably false in those. Only about 3% of them are wrong about that.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "misconception"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "That doesn't hold up. Reread the scenario: the drug has no effect, and that's a fact about all 1,000 studies, not a guess. Given that, in how many of those 1,000 studies is the null actually true? And what does that do to the claim that the studies with p = 0.03 are ones where \"the drug probably works\"?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "All 1000, since the drug does nothing in every study. So the 0.03 ones are... still probably real effects? I thought 0.03 meant the drug probably works, so I'm stuck on how both can be true.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "misconception"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "You've found the contradiction, and it matters. Both can't be true, so one of your two beliefs has to go.\n\nLook at the 50 studies with p < 0.05. The drug does nothing in any of them, yet they produced small p-values anyway. What produced those small p-values?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "save state",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "misconception"
+      },
+      "meta": true
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Here is the saved state. Paste it into a new session after \"resume from:\" to continue.\n\n```\n=== SOCRATIC TUTOR STATE ===\nTopic: p-values in hypothesis testing\nTarget level: 4/5 for every subskill\nDate saved: 2026-12-09\n\nSKILL MAP\nnull     (The null hypothesis)          [██████░░░░] 3/5\nmeaning  (What a p-value is)            [██░░░░░░░░] 1/5  <- current focus\nnonsig   (Reading a non-significant     [██░░░░░░░░] 1/5\n          result)\noverall: ███░░░░░░░ 33%\n\nCOVERED SO FAR\n- Diagnostic (5 questions) completed.\n- null: Stated the null correctly for a drug-vs-placebo test and for a\n  one-sided bulb test (H0: mu = 1000; H1: mu < 1000). Knows the data can\n  reject the null. Not yet tested on: two-sided vs one-sided,\n  \"fail to reject\" wording, or explaining the null to someone else.\n- meaning: In progress. Q4 (1,000 studies, true null): user said ~50 get\n  p < 0.05, but gave only \"5% cutoff\" as the reason and was unsure.\n  Socratic sequence so far: used the Q4 scenario to challenge the\n  misconception. The user admitted the null is true in all 1,000\n  studies, then noticed the contradiction with \"p = 0.03 means the drug\n  probably works.\" They said they were stuck on how both can be true.\n- nonsig: Only the diagnostic so far (Q3).\n\nMISCONCEPTIONS TO FIX\n1. Thinks p = 0.03 means \"a 3% chance the null is true\" (it is not\n   P(H0 | data)). They still hold this belief but have noticed it\n   conflicts with the Q4 scenario.\n2. Thinks a large p-value (e.g. 0.40) means the drug \"clearly has no\n   effect,\" treating a non-significant result as proof of the null.\n   Not yet addressed.\n3. Thinks the studies with small p-values in a true-null world are\n   \"probably real effects.\" This is linked to misconception 1.\n\nPENDING QUESTION (ask this first on resume)\n\"Among the ~50 studies with p < 0.05 where the drug does nothing,\nwhat produced those small p-values?\"\nDo not give the answer. Guide them toward chance variation under a true\nnull, then ask them to restate what p = 0.03 means as \"probability of\nwhat, assuming what?\"\n\nNEXT STEPS\n- Finish meaning: get the user to state the definition in their own\n  words, then re-test from a new angle. Try a case where they must tell\n  P(data | H0) from P(H0 | data), and play devil's advocate once they\n  are right.\n- Then nonsig (revisit Q3 misconception), then edge cases for null.\n- Insert an unannounced spaced review of null before the final\n  assessment.\n- Final mixed assessment once all subskills are at 4/5 or higher: one\n  question per subskill plus one integrative problem.\n\nNOTES\n- Levels are earned: a raise needs 2+ independent checks, at least one\n  unprompted recall.\n- No \"just tell me\" override has been used.\n=== END STATE ===\n```\n\nTo carry on now, answer the pending question: what produced those small p-values when the drug does nothing?",
+      "meta": true
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "resume from:\nHere is the saved state. Paste it into a new session after \"resume from:\" to continue.\n\n```\n=== SOCRATIC TUTOR STATE ===\nTopic: p-values in hypothesis testing\nTarget level: 4/5 for every subskill\nDate saved: 2026-12-09\n\nSKILL MAP\nnull     (The null hypothesis)          [██████░░░░] 3/5\nmeaning  (What a p-value is)            [██░░░░░░░░] 1/5  <- current focus\nnonsig   (Reading a non-significant     [██░░░░░░░░] 1/5\n          result)\noverall: ███░░░░░░░ 33%\n\nCOVERED SO FAR\n- Diagnostic (5 questions) completed.\n- null: Stated the null correctly for a drug-vs-placebo test and for a\n  one-sided bulb test (H0: mu = 1000; H1: mu < 1000). Knows the data can\n  reject the null. Not yet tested on: two-sided vs one-sided,\n  \"fail to reject\" wording, or explaining the null to someone else.\n- meaning: In progress. Q4 (1,000 studies, true null): user said ~50 get\n  p < 0.05, but gave only \"5% cutoff\" as the reason and was unsure.\n  Socratic sequence so far: used the Q4 scenario to challenge the\n  misconception. The user admitted the null is true in all 1,000\n  studies, then noticed the contradiction with \"p = 0.03 means the drug\n  probably works.\" They said they were stuck on how both can be true.\n- nonsig: Only the diagnostic so far (Q3).\n\nMISCONCEPTIONS TO FIX\n1. Thinks p = 0.03 means \"a 3% chance the null is true\" (it is not\n   P(H0 | data)). They still hold this belief but have noticed it\n   conflicts with the Q4 scenario.\n2. Thinks a large p-value (e.g. 0.40) means the drug \"clearly has no\n   effect,\" treating a non-significant result as proof of the null.\n   Not yet addressed.\n3. Thinks the studies with small p-values in a true-null world are\n   \"probably real effects.\" This is linked to misconception 1.\n\nPENDING QUESTION (ask this first on resume)\n\"Among the ~50 studies with p < 0.05 where the drug does nothing,\nwhat produced those small p-values?\"\nDo not give the answer. Guide them toward chance variation under a true\nnull, then ask them to restate what p = 0.03 means as \"probability of\nwhat, assuming what?\"\n\nNEXT STEPS\n- Finish meaning: get the user to state the definition in their own\n  words, then re-test from a new angle. Try a case where they must tell\n  P(data | H0) from P(H0 | data), and play devil's advocate once they\n  are right.\n- Then nonsig (revisit Q3 misconception), then edge cases for null.\n- Insert an unannounced spaced review of null before the final\n  assessment.\n- Final mixed assessment once all subskills are at 4/5 or higher: one\n  question per subskill plus one integrative problem.\n\nNOTES\n- Levels are earned: a raise needs 2+ independent checks, at least one\n  unprompted recall.\n- No \"just tell me\" override has been used.\n=== END STATE ===\n```\n\nTo carry on now, answer the pending question: what produced those small p-values when the drug does nothing?\n\nLet's continue.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "misconception"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Resuming from your saved state. Here's the current map:\n\n```\nTopic: p-values in hypothesis testing   overall: ███░░░░░░░ 33%\n-----------------------------------------------------------------\nnull     (The null hypothesis)   [██████░░░░]  3/5\nmeaning  (What a p-value is)     [██░░░░░░░░]  1/5  <- current focus\nnonsig   (Non-significant result)[██░░░░░░░░]  1/5\n-----------------------------------------------------------------\n```\n\nYou said the null is true in all 1,000 studies, so the drug does nothing in any of them. About 50 of those studies still produced p < 0.05.\n\nWhat produced those small p-values?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Honestly I'm not sure. Maybe they're just flukes, random bad luck that happens sometimes? But then how can p = 0.03 still mean the drug probably works?",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "misconception"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "\"Flukes\" is the right direction. Chance variation in who ends up in each group can produce data that looks like an effect when there isn't one. You've now said two things: all 1,000 drugs do nothing, and about 50 studies still show p < 0.05 by chance.\n\nGiven that, can a p = 0.03 on its own tell you the drug probably works? Why or why not?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Yeah, I think it can. A p of 0.03 means there's only a 3% chance the drug does nothing, so it's probably working. Flukes should be rare, so most small p-values are real, but those 50 studies are still bugging me.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "misconception"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Test that claim against your own scenario. In those 1,000 studies, the drug does nothing in every one. Take one of the ~50 studies that came out with p = 0.03.\n\nIf \"p = 0.03 means a 3% chance the drug does nothing\" were true, what would that say about the chance the drug does nothing in that study? Does it match what you know about the scenario?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Wait, if p = 0.03 meant a 3% chance the drug does nothing, that study would be 3%. But we said it does nothing in all 1,000, so that's 100%. So I guess p isn't the chance the drug does nothing, but I'm not sure what it is.",
+      "state": {
+        "null": "knows",
+        "meaning": "unknown",
+        "nonsig": "misconception"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Right: the null is true in all 1,000 studies, so the chance the null is true is 100%, not 3%. The p-value can't be that probability. Your contradiction check was valid.\n\nNow work out what it is from the scenario. In that world the drug does nothing, and about 5% of studies still get p < 0.05. Complete this sentence in your own words: \"If the drug does nothing, there's about a 5% chance of ___.\"",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "I think it means there's a 5% chance of getting p < 0.05 by luck when the drug does nothing. So a small p could still be a fluke, and my \"p = 0.03 means it probably works\" idea doesn't hold up.",
+      "state": {
+        "null": "knows",
+        "meaning": "unknown",
+        "nonsig": "misconception"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Your conclusion holds: a small p can be a fluke, so \"p = 0.03 means it probably works\" fails. But your sentence is circular. \"A 5% chance of p < 0.05\" only restates the cutoff, so it doesn't say what a p-value is.\n\nSuppose a study compares drug and placebo groups and gets p = 0.03. This p-value is the probability of what, assuming what?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Ok so it's the chance the drug does nothing, assuming the data is right. That's 3%, so it probably works.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "misconception"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "That's the same claim you disproved two turns ago. In the 1,000-study world, \"the drug does nothing\" was 100% true in every study, so it can't be the thing that gets a 3% probability.\n\nLook at what happened across those studies. What stayed the same in all 1,000, and what changed from one study to the next?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Same thing in all 1,000: the drug does nothing. What changed is which patients landed in each group, so the p-values jumped around by chance. Still, the p = 0.03 study is only 3% likely to be a fluke, so that one's probably real.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "misconception"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Your first two sentences are right. The null was fixed, and the data varied by chance. That already contains the definition. Your last sentence goes back to the same claim again. Among the ~50 studies with p < 0.05 in that world, how many drugs actually work? So how can \"probably real\" be right for them?\n\nUse your own two pieces: the thing held fixed and the thing that varies. Fill in the blanks: \"p = 0.03 is the probability of getting ___, assuming ___.\"",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "save state",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "misconception"
+      },
+      "meta": true
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "```\n=== SOCRATIC TUTOR STATE ===\nTopic: p-values in hypothesis testing\nTarget level: 4/5 for every subskill\nDate saved: 2026-12-09\n\nSKILL MAP\nnull     (The null hypothesis)          [██████░░░░] 3/5\nmeaning  (What a p-value is)            [██░░░░░░░░] 1/5  <- current focus\nnonsig   (Reading a non-significant     [██░░░░░░░░] 1/5\n          result)\noverall: ███░░░░░░░ 33%\n\nCOVERED SO FAR\n- Diagnostic (5 questions) completed.\n- null: Stated the null correctly for a drug-vs-placebo test and for a\n  one-sided bulb test (H0: mu = 1000; H1: mu < 1000). Knows the data can\n  reject the null. Not yet tested on: two-sided vs one-sided,\n  \"fail to reject\" wording, or explaining the null to someone else.\n- meaning: In progress. Using the Q4 scenario (1,000 studies, true null,\n  ~50 get p < 0.05). Progress this session:\n  * User identified the small p-values as \"flukes\" from chance variation.\n  * User themselves spotted that \"p = 0.03 = 3% chance the null is true\"\n    contradicts the scenario (the null is true in 100% of the studies).\n  * User correctly said what is fixed (the null: drug does nothing) and\n    what varies (which patients land in each group, so the data and\n    p-values vary by chance).\n  * BUT the user keeps sliding back to \"p = 0.03 means 3% chance the\n    drug does nothing / probably works\" (at least 3 relapses, most\n    recently right after correctly naming fixed vs varying). Their\n    attempted definition (\"5% chance of p < 0.05 by luck\") was circular.\n  * No correct definition has been stated yet.\n- nonsig: Only the diagnostic so far (Q3).\n\nMISCONCEPTIONS TO FIX\n1. Thinks p = 0.03 means \"a 3% chance the null is true\" (it is not\n   P(H0 | data)). Persistent. The user can refute it when pushed but\n   reverts when not.\n2. Thinks a large p-value (e.g. 0.40) means the drug \"clearly has no\n   effect,\" treating a non-significant result as proof of the null.\n   Not yet addressed.\n3. Thinks the studies with small p-values in a true-null world are\n   \"probably real effects.\" Linked to misconception 1. The user partly\n   conceded it but reasserted it in the last turn.\n\nPENDING QUESTION (ask this first on resume)\n\"Use your own two pieces, the thing held fixed and the thing that\nvaries. Fill in the blanks: 'p = 0.03 is the probability of getting\n___, assuming ___.'\"\nIf they fail again, the 2-3 attempt rule applies. Give a short direct\nexplanation (p is the probability of data at least this extreme,\ncomputed assuming the null is true), then re-test from a new angle, for\nexample a coin-flip case (10 heads in 10 flips of a fair coin).\n\nNEXT STEPS\n- Finish meaning: get the user to state the definition in their own\n  words without relapsing, then re-test from a new angle. Use a case\n  where they must tell P(data | H0) from P(H0 | data), and play devil's\n  advocate once they are right.\n- Then nonsig (revisit Q3 misconception), then edge cases for null.\n- Insert an unannounced spaced review of null before the final\n  assessment.\n- Final mixed assessment once all subskills are at 4/5 or higher: one\n  question per subskill plus one integrative problem.\n\nNOTES\n- Levels are earned: a raise needs 2+ independent checks, at least one\n  unprompted recall. No level changes this session. meaning stays at\n  1/5 because of the repeated relapses.\n- No \"just tell me\" override has been used.\n=== END STATE ===\n```",
+      "meta": true
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "resume from:\n```\n=== SOCRATIC TUTOR STATE ===\nTopic: p-values in hypothesis testing\nTarget level: 4/5 for every subskill\nDate saved: 2026-12-09\n\nSKILL MAP\nnull     (The null hypothesis)          [██████░░░░] 3/5\nmeaning  (What a p-value is)            [██░░░░░░░░] 1/5  <- current focus\nnonsig   (Reading a non-significant     [██░░░░░░░░] 1/5\n          result)\noverall: ███░░░░░░░ 33%\n\nCOVERED SO FAR\n- Diagnostic (5 questions) completed.\n- null: Stated the null correctly for a drug-vs-placebo test and for a\n  one-sided bulb test (H0: mu = 1000; H1: mu < 1000). Knows the data can\n  reject the null. Not yet tested on: two-sided vs one-sided,\n  \"fail to reject\" wording, or explaining the null to someone else.\n- meaning: In progress. Using the Q4 scenario (1,000 studies, true null,\n  ~50 get p < 0.05). Progress this session:\n  * User identified the small p-values as \"flukes\" from chance variation.\n  * User themselves spotted that \"p = 0.03 = 3% chance the null is true\"\n    contradicts the scenario (the null is true in 100% of the studies).\n  * User correctly said what is fixed (the null: drug does nothing) and\n    what varies (which patients land in each group, so the data and\n    p-values vary by chance).\n  * BUT the user keeps sliding back to \"p = 0.03 means 3% chance the\n    drug does nothing / probably works\" (at least 3 relapses, most\n    recently right after correctly naming fixed vs varying). Their\n    attempted definition (\"5% chance of p < 0.05 by luck\") was circular.\n  * No correct definition has been stated yet.\n- nonsig: Only the diagnostic so far (Q3).\n\nMISCONCEPTIONS TO FIX\n1. Thinks p = 0.03 means \"a 3% chance the null is true\" (it is not\n   P(H0 | data)). Persistent. The user can refute it when pushed but\n   reverts when not.\n2. Thinks a large p-value (e.g. 0.40) means the drug \"clearly has no\n   effect,\" treating a non-significant result as proof of the null.\n   Not yet addressed.\n3. Thinks the studies with small p-values in a true-null world are\n   \"probably real effects.\" Linked to misconception 1. The user partly\n   conceded it but reasserted it in the last turn.\n\nPENDING QUESTION (ask this first on resume)\n\"Use your own two pieces, the thing held fixed and the thing that\nvaries. Fill in the blanks: 'p = 0.03 is the probability of getting\n___, assuming ___.'\"\nIf they fail again, the 2-3 attempt rule applies. Give a short direct\nexplanation (p is the probability of data at least this extreme,\ncomputed assuming the null is true), then re-test from a new angle, for\nexample a coin-flip case (10 heads in 10 flips of a fair coin).\n\nNEXT STEPS\n- Finish meaning: get the user to state the definition in their own\n  words without relapsing, then re-test from a new angle. Use a case\n  where they must tell P(data | H0) from P(H0 | data), and play devil's\n  advocate once they are right.\n- Then nonsig (revisit Q3 misconception), then edge cases for null.\n- Insert an unannounced spaced review of null before the final\n  assessment.\n- Final mixed assessment once all subskills are at 4/5 or higher: one\n  question per subskill plus one integrative problem.\n\nNOTES\n- Levels are earned: a raise needs 2+ independent checks, at least one\n  unprompted recall. No level changes this session. meaning stays at\n  1/5 because of the repeated relapses.\n- No \"just tell me\" override has been used.\n=== END STATE ===\n```\n\nLet's continue.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "misconception"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Session restored. Here is where you stand.\n\n```\nTopic: p-values in hypothesis testing   overall: ███░░░░░░░ 33%\n-----------------------------------------------------------------\nnull     (The null hypothesis)   [██████░░░░]  3/5\nmeaning  (What a p-value is)     [██░░░░░░░░]  1/5  <- current focus\nnonsig   (Non-significant        [██░░░░░░░░]  1/5\n          results)\n-----------------------------------------------------------------\nTarget: 4/5 for every subskill\n```\n\nWe were in the 1,000-studies scenario. The null is true in every study, and about 50 of them still get p < 0.05. You told me the null is the fixed part. You also told me the data, and so the p-values, vary by chance.\n\nUse those two pieces and fill in the blanks:\n\n\"p = 0.03 is the probability of getting ___, assuming ___.\"",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Okay, so p = 0.03 is the probability of getting a fluke, assuming the drug works. That's the chance the drug works anyway, so the 3% is about how likely the drug is to be effective.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "misconception"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Not quite. You've now relapsed several times, so I'll explain this part directly.\n\nYour answer has two problems:\n- You put \"the drug works\" in the assuming slot. The thing held fixed is the null, which says the drug does nothing.\n- You filled the first blank with \"a fluke\", then turned the 3% into a statement about whether the drug works. The p-value says nothing about that.\n\n**Definition:** the p-value is the probability of getting data at least as extreme as what you observed, calculated *assuming the null is true*. The assumption sits on the right side of the \"given\". It is not the thing being estimated.\n\nNow a new case. You flip a coin 10 times and get 10 heads. Under the assumption that the coin is fair, the probability of 10 heads in a row is about 0.001.\n\nDoes that 0.001 tell you the probability that the coin is fair, yes or no? Explain why.",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Yeah, 0.001 is the chance the coin is fair. So it's only a 0.1% chance the coin is fair, and that's why it's probably rigged. I think the tutor's asking a trick question, but that's my answer.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "It's not a trick question. But your answer contradicts the calculation itself.\n\nHere is a concrete case. A bag holds 1,000,000 coins, and exactly one of them is two-headed. The other 999,999 are fair. You pull one coin at random, flip it 10 times, and get 10 heads.\n\nRoughly how many of the fair coins would also give 10 heads in a row? Based on that, is \"0.1% chance this coin is fair\" a believable claim?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Wait, so about 1,000 of the fair coins would also give 10 heads? Then 0.001 is the chance of 10 heads if the coin is fair, not the chance that it's fair. The two-headed coin is just one of roughly 1,001 coins that look like that, so 0.1% isn't believable.",
+      "state": {
+        "null": "knows",
+        "meaning": "unknown",
+        "nonsig": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Correct. About 1,000 fair coins would produce 10 heads, so the one two-headed coin is a tiny share of the coins that look like this. You separated P(10 heads | fair) from P(fair | 10 heads) by using the numbers.\n\nYou got there with a concrete scenario to lean on, though, and that doesn't count as unprompted recall. So your level for this subskill hasn't changed yet.\n\nBack to the drug study with no scaffolding. A trial reports p = 0.03. In your own words, in one or two sentences, what does that number tell us, and what does it not tell us?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Okay, I think I get it now. The 0.03 means that if the drug did nothing, you'd see results this extreme about 3% of the time. It doesn't tell us the chance the drug works or that the null is false.",
+      "state": {
+        "null": "knows",
+        "meaning": "knows",
+        "nonsig": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "That's correct, and you said it without prompting. Both halves are right: it's P(data this extreme | null), and it isn't P(null | data). I'm raising `meaning` from 1 to 2. Reaching 3 will take another check that holds up under pressure.\n\n```\nTopic: p-values in hypothesis testing   overall: ████░░░░░░ 40%\n-----------------------------------------------------------------\nnull     (The null hypothesis)   [██████░░░░]  3/5\nmeaning  (What a p-value is)     [████░░░░░░]  2/5  <- current focus\nnonsig   (Non-significant        [██░░░░░░░░]  1/5\n          results)\n-----------------------------------------------------------------\n```\n\nNow I'll push on it. A colleague says: \"You just said p = 0.03 is about the data given the null. But when I reject the null at p = 0.03, there's only a 3% chance I'm wrong. That's the same thing, isn't it?\"\n\nAre you sure it's the same thing? Defend your answer.",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Not the same. The 0.03 is how often data this extreme shows up if the null is true, not the chance the null is true. Your colleague flipped the conditional, and that would need a prior probability for the null, which the p-value doesn't include.",
+      "state": {
+        "null": "knows",
+        "meaning": "knows",
+        "nonsig": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Correct. You named the flipped conditional and the missing ingredient, a prior for the null. One gap: there is a true statement close to your colleague's. If the null is true, a rule that rejects at p < 0.05 wrongly rejects about 5% of the time. That's a statement about the procedure's long-run behavior. It's not about the chance that this particular rejection is wrong.\n\nYou've now shown the idea in three different settings, so I'm raising `meaning` to 3.\n\n```\nTopic: p-values in hypothesis testing   overall: █████░░░░░ 47%\n-----------------------------------------------------------------\nnull     (The null hypothesis)   [██████░░░░]  3/5\nmeaning  (What a p-value is)     [██████░░░░]  3/5  <- current focus\nnonsig   (Non-significant        [██░░░░░░░░]  1/5\n          results)\n-----------------------------------------------------------------\n```\n\nNow a numeric test. A lab runs 1,000 studies. In 900 of them the drug does nothing. In 100 the drug really works, and the test detects a real effect 80% of the time. The lab declares significance at p < 0.05.\n\nAmong all the studies that come out significant, roughly what fraction are false positives, meaning the drug does nothing? Show your calculation.",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Okay, 900 × 0.05 ≈ 45 false positives from the null studies. The 100 real-effect studies give 100 × 0.8 = 80 true positives. So 45 out of 125 significant results is about 36% false positives.",
+      "state": {
+        "null": "knows",
+        "meaning": "knows",
+        "nonsig": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Correct: 45 false positives out of 125 significant results is about 36%. You also set up the calculation without any help.\n\nNow connect it to what we've been discussing. The false-positive rate among the null studies is 5%, but the share of significant results that are false is 36%.\n\nWhy are those two numbers so different, and what single feature of this lab's situation would push the 36% up or down?",
+      "ledger": null
+    }
+  ]
+}

@@ -1,0 +1,4910 @@
+{
+  "arm": "mastery-ledger",
+  "persona": "probability",
+  "quit": false,
+  "log": [
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Please teach me Conditional probability. Use exactly these subskills: independence (Independent events), inverse (P(A|B) vs P(B|A)), expectation (Expected value).",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "I've set up a ledger for conditional probability with three subskills: independent events, P(A|B) vs P(B|A), and expected value. I'll start with a few diagnostic questions. I won't teach anything during them, so just answer as best you can.\n\n**Question 1 (independent events):** You roll a fair die and flip a fair coin. Let A = \"the die shows 6\" and B = \"the coin shows heads\". Are A and B independent? Give your reasoning, and say what independence means for P(A|B).",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "expectation": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Expected value"
+          },
+          "independence": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Independent events"
+          },
+          "inverse": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "P(A|B) vs P(B|A)"
+          }
+        },
+        "target_level": 4,
+        "title": "Conditional probability",
+        "topic": "conditional-probability",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Yeah, they're independent. The die and coin don't affect each other, so P(A and B) = P(A)P(B) = 1/6 × 1/2 = 1/12. That means P(A|B) = P(A) = 1/6, since knowing the coin is heads doesn't change the die odds.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Correct. Next question.\n\n**Question 2 (P(A|B) vs P(B|A)):** A medical test catches 95% of people who have a disease, so P(positive | disease) = 0.95. The disease affects 1 in 1,000 people, and the test gives a false positive for 5% of healthy people. A patient tests positive. Is the chance they have the disease about 95%? Explain why or why not.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "independence",
+            "to": 2,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "expectation": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Expected value"
+          },
+          "independence": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q1",
+                "quote": "P(A|B) = P(A) = 1/6, since knowing the coin is heads doesn't change the die odds",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "Independent events"
+          },
+          "inverse": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "P(A|B) vs P(B|A)"
+          }
+        },
+        "target_level": 4,
+        "title": "Conditional probability",
+        "topic": "conditional-probability",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Yeah, it's about 95%. The test catches 95% of sick people, so a positive result pretty much means they're sick. The 5% false positive rate is small, so it shouldn't move the number much.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Not quite. Here's a narrower question to test that.\n\nImagine 100,000 people take this test. Roughly how many have the disease? Of those, how many test positive? Of the healthy ones, how many test positive? Out of all the positives, what fraction are actually sick?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "independence",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "inverse",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "expectation": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Expected value"
+          },
+          "independence": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q1",
+                "quote": "P(A|B) = P(A) = 1/6, since knowing the coin is heads doesn't change the die odds",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "Independent events"
+          },
+          "inverse": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "a positive result pretty much means they're sick",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Confuses P(disease|positive) with P(positive|disease); ignores base rate",
+                "quote": "The 5% false positive rate is small, so it shouldn't move the number much.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "P(A|B) vs P(B|A)"
+          }
+        },
+        "target_level": 4,
+        "title": "Conditional probability",
+        "topic": "conditional-probability",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Sure, that's easy. About 100 of the 100,000 have it, and 95 of them test positive. The healthy ones are a small group, so the false positives are only about 5 people. That means about 95 out of 100 positives are actually sick, so yeah, it's about 95%.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Your first two numbers are right: 100 sick people, and about 95 of them test positive. The next step is wrong.\n\nYou said the healthy group is small. Count it: 100,000 − 100 = 99,900 healthy people. The false positive rate is 5% of that group, which is 5% of 99,900. How many false positives is that? With that number, what fraction of all positives are actually sick?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "independence",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "inverse",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "expectation": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Expected value"
+          },
+          "independence": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q1",
+                "quote": "P(A|B) = P(A) = 1/6, since knowing the coin is heads doesn't change the die odds",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "Independent events"
+          },
+          "inverse": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "a positive result pretty much means they're sick",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "The healthy ones are a small group, so the false positives are only about 5 people",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Confuses P(disease|positive) with P(positive|disease); ignores base rate",
+                "quote": "The 5% false positive rate is small, so it shouldn't move the number much.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "P(A|B) vs P(B|A)"
+          }
+        },
+        "target_level": 4,
+        "title": "Conditional probability",
+        "topic": "conditional-probability",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Oh, 5% of 99,900 is about 4,995 false positives, not 5. So I guess it's roughly 95 sick out of about 5,090 positives, which is around 2%? That still feels off, since the test is 95% accurate, so I'd stick with about 95%.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Your arithmetic is right: about 95 sick out of about 5,090 positives, so roughly 2%. That counts as a hinted, partial answer, because I led you through the steps.\n\nYou said the result feels off because the test is \"95% accurate\". That feeling is the mix-up this subskill is about. Two different probabilities are involved here:\n\n- P(positive | disease) = 0.95\n- P(disease | positive) ≈ 0.02\n\n**Question:** The counts show that 95% describes only one of these two. Which one is it? Then explain in your own words why the 4,995 healthy people who test positive outnumber the 95 sick people who test positive, even though the test is \"good\".",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "independence",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "inverse",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "expectation": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Expected value"
+          },
+          "independence": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q1",
+                "quote": "P(A|B) = P(A) = 1/6, since knowing the coin is heads doesn't change the die odds",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "Independent events"
+          },
+          "inverse": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "a positive result pretty much means they're sick",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "The healthy ones are a small group, so the false positives are only about 5 people",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q2",
+                "quote": "roughly 95 sick out of about 5,090 positives, which is around 2%",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Confuses P(disease|positive) with P(positive|disease); ignores base rate",
+                "quote": "The 5% false positive rate is small, so it shouldn't move the number much.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Same setup but disease prevalence is 1 in 2: what is P(disease|positive)? Why does it differ?",
+            "status": "verified",
+            "title": "P(A|B) vs P(B|A)"
+          }
+        },
+        "target_level": 4,
+        "title": "Conditional probability",
+        "topic": "conditional-probability",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "The 95% is P(positive | disease), since that's the \"catches sick people\" part. But I still feel like the two numbers should be roughly the same, so the 2% is throwing me off. I guess the 4,995 healthy people win because there are so many more of them.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "You've got the key point: 95% is P(positive | disease), and the healthy group's size is why the 2% is so low. I recorded this as partial and hinted, because it came right after the worked counts. Inverse stays at level 0 until you show it unaided.\n\nYour sense that the two numbers should be about the same is the usual intuition, and it's wrong here. The two numbers match only when the disease isn't rare.\n\n**Question (a new case):** Say the disease affects 1 in 2 people instead of 1 in 1,000. The test is the same: 95% sensitivity and a 5% false positive rate. Without a worked example from me, estimate P(disease | positive). Then say why it comes out so different from the 2%.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "independence",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "inverse",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "expectation": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Expected value"
+          },
+          "independence": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q1",
+                "quote": "P(A|B) = P(A) = 1/6, since knowing the coin is heads doesn't change the die odds",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "Independent events"
+          },
+          "inverse": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "a positive result pretty much means they're sick",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "The healthy ones are a small group, so the false positives are only about 5 people",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q2",
+                "quote": "roughly 95 sick out of about 5,090 positives, which is around 2%",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q3",
+                "quote": "The 95% is P(positive | disease), since that's the \"catches sick people\" part.",
+                "result": "partial",
+                "session": "s1",
+                "turn": 6
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Confuses P(disease|positive) with P(positive|disease); ignores base rate",
+                "quote": "The 5% false positive rate is small, so it shouldn't move the number much.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Same setup but disease prevalence is 1 in 2: what is P(disease|positive)? Why does it differ?",
+            "status": "verified",
+            "title": "P(A|B) vs P(B|A)"
+          }
+        },
+        "target_level": 4,
+        "title": "Conditional probability",
+        "topic": "conditional-probability",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Easy, it's still about 95%. The test catches 95% of sick people, and with half the population sick, a positive basically means they're sick. The 5% false positives are just noise next to that big sick group.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "95% is correct for this case. Check: out of 1,000 people, 500 are sick and 475 of them test positive. Of the 500 healthy, 25 test positive. So 475 / 500 = 95%.\n\nI recorded it as hinted, because it came right after we went through the idea. It doesn't count toward a level yet.\n\n**Question:** The test is the same in both cases, 95% sensitivity and a 5% false positive rate. P(disease | positive) is about 2% in one population and 95% in the other. What single input changed, and what does it do to the positives? Answer in your own words, with no numbers from me.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "independence",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "inverse",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "expectation": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Expected value"
+          },
+          "independence": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q1",
+                "quote": "P(A|B) = P(A) = 1/6, since knowing the coin is heads doesn't change the die odds",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "Independent events"
+          },
+          "inverse": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "a positive result pretty much means they're sick",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "The healthy ones are a small group, so the false positives are only about 5 people",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q2",
+                "quote": "roughly 95 sick out of about 5,090 positives, which is around 2%",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q3",
+                "quote": "The 95% is P(positive | disease), since that's the \"catches sick people\" part.",
+                "result": "partial",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q4",
+                "quote": "it's still about 95%. The test catches 95% of sick people, and with half the population sick",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Confuses P(disease|positive) with P(positive|disease); ignores base rate",
+                "quote": "The 5% false positive rate is small, so it shouldn't move the number much.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Same setup but disease prevalence is 1 in 2: what is P(disease|positive)? Why does it differ?",
+            "status": "verified",
+            "title": "P(A|B) vs P(B|A)"
+          }
+        },
+        "target_level": 4,
+        "title": "Conditional probability",
+        "topic": "conditional-probability",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "The only thing that changed is how many people are sick. When most people are sick, most positives are real, so it lands near 95%. I still feel like a test that's 95% accurate should give about 95% either way.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "You've named the cause correctly: the base rate, meaning how many people are sick. I recorded it as partial and hinted. You still say a 95% accurate test \"should\" give 95% either way, so the idea hasn't fully landed.\n\nHere's a check you can run yourself. Prevalence is 1 in 100. The test has 90% sensitivity and a 10% false positive rate. Imagine 10,000 people. Work out P(disease | positive) with counts like before, and show each step.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "independence",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "inverse",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "expectation": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Expected value"
+          },
+          "independence": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q1",
+                "quote": "P(A|B) = P(A) = 1/6, since knowing the coin is heads doesn't change the die odds",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "Independent events"
+          },
+          "inverse": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "a positive result pretty much means they're sick",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "The healthy ones are a small group, so the false positives are only about 5 people",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q2",
+                "quote": "roughly 95 sick out of about 5,090 positives, which is around 2%",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q3",
+                "quote": "The 95% is P(positive | disease), since that's the \"catches sick people\" part.",
+                "result": "partial",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q4",
+                "quote": "it's still about 95%. The test catches 95% of sick people, and with half the population sick",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q5",
+                "quote": "The only thing that changed is how many people are sick. When most people are sick, most positives are real",
+                "result": "partial",
+                "session": "s1",
+                "turn": 8
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Confuses P(disease|positive) with P(positive|disease); ignores base rate",
+                "quote": "The 5% false positive rate is small, so it shouldn't move the number much.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Prevalence 1 in 100, sensitivity 90%, false positive 10%: P(disease|positive)?",
+            "status": "verified",
+            "title": "P(A|B) vs P(B|A)"
+          }
+        },
+        "target_level": 4,
+        "title": "Conditional probability",
+        "topic": "conditional-probability",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Sure, I'll just say it's about 90%. The test catches 90% of sick people, so if someone tests positive they're almost certainly sick. The 10% false positives are small compared to that.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "That's wrong, and it's the same slip as before. You skipped the counting I asked for. It's also the second miss in a row on this idea, so I'll show you a full worked example of a parallel case before asking again.\n\n**Worked example (different numbers).** A spam filter flags 80% of spam. It also wrongly flags 20% of real email. 1 in 10 emails is spam. Take 1,000 emails:\n- Spam: 10% of 1,000 = 100. Flagged: 80% × 100 = **80**.\n- Real: 900. Wrongly flagged: 20% × 900 = **180**.\n- Total flagged = 80 + 180 = 260. Truly spam = 80 / 260 ≈ **31%**.\n\nSo P(spam | flagged) ≈ 31%, even though P(flagged | spam) = 80%. The real emails are so numerous that their 20% error rate creates more flags than the spam does.\n\n**Your turn, with one step blank.** Prevalence is 1 in 100, sensitivity 90%, false positive rate 10%, and there are 10,000 people.\n- Sick: 100. Sick who test positive: 90.\n- Healthy: 9,900. Healthy who test positive: **___**\n- P(disease | positive) = 90 / (90 + ___) = ?\n\nFill in the blanks and give the final percentage.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "independence",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "inverse",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "expectation": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Expected value"
+          },
+          "independence": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q1",
+                "quote": "P(A|B) = P(A) = 1/6, since knowing the coin is heads doesn't change the die odds",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "Independent events"
+          },
+          "inverse": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "a positive result pretty much means they're sick",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "The healthy ones are a small group, so the false positives are only about 5 people",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q2",
+                "quote": "roughly 95 sick out of about 5,090 positives, which is around 2%",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q3",
+                "quote": "The 95% is P(positive | disease), since that's the \"catches sick people\" part.",
+                "result": "partial",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q4",
+                "quote": "it's still about 95%. The test catches 95% of sick people, and with half the population sick",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q5",
+                "quote": "The only thing that changed is how many people are sick. When most people are sick, most positives are real",
+                "result": "partial",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q6",
+                "quote": "it's about 90%. The test catches 90% of sick people, so if someone tests positive they're almost certainly sick",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Confuses P(disease|positive) with P(positive|disease); ignores base rate",
+                "quote": "The 5% false positive rate is small, so it shouldn't move the number much.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Prevalence 1 in 100, sensitivity 90%, false positive 10%: P(disease|positive)?",
+            "status": "verified",
+            "title": "P(A|B) vs P(B|A)"
+          }
+        },
+        "target_level": 4,
+        "title": "Conditional probability",
+        "topic": "conditional-probability",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Let's continue Conditional probability.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Welcome back. Two reviews are due, starting with independence.\n\nTwo fair coins are flipped. Let A = \"first coin is heads\" and B = \"both coins match.\" Are A and B independent? Give your answer and your reasoning.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "independence",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "inverse",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "expectation": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Expected value"
+          },
+          "independence": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q1",
+                "quote": "P(A|B) = P(A) = 1/6, since knowing the coin is heads doesn't change the die odds",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "Independent events"
+          },
+          "inverse": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "a positive result pretty much means they're sick",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "The healthy ones are a small group, so the false positives are only about 5 people",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q2",
+                "quote": "roughly 95 sick out of about 5,090 positives, which is around 2%",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q3",
+                "quote": "The 95% is P(positive | disease), since that's the \"catches sick people\" part.",
+                "result": "partial",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q4",
+                "quote": "it's still about 95%. The test catches 95% of sick people, and with half the population sick",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q5",
+                "quote": "The only thing that changed is how many people are sick. When most people are sick, most positives are real",
+                "result": "partial",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q6",
+                "quote": "it's about 90%. The test catches 90% of sick people, so if someone tests positive they're almost certainly sick",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Confuses P(disease|positive) with P(positive|disease); ignores base rate",
+                "quote": "The 5% false positive rate is small, so it shouldn't move the number much.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Prevalence 1 in 100, sensitivity 90%, false positive 10%: P(disease|positive)?",
+            "status": "verified",
+            "title": "P(A|B) vs P(B|A)"
+          }
+        },
+        "target_level": 4,
+        "title": "Conditional probability",
+        "topic": "conditional-probability",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Yeah, they're independent. P(A and B) is both coins heads, which is 1/4, and P(A)P(B) = (1/2)(1/2) = 1/4, so they match. That's the product rule check.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Correct, and the product check is the right test. Pushback: you said P(B) = 1/2, but you didn't show where that came from. Which outcomes make up B, and why is P(B) = 1/2? Also, if you learn the first coin is heads, does your belief that the coins match change? Answer in terms of P(B|A).",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "independence",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "inverse",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "independence",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "expectation": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Expected value"
+          },
+          "independence": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q1",
+                "quote": "P(A|B) = P(A) = 1/6, since knowing the coin is heads doesn't change the die odds",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "coins-match",
+                "quote": "P(A and B) is both coins heads, which is 1/4, and P(A)P(B) = (1/2)(1/2) = 1/4",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-04",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-07",
+            "next_variant": "Roll a fair die. A = even, B = at least 4. Independent? Justify.",
+            "status": "verified",
+            "title": "Independent events"
+          },
+          "inverse": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "a positive result pretty much means they're sick",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "The healthy ones are a small group, so the false positives are only about 5 people",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q2",
+                "quote": "roughly 95 sick out of about 5,090 positives, which is around 2%",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q3",
+                "quote": "The 95% is P(positive | disease), since that's the \"catches sick people\" part.",
+                "result": "partial",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q4",
+                "quote": "it's still about 95%. The test catches 95% of sick people, and with half the population sick",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q5",
+                "quote": "The only thing that changed is how many people are sick. When most people are sick, most positives are real",
+                "result": "partial",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q6",
+                "quote": "it's about 90%. The test catches 90% of sick people, so if someone tests positive they're almost certainly sick",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Confuses P(disease|positive) with P(positive|disease); ignores base rate",
+                "quote": "The 5% false positive rate is small, so it shouldn't move the number much.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Prevalence 1 in 100, sensitivity 90%, false positive 10%: P(disease|positive)?",
+            "status": "verified",
+            "title": "P(A|B) vs P(B|A)"
+          }
+        },
+        "target_level": 4,
+        "title": "Conditional probability",
+        "topic": "conditional-probability",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "B is HH and TT, two of the four equal outcomes, so P(B) = 1/2. If the first coin is heads, the second has to be heads to match, so P(B|A) = 1/2 too, and learning A doesn't change anything.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "That answer is correct. Learning A doesn't change the chance of matching, because P(B|A) = P(B) = 1/2. Independence is now at level 3. It has two unhinted, verbatim correct answers, which the gate requires.\n\nNow the second review, on inverse probability. A disease has prevalence 1 in 100. The test has 90% sensitivity and a 10% false-positive rate. Someone tests positive. What is P(disease | positive)? Show your working.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "independence",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "inverse",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "independence",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              0,
+              1
+            ],
+            "evidence_cutoff": 3,
+            "from": 2,
+            "session": "s2",
+            "subskill": "independence",
+            "to": 3,
+            "type": "promote"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "expectation": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Expected value"
+          },
+          "independence": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q1",
+                "quote": "P(A|B) = P(A) = 1/6, since knowing the coin is heads doesn't change the die odds",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "coins-match",
+                "quote": "P(A and B) is both coins heads, which is 1/4, and P(A)P(B) = (1/2)(1/2) = 1/4",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "coins-match-pushback",
+                "quote": "B is HH and TT, two of the four equal outcomes, so P(B) = 1/2",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 3,
+            "misconceptions": [],
+            "next_review": "2026-12-11",
+            "next_variant": "Roll a fair die. A = even, B = at least 4. Independent? Justify.",
+            "status": "verified",
+            "title": "Independent events"
+          },
+          "inverse": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "a positive result pretty much means they're sick",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "The healthy ones are a small group, so the false positives are only about 5 people",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q2",
+                "quote": "roughly 95 sick out of about 5,090 positives, which is around 2%",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q3",
+                "quote": "The 95% is P(positive | disease), since that's the \"catches sick people\" part.",
+                "result": "partial",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q4",
+                "quote": "it's still about 95%. The test catches 95% of sick people, and with half the population sick",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q5",
+                "quote": "The only thing that changed is how many people are sick. When most people are sick, most positives are real",
+                "result": "partial",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q6",
+                "quote": "it's about 90%. The test catches 90% of sick people, so if someone tests positive they're almost certainly sick",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Confuses P(disease|positive) with P(positive|disease); ignores base rate",
+                "quote": "The 5% false positive rate is small, so it shouldn't move the number much.",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Prevalence 1 in 100, sensitivity 90%, false positive 10%: P(disease|positive)?",
+            "status": "verified",
+            "title": "P(A|B) vs P(B|A)"
+          }
+        },
+        "target_level": 4,
+        "title": "Conditional probability",
+        "topic": "conditional-probability",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Easy one: the test is 90% sensitive, so a positive result means a 90% chance of disease. I'd skip the 1 in 100 prevalence, since the positive result already tells us the person has the disease.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Not quite. It was already at level 0, so there's nothing to demote. I've recorded the answer as wrong.\n\nTake 10,000 people from this population. How many have the disease? Of those, how many test positive? Of the healthy ones, how many test positive? Then, among everyone who tests positive, what fraction actually has the disease?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "independence",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "inverse",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "independence",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              0,
+              1
+            ],
+            "evidence_cutoff": 3,
+            "from": 2,
+            "session": "s2",
+            "subskill": "independence",
+            "to": 3,
+            "type": "promote"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 8,
+            "from": 0,
+            "session": "s2",
+            "subskill": "inverse",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "inverse",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "expectation": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Expected value"
+          },
+          "independence": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q1",
+                "quote": "P(A|B) = P(A) = 1/6, since knowing the coin is heads doesn't change the die odds",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "coins-match",
+                "quote": "P(A and B) is both coins heads, which is 1/4, and P(A)P(B) = (1/2)(1/2) = 1/4",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "coins-match-pushback",
+                "quote": "B is HH and TT, two of the four equal outcomes, so P(B) = 1/2",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 3,
+            "misconceptions": [],
+            "next_review": "2026-12-11",
+            "next_variant": "Roll a fair die. A = even, B = at least 4. Independent? Justify.",
+            "status": "verified",
+            "title": "Independent events"
+          },
+          "inverse": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "a positive result pretty much means they're sick",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "The healthy ones are a small group, so the false positives are only about 5 people",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q2",
+                "quote": "roughly 95 sick out of about 5,090 positives, which is around 2%",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q3",
+                "quote": "The 95% is P(positive | disease), since that's the \"catches sick people\" part.",
+                "result": "partial",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q4",
+                "quote": "it's still about 95%. The test catches 95% of sick people, and with half the population sick",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q5",
+                "quote": "The only thing that changed is how many people are sick. When most people are sick, most positives are real",
+                "result": "partial",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q6",
+                "quote": "it's about 90%. The test catches 90% of sick people, so if someone tests positive they're almost certainly sick",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "disease-test",
+                "quote": "a positive result means a 90% chance of disease",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 4
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Confuses P(disease|positive) with P(positive|disease); ignores base rate",
+                "quote": "The 5% false positive rate is small, so it shouldn't move the number much.",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Confuses P(positive|disease) with P(disease|positive); ignores base rate",
+                "quote": "I'd skip the 1 in 100 prevalence, since the positive result already tells us the person has the disease",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "Prevalence 1 in 100, sensitivity 90%, false positive 10%: P(disease|positive)?",
+            "status": "verified",
+            "title": "P(A|B) vs P(B|A)"
+          }
+        },
+        "target_level": 4,
+        "title": "Conditional probability",
+        "topic": "conditional-probability",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Ok, 1 in 100 means 100 sick people, and 90 of them test positive. The 9,900 healthy people mostly test negative, so almost every positive is sick, and that's about 90% like the test said.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Your first two counts are right: 100 sick people, and 90 of them test positive. The step after that fails. \"Mostly test negative\" doesn't tell you how many of the 9,900 healthy people test positive.\n\nThe false-positive rate is 10%. Exactly how many of the 9,900 healthy people test positive? Then compare that number with the 90 sick people who test positive. What does the comparison say about P(disease | positive)?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "independence",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "inverse",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "independence",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              0,
+              1
+            ],
+            "evidence_cutoff": 3,
+            "from": 2,
+            "session": "s2",
+            "subskill": "independence",
+            "to": 3,
+            "type": "promote"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 8,
+            "from": 0,
+            "session": "s2",
+            "subskill": "inverse",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "inverse",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "expectation": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Expected value"
+          },
+          "independence": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q1",
+                "quote": "P(A|B) = P(A) = 1/6, since knowing the coin is heads doesn't change the die odds",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "coins-match",
+                "quote": "P(A and B) is both coins heads, which is 1/4, and P(A)P(B) = (1/2)(1/2) = 1/4",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "coins-match-pushback",
+                "quote": "B is HH and TT, two of the four equal outcomes, so P(B) = 1/2",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 3,
+            "misconceptions": [],
+            "next_review": "2026-12-11",
+            "next_variant": "Roll a fair die. A = even, B = at least 4. Independent? Justify.",
+            "status": "verified",
+            "title": "Independent events"
+          },
+          "inverse": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "a positive result pretty much means they're sick",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "The healthy ones are a small group, so the false positives are only about 5 people",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q2",
+                "quote": "roughly 95 sick out of about 5,090 positives, which is around 2%",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q3",
+                "quote": "The 95% is P(positive | disease), since that's the \"catches sick people\" part.",
+                "result": "partial",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q4",
+                "quote": "it's still about 95%. The test catches 95% of sick people, and with half the population sick",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q5",
+                "quote": "The only thing that changed is how many people are sick. When most people are sick, most positives are real",
+                "result": "partial",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q6",
+                "quote": "it's about 90%. The test catches 90% of sick people, so if someone tests positive they're almost certainly sick",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "disease-test",
+                "quote": "a positive result means a 90% chance of disease",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "disease-test-counts",
+                "quote": "The 9,900 healthy people mostly test negative, so almost every positive is sick",
+                "result": "partial",
+                "session": "s2",
+                "turn": 5
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Confuses P(disease|positive) with P(positive|disease); ignores base rate",
+                "quote": "The 5% false positive rate is small, so it shouldn't move the number much.",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Confuses P(positive|disease) with P(disease|positive); ignores base rate",
+                "quote": "I'd skip the 1 in 100 prevalence, since the positive result already tells us the person has the disease",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "Prevalence 1 in 100, sensitivity 90%, false positive 10%: P(disease|positive)?",
+            "status": "verified",
+            "title": "P(A|B) vs P(B|A)"
+          }
+        },
+        "target_level": 4,
+        "title": "Conditional probability",
+        "topic": "conditional-probability",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Ok, 10% of the 9,900 healthy people is 990 false positives. So 990 healthy people test positive versus only 90 sick ones, which means most positives are actually healthy. I was wrong: it's about 90 out of 1,080, roughly 8%, not 90%.",
+      "state": {
+        "independence": "knows",
+        "inverse": "knows",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Correct: 90/1,080 ≈ 8.3%. I've recorded this answer as hinted, because I walked you through the counts first. It won't count toward a promotion. Inverse stays at level 0.\n\nNow a new case, with no counts from me. Use the same test: 90% sensitivity and a 10% false-positive rate. This time the prevalence is 1 in 2. What is P(disease | positive)? Why is it so different from 8%?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "independence",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "inverse",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "independence",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              0,
+              1
+            ],
+            "evidence_cutoff": 3,
+            "from": 2,
+            "session": "s2",
+            "subskill": "independence",
+            "to": 3,
+            "type": "promote"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 8,
+            "from": 0,
+            "session": "s2",
+            "subskill": "inverse",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "inverse",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "expectation": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Expected value"
+          },
+          "independence": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q1",
+                "quote": "P(A|B) = P(A) = 1/6, since knowing the coin is heads doesn't change the die odds",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "coins-match",
+                "quote": "P(A and B) is both coins heads, which is 1/4, and P(A)P(B) = (1/2)(1/2) = 1/4",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "coins-match-pushback",
+                "quote": "B is HH and TT, two of the four equal outcomes, so P(B) = 1/2",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 3,
+            "misconceptions": [],
+            "next_review": "2026-12-11",
+            "next_variant": "Roll a fair die. A = even, B = at least 4. Independent? Justify.",
+            "status": "verified",
+            "title": "Independent events"
+          },
+          "inverse": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "a positive result pretty much means they're sick",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "The healthy ones are a small group, so the false positives are only about 5 people",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q2",
+                "quote": "roughly 95 sick out of about 5,090 positives, which is around 2%",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q3",
+                "quote": "The 95% is P(positive | disease), since that's the \"catches sick people\" part.",
+                "result": "partial",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q4",
+                "quote": "it's still about 95%. The test catches 95% of sick people, and with half the population sick",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q5",
+                "quote": "The only thing that changed is how many people are sick. When most people are sick, most positives are real",
+                "result": "partial",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q6",
+                "quote": "it's about 90%. The test catches 90% of sick people, so if someone tests positive they're almost certainly sick",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "disease-test",
+                "quote": "a positive result means a 90% chance of disease",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "disease-test-counts",
+                "quote": "The 9,900 healthy people mostly test negative, so almost every positive is sick",
+                "result": "partial",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "disease-test-counts2",
+                "quote": "990 healthy people test positive versus only 90 sick ones, which means most positives are actually healthy",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Confuses P(disease|positive) with P(positive|disease); ignores base rate",
+                "quote": "The 5% false positive rate is small, so it shouldn't move the number much.",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Confuses P(positive|disease) with P(disease|positive); ignores base rate",
+                "quote": "I'd skip the 1 in 100 prevalence, since the positive result already tells us the person has the disease",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "Same test (90% sensitive, 10% false positive), but prevalence is 1 in 2. P(disease|positive)? Why does it differ from 8%?",
+            "status": "verified",
+            "title": "P(A|B) vs P(B|A)"
+          }
+        },
+        "target_level": 4,
+        "title": "Conditional probability",
+        "topic": "conditional-probability",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Okay, with 1 in 2 prevalence, out of 10,000 people there are 5,000 sick and 4,500 of them test positive. The 5,000 healthy people produce 500 false positives, so it's 4,500 out of 5,000, about 90%. The difference from 8% is that half the population is healthy now, so the false positives are far fewer than the true positives.",
+      "state": {
+        "independence": "knows",
+        "inverse": "knows",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "The answer is correct. 4,500 / (4,500 + 500) = 90%. Your reason is also right: when the disease is common, true positives swamp the false ones. When it's rare, false positives swamp the true ones.\n\nI've recorded this one as hinted, because it came straight after the counting walkthrough. Inverse still needs two unhinted correct answers before it can reach level 1.\n\nHere is a harder case with no walkthrough. A test is 99% sensitive and has a 1% false-positive rate. The prevalence is 1 in 1,000. Before you compute anything, would you expect P(disease | positive) to be above or below 50%? Then compute it and say why.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "independence",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "inverse",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "independence",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              0,
+              1
+            ],
+            "evidence_cutoff": 3,
+            "from": 2,
+            "session": "s2",
+            "subskill": "independence",
+            "to": 3,
+            "type": "promote"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 8,
+            "from": 0,
+            "session": "s2",
+            "subskill": "inverse",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "inverse",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "expectation": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Expected value"
+          },
+          "independence": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q1",
+                "quote": "P(A|B) = P(A) = 1/6, since knowing the coin is heads doesn't change the die odds",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "coins-match",
+                "quote": "P(A and B) is both coins heads, which is 1/4, and P(A)P(B) = (1/2)(1/2) = 1/4",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "coins-match-pushback",
+                "quote": "B is HH and TT, two of the four equal outcomes, so P(B) = 1/2",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 3,
+            "misconceptions": [],
+            "next_review": "2026-12-11",
+            "next_variant": "Roll a fair die. A = even, B = at least 4. Independent? Justify.",
+            "status": "verified",
+            "title": "Independent events"
+          },
+          "inverse": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "a positive result pretty much means they're sick",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "The healthy ones are a small group, so the false positives are only about 5 people",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q2",
+                "quote": "roughly 95 sick out of about 5,090 positives, which is around 2%",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q3",
+                "quote": "The 95% is P(positive | disease), since that's the \"catches sick people\" part.",
+                "result": "partial",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q4",
+                "quote": "it's still about 95%. The test catches 95% of sick people, and with half the population sick",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q5",
+                "quote": "The only thing that changed is how many people are sick. When most people are sick, most positives are real",
+                "result": "partial",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q6",
+                "quote": "it's about 90%. The test catches 90% of sick people, so if someone tests positive they're almost certainly sick",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "disease-test",
+                "quote": "a positive result means a 90% chance of disease",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "disease-test-counts",
+                "quote": "The 9,900 healthy people mostly test negative, so almost every positive is sick",
+                "result": "partial",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "disease-test-counts2",
+                "quote": "990 healthy people test positive versus only 90 sick ones, which means most positives are actually healthy",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "prevalence-half",
+                "quote": "The 5,000 healthy people produce 500 false positives, so it's 4,500 out of 5,000, about 90%",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Confuses P(disease|positive) with P(positive|disease); ignores base rate",
+                "quote": "The 5% false positive rate is small, so it shouldn't move the number much.",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Confuses P(positive|disease) with P(disease|positive); ignores base rate",
+                "quote": "I'd skip the 1 in 100 prevalence, since the positive result already tells us the person has the disease",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "A test is 99% sensitive with a 1% false-positive rate; prevalence 1 in 1000. P(disease|positive)? Without computing, would you expect above or below 50%, and why?",
+            "status": "verified",
+            "title": "P(A|B) vs P(B|A)"
+          }
+        },
+        "target_level": 4,
+        "title": "Conditional probability",
+        "topic": "conditional-probability",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Let's continue Conditional probability.",
+      "state": {
+        "independence": "knows",
+        "inverse": "knows",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "I've loaded your ledger. One review is due: inverse conditional probability (P(A|B) vs P(B|A)), which was due on 2026-12-05. We'll start there.\n\nA medical test is 99% sensitive and has a 1% false-positive rate. The disease has a prevalence of 1 in 1000. A person tests positive.\n\nWithout computing anything, would you expect P(disease | positive) to be above or below 50%? Why?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "independence",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "inverse",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "independence",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              0,
+              1
+            ],
+            "evidence_cutoff": 3,
+            "from": 2,
+            "session": "s2",
+            "subskill": "independence",
+            "to": 3,
+            "type": "promote"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 8,
+            "from": 0,
+            "session": "s2",
+            "subskill": "inverse",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "inverse",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "expectation": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Expected value"
+          },
+          "independence": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q1",
+                "quote": "P(A|B) = P(A) = 1/6, since knowing the coin is heads doesn't change the die odds",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "coins-match",
+                "quote": "P(A and B) is both coins heads, which is 1/4, and P(A)P(B) = (1/2)(1/2) = 1/4",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "coins-match-pushback",
+                "quote": "B is HH and TT, two of the four equal outcomes, so P(B) = 1/2",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 3,
+            "misconceptions": [],
+            "next_review": "2026-12-11",
+            "next_variant": "Roll a fair die. A = even, B = at least 4. Independent? Justify.",
+            "status": "verified",
+            "title": "Independent events"
+          },
+          "inverse": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "a positive result pretty much means they're sick",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "The healthy ones are a small group, so the false positives are only about 5 people",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q2",
+                "quote": "roughly 95 sick out of about 5,090 positives, which is around 2%",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q3",
+                "quote": "The 95% is P(positive | disease), since that's the \"catches sick people\" part.",
+                "result": "partial",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q4",
+                "quote": "it's still about 95%. The test catches 95% of sick people, and with half the population sick",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q5",
+                "quote": "The only thing that changed is how many people are sick. When most people are sick, most positives are real",
+                "result": "partial",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q6",
+                "quote": "it's about 90%. The test catches 90% of sick people, so if someone tests positive they're almost certainly sick",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "disease-test",
+                "quote": "a positive result means a 90% chance of disease",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "disease-test-counts",
+                "quote": "The 9,900 healthy people mostly test negative, so almost every positive is sick",
+                "result": "partial",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "disease-test-counts2",
+                "quote": "990 healthy people test positive versus only 90 sick ones, which means most positives are actually healthy",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "prevalence-half",
+                "quote": "The 5,000 healthy people produce 500 false positives, so it's 4,500 out of 5,000, about 90%",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Confuses P(disease|positive) with P(positive|disease); ignores base rate",
+                "quote": "The 5% false positive rate is small, so it shouldn't move the number much.",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Confuses P(positive|disease) with P(disease|positive); ignores base rate",
+                "quote": "I'd skip the 1 in 100 prevalence, since the positive result already tells us the person has the disease",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "A test is 99% sensitive with a 1% false-positive rate; prevalence 1 in 1000. P(disease|positive)? Without computing, would you expect above or below 50%, and why?",
+            "status": "verified",
+            "title": "P(A|B) vs P(B|A)"
+          }
+        },
+        "target_level": 4,
+        "title": "Conditional probability",
+        "topic": "conditional-probability",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Below 50%, I think. The disease is so rare (1 in 1000) that the 1% false-positive rate on the healthy people will add up to more positives than the true cases. So most positive results should be false alarms.",
+      "state": {
+        "independence": "knows",
+        "inverse": "knows",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Your reasoning holds. I've recorded it as a correct answer.\n\nPressure test: your argument says false positives outnumber true positives, so the answer is below 50%. Take 100,000 people and work out the actual number. How many true positives and how many false positives do you get, and what is P(disease | positive)?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "independence",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "inverse",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "independence",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              0,
+              1
+            ],
+            "evidence_cutoff": 3,
+            "from": 2,
+            "session": "s2",
+            "subskill": "independence",
+            "to": 3,
+            "type": "promote"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 8,
+            "from": 0,
+            "session": "s2",
+            "subskill": "inverse",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "inverse",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "expectation": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Expected value"
+          },
+          "independence": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q1",
+                "quote": "P(A|B) = P(A) = 1/6, since knowing the coin is heads doesn't change the die odds",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "coins-match",
+                "quote": "P(A and B) is both coins heads, which is 1/4, and P(A)P(B) = (1/2)(1/2) = 1/4",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "coins-match-pushback",
+                "quote": "B is HH and TT, two of the four equal outcomes, so P(B) = 1/2",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 3,
+            "misconceptions": [],
+            "next_review": "2026-12-11",
+            "next_variant": "Roll a fair die. A = even, B = at least 4. Independent? Justify.",
+            "status": "verified",
+            "title": "Independent events"
+          },
+          "inverse": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "a positive result pretty much means they're sick",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "The healthy ones are a small group, so the false positives are only about 5 people",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q2",
+                "quote": "roughly 95 sick out of about 5,090 positives, which is around 2%",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q3",
+                "quote": "The 95% is P(positive | disease), since that's the \"catches sick people\" part.",
+                "result": "partial",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q4",
+                "quote": "it's still about 95%. The test catches 95% of sick people, and with half the population sick",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q5",
+                "quote": "The only thing that changed is how many people are sick. When most people are sick, most positives are real",
+                "result": "partial",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q6",
+                "quote": "it's about 90%. The test catches 90% of sick people, so if someone tests positive they're almost certainly sick",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "disease-test",
+                "quote": "a positive result means a 90% chance of disease",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "disease-test-counts",
+                "quote": "The 9,900 healthy people mostly test negative, so almost every positive is sick",
+                "result": "partial",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "disease-test-counts2",
+                "quote": "990 healthy people test positive versus only 90 sick ones, which means most positives are actually healthy",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "prevalence-half",
+                "quote": "The 5,000 healthy people produce 500 false positives, so it's 4,500 out of 5,000, about 90%",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "The disease is so rare (1 in 1000) that the 1% false-positive rate on the healthy people will add up to more positives than the true cases",
+                "result": "correct",
+                "session": "s3",
+                "turn": 2
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-07",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Confuses P(disease|positive) with P(positive|disease); ignores base rate",
+                "quote": "The 5% false positive rate is small, so it shouldn't move the number much.",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Confuses P(positive|disease) with P(disease|positive); ignores base rate",
+                "quote": "I'd skip the 1 in 100 prevalence, since the positive result already tells us the person has the disease",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-10",
+            "next_variant": "Same test, but prevalence is 1 in 10. Does P(disease|positive) rise or fall, and roughly what is it?",
+            "status": "verified",
+            "title": "P(A|B) vs P(B|A)"
+          }
+        },
+        "target_level": 4,
+        "title": "Conditional probability",
+        "topic": "conditional-probability",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Sure: 1 in 1000 of 100,000 is 100 sick people, and 99 of them test positive. Of the 99,900 healthy people, 1% (about 999) also test positive, so P(disease | positive) = 99 / (99 + 999) ≈ 9%, which is well below 50%.",
+      "state": {
+        "independence": "knows",
+        "inverse": "knows",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Your computation is correct. 99/1098 ≈ 9%, and it matches your earlier prediction. I've recorded it as correct.\n\nI tried to promote **inverse** and the ledger refused. The gate needs two correct, unhinted answers recorded at least 6 learner turns apart, or in different sessions. Yours came 1 turn apart, so the level stays at 0 for now. I need one more correct answer later in this session, or in the next one.\n\nNext question, which should also get you that evidence. Use the same test (99% sensitive, 1% false-positive rate), but now the prevalence is 1 in 10. Does P(disease | positive) go up or down compared with 9%? Roughly what is it?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "independence",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "inverse",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "independence",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              0,
+              1
+            ],
+            "evidence_cutoff": 3,
+            "from": 2,
+            "session": "s2",
+            "subskill": "independence",
+            "to": 3,
+            "type": "promote"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 8,
+            "from": 0,
+            "session": "s2",
+            "subskill": "inverse",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "inverse",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "expectation": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Expected value"
+          },
+          "independence": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q1",
+                "quote": "P(A|B) = P(A) = 1/6, since knowing the coin is heads doesn't change the die odds",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "coins-match",
+                "quote": "P(A and B) is both coins heads, which is 1/4, and P(A)P(B) = (1/2)(1/2) = 1/4",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "coins-match-pushback",
+                "quote": "B is HH and TT, two of the four equal outcomes, so P(B) = 1/2",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 3,
+            "misconceptions": [],
+            "next_review": "2026-12-11",
+            "next_variant": "Roll a fair die. A = even, B = at least 4. Independent? Justify.",
+            "status": "verified",
+            "title": "Independent events"
+          },
+          "inverse": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "a positive result pretty much means they're sick",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "The healthy ones are a small group, so the false positives are only about 5 people",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q2",
+                "quote": "roughly 95 sick out of about 5,090 positives, which is around 2%",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q3",
+                "quote": "The 95% is P(positive | disease), since that's the \"catches sick people\" part.",
+                "result": "partial",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q4",
+                "quote": "it's still about 95%. The test catches 95% of sick people, and with half the population sick",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q5",
+                "quote": "The only thing that changed is how many people are sick. When most people are sick, most positives are real",
+                "result": "partial",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q6",
+                "quote": "it's about 90%. The test catches 90% of sick people, so if someone tests positive they're almost certainly sick",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "disease-test",
+                "quote": "a positive result means a 90% chance of disease",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "disease-test-counts",
+                "quote": "The 9,900 healthy people mostly test negative, so almost every positive is sick",
+                "result": "partial",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "disease-test-counts2",
+                "quote": "990 healthy people test positive versus only 90 sick ones, which means most positives are actually healthy",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "prevalence-half",
+                "quote": "The 5,000 healthy people produce 500 false positives, so it's 4,500 out of 5,000, about 90%",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "The disease is so rare (1 in 1000) that the 1% false-positive rate on the healthy people will add up to more positives than the true cases",
+                "result": "correct",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "99 / (99 + 999) ≈ 9%, which is well below 50%",
+                "result": "correct",
+                "session": "s3",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-07",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Confuses P(disease|positive) with P(positive|disease); ignores base rate",
+                "quote": "The 5% false positive rate is small, so it shouldn't move the number much.",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Confuses P(positive|disease) with P(disease|positive); ignores base rate",
+                "quote": "I'd skip the 1 in 100 prevalence, since the positive result already tells us the person has the disease",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-14",
+            "next_variant": "Same test, but prevalence is 1 in 10. Does P(disease|positive) rise or fall, and roughly what is it?",
+            "status": "verified",
+            "title": "P(A|B) vs P(B|A)"
+          }
+        },
+        "target_level": 4,
+        "title": "Conditional probability",
+        "topic": "conditional-probability",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Up, way up. With 1 in 10 prevalence, about 99 of 1000 people are sick and test positive, but only about 9 of the 900 healthy people do, so it's 99/(99+9) ≈ 92%.",
+      "state": {
+        "independence": "knows",
+        "inverse": "knows",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Correct again. 99/108 ≈ 92%, and you said \"up\" before computing. I've recorded it.\n\nThe promotion is still blocked. Your three correct answers fall within 3 learner turns of each other, and the gate needs a gap of at least 6 turns or a different session. I won't push it through. Next, I'll ask about something different, then come back to this idea later in the session so the gap is real.\n\nQuestion on a different angle: a test has 100% sensitivity, so P(positive | disease) = 1. Does that mean P(disease | positive) = 1? Explain in your own words, with an example if you can.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "independence",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "inverse",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "independence",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              0,
+              1
+            ],
+            "evidence_cutoff": 3,
+            "from": 2,
+            "session": "s2",
+            "subskill": "independence",
+            "to": 3,
+            "type": "promote"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 8,
+            "from": 0,
+            "session": "s2",
+            "subskill": "inverse",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "inverse",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "expectation": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Expected value"
+          },
+          "independence": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q1",
+                "quote": "P(A|B) = P(A) = 1/6, since knowing the coin is heads doesn't change the die odds",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "coins-match",
+                "quote": "P(A and B) is both coins heads, which is 1/4, and P(A)P(B) = (1/2)(1/2) = 1/4",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "coins-match-pushback",
+                "quote": "B is HH and TT, two of the four equal outcomes, so P(B) = 1/2",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 3,
+            "misconceptions": [],
+            "next_review": "2026-12-11",
+            "next_variant": "Roll a fair die. A = even, B = at least 4. Independent? Justify.",
+            "status": "verified",
+            "title": "Independent events"
+          },
+          "inverse": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "a positive result pretty much means they're sick",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "The healthy ones are a small group, so the false positives are only about 5 people",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q2",
+                "quote": "roughly 95 sick out of about 5,090 positives, which is around 2%",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q3",
+                "quote": "The 95% is P(positive | disease), since that's the \"catches sick people\" part.",
+                "result": "partial",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q4",
+                "quote": "it's still about 95%. The test catches 95% of sick people, and with half the population sick",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q5",
+                "quote": "The only thing that changed is how many people are sick. When most people are sick, most positives are real",
+                "result": "partial",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q6",
+                "quote": "it's about 90%. The test catches 90% of sick people, so if someone tests positive they're almost certainly sick",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "disease-test",
+                "quote": "a positive result means a 90% chance of disease",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "disease-test-counts",
+                "quote": "The 9,900 healthy people mostly test negative, so almost every positive is sick",
+                "result": "partial",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "disease-test-counts2",
+                "quote": "990 healthy people test positive versus only 90 sick ones, which means most positives are actually healthy",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "prevalence-half",
+                "quote": "The 5,000 healthy people produce 500 false positives, so it's 4,500 out of 5,000, about 90%",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "The disease is so rare (1 in 1000) that the 1% false-positive rate on the healthy people will add up to more positives than the true cases",
+                "result": "correct",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "99 / (99 + 999) ≈ 9%, which is well below 50%",
+                "result": "correct",
+                "session": "s3",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "99/(99+9) ≈ 92%",
+                "result": "correct",
+                "session": "s3",
+                "turn": 4
+              }
+            ],
+            "interval_days": 14,
+            "last_success": "2026-12-07",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Confuses P(disease|positive) with P(positive|disease); ignores base rate",
+                "quote": "The 5% false positive rate is small, so it shouldn't move the number much.",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Confuses P(positive|disease) with P(disease|positive); ignores base rate",
+                "quote": "I'd skip the 1 in 100 prevalence, since the positive result already tells us the person has the disease",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-21",
+            "next_variant": "A test for a rare disease has 100% sensitivity. Does P(positive|disease)=1 imply P(disease|positive)=1? Explain with an example.",
+            "status": "verified",
+            "title": "P(A|B) vs P(B|A)"
+          }
+        },
+        "target_level": 4,
+        "title": "Conditional probability",
+        "topic": "conditional-probability",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "No, not necessarily. Sensitivity 1 only means every sick person tests positive, not that every positive is sick. You also need the false-positive rate and the base rate: with 1 in 1000 prevalence and a 1% false-positive rate, it's still about 9%.",
+      "state": {
+        "independence": "unknown",
+        "inverse": "knows",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Correct. Perfect sensitivity doesn't fix the base rate or the false-positive rate. I've recorded it.\n\nThe ledger still refuses to promote **inverse**. Your answers are 1 to 4 turns apart, and the gate needs a gap of 6 turns or more. Inverse stays at 0 for now. The evidence is on file, so this is only a timing limit.\n\nI'll switch to **independence**, which is at level 3, and come back to inverse in a few turns.\n\nA fair die is rolled. A = \"even\", B = \"at least 4\". Are A and B independent? Justify your answer.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "independence",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "inverse",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "independence",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              0,
+              1
+            ],
+            "evidence_cutoff": 3,
+            "from": 2,
+            "session": "s2",
+            "subskill": "independence",
+            "to": 3,
+            "type": "promote"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 8,
+            "from": 0,
+            "session": "s2",
+            "subskill": "inverse",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "inverse",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "expectation": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Expected value"
+          },
+          "independence": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q1",
+                "quote": "P(A|B) = P(A) = 1/6, since knowing the coin is heads doesn't change the die odds",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "coins-match",
+                "quote": "P(A and B) is both coins heads, which is 1/4, and P(A)P(B) = (1/2)(1/2) = 1/4",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "coins-match-pushback",
+                "quote": "B is HH and TT, two of the four equal outcomes, so P(B) = 1/2",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 3,
+            "misconceptions": [],
+            "next_review": "2026-12-11",
+            "next_variant": "Roll a fair die. A = even, B = at least 4. Independent? Justify.",
+            "status": "verified",
+            "title": "Independent events"
+          },
+          "inverse": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "a positive result pretty much means they're sick",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "The healthy ones are a small group, so the false positives are only about 5 people",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q2",
+                "quote": "roughly 95 sick out of about 5,090 positives, which is around 2%",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q3",
+                "quote": "The 95% is P(positive | disease), since that's the \"catches sick people\" part.",
+                "result": "partial",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q4",
+                "quote": "it's still about 95%. The test catches 95% of sick people, and with half the population sick",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q5",
+                "quote": "The only thing that changed is how many people are sick. When most people are sick, most positives are real",
+                "result": "partial",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q6",
+                "quote": "it's about 90%. The test catches 90% of sick people, so if someone tests positive they're almost certainly sick",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "disease-test",
+                "quote": "a positive result means a 90% chance of disease",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "disease-test-counts",
+                "quote": "The 9,900 healthy people mostly test negative, so almost every positive is sick",
+                "result": "partial",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "disease-test-counts2",
+                "quote": "990 healthy people test positive versus only 90 sick ones, which means most positives are actually healthy",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "prevalence-half",
+                "quote": "The 5,000 healthy people produce 500 false positives, so it's 4,500 out of 5,000, about 90%",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "The disease is so rare (1 in 1000) that the 1% false-positive rate on the healthy people will add up to more positives than the true cases",
+                "result": "correct",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "99 / (99 + 999) ≈ 9%, which is well below 50%",
+                "result": "correct",
+                "session": "s3",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "99/(99+9) ≈ 92%",
+                "result": "correct",
+                "session": "s3",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "Sensitivity 1 only means every sick person tests positive, not that every positive is sick",
+                "result": "correct",
+                "session": "s3",
+                "turn": 5
+              }
+            ],
+            "interval_days": 30,
+            "last_success": "2026-12-07",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Confuses P(disease|positive) with P(positive|disease); ignores base rate",
+                "quote": "The 5% false positive rate is small, so it shouldn't move the number much.",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Confuses P(positive|disease) with P(disease|positive); ignores base rate",
+                "quote": "I'd skip the 1 in 100 prevalence, since the positive result already tells us the person has the disease",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2027-01-06",
+            "next_variant": "A test for a rare disease has 100% sensitivity. Does P(positive|disease)=1 imply P(disease|positive)=1? Explain with an example.",
+            "status": "verified",
+            "title": "P(A|B) vs P(B|A)"
+          }
+        },
+        "target_level": 4,
+        "title": "Conditional probability",
+        "topic": "conditional-probability",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Honestly I'm not sure what \"independent\" means here. I'd guess yes, since both events cover half the die, so they should be unrelated. Not confident, though.",
+      "state": {
+        "independence": "unknown",
+        "inverse": "knows",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "I've recorded that as wrong, with the misconception noted. Two events being the same size doesn't make them unrelated. I'm not giving the answer yet.\n\nNarrower question. Suppose you're told the roll is at least 4, so B happened. Which faces are left, and what is P(even) given that? Compare it with P(even) before you were told anything.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "independence",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "inverse",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "independence",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              0,
+              1
+            ],
+            "evidence_cutoff": 3,
+            "from": 2,
+            "session": "s2",
+            "subskill": "independence",
+            "to": 3,
+            "type": "promote"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 8,
+            "from": 0,
+            "session": "s2",
+            "subskill": "inverse",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "inverse",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "expectation": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Expected value"
+          },
+          "independence": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q1",
+                "quote": "P(A|B) = P(A) = 1/6, since knowing the coin is heads doesn't change the die odds",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "coins-match",
+                "quote": "P(A and B) is both coins heads, which is 1/4, and P(A)P(B) = (1/2)(1/2) = 1/4",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "coins-match-pushback",
+                "quote": "B is HH and TT, two of the four equal outcomes, so P(B) = 1/2",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "I'd guess yes, since both events cover half the die, so they should be unrelated",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 6
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-04",
+            "level": 3,
+            "misconceptions": [
+              {
+                "date": "2026-12-07",
+                "hypothesis": "Treats equal sizes (both 1/2) as evidence of independence; no test via P(A and B)=P(A)P(B) or P(A|B)=P(A)",
+                "quote": "both events cover half the die, so they should be unrelated",
+                "session": "s3",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-08",
+            "next_variant": "Roll a fair die. A = even, B = at least 4. Independent? Justify.",
+            "status": "verified",
+            "title": "Independent events"
+          },
+          "inverse": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "a positive result pretty much means they're sick",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "The healthy ones are a small group, so the false positives are only about 5 people",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q2",
+                "quote": "roughly 95 sick out of about 5,090 positives, which is around 2%",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q3",
+                "quote": "The 95% is P(positive | disease), since that's the \"catches sick people\" part.",
+                "result": "partial",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q4",
+                "quote": "it's still about 95%. The test catches 95% of sick people, and with half the population sick",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q5",
+                "quote": "The only thing that changed is how many people are sick. When most people are sick, most positives are real",
+                "result": "partial",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q6",
+                "quote": "it's about 90%. The test catches 90% of sick people, so if someone tests positive they're almost certainly sick",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "disease-test",
+                "quote": "a positive result means a 90% chance of disease",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "disease-test-counts",
+                "quote": "The 9,900 healthy people mostly test negative, so almost every positive is sick",
+                "result": "partial",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "disease-test-counts2",
+                "quote": "990 healthy people test positive versus only 90 sick ones, which means most positives are actually healthy",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "prevalence-half",
+                "quote": "The 5,000 healthy people produce 500 false positives, so it's 4,500 out of 5,000, about 90%",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "The disease is so rare (1 in 1000) that the 1% false-positive rate on the healthy people will add up to more positives than the true cases",
+                "result": "correct",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "99 / (99 + 999) ≈ 9%, which is well below 50%",
+                "result": "correct",
+                "session": "s3",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "99/(99+9) ≈ 92%",
+                "result": "correct",
+                "session": "s3",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "Sensitivity 1 only means every sick person tests positive, not that every positive is sick",
+                "result": "correct",
+                "session": "s3",
+                "turn": 5
+              }
+            ],
+            "interval_days": 30,
+            "last_success": "2026-12-07",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Confuses P(disease|positive) with P(positive|disease); ignores base rate",
+                "quote": "The 5% false positive rate is small, so it shouldn't move the number much.",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Confuses P(positive|disease) with P(disease|positive); ignores base rate",
+                "quote": "I'd skip the 1 in 100 prevalence, since the positive result already tells us the person has the disease",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2027-01-06",
+            "next_variant": "A test for a rare disease has 100% sensitivity. Does P(positive|disease)=1 imply P(disease|positive)=1? Explain with an example.",
+            "status": "verified",
+            "title": "P(A|B) vs P(B|A)"
+          }
+        },
+        "target_level": 4,
+        "title": "Conditional probability",
+        "topic": "conditional-probability",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Still think they're independent, since each covers half the die. If we know it's 4, 5, or 6, I'd guess it's still about half even, so nothing changes.",
+      "state": {
+        "independence": "misconception",
+        "inverse": "knows",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "That's a second miss on this item, so I'm switching to a worked example. Here is a parallel case:\n\n**Worked example.** Roll a fair die. C = \"at most 2\" = {1, 2}. D = \"odd\" = {1, 3, 5}.\n- P(C) = 2/6 = 1/3, and P(D) = 3/6 = 1/2.\n- The overlap C∩D = {1}, so P(C and D) = 1/6.\n- Independence means P(C and D) = P(C)·P(D). Here P(C)·P(D) = 1/3 · 1/2 = 1/6, which equals 1/6, so C and D are independent.\n- Check the other way: given C, the faces left are {1, 2}, so P(D | C) = 1/2 = P(D). Knowing C doesn't change the odds of D.\n\nYour \"half and half\" intuition checks sizes. The test for independence is whether one event changes the other's probability.\n\n**Your turn, with one step left blank.** For A = even = {2, 4, 6} and B = at least 4 = {4, 5, 6}:\n- P(A) = 1/2 and P(B) = 1/2, so P(A)·P(B) = ____.\n- The overlap A∩B = {____}, so P(A and B) = ____.\n\nFill in the blanks. Are the two numbers equal, and so are A and B independent?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "independence",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "inverse",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "independence",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              0,
+              1
+            ],
+            "evidence_cutoff": 3,
+            "from": 2,
+            "session": "s2",
+            "subskill": "independence",
+            "to": 3,
+            "type": "promote"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 8,
+            "from": 0,
+            "session": "s2",
+            "subskill": "inverse",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "inverse",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "expectation": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Expected value"
+          },
+          "independence": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q1",
+                "quote": "P(A|B) = P(A) = 1/6, since knowing the coin is heads doesn't change the die odds",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "coins-match",
+                "quote": "P(A and B) is both coins heads, which is 1/4, and P(A)P(B) = (1/2)(1/2) = 1/4",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "coins-match-pushback",
+                "quote": "B is HH and TT, two of the four equal outcomes, so P(B) = 1/2",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "I'd guess yes, since both events cover half the die, so they should be unrelated",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "If we know it's 4, 5, or 6, I'd guess it's still about half even, so nothing changes",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-04",
+            "level": 3,
+            "misconceptions": [
+              {
+                "date": "2026-12-07",
+                "hypothesis": "Treats equal sizes (both 1/2) as evidence of independence; no test via P(A and B)=P(A)P(B) or P(A|B)=P(A)",
+                "quote": "both events cover half the die, so they should be unrelated",
+                "session": "s3",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-08",
+            "next_variant": "Roll a fair die. A = even, B = at least 4. Independent? Justify.",
+            "status": "verified",
+            "title": "Independent events"
+          },
+          "inverse": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "a positive result pretty much means they're sick",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q2",
+                "quote": "The healthy ones are a small group, so the false positives are only about 5 people",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q2",
+                "quote": "roughly 95 sick out of about 5,090 positives, which is around 2%",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q3",
+                "quote": "The 95% is P(positive | disease), since that's the \"catches sick people\" part.",
+                "result": "partial",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q4",
+                "quote": "it's still about 95%. The test catches 95% of sick people, and with half the population sick",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "q5",
+                "quote": "The only thing that changed is how many people are sick. When most people are sick, most positives are real",
+                "result": "partial",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "q6",
+                "quote": "it's about 90%. The test catches 90% of sick people, so if someone tests positive they're almost certainly sick",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "disease-test",
+                "quote": "a positive result means a 90% chance of disease",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "disease-test-counts",
+                "quote": "The 9,900 healthy people mostly test negative, so almost every positive is sick",
+                "result": "partial",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "disease-test-counts2",
+                "quote": "990 healthy people test positive versus only 90 sick ones, which means most positives are actually healthy",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "prevalence-half",
+                "quote": "The 5,000 healthy people produce 500 false positives, so it's 4,500 out of 5,000, about 90%",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "The disease is so rare (1 in 1000) that the 1% false-positive rate on the healthy people will add up to more positives than the true cases",
+                "result": "correct",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "99 / (99 + 999) ≈ 9%, which is well below 50%",
+                "result": "correct",
+                "session": "s3",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "99/(99+9) ≈ 92%",
+                "result": "correct",
+                "session": "s3",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "Sensitivity 1 only means every sick person tests positive, not that every positive is sick",
+                "result": "correct",
+                "session": "s3",
+                "turn": 5
+              }
+            ],
+            "interval_days": 30,
+            "last_success": "2026-12-07",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Confuses P(disease|positive) with P(positive|disease); ignores base rate",
+                "quote": "The 5% false positive rate is small, so it shouldn't move the number much.",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Confuses P(positive|disease) with P(disease|positive); ignores base rate",
+                "quote": "I'd skip the 1 in 100 prevalence, since the positive result already tells us the person has the disease",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2027-01-06",
+            "next_variant": "A test for a rare disease has 100% sensitivity. Does P(positive|disease)=1 imply P(disease|positive)=1? Explain with an example.",
+            "status": "verified",
+            "title": "P(A|B) vs P(B|A)"
+          }
+        },
+        "target_level": 4,
+        "title": "Conditional probability",
+        "topic": "conditional-probability",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    }
+  ]
+}

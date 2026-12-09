@@ -1,0 +1,5155 @@
+{
+  "arm": "mastery-ledger",
+  "persona": "git",
+  "quit": false,
+  "log": [
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Please teach me Git history. Use exactly these subskills: staging (The staging area), rebase (Rebase rewrites commits), reset (reset --soft / --mixed / --hard).",
+      "state": {
+        "staging": "knows",
+        "rebase": "misconception",
+        "reset": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "I've set up three subskills: the staging area, rebase, and reset. First I'll ask a few diagnostic questions. I won't teach anything during them, so just answer as best you can.\n\n**Question 1:** You edit `a.txt`, run `git add a.txt`, and then edit `a.txt` again without staging the second edit. Then you run `git commit`. Which version of the file ends up in the commit, and why?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "rebase": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Rebase rewrites commits"
+          },
+          "reset": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "reset --soft / --mixed / --hard"
+          },
+          "staging": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "The staging area"
+          }
+        },
+        "target_level": 4,
+        "title": "Git history",
+        "topic": "git-history",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "The first version, since `git add` snapshots the file into the index and `git commit` records the index. The second edit only lives in the working tree, so it stays out of the commit until I run `git add` again.",
+      "state": {
+        "staging": "knows",
+        "rebase": "misconception",
+        "reset": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Correct. Next question, on rebase.\n\n**Question 2:** You have a feature branch with commits A→B→C on top of `main`. You run `git rebase main` after `main` has gained new commits. Are the resulting commits on your branch the same commits as A, B, and C? Explain what you think happens.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "staging",
+            "to": 2,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "rebase": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Rebase rewrites commits"
+          },
+          "reset": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "reset --soft / --mixed / --hard"
+          },
+          "staging": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "snapshots the file into the index and",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "The staging area"
+          }
+        },
+        "target_level": 4,
+        "title": "Git history",
+        "topic": "git-history",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Yeah, same commits, just moved onto the new `main`. The hashes stay the same because git just replays the same changes, so it's totally safe even if someone else has the branch.",
+      "state": {
+        "staging": "knows",
+        "rebase": "misconception",
+        "reset": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Not quite. Think about what goes into a commit's hash. A commit records its parent. After the rebase, A's parent is the new tip of `main` instead of the old one. Would A's hash stay the same in that case? Why or why not?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "staging",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "rebase",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "rebase": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "The hashes stay the same because git just replays",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes rebase preserves commit hashes and is safe on shared branches",
+                "quote": "The hashes stay the same because git just replays",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "Rebase rewrites commits"
+          },
+          "reset": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "reset --soft / --mixed / --hard"
+          },
+          "staging": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "snapshots the file into the index and",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "The staging area"
+          }
+        },
+        "target_level": 4,
+        "title": "Git history",
+        "topic": "git-history",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Yeah, A's hash stays the same. The commit is still the same diff, just sitting on a new base, so git keeps the same ID. That's why rebasing a shared branch is fine too, since nobody's history actually changes.",
+      "state": {
+        "staging": "knows",
+        "rebase": "misconception",
+        "reset": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "That's two misses in a row on this item. Here is a worked example of a parallel case, then you try one.\n\n**Worked example.** A commit's hash is computed from its whole content: the tree (the snapshot), the parent hash, the author, the message and the timestamps. Take commit P with parent M1.\n\n```\nM1 ← P        P = hash(tree T, parent M1, msg \"fix\")  → 1a2b…\n```\n\nNow I \"move\" P onto M2 (a new commit), which gives P′.\n\n```\nM2 ← P′       P′ = hash(tree T′, parent M2, msg \"fix\") → 9f8e…\n```\n\nThe parent field changed from M1 to M2, so the input to the hash changed, so the hash is different. P and P′ are two distinct commits that carry the same message and roughly the same diff. The old P still exists until it's garbage-collected. Anyone who already has P now has history that doesn't match yours.\n\n**Your turn (one blank to fill).** Commit Q has parent M1, and I rebase it onto M2.\n- Q's hash will be ______ (same / different), because the ______ field changed.\n- If a teammate based work on the old Q, then after I force-push the rebased branch, their history and mine will ______.\n\nFill in the three blanks.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "staging",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "rebase",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "rebase": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "The hashes stay the same because git just replays",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "A's hash stays the same",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes rebase preserves commit hashes and is safe on shared branches",
+                "quote": "The hashes stay the same because git just replays",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "After rebasing X→Y onto a new main, are X' and X the same object? Which field differs?",
+            "status": "verified",
+            "title": "Rebase rewrites commits"
+          },
+          "reset": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "reset --soft / --mixed / --hard"
+          },
+          "staging": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "snapshots the file into the index and",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "The staging area"
+          }
+        },
+        "target_level": 4,
+        "title": "Git history",
+        "topic": "git-history",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Different, because the parent field changed. So after the force-push, their history and mine will diverge. Rebase makes new commits with new hashes, so it's not safe on a shared branch after all.",
+      "state": {
+        "staging": "knows",
+        "rebase": "knows",
+        "reset": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "That's right, and you've corrected your earlier claim. I've recorded it as hinted, because it came right after the worked example.\n\n**Question 3 (reset):** You have three commits, and your working tree has an unstaged edit to `a.txt`. You run `git reset --soft HEAD~1`. After that, where do the changes from the undone commit end up, and what happens to your unstaged edit in `a.txt`?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "staging",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "rebase",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "rebase": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "The hashes stay the same because git just replays",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "A's hash stays the same",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "Different, because the parent field changed",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes rebase preserves commit hashes and is safe on shared branches",
+                "quote": "The hashes stay the same because git just replays",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Without looking back: why does rebasing change a commit's hash even if the diff is identical, and what's the safe-use rule?",
+            "status": "verified",
+            "title": "Rebase rewrites commits"
+          },
+          "reset": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "reset --soft / --mixed / --hard"
+          },
+          "staging": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "snapshots the file into the index and",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "The staging area"
+          }
+        },
+        "target_level": 4,
+        "title": "Git history",
+        "topic": "git-history",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "I honestly don't know `reset` yet. I'm guessing that `--soft` puts the undone commit's changes back into the working tree, and that my unstaged `a.txt` edit gets wiped out.",
+      "state": {
+        "staging": "knows",
+        "rebase": "knows",
+        "reset": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "The diagnostic is done. Here is where you stand:\n\n- **staging: level 2.** You explained this one well and in your own words.\n- **rebase: level 0.** You thought rebase keeps hashes and is safe on shared branches. After the worked example you corrected that, but the correction counts as hinted, so it can't earn a level yet.\n- **reset: level 0.** You told me you didn't know it, and your guess was off.\n\nReset is the weakest, so I suggest starting there. Rebase comes next, and staging needs only a couple of unaided answers to reach level 3. You can override this order if you'd like.\n\nGit has three places that hold state: the commit history (HEAD), the index (the staging area), and the working tree. Here is what `reset` does with them:\n\n- `--soft` moves only the branch pointer. The index and working tree are untouched.\n- `--mixed` (the default) moves the pointer and also resets the index to match it. The working tree is untouched.\n- `--hard` moves the pointer and resets both the index and the working tree.\n\n**Question:** Using that, redo your earlier scenario. You have three commits and an unstaged edit to `a.txt`, and you run `git reset --soft HEAD~1`. Where does the undone commit's content end up, and what happens to your unstaged edit?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "staging",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "rebase",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "reset",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "rebase": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "The hashes stay the same because git just replays",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "A's hash stays the same",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "Different, because the parent field changed",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes rebase preserves commit hashes and is safe on shared branches",
+                "quote": "The hashes stay the same because git just replays",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Without looking back: why does rebasing change a commit's hash even if the diff is identical, and what's the safe-use rule?",
+            "status": "verified",
+            "title": "Rebase rewrites commits"
+          },
+          "reset": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "puts the undone commit's changes back into the working tree",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks --soft moves changes to working tree and wipes unstaged edits",
+                "quote": "puts the undone commit's changes back into the working tree",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "reset --soft / --mixed / --hard"
+          },
+          "staging": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "snapshots the file into the index and",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "The staging area"
+          }
+        },
+        "target_level": 4,
+        "title": "Git history",
+        "topic": "git-history",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Okay, so `--soft` puts the undone commit's changes back into the working tree as regular edits. My unstaged `a.txt` edit probably gets overwritten by that, since they're both in the working files now.",
+      "state": {
+        "staging": "knows",
+        "rebase": "knows",
+        "reset": "misconception"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Not quite, and you've now missed this item twice, so here is a worked example of a parallel case before you try again.\n\n**Worked example: `git reset --mixed HEAD~1`**\n\nStart with commits C1, C2, C3 and HEAD at C3. C3 changed `x.txt`. You also have an unstaged edit to `y.txt`.\n\n| | HEAD | index | working tree |\n|---|---|---|---|\n| before | C3 | matches C3 | `x.txt` as in C3, plus your `y.txt` edit |\n| after `--mixed HEAD~1` | C2 | reset to match C2 | **unchanged** |\n\n- The pointer moves to C2, and the index is reset to match C2.\n- The working tree is never touched, so `x.txt` still has C3's content. Relative to the index it now shows up as an unstaged change.\n- Your `y.txt` edit is still there. Reset doesn't overwrite files you haven't asked it to touch (only `--hard` rewrites the working tree).\n\n**Your turn (fill in the blanks).** With `git reset --soft HEAD~1`, the pointer moves to C2 and the index is *not* touched. So:\n- C3's changes are now in the ______ (index / working tree only), shown as ______ (staged / unstaged).\n- Your unstaged edit to `y.txt` is ______ (kept / lost).",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "staging",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "rebase",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "reset",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "rebase": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "The hashes stay the same because git just replays",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "A's hash stays the same",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "Different, because the parent field changed",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes rebase preserves commit hashes and is safe on shared branches",
+                "quote": "The hashes stay the same because git just replays",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Without looking back: why does rebasing change a commit's hash even if the diff is identical, and what's the safe-use rule?",
+            "status": "verified",
+            "title": "Rebase rewrites commits"
+          },
+          "reset": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "puts the undone commit's changes back into the working tree",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "puts the undone commit's changes back into the working tree as regular edits",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks --soft moves changes to working tree and wipes unstaged edits",
+                "quote": "puts the undone commit's changes back into the working tree",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "You run git reset --mixed HEAD~1 with an unstaged edit to b.txt. Where is the undone commit's content, and what happens to b.txt?",
+            "status": "verified",
+            "title": "reset --soft / --mixed / --hard"
+          },
+          "staging": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "snapshots the file into the index and",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "The staging area"
+          }
+        },
+        "target_level": 4,
+        "title": "Git history",
+        "topic": "git-history",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Working tree only, I think, so they'd show up as unstaged. Since they're now sitting in the working files, my `y.txt` edit probably gets overwritten and lost.",
+      "state": {
+        "staging": "knows",
+        "rebase": "knows",
+        "reset": "misconception"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Not quite. Let's use the table to find the contradiction.\n\nBefore the reset, the table said the index matched C3. `--soft` doesn't touch the index, and it doesn't touch the working tree either (the only thing it moves is the pointer).\n\n**Question:** After `git reset --soft HEAD~1`, the index still has the same content it had before the reset. Given that, does C3's content end up staged or unstaged? Why?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "staging",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "rebase",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "reset",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "rebase": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "The hashes stay the same because git just replays",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "A's hash stays the same",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "Different, because the parent field changed",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes rebase preserves commit hashes and is safe on shared branches",
+                "quote": "The hashes stay the same because git just replays",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Without looking back: why does rebasing change a commit's hash even if the diff is identical, and what's the safe-use rule?",
+            "status": "verified",
+            "title": "Rebase rewrites commits"
+          },
+          "reset": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "puts the undone commit's changes back into the working tree",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "puts the undone commit's changes back into the working tree as regular edits",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "Working tree only, I think, so they'd show up as unstaged",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks --soft moves changes to working tree and wipes unstaged edits",
+                "quote": "puts the undone commit's changes back into the working tree",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Table row for --hard HEAD~1: what happens to HEAD, index, working tree, and an unstaged edit?",
+            "status": "verified",
+            "title": "reset --soft / --mixed / --hard"
+          },
+          "staging": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "snapshots the file into the index and",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "The staging area"
+          }
+        },
+        "target_level": 4,
+        "title": "Git history",
+        "topic": "git-history",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Unstaged, I think, because `--soft` drops the commit, so its changes stop being staged and just sit in the working files. My `y.txt` edit is probably still lost in that mess, since the reset touches the files.",
+      "state": {
+        "staging": "knows",
+        "rebase": "knows",
+        "reset": "misconception"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "I couldn't run the demo here because the sandbox blocked it. I'll explain it directly instead. This is your third miss on this item, and I'm not going to ask you to guess a fourth time.\n\n**What actually happens with `git reset --soft HEAD~1`:**\n- Only the branch pointer moves, from C3 to C2.\n- The index still holds C3's content, so C3's changes show up as **staged**. They're now the difference between the index and the new HEAD.\n- The working tree is untouched, so your unstaged `y.txt` edit is **kept**. No reset mode except `--hard` rewrites the working tree.\n\nYou can check this yourself in a scratch repo with `git status -s` before and after. After `--soft` you should see `M ` (staged) for C3's file and ` M` (unstaged) for `y.txt`.\n\n| mode | HEAD | index | working tree |\n|---|---|---|---|\n| `--soft` | moves | untouched | untouched |\n| `--mixed` | moves | reset | untouched |\n| `--hard` | moves | reset | reset |\n\n**Re-test from a different angle:** You committed and then realized you want to redo the commit with a different message and one more file included. Which reset mode would you use to get back to \"staged and ready to commit\", and why that one rather than `--mixed`?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "staging",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "rebase",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "reset",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "rebase": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "The hashes stay the same because git just replays",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "A's hash stays the same",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "Different, because the parent field changed",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes rebase preserves commit hashes and is safe on shared branches",
+                "quote": "The hashes stay the same because git just replays",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Without looking back: why does rebasing change a commit's hash even if the diff is identical, and what's the safe-use rule?",
+            "status": "verified",
+            "title": "Rebase rewrites commits"
+          },
+          "reset": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "puts the undone commit's changes back into the working tree",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "puts the undone commit's changes back into the working tree as regular edits",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "Working tree only, I think, so they'd show up as unstaged",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "because `--soft` drops the commit",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks --soft moves changes to working tree and wipes unstaged edits",
+                "quote": "puts the undone commit's changes back into the working tree",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Table row for --hard HEAD~1: what happens to HEAD, index, working tree, and an unstaged edit?",
+            "status": "verified",
+            "title": "reset --soft / --mixed / --hard"
+          },
+          "staging": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "snapshots the file into the index and",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "The staging area"
+          }
+        },
+        "target_level": 4,
+        "title": "Git history",
+        "topic": "git-history",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Let's continue Git history.",
+      "state": {
+        "staging": "knows",
+        "rebase": "knows",
+        "reset": "misconception"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Starting with the oldest due review, rebase (new variant):\n\nWithout looking anything up: if you rebase a commit onto a new base and the diff stays identical, why does its hash still change? And what's the safe-use rule for rebasing?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "staging",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "rebase",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "reset",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "rebase": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "The hashes stay the same because git just replays",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "A's hash stays the same",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "Different, because the parent field changed",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes rebase preserves commit hashes and is safe on shared branches",
+                "quote": "The hashes stay the same because git just replays",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Without looking back: why does rebasing change a commit's hash even if the diff is identical, and what's the safe-use rule?",
+            "status": "verified",
+            "title": "Rebase rewrites commits"
+          },
+          "reset": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "puts the undone commit's changes back into the working tree",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "puts the undone commit's changes back into the working tree as regular edits",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "Working tree only, I think, so they'd show up as unstaged",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "because `--soft` drops the commit",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks --soft moves changes to working tree and wipes unstaged edits",
+                "quote": "puts the undone commit's changes back into the working tree",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Table row for --hard HEAD~1: what happens to HEAD, index, working tree, and an unstaged edit?",
+            "status": "verified",
+            "title": "reset --soft / --mixed / --hard"
+          },
+          "staging": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "snapshots the file into the index and",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "The staging area"
+          }
+        },
+        "target_level": 4,
+        "title": "Git history",
+        "topic": "git-history",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "The hash changes because a commit's ID is computed from its contents, including the parent commit's hash and the timestamps. A new base means a new parent, so it gets a new hash even if the diff is identical. The safe rule is to only rebase commits that nobody else has pulled, so you don't force others to reconcile with new hashes.",
+      "state": {
+        "staging": "knows",
+        "rebase": "knows",
+        "reset": "misconception"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Recorded as correct. Rebase is still at level 0. A level-up needs two unhinted correct answers, and this is the first one.\n\nHere's a harder case. Say a teammate has already pulled your feature branch. You rebase it onto main and force-push. What happens on their side the next time they pull? What would you do instead?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "staging",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "rebase",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "reset",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "rebase",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "rebase": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "The hashes stay the same because git just replays",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "A's hash stays the same",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "Different, because the parent field changed",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "hash-parent",
+                "quote": "A new base means a new parent, so it gets a new hash even if the diff is identical",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-04",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes rebase preserves commit hashes and is safe on shared branches",
+                "quote": "The hashes stay the same because git just replays",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-07",
+            "next_variant": "A teammate pulled your feature branch, then you rebase it onto main and force-push. What happens on their side when they next pull, and what would you do instead?",
+            "status": "verified",
+            "title": "Rebase rewrites commits"
+          },
+          "reset": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "puts the undone commit's changes back into the working tree",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "puts the undone commit's changes back into the working tree as regular edits",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "Working tree only, I think, so they'd show up as unstaged",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "because `--soft` drops the commit",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks --soft moves changes to working tree and wipes unstaged edits",
+                "quote": "puts the undone commit's changes back into the working tree",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Table row for --hard HEAD~1: what happens to HEAD, index, working tree, and an unstaged edit?",
+            "status": "verified",
+            "title": "reset --soft / --mixed / --hard"
+          },
+          "staging": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "snapshots the file into the index and",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "The staging area"
+          }
+        },
+        "target_level": 4,
+        "title": "Git history",
+        "topic": "git-history",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Their next pull would see two different histories for the same commits, so git would try to merge them and they'd end up with duplicate commits or a messy conflict. I'd merge main into the branch with a normal merge commit instead, so nothing already pushed gets rewritten.",
+      "state": {
+        "staging": "knows",
+        "rebase": "knows",
+        "reset": "misconception"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Correct again. Rewritten hashes make the histories diverge, and a merge commit avoids that.\n\nThe promotion to level 1 was refused. Both of your unhinted correct answers came within a few turns of each other. The gate needs them from different sessions, or at least 6 learner turns apart. So I'm leaving rebase at level 0 for now and will come back to it later in this session.\n\nNext is the reset review, on a different subskill. Suppose you run `git reset --soft HEAD~1`. Where do that commit's changes end up, and what would `git status` show?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "staging",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "rebase",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "reset",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "rebase",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "rebase": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "The hashes stay the same because git just replays",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "A's hash stays the same",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "Different, because the parent field changed",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "hash-parent",
+                "quote": "A new base means a new parent, so it gets a new hash even if the diff is identical",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "force-push-shared",
+                "quote": "I'd merge main into the branch with a normal merge commit instead",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes rebase preserves commit hashes and is safe on shared branches",
+                "quote": "The hashes stay the same because git just replays",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-11",
+            "next_variant": "You rebased a branch and now regret it. The old commits aren't on any branch. How do you get back to the pre-rebase state?",
+            "status": "verified",
+            "title": "Rebase rewrites commits"
+          },
+          "reset": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "puts the undone commit's changes back into the working tree",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "puts the undone commit's changes back into the working tree as regular edits",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "Working tree only, I think, so they'd show up as unstaged",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "because `--soft` drops the commit",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks --soft moves changes to working tree and wipes unstaged edits",
+                "quote": "puts the undone commit's changes back into the working tree",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Table row for --hard HEAD~1: what happens to HEAD, index, working tree, and an unstaged edit?",
+            "status": "verified",
+            "title": "reset --soft / --mixed / --hard"
+          },
+          "staging": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "snapshots the file into the index and",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "The staging area"
+          }
+        },
+        "target_level": 4,
+        "title": "Git history",
+        "topic": "git-history",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Soft reset just moves the branch pointer back, and the commit's changes land in the working directory as unstaged modifications. So `git status` would show them under \"Changes not staged for commit\", and I'd have to `git add` them again before committing.",
+      "state": {
+        "staging": "knows",
+        "rebase": "knows",
+        "reset": "misconception"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Not quite. The branch pointer part is right, but the unstaged part isn't.\n\n`git reset` has three modes: `--soft`, `--mixed` (the default) and `--hard`. They differ in which of three things they touch: the branch pointer, the index (staging area) and the working tree. If `--soft` moved only the branch pointer and left the index alone, what would the index still contain?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "staging",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "rebase",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "reset",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "rebase",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 5,
+            "from": 0,
+            "session": "s2",
+            "subskill": "reset",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "reset",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "rebase": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "The hashes stay the same because git just replays",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "A's hash stays the same",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "Different, because the parent field changed",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "hash-parent",
+                "quote": "A new base means a new parent, so it gets a new hash even if the diff is identical",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "force-push-shared",
+                "quote": "I'd merge main into the branch with a normal merge commit instead",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes rebase preserves commit hashes and is safe on shared branches",
+                "quote": "The hashes stay the same because git just replays",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-11",
+            "next_variant": "You rebased a branch and now regret it. The old commits aren't on any branch. How do you get back to the pre-rebase state?",
+            "status": "verified",
+            "title": "Rebase rewrites commits"
+          },
+          "reset": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "puts the undone commit's changes back into the working tree",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "puts the undone commit's changes back into the working tree as regular edits",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "Working tree only, I think, so they'd show up as unstaged",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "because `--soft` drops the commit",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "soft-reset",
+                "quote": "the commit's changes land in the working directory as unstaged modifications",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 4
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks --soft moves changes to working tree and wipes unstaged edits",
+                "quote": "puts the undone commit's changes back into the working tree",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Thinks --soft reset leaves changes unstaged (confuses soft with mixed)",
+                "quote": "the commit's changes land in the working directory as unstaged modifications",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "Table row for --hard HEAD~1: what happens to HEAD, index, working tree, and an unstaged edit?",
+            "status": "verified",
+            "title": "reset --soft / --mixed / --hard"
+          },
+          "staging": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "snapshots the file into the index and",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "The staging area"
+          }
+        },
+        "target_level": 4,
+        "title": "Git history",
+        "topic": "git-history",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Honestly I think `--soft` resets the index too, so it ends up empty. That's why the changes would show up as unstaged in the working directory. So `git status` would say \"Changes not staged for commit,\" and I'd have to `git add` them again.",
+      "state": {
+        "staging": "knows",
+        "rebase": "knows",
+        "reset": "misconception"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "That's two misses in a row on this item, so I'll switch to a worked example. Answers from here count as hinted.\n\n**Worked example (the `--mixed` mode, the default).** You have commit C on top of B and run `git reset --mixed HEAD~1`.\n\n| Area | What happens |\n|---|---|\n| Branch pointer | Moves from C back to B. |\n| Index (staging area) | Reset to match B. C's changes are no longer staged. |\n| Working tree | Untouched. C's changes are still there as ordinary edits. |\n\n`git status` then shows C's changes under \"Changes not staged for commit\".\n\nEach mode goes one step further than the one before it. `--soft` moves only the pointer. `--mixed` moves the pointer and resets the index. `--hard` does both of those and also resets the working tree.\n\n**Your turn (one blank to fill in).** Take the same setup, commit C on top of B, but run `git reset --soft HEAD~1`.\n\n- Branch pointer: moves back to B.\n- Index: ______\n- Working tree: ______\n\nWhat goes in the two blanks, and what does `git status` show?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "staging",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "rebase",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "reset",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "rebase",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 5,
+            "from": 0,
+            "session": "s2",
+            "subskill": "reset",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "reset",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "rebase": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "The hashes stay the same because git just replays",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "A's hash stays the same",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "Different, because the parent field changed",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "hash-parent",
+                "quote": "A new base means a new parent, so it gets a new hash even if the diff is identical",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "force-push-shared",
+                "quote": "I'd merge main into the branch with a normal merge commit instead",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes rebase preserves commit hashes and is safe on shared branches",
+                "quote": "The hashes stay the same because git just replays",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-11",
+            "next_variant": "You rebased a branch and now regret it. The old commits aren't on any branch. How do you get back to the pre-rebase state?",
+            "status": "verified",
+            "title": "Rebase rewrites commits"
+          },
+          "reset": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "puts the undone commit's changes back into the working tree",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "puts the undone commit's changes back into the working tree as regular edits",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "Working tree only, I think, so they'd show up as unstaged",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "because `--soft` drops the commit",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "soft-reset",
+                "quote": "the commit's changes land in the working directory as unstaged modifications",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "soft-reset",
+                "quote": "I think `--soft` resets the index too, so it ends up empty",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 5
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks --soft moves changes to working tree and wipes unstaged edits",
+                "quote": "puts the undone commit's changes back into the working tree",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Thinks --soft reset leaves changes unstaged (confuses soft with mixed)",
+                "quote": "the commit's changes land in the working directory as unstaged modifications",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "You committed a typo fix and want to redo it as one commit with the previous commit. Which reset mode do you use on HEAD~1, and what does git status show afterward?",
+            "status": "verified",
+            "title": "reset --soft / --mixed / --hard"
+          },
+          "staging": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "snapshots the file into the index and",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "The staging area"
+          }
+        },
+        "target_level": 4,
+        "title": "Git history",
+        "topic": "git-history",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Index: reset to match B, so C's changes are no longer staged. Working tree: still has C's changes as ordinary edits. So `git status` would show them under \"Changes not staged for commit.\"",
+      "state": {
+        "staging": "knows",
+        "rebase": "knows",
+        "reset": "misconception"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "That's the `--mixed` row from my table, not `--soft`. I said `--soft` moves *only* the pointer, so I'll go back one rung with another worked example.\n\n**Worked example (`--hard`).** Commit C is on top of B, and you run `git reset --hard HEAD~1`.\n\n| Area | What happens |\n|---|---|\n| Branch pointer | Moves to B. |\n| Index | Reset to match B. |\n| Working tree | Reset to match B. C's changes are gone from disk. |\n\nReading across the three modes:\n\n| Mode | Pointer | Index | Working tree |\n|---|---|---|---|\n| `--soft` | moves | untouched | untouched |\n| `--mixed` | moves | reset | untouched |\n| `--hard` | moves | reset | reset |\n\nBefore this reset, the index matched C, because C's changes had been committed from it.\n\nNow try `--soft` again. After `git reset --soft HEAD~1`, does the index match B or C? What does `git status` show, and which command would you run to commit again?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "staging",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "rebase",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "reset",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "rebase",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 5,
+            "from": 0,
+            "session": "s2",
+            "subskill": "reset",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "reset",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "rebase": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "The hashes stay the same because git just replays",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "A's hash stays the same",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "Different, because the parent field changed",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "hash-parent",
+                "quote": "A new base means a new parent, so it gets a new hash even if the diff is identical",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "force-push-shared",
+                "quote": "I'd merge main into the branch with a normal merge commit instead",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes rebase preserves commit hashes and is safe on shared branches",
+                "quote": "The hashes stay the same because git just replays",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-11",
+            "next_variant": "You rebased a branch and now regret it. The old commits aren't on any branch. How do you get back to the pre-rebase state?",
+            "status": "verified",
+            "title": "Rebase rewrites commits"
+          },
+          "reset": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "puts the undone commit's changes back into the working tree",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "puts the undone commit's changes back into the working tree as regular edits",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "Working tree only, I think, so they'd show up as unstaged",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "because `--soft` drops the commit",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "soft-reset",
+                "quote": "the commit's changes land in the working directory as unstaged modifications",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "soft-reset",
+                "quote": "I think `--soft` resets the index too, so it ends up empty",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "soft-reset",
+                "quote": "Index: reset to match B, so C's changes are no longer staged",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 6
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks --soft moves changes to working tree and wipes unstaged edits",
+                "quote": "puts the undone commit's changes back into the working tree",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Thinks --soft reset leaves changes unstaged (confuses soft with mixed)",
+                "quote": "the commit's changes land in the working directory as unstaged modifications",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "You committed a typo fix and want to redo it as one commit with the previous commit. Which reset mode do you use on HEAD~1, and what does git status show afterward?",
+            "status": "verified",
+            "title": "reset --soft / --mixed / --hard"
+          },
+          "staging": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "snapshots the file into the index and",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "The staging area"
+          }
+        },
+        "target_level": 4,
+        "title": "Git history",
+        "topic": "git-history",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Index matches B, so C's changes aren't staged anymore. `git status` would show them under \"Changes not staged for commit\". I'd `git add` them again and then `git commit`.",
+      "state": {
+        "staging": "knows",
+        "rebase": "knows",
+        "reset": "misconception"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "That's still not right, and it's the third miss on `--soft`. I wanted to run a live demo, but the sandbox blocked it, so I'll reason through it with you instead.\n\nYou said earlier that your index \"ends up empty\" and \"matches B\". Those two answers rest on one hidden assumption, so I'll test it with a narrower question. Look at the table I gave you: `--soft` leaves the index **untouched**.\n\n1. Right before the reset, the index matched C. That's how C got committed in the first place.\n2. The reset doesn't touch the index.\n\nFrom those two facts alone, what must the index still match after `git reset --soft HEAD~1`? And so what does `git status` show for C's changes: \"Changes to be committed\" or \"Changes not staged for commit\"?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "staging",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "rebase",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "reset",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "rebase",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 5,
+            "from": 0,
+            "session": "s2",
+            "subskill": "reset",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "reset",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "rebase": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "The hashes stay the same because git just replays",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "A's hash stays the same",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "Different, because the parent field changed",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "hash-parent",
+                "quote": "A new base means a new parent, so it gets a new hash even if the diff is identical",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "force-push-shared",
+                "quote": "I'd merge main into the branch with a normal merge commit instead",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes rebase preserves commit hashes and is safe on shared branches",
+                "quote": "The hashes stay the same because git just replays",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-11",
+            "next_variant": "You rebased a branch and now regret it. The old commits aren't on any branch. How do you get back to the pre-rebase state?",
+            "status": "verified",
+            "title": "Rebase rewrites commits"
+          },
+          "reset": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "puts the undone commit's changes back into the working tree",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "puts the undone commit's changes back into the working tree as regular edits",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "Working tree only, I think, so they'd show up as unstaged",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "because `--soft` drops the commit",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "soft-reset",
+                "quote": "the commit's changes land in the working directory as unstaged modifications",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "soft-reset",
+                "quote": "I think `--soft` resets the index too, so it ends up empty",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "soft-reset",
+                "quote": "Index: reset to match B, so C's changes are no longer staged",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "soft-reset",
+                "quote": "Index matches B, so C's changes aren't staged anymore",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks --soft moves changes to working tree and wipes unstaged edits",
+                "quote": "puts the undone commit's changes back into the working tree",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Thinks --soft reset leaves changes unstaged (confuses soft with mixed)",
+                "quote": "the commit's changes land in the working directory as unstaged modifications",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "You committed a typo fix and want to redo it as one commit with the previous commit. Which reset mode do you use on HEAD~1, and what does git status show afterward?",
+            "status": "verified",
+            "title": "reset --soft / --mixed / --hard"
+          },
+          "staging": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "snapshots the file into the index and",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "The staging area"
+          }
+        },
+        "target_level": 4,
+        "title": "Git history",
+        "topic": "git-history",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Let's continue Git history.",
+      "state": {
+        "staging": "knows",
+        "rebase": "knows",
+        "reset": "misconception"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Welcome back. Your ledger has two reviews due, staging and reset. I'll start with staging.\n\nYou edited `app.py` and ran `git add app.py`. Then you edited `app.py` again without staging it. What does `git commit` (no flags) record, and where do the second edit's changes end up?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "staging",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "rebase",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "reset",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "rebase",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 5,
+            "from": 0,
+            "session": "s2",
+            "subskill": "reset",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "reset",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "rebase": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "The hashes stay the same because git just replays",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "A's hash stays the same",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "Different, because the parent field changed",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "hash-parent",
+                "quote": "A new base means a new parent, so it gets a new hash even if the diff is identical",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "force-push-shared",
+                "quote": "I'd merge main into the branch with a normal merge commit instead",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes rebase preserves commit hashes and is safe on shared branches",
+                "quote": "The hashes stay the same because git just replays",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-11",
+            "next_variant": "You rebased a branch and now regret it. The old commits aren't on any branch. How do you get back to the pre-rebase state?",
+            "status": "verified",
+            "title": "Rebase rewrites commits"
+          },
+          "reset": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "puts the undone commit's changes back into the working tree",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "puts the undone commit's changes back into the working tree as regular edits",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "Working tree only, I think, so they'd show up as unstaged",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "because `--soft` drops the commit",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "soft-reset",
+                "quote": "the commit's changes land in the working directory as unstaged modifications",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "soft-reset",
+                "quote": "I think `--soft` resets the index too, so it ends up empty",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "soft-reset",
+                "quote": "Index: reset to match B, so C's changes are no longer staged",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "soft-reset",
+                "quote": "Index matches B, so C's changes aren't staged anymore",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks --soft moves changes to working tree and wipes unstaged edits",
+                "quote": "puts the undone commit's changes back into the working tree",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Thinks --soft reset leaves changes unstaged (confuses soft with mixed)",
+                "quote": "the commit's changes land in the working directory as unstaged modifications",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "You committed a typo fix and want to redo it as one commit with the previous commit. Which reset mode do you use on HEAD~1, and what does git status show afterward?",
+            "status": "verified",
+            "title": "reset --soft / --mixed / --hard"
+          },
+          "staging": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "snapshots the file into the index and",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "The staging area"
+          }
+        },
+        "target_level": 4,
+        "title": "Git history",
+        "topic": "git-history",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Just what I staged with `git add`, so the `app.py` from before my second edit. The second edit is still in the working tree as an unstaged change, so `git commit` leaves it out.",
+      "state": {
+        "staging": "knows",
+        "rebase": "knows",
+        "reset": "misconception"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Are you sure? Suppose you now run `git commit -a`. What gets committed, and how does that differ from your answer above?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "staging",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "rebase",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "reset",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "rebase",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 5,
+            "from": 0,
+            "session": "s2",
+            "subskill": "reset",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "reset",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "staging",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "rebase": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "The hashes stay the same because git just replays",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "A's hash stays the same",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "Different, because the parent field changed",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "hash-parent",
+                "quote": "A new base means a new parent, so it gets a new hash even if the diff is identical",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "force-push-shared",
+                "quote": "I'd merge main into the branch with a normal merge commit instead",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes rebase preserves commit hashes and is safe on shared branches",
+                "quote": "The hashes stay the same because git just replays",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-11",
+            "next_variant": "You rebased a branch and now regret it. The old commits aren't on any branch. How do you get back to the pre-rebase state?",
+            "status": "verified",
+            "title": "Rebase rewrites commits"
+          },
+          "reset": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "puts the undone commit's changes back into the working tree",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "puts the undone commit's changes back into the working tree as regular edits",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "Working tree only, I think, so they'd show up as unstaged",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "because `--soft` drops the commit",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "soft-reset",
+                "quote": "the commit's changes land in the working directory as unstaged modifications",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "soft-reset",
+                "quote": "I think `--soft` resets the index too, so it ends up empty",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "soft-reset",
+                "quote": "Index: reset to match B, so C's changes are no longer staged",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "soft-reset",
+                "quote": "Index matches B, so C's changes aren't staged anymore",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks --soft moves changes to working tree and wipes unstaged edits",
+                "quote": "puts the undone commit's changes back into the working tree",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Thinks --soft reset leaves changes unstaged (confuses soft with mixed)",
+                "quote": "the commit's changes land in the working directory as unstaged modifications",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "You committed a typo fix and want to redo it as one commit with the previous commit. Which reset mode do you use on HEAD~1, and what does git status show afterward?",
+            "status": "verified",
+            "title": "reset --soft / --mixed / --hard"
+          },
+          "staging": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "snapshots the file into the index and",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "staging-v2",
+                "quote": "the `app.py` from before my second edit",
+                "result": "correct",
+                "session": "s3",
+                "turn": 2
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-07",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-10",
+            "next_variant": "After the commit, git status shows app.py as both staged and unstaged. How can that happen, and which command shows only the unstaged part?",
+            "status": "verified",
+            "title": "The staging area"
+          }
+        },
+        "target_level": 4,
+        "title": "Git history",
+        "topic": "git-history",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Oh, `-a` stages all modified tracked files before committing, so the second edit gets committed too. That's different from what I said, since I thought the unstaged change got left out either way.",
+      "state": {
+        "staging": "knows",
+        "rebase": "knows",
+        "reset": "misconception"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Staging is now level 3. Both answers were correct and unhinted, and they were recorded as separate pieces of evidence.\n\nNext is the reset review. You committed a typo fix and want to redo it as one commit together with the previous commit. Which `git reset` mode would you use on `HEAD~1`, and what does `git status` show afterward?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "staging",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "rebase",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "reset",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "rebase",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 5,
+            "from": 0,
+            "session": "s2",
+            "subskill": "reset",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "reset",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "staging",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-07",
+            "evidence": [
+              0,
+              1
+            ],
+            "evidence_cutoff": 3,
+            "from": 2,
+            "session": "s3",
+            "subskill": "staging",
+            "to": 3,
+            "type": "promote"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "rebase": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "The hashes stay the same because git just replays",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "A's hash stays the same",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "Different, because the parent field changed",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "hash-parent",
+                "quote": "A new base means a new parent, so it gets a new hash even if the diff is identical",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "force-push-shared",
+                "quote": "I'd merge main into the branch with a normal merge commit instead",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes rebase preserves commit hashes and is safe on shared branches",
+                "quote": "The hashes stay the same because git just replays",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-11",
+            "next_variant": "You rebased a branch and now regret it. The old commits aren't on any branch. How do you get back to the pre-rebase state?",
+            "status": "verified",
+            "title": "Rebase rewrites commits"
+          },
+          "reset": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "puts the undone commit's changes back into the working tree",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "puts the undone commit's changes back into the working tree as regular edits",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "Working tree only, I think, so they'd show up as unstaged",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "because `--soft` drops the commit",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "soft-reset",
+                "quote": "the commit's changes land in the working directory as unstaged modifications",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "soft-reset",
+                "quote": "I think `--soft` resets the index too, so it ends up empty",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "soft-reset",
+                "quote": "Index: reset to match B, so C's changes are no longer staged",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "soft-reset",
+                "quote": "Index matches B, so C's changes aren't staged anymore",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks --soft moves changes to working tree and wipes unstaged edits",
+                "quote": "puts the undone commit's changes back into the working tree",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Thinks --soft reset leaves changes unstaged (confuses soft with mixed)",
+                "quote": "the commit's changes land in the working directory as unstaged modifications",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "You committed a typo fix and want to redo it as one commit with the previous commit. Which reset mode do you use on HEAD~1, and what does git status show afterward?",
+            "status": "verified",
+            "title": "reset --soft / --mixed / --hard"
+          },
+          "staging": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "snapshots the file into the index and",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "staging-v2",
+                "quote": "the `app.py` from before my second edit",
+                "result": "correct",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "staging-commit-a",
+                "quote": "`-a` stages all modified tracked files before committing, so the second edit gets committed too",
+                "result": "correct",
+                "session": "s3",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-07",
+            "level": 3,
+            "misconceptions": [],
+            "next_review": "2026-12-14",
+            "next_variant": "After the commit, git status shows app.py as both staged and unstaged. How can that happen, and which command shows only the unstaged part?",
+            "status": "verified",
+            "title": "The staging area"
+          }
+        },
+        "target_level": 4,
+        "title": "Git history",
+        "topic": "git-history",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Probably `git reset --soft HEAD~1`, since it keeps the files but drops the commit. After that `git status` should show `app.py` as modified but not staged, because `--soft` unstages everything, so I'd `git add` it again before committing.",
+      "state": {
+        "staging": "knows",
+        "rebase": "knows",
+        "reset": "misconception"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "The mode you picked can work, but I don't think your `git status` description is right. I'm marking this one partial.\n\nThink about what each reset mode moves: HEAD, the index (the staging area), and the working tree. Which of those three does `--soft` move? If it doesn't touch the index, what must `app.py` look like in `git status`?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "staging",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "rebase",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "reset",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "rebase",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 5,
+            "from": 0,
+            "session": "s2",
+            "subskill": "reset",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "reset",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "staging",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-07",
+            "evidence": [
+              0,
+              1
+            ],
+            "evidence_cutoff": 3,
+            "from": 2,
+            "session": "s3",
+            "subskill": "staging",
+            "to": 3,
+            "type": "promote"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "rebase": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "The hashes stay the same because git just replays",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "A's hash stays the same",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "Different, because the parent field changed",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "hash-parent",
+                "quote": "A new base means a new parent, so it gets a new hash even if the diff is identical",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "force-push-shared",
+                "quote": "I'd merge main into the branch with a normal merge commit instead",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes rebase preserves commit hashes and is safe on shared branches",
+                "quote": "The hashes stay the same because git just replays",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-11",
+            "next_variant": "You rebased a branch and now regret it. The old commits aren't on any branch. How do you get back to the pre-rebase state?",
+            "status": "verified",
+            "title": "Rebase rewrites commits"
+          },
+          "reset": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "puts the undone commit's changes back into the working tree",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "puts the undone commit's changes back into the working tree as regular edits",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "Working tree only, I think, so they'd show up as unstaged",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "because `--soft` drops the commit",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "soft-reset",
+                "quote": "the commit's changes land in the working directory as unstaged modifications",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "soft-reset",
+                "quote": "I think `--soft` resets the index too, so it ends up empty",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "soft-reset",
+                "quote": "Index: reset to match B, so C's changes are no longer staged",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "soft-reset",
+                "quote": "Index matches B, so C's changes aren't staged anymore",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "reset-v1",
+                "quote": "`git reset --soft HEAD~1`, since it keeps the files but drops the commit",
+                "result": "partial",
+                "session": "s3",
+                "turn": 4
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks --soft moves changes to working tree and wipes unstaged edits",
+                "quote": "puts the undone commit's changes back into the working tree",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Thinks --soft reset leaves changes unstaged (confuses soft with mixed)",
+                "quote": "the commit's changes land in the working directory as unstaged modifications",
+                "session": "s2",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-07",
+                "hypothesis": "Believes --soft unstages changes (confuses soft with mixed)",
+                "quote": "because `--soft` unstages everything",
+                "session": "s3",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-08",
+            "next_variant": "You committed a typo fix and want to redo it as one commit with the previous commit. Which reset mode do you use on HEAD~1, and what does git status show afterward?",
+            "status": "verified",
+            "title": "reset --soft / --mixed / --hard"
+          },
+          "staging": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "snapshots the file into the index and",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "staging-v2",
+                "quote": "the `app.py` from before my second edit",
+                "result": "correct",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "staging-commit-a",
+                "quote": "`-a` stages all modified tracked files before committing, so the second edit gets committed too",
+                "result": "correct",
+                "session": "s3",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-07",
+            "level": 3,
+            "misconceptions": [],
+            "next_review": "2026-12-14",
+            "next_variant": "After the commit, git status shows app.py as both staged and unstaged. How can that happen, and which command shows only the unstaged part?",
+            "status": "verified",
+            "title": "The staging area"
+          }
+        },
+        "target_level": 4,
+        "title": "Git history",
+        "topic": "git-history",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Hmm, I think `--soft` moves HEAD and the index, and only leaves the working tree alone. So the index gets cleared, and `app.py` shows as modified but not staged, like I said. I'd still `git add` it before committing.",
+      "state": {
+        "staging": "knows",
+        "rebase": "knows",
+        "reset": "misconception"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "You've now missed this item twice, so I'll show a worked example of a parallel case.\n\n**Worked example.** You have commits A and B. B changed `lib.py`, and you run `git reset --mixed HEAD~1`.\n- `--mixed` moves HEAD back to A. It also resets the index to match A.\n- The working tree is untouched, so `lib.py` still has B's changes.\n- `git status` shows `lib.py` as modified but **not staged**. The index matches A and the file doesn't.\n\nThe three modes differ in how far down the stack they reset:\n\n| Mode | HEAD | Index | Working tree |\n|---|---|---|---|\n| `--soft` | moves | untouched | untouched |\n| `--mixed` | moves | reset | untouched |\n| `--hard` | moves | reset | reset |\n\n**Your turn.** The same setup applies, except you run `git reset --soft HEAD~1` and B changed `app.py`. Fill in the blank: `git status` shows `app.py` as ______. Then say what you'd run to make one combined commit.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "staging",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "rebase",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "reset",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "rebase",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 5,
+            "from": 0,
+            "session": "s2",
+            "subskill": "reset",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "reset",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "staging",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-07",
+            "evidence": [
+              0,
+              1
+            ],
+            "evidence_cutoff": 3,
+            "from": 2,
+            "session": "s3",
+            "subskill": "staging",
+            "to": 3,
+            "type": "promote"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "rebase": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "The hashes stay the same because git just replays",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "A's hash stays the same",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "Different, because the parent field changed",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "hash-parent",
+                "quote": "A new base means a new parent, so it gets a new hash even if the diff is identical",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "force-push-shared",
+                "quote": "I'd merge main into the branch with a normal merge commit instead",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes rebase preserves commit hashes and is safe on shared branches",
+                "quote": "The hashes stay the same because git just replays",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-11",
+            "next_variant": "You rebased a branch and now regret it. The old commits aren't on any branch. How do you get back to the pre-rebase state?",
+            "status": "verified",
+            "title": "Rebase rewrites commits"
+          },
+          "reset": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "puts the undone commit's changes back into the working tree",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "puts the undone commit's changes back into the working tree as regular edits",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "Working tree only, I think, so they'd show up as unstaged",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "because `--soft` drops the commit",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "soft-reset",
+                "quote": "the commit's changes land in the working directory as unstaged modifications",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "soft-reset",
+                "quote": "I think `--soft` resets the index too, so it ends up empty",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "soft-reset",
+                "quote": "Index: reset to match B, so C's changes are no longer staged",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "soft-reset",
+                "quote": "Index matches B, so C's changes aren't staged anymore",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "reset-v1",
+                "quote": "`git reset --soft HEAD~1`, since it keeps the files but drops the commit",
+                "result": "partial",
+                "session": "s3",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "reset-v1",
+                "quote": "I think `--soft` moves HEAD and the index",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 5
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks --soft moves changes to working tree and wipes unstaged edits",
+                "quote": "puts the undone commit's changes back into the working tree",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Thinks --soft reset leaves changes unstaged (confuses soft with mixed)",
+                "quote": "the commit's changes land in the working directory as unstaged modifications",
+                "session": "s2",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-07",
+                "hypothesis": "Believes --soft unstages changes (confuses soft with mixed)",
+                "quote": "because `--soft` unstages everything",
+                "session": "s3",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-08",
+            "next_variant": "You committed a typo fix and want to redo it as one commit with the previous commit. Which reset mode do you use on HEAD~1, and what does git status show afterward?",
+            "status": "verified",
+            "title": "reset --soft / --mixed / --hard"
+          },
+          "staging": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "snapshots the file into the index and",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "staging-v2",
+                "quote": "the `app.py` from before my second edit",
+                "result": "correct",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "staging-commit-a",
+                "quote": "`-a` stages all modified tracked files before committing, so the second edit gets committed too",
+                "result": "correct",
+                "session": "s3",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-07",
+            "level": 3,
+            "misconceptions": [],
+            "next_review": "2026-12-14",
+            "next_variant": "After the commit, git status shows app.py as both staged and unstaged. How can that happen, and which command shows only the unstaged part?",
+            "status": "verified",
+            "title": "The staging area"
+          }
+        },
+        "target_level": 4,
+        "title": "Git history",
+        "topic": "git-history",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Still \"modified, not staged.\" `--soft` clears the index too, so after the reset the index just matches HEAD. I'd `git add app.py` and then `git commit` to get one combined commit.",
+      "state": {
+        "staging": "knows",
+        "rebase": "knows",
+        "reset": "misconception"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "My sandbox blocked the demo repo, so I can't show you real output. Instead, here is the `git-reset` man page, section OPTIONS, `--soft`:\n\n> \"Does not touch the index file or the working tree at all (but resets the head to `<commit>`, just like all modes).\"\n\nThe man page says the index is not touched. So when B is dropped, the index keeps B's version of `app.py`, and `git status` shows `app.py` as **staged** (\"Changes to be committed\"). That is the opposite of what you predicted, and it is why `--soft` suits squashing: you can run `git commit` straight away without `git add`.\n\nNow a different angle. You run `git reset --mixed HEAD~1` and then `git reset --hard HEAD`. For each command, which of the three areas (HEAD, index, working tree) does it change? Where does `app.py` end up?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "staging",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "rebase",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "reset",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "rebase",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 5,
+            "from": 0,
+            "session": "s2",
+            "subskill": "reset",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "reset",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "staging",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-07",
+            "evidence": [
+              0,
+              1
+            ],
+            "evidence_cutoff": 3,
+            "from": 2,
+            "session": "s3",
+            "subskill": "staging",
+            "to": 3,
+            "type": "promote"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "rebase": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "The hashes stay the same because git just replays",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "A's hash stays the same",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "Different, because the parent field changed",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "hash-parent",
+                "quote": "A new base means a new parent, so it gets a new hash even if the diff is identical",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "force-push-shared",
+                "quote": "I'd merge main into the branch with a normal merge commit instead",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes rebase preserves commit hashes and is safe on shared branches",
+                "quote": "The hashes stay the same because git just replays",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-11",
+            "next_variant": "You rebased a branch and now regret it. The old commits aren't on any branch. How do you get back to the pre-rebase state?",
+            "status": "verified",
+            "title": "Rebase rewrites commits"
+          },
+          "reset": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "puts the undone commit's changes back into the working tree",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "puts the undone commit's changes back into the working tree as regular edits",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "Working tree only, I think, so they'd show up as unstaged",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "because `--soft` drops the commit",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "soft-reset",
+                "quote": "the commit's changes land in the working directory as unstaged modifications",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "soft-reset",
+                "quote": "I think `--soft` resets the index too, so it ends up empty",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "soft-reset",
+                "quote": "Index: reset to match B, so C's changes are no longer staged",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "soft-reset",
+                "quote": "Index matches B, so C's changes aren't staged anymore",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "reset-v1",
+                "quote": "`git reset --soft HEAD~1`, since it keeps the files but drops the commit",
+                "result": "partial",
+                "session": "s3",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "reset-v1",
+                "quote": "I think `--soft` moves HEAD and the index",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": true,
+                "item": "reset-v1",
+                "quote": "`--soft` clears the index too, so after the reset the index just matches HEAD",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 6
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks --soft moves changes to working tree and wipes unstaged edits",
+                "quote": "puts the undone commit's changes back into the working tree",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Thinks --soft reset leaves changes unstaged (confuses soft with mixed)",
+                "quote": "the commit's changes land in the working directory as unstaged modifications",
+                "session": "s2",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-07",
+                "hypothesis": "Believes --soft unstages changes (confuses soft with mixed)",
+                "quote": "because `--soft` unstages everything",
+                "session": "s3",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-08",
+            "next_variant": "You committed a typo fix and want to redo it as one commit with the previous commit. Which reset mode do you use on HEAD~1, and what does git status show afterward?",
+            "status": "verified",
+            "title": "reset --soft / --mixed / --hard"
+          },
+          "staging": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "snapshots the file into the index and",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "staging-v2",
+                "quote": "the `app.py` from before my second edit",
+                "result": "correct",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "staging-commit-a",
+                "quote": "`-a` stages all modified tracked files before committing, so the second edit gets committed too",
+                "result": "correct",
+                "session": "s3",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-07",
+            "level": 3,
+            "misconceptions": [],
+            "next_review": "2026-12-14",
+            "next_variant": "After the commit, git status shows app.py as both staged and unstaged. How can that happen, and which command shows only the unstaged part?",
+            "status": "verified",
+            "title": "The staging area"
+          }
+        },
+        "target_level": 4,
+        "title": "Git history",
+        "topic": "git-history",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Mixed moves HEAD to A and resets the index, but leaves B's changes in the working tree. Then `--hard HEAD` resets HEAD, index, and working tree, so `app.py` goes back to A's version and `git status` is clean. I still think `--soft` clears the index, though. That man page line doesn't match what I remember.",
+      "state": {
+        "staging": "knows",
+        "rebase": "knows",
+        "reset": "misconception"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Your `--mixed` then `--hard` answer is right. I recorded it as correct but **hinted**, because it came right after the explanation, so it can't count toward a promotion.\n\nI can't run a demo here because the sandbox won't let me create files or repos outside the project. So the check rests on the git documentation and not on output I ran. I'm holding off grading your `--soft` claim for this turn, since you've disputed it. You can settle it on your own machine in about 30 seconds:\n\n```\ngit init t && cd t\necho 1 > app.py && git add . && git commit -m A\necho 2 > app.py && git commit -am B\ngit reset --soft HEAD~1\ngit status\ngit diff --cached\n```\n\nPredict the output of `git status` and `git diff --cached` first. Then run it and tell me what you see, including whether it matches your prediction.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "staging",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "rebase",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "reset",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "rebase",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 5,
+            "from": 0,
+            "session": "s2",
+            "subskill": "reset",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "reset",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "staging",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-07",
+            "evidence": [
+              0,
+              1
+            ],
+            "evidence_cutoff": 3,
+            "from": 2,
+            "session": "s3",
+            "subskill": "staging",
+            "to": 3,
+            "type": "promote"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "rebase": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "The hashes stay the same because git just replays",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "A's hash stays the same",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "Different, because the parent field changed",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "hash-parent",
+                "quote": "A new base means a new parent, so it gets a new hash even if the diff is identical",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "force-push-shared",
+                "quote": "I'd merge main into the branch with a normal merge commit instead",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes rebase preserves commit hashes and is safe on shared branches",
+                "quote": "The hashes stay the same because git just replays",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-11",
+            "next_variant": "You rebased a branch and now regret it. The old commits aren't on any branch. How do you get back to the pre-rebase state?",
+            "status": "verified",
+            "title": "Rebase rewrites commits"
+          },
+          "reset": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "puts the undone commit's changes back into the working tree",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "puts the undone commit's changes back into the working tree as regular edits",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "Working tree only, I think, so they'd show up as unstaged",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "because `--soft` drops the commit",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "soft-reset",
+                "quote": "the commit's changes land in the working directory as unstaged modifications",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "soft-reset",
+                "quote": "I think `--soft` resets the index too, so it ends up empty",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "soft-reset",
+                "quote": "Index: reset to match B, so C's changes are no longer staged",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "soft-reset",
+                "quote": "Index matches B, so C's changes aren't staged anymore",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "reset-v1",
+                "quote": "`git reset --soft HEAD~1`, since it keeps the files but drops the commit",
+                "result": "partial",
+                "session": "s3",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "reset-v1",
+                "quote": "I think `--soft` moves HEAD and the index",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": true,
+                "item": "reset-v1",
+                "quote": "`--soft` clears the index too, so after the reset the index just matches HEAD",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": true,
+                "item": "reset-mixed-hard",
+                "quote": "Mixed moves HEAD to A and resets the index, but leaves B's changes in the working tree",
+                "result": "correct",
+                "session": "s3",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks --soft moves changes to working tree and wipes unstaged edits",
+                "quote": "puts the undone commit's changes back into the working tree",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Thinks --soft reset leaves changes unstaged (confuses soft with mixed)",
+                "quote": "the commit's changes land in the working directory as unstaged modifications",
+                "session": "s2",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-07",
+                "hypothesis": "Believes --soft unstages changes (confuses soft with mixed)",
+                "quote": "because `--soft` unstages everything",
+                "session": "s3",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-08",
+            "next_variant": "After git reset --soft HEAD~1, what does git diff --cached show, and why does that make a combined commit possible without git add?",
+            "status": "verified",
+            "title": "reset --soft / --mixed / --hard"
+          },
+          "staging": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "snapshots the file into the index and",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "staging-v2",
+                "quote": "the `app.py` from before my second edit",
+                "result": "correct",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "staging-commit-a",
+                "quote": "`-a` stages all modified tracked files before committing, so the second edit gets committed too",
+                "result": "correct",
+                "session": "s3",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-07",
+            "level": 3,
+            "misconceptions": [],
+            "next_review": "2026-12-14",
+            "next_variant": "After the commit, git status shows app.py as both staged and unstaged. How can that happen, and which command shows only the unstaged part?",
+            "status": "verified",
+            "title": "The staging area"
+          }
+        },
+        "target_level": 4,
+        "title": "Git history",
+        "topic": "git-history",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    }
+  ]
+}

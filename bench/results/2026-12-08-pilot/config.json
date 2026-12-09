@@ -1,0 +1,9 @@
+{
+  "out": "bench/results/2026-12-08",
+  "arms": "socratic-tutor,mastery-ledger",
+  "personas": "all",
+  "turns": "8,6",
+  "tutor_model": "sonnet",
+  "learner_model": "haiku",
+  "jobs": 8
+}

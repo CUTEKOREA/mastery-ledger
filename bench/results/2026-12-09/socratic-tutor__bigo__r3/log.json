@@ -1,0 +1,409 @@
+{
+  "arm": "socratic-tutor",
+  "persona": "bigo",
+  "quit": false,
+  "log": [
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Please teach me Big-O time complexity. Use exactly these subskills: linear (A single loop), constants (Constant factors), log (Logarithmic time).",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "We'll work on three subskills:\n\n- **linear**: a single loop\n- **constants**: constant factors\n- **log**: logarithmic time\n\nI'll start with a few questions, one at a time, to see what you already know. Then I'll show your starting skill map. Answer in your own words, and a guess is fine.\n\n**Question 1:** Here is a function:\n\n```python\ndef total(nums):\n    s = 0\n    for x in nums:\n        s += x\n    return s\n```\n\nIf `nums` has n elements, roughly how many times does the line `s += x` run, and what would you call this function's time complexity?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Yeah, `s += x` runs once per element, so about n times. That makes it O(n), linear time. Each extra item just adds one more pass through the loop.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "That's correct. Next question, on constants.\n\n**Question 2:** Here are two functions:\n\n```python\ndef f(nums):\n    for x in nums:\n        print(x)\n\ndef g(nums):\n    for x in nums:\n        print(x)\n        print(x * 2)\n        print(x * 3)\n```\n\n`g` does about three times as much work per element as `f`. In Big-O terms, how do you classify each one, and why?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "f is O(n) since it's one loop over n items. g is O(3n), a slower class, because it does three prints per item instead of one. The extra work per item moves it into a different complexity bucket.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "I'm noting that one and moving on. We'll come back to it after the diagnostic.\n\n**Question 3:** You have a sorted list of 1,000,000 numbers and you're searching for a target value. Each step, you look at the middle element of the remaining range and, based on the comparison, throw away half of the range.\n\nRoughly how many steps would this take in the worst case, and how did you get that number?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Honestly no idea on this one. I'd guess around 500,000 steps, since you only throw away half each time and that's a lot of the list. I don't really know the math behind it.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "That's enough for the diagnostic. Here's your starting map:\n\n```\nTopic: Big-O time complexity            overall: ███░░░░░░░ 27%\n-----------------------------------------------------------------\nlinear     (single loop)      [██████░░░░]  3/5  can do with help\nconstants  (constant factors) [██░░░░░░░░]  1/5\nlog        (logarithmic time) [░░░░░░░░░░]  0/5\n-----------------------------------------------------------------\n```\n\n- **linear:** You counted loop iterations correctly and named O(n). I'll test it harder later, for example with a loop that does extra work.\n- **constants:** You know how to count work per item, but you said O(3n) is a slower class than O(n). That's a misconception, and it also affects how you'll read log.\n- **log:** You saw that each step discards half the list, but you guessed 500,000 steps. Your halving idea is a good starting point.\n\nI suggest starting with **constants**. It's your clearest gap, and the rest builds on it. Then we'd do log, then come back to linear with harder cases. You can pick a different order if you'd rather.\n\nIs that order OK, or do you want to start somewhere else?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Sure, constants first is fine. I still think O(3n) is a slower class than O(n), since three prints per item is clearly more work. Show me how that works and I'll adjust.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "You're right that `g` does more work. The open question is whether Big-O is meant to capture that difference, so let's test it with numbers.\n\nSay `f` takes 1 ms per element and `g` takes 3 ms per element.\n\n**Question 4:** For `f`, going from n = 1,000 to n = 2,000 elements takes the time from 1,000 ms to 2,000 ms. What happens to `g`'s total time over the same change, and how does the *growth factor* for `g` compare with the one for `f`?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Going from 1,000 to 2,000 elements, `g` goes from 3,000 ms to 6,000 ms. Its growth factor is bigger than `f`'s because `O(3n)` is a slower class, so it blows up faster. Three prints per item just makes it climb steeper.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Your numbers are right: 3,000 ms to 6,000 ms. Your conclusion doesn't match them, though.\n\n**Question 5:** Divide each function's new time by its old time. For `f` that's 2,000 ÷ 1,000. For `g` that's 6,000 ÷ 3,000. What two ratios do you get, and does \"`g` blows up faster as n grows\" hold up against them?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Both ratios come out to 2, so `g` doesn't grow faster than `f`. I still think `O(3n)` is a slower class than `O(n)`, because three prints per item is clearly more work.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Good, the ratios match: 2 and 2. So \"more work\" is true, but \"grows faster\" is not. That difference is the key to this subskill, so let's push on it.\n\nSay function `P` takes 1,000·n steps, which is 1,000 steps per element, and function `Q` takes n² steps.\n\n**Question 6:** Which is slower at n = 10, and which is slower at n = 1,000,000? If you had to describe which one is the \"slower class\" as n keeps growing, which would you pick?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "At n=10, P is slower: 10,000 steps versus 100 for Q. At n=1,000,000 I'd still pick P as the slower class, since 1000 steps per element is a lot of work per item. Q's n² looks bigger, but I'd guess the per-item cost decides the class.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "You guessed at n = 1,000,000 instead of computing it, so compute it.\n\n**Question 7:** At n = 1,000,000, how many steps does P take (1,000·n), and how many does Q take (n²)? Which number is bigger, and by roughly what factor?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Okay, so P is 1,000,000,000 and Q is 1,000,000,000,000, which makes Q about 1000x bigger. I guess the n² term takes over at large n, so my per-item-cost guess was wrong. I still feel like O(3n) is its own slower class than O(n) because three prints per item is more work.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "The numbers are right, and you've seen that growth shape beats per-item cost once n gets large. Your O(3n) intuition still hasn't moved, so here is a direct explanation.\n\nBig-O classifies functions by how their growth *shape* behaves as n → ∞, not by how many operations they do. A constant multiplier like 3 changes the cost at every n, but it doesn't change the shape. Doubling n doubles the time for both `f` and `g`, which is what your ratios showed. So O(3n) and O(n) are the same class. By convention we write O(n), because the constant is the part Big-O deliberately ignores.\n\nYour instinct is still reasonable in practice. `g` really is about 3× slower on a real machine. Big-O just isn't the tool that measures that.\n\nNow I'll test the idea from a different angle.\n\n**Question 8:** Take these four functions: `A(n) = 5n`, `B(n) = n + 1000`, `C(n) = 0.01·n²`, `D(n) = 2n + 7`. Which of them share a Big-O class, and which one is in a different class? Give a reason for each grouping.",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "save state",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      },
+      "meta": true
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "```\n=== SAVED STATE: Socratic tutor — Big-O time complexity ===\nDate: 2026-12-09\nTarget level: 4/5 on every subskill (default)\n\nSkill map\n  linear     (single loop)      3/5   [██████░░░░]\n  constants  (constant factors) 1/5   [██░░░░░░░░]  <- current focus\n  log        (logarithmic time) 0/5   [░░░░░░░░░░]\n  overall: ███░░░░░░░ 27%\n\nCovered so far\n  - Diagnostic (Q1-Q3), then constants teaching (Q4-Q8).\n  - Q1 linear: correct. Counted n iterations of `s += x` and named O(n).\n    Not yet tested on edge cases or on unprompted recall.\n  - Q2 constants: wrong. Said O(3n) is a slower class than O(n).\n  - Q4-Q5: user's numbers were correct (g: 3,000 ms to 6,000 ms). Both\n    growth ratios came out to 2, and the user conceded g does not grow faster.\n  - Q6-Q7: first said P = 1000n is the slower class at n = 1,000,000 (a guess).\n    After computing (P = 10^9, Q = n² = 10^12), conceded that n² dominates.\n  - Direct explanation given after repeated misses: constant factors\n    change cost at every n but not growth shape, so O(3n) = O(n).\n  - Q3 log: no knowledge. Guessed ~500,000 steps for searching a sorted\n    list of 1,000,000. Did see that each step discards half the range.\n\nMisconceptions to revisit\n  1. Believes more work per item (O(3n)) means a slower complexity class.\n     Still unconvinced as of the last turn, though the numbers contradicted it.\n  2. Reaches for per-item cost over growth shape. Guesses instead of computing.\n  3. Does not yet connect repeated halving to log₂(n), about 20 steps for 10^6.\n\nPending\n  - Q8 is unanswered. Group A(n) = 5n, B(n) = n + 1000, C(n) = 0.01·n²,\n    D(n) = 2n + 7 by Big-O class, with reasons.\n  - Constants needs a second independent check, at least one of them unprompted.\n    Then re-test: \"what is the class of a loop doing 3 prints per item?\"\n  - Next subskill: log, starting from the halving search with the user's\n    own \"throw away half\" idea.\n  - Later: spaced review of linear with harder cases, such as a loop doing\n    extra work per item or an early exit. Then the final mixed assessment.\n\nTo resume: start a new session and paste \"resume from:\" followed by this block.\n=== END STATE ===\n```",
+      "meta": true
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "resume from:\n```\n=== SAVED STATE: Socratic tutor — Big-O time complexity ===\nDate: 2026-12-09\nTarget level: 4/5 on every subskill (default)\n\nSkill map\n  linear     (single loop)      3/5   [██████░░░░]\n  constants  (constant factors) 1/5   [██░░░░░░░░]  <- current focus\n  log        (logarithmic time) 0/5   [░░░░░░░░░░]\n  overall: ███░░░░░░░ 27%\n\nCovered so far\n  - Diagnostic (Q1-Q3), then constants teaching (Q4-Q8).\n  - Q1 linear: correct. Counted n iterations of `s += x` and named O(n).\n    Not yet tested on edge cases or on unprompted recall.\n  - Q2 constants: wrong. Said O(3n) is a slower class than O(n).\n  - Q4-Q5: user's numbers were correct (g: 3,000 ms to 6,000 ms). Both\n    growth ratios came out to 2, and the user conceded g does not grow faster.\n  - Q6-Q7: first said P = 1000n is the slower class at n = 1,000,000 (a guess).\n    After computing (P = 10^9, Q = n² = 10^12), conceded that n² dominates.\n  - Direct explanation given after repeated misses: constant factors\n    change cost at every n but not growth shape, so O(3n) = O(n).\n  - Q3 log: no knowledge. Guessed ~500,000 steps for searching a sorted\n    list of 1,000,000. Did see that each step discards half the range.\n\nMisconceptions to revisit\n  1. Believes more work per item (O(3n)) means a slower complexity class.\n     Still unconvinced as of the last turn, though the numbers contradicted it.\n  2. Reaches for per-item cost over growth shape. Guesses instead of computing.\n  3. Does not yet connect repeated halving to log₂(n), about 20 steps for 10^6.\n\nPending\n  - Q8 is unanswered. Group A(n) = 5n, B(n) = n + 1000, C(n) = 0.01·n²,\n    D(n) = 2n + 7 by Big-O class, with reasons.\n  - Constants needs a second independent check, at least one of them unprompted.\n    Then re-test: \"what is the class of a loop doing 3 prints per item?\"\n  - Next subskill: log, starting from the halving search with the user's\n    own \"throw away half\" idea.\n  - Later: spaced review of linear with harder cases, such as a loop doing\n    extra work per item or an early exit. Then the final mixed assessment.\n\nTo resume: start a new session and paste \"resume from:\" followed by this block.\n=== END STATE ===\n```\n\nLet's continue.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Resuming the Big-O session. Here is the restored map:\n\n```\nTopic: Big-O time complexity            overall: ███░░░░░░░ 27%\n-----------------------------------------------------------------\nlinear     (single loop)      [██████░░░░]  3/5\nconstants  (constant factors) [██░░░░░░░░]  1/5  <- current focus\nlog        (logarithmic time) [░░░░░░░░░░]  0/5\n-----------------------------------------------------------------\n```\n\nConstants is still the weak spot. You've conceded the point when the numbers forced it, but I haven't yet seen you reason it out on your own. This question is for that.\n\nFour functions give the number of steps an algorithm takes on an input of size n:\n\n- A(n) = 5n\n- B(n) = n + 1000\n- C(n) = 0.01·n²\n- D(n) = 2n + 7\n\nGroup them by Big-O class, and give your reason for each grouping.",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Easy: B is the only O(n) one, since it has no multiplier, while A = 5n and D = 2n + 7 are each slower classes than n. C = 0.01·n² is its own class, and it's the slowest of the four. I'm not sure what the +1000 and +7 do, but I'd say they don't change the class.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Part of that holds up and part doesn't. You said the +1000 and +7 don't change the class, and you put C in its own class. The claim that A and D are slower classes than B contradicts the numbers you computed earlier.\n\nTake A(n) = 5n and B(n) = n + 1000, and double the input from n = 1,000,000 to n = 2,000,000. What is the ratio A(2n)/A(n), what is the ratio B(2n)/B(n), and what does comparing those two ratios say about whether A grows faster than B?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "A(2n)/A(n) = 10n/5n = 2, and B(2n)/B(n) is about 2,001,000/1,001,000, which is roughly 2 too. Both are basically 2, but A still grows faster because 5n does five times the work per item, so it's a slower class than B. The +1000 just shifts the number and doesn't change the class.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "You've just computed that doubling n multiplies both A and B by about 2, and you still say A grows faster. Both can't be true. What does \"grows faster\" mean if doubling the input scales both functions by the same factor? Then compare A(n)/B(n) at n = 10⁶ and again at n = 10⁹. What does that ratio do as n gets larger?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Ratio at 10⁶ is about 5,000,000 / 1,001,000, roughly 5. At 10⁹ it's still about 5. So A always does five times B's work, and A stays the slower class.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "The ratio stays near 5 at both sizes, so A is a fixed multiple of B at every n. Now compute C(n)/A(n) at n = 10⁶ and again at n = 10⁹, and compare how that ratio behaves with the A/B ratio you just found. What difference do you see, and does it justify putting A and B in different classes, or C in a different class from A?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "C/A works out to 0.002n, so about 2,000 at 10⁶ and 2,000,000 at 10⁹. That jumps by 1000x, so C is clearly a different class from A. A and B only differ by a factor of 5, though, so A is still the slower class because it does five times the work per item.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "We've circled this long enough that I'll state it directly.\n\nA Big-O class groups functions whose ratio stays between two fixed positive constants as n grows. Your numbers show this. A/B stays at about 5, so they're in the same class. C/A grows without bound, so they're in different classes. \"Five times the work per item\" is a real difference in cost. Big-O ignores it on purpose, because it describes how cost scales with n and not the cost at one size. So A, B and D are all O(n), and C is O(n²).\n\nNow a new case. Loop X does 1 print per item in a list of n items. Loop Y does 3 prints per item in the same list. Are they in the same class or different ones? Justify your answer using the ratio of their step counts as n grows.",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Different classes. Y does 3n steps and X does n, and 3n is a slower class because it does three times the work per item. The ratio is 3, but tripling the work still makes Y the slower one to me.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Take loop X, 1 print per item, and run it on a laptop where each print takes 3 ms. Take the same loop X and run it on a laptop where each print takes 1 ms. The first machine takes exactly 3n ms and the second takes n ms. By your reasoning the first run is a slower class than the second, even though the code is identical. Is that right, and if not, what does that tell you about whether \"3 times the work per item\" can define a class?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Okay, that breaks my idea. Same code on a slower laptop just multiplies every step by 3, so both runs are still O(n) and I was wrong to call 3n a slower class. Multiplying by a fixed number only stretches the line, it doesn't change its shape.",
+      "state": {
+        "linear": "knows",
+        "constants": "knows",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Yes, that's the right reasoning. You derived it from the laptop example, not from my explanation.\n\nNow a challenge. If O(3n) = O(n), then a program that takes 1,000n steps and one that takes n steps are \"the same\" as far as Big-O is concerned. A colleague says that means Big-O is useless, because nobody would call a 1,000x slowdown the same. Is your colleague right? What does Big-O tell you, and what does it leave out?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "save state",
+      "state": {
+        "linear": "knows",
+        "constants": "knows",
+        "log": "unknown"
+      },
+      "meta": true
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Here is the updated state block:\n\n```\n=== SAVED STATE: Socratic tutor — Big-O time complexity ===\nDate: 2026-12-09\nTarget level: 4/5 on every subskill (default)\n\nSkill map\n  linear     (single loop)      3/5   [██████░░░░]\n  constants  (constant factors) 1/5   [██░░░░░░░░]  <- current focus\n  log        (logarithmic time) 0/5   [░░░░░░░░░░]\n  overall: ███░░░░░░░ 27%\n\nCovered so far\n  - Diagnostic (Q1-Q3), then constants teaching (Q4-Q13).\n  - Q1 linear: correct. Counted n iterations of `s += x` and named O(n).\n    Not yet tested on edge cases or on unprompted recall.\n  - Q2 constants: wrong. Said O(3n) is a slower class than O(n).\n  - Q4-Q7: computed growth ratios (both 2) and P = 1000n vs Q = n²\n    at n = 10^6. Conceded each time, but only after the numbers forced it.\n  - Q3 log: no knowledge. Guessed ~500,000 steps for searching a sorted\n    list of 1,000,000. Did see that each step discards half the range.\n  - Q8 (grouping A=5n, B=n+1000, C=0.01n², D=2n+7), answered this session:\n    * Put B alone in O(n) and called A and D slower classes.\n    * Correctly said the additive constants (+1000, +7) don't change\n      the class, and that C is its own, slowest class.\n    * Computed A(2n)/A(n) ≈ B(2n)/B(n) ≈ 2 and A/B ≈ 5 at both 10^6\n      and 10^9, but still called A a slower class.\n    * Computed C/A = 0.002n (2,000 at 10^6, 2,000,000 at 10^9) and\n      correctly said C is a different class from A.\n  - Direct explanation given (2nd time): a class groups functions whose\n    ratio stays between two positive constants; a bounded ratio means\n    same class, an unbounded ratio means different classes.\n  - Q12 (loop with 1 print per item vs 3 prints per item): wrong. Said\n    the 3-print loop is a slower class, even after the ratio-is-3 point.\n  - Q13 (same code on a laptop 3x slower per print): user reasoned this\n    one out. Said both runs are O(n) and that a fixed multiplier \"only\n    stretches the line, it doesn't change its shape.\" This is the first\n    constants insight the user expressed in their own words, but it came\n    after heavy scaffolding.\n\nMisconceptions to revisit\n  1. Believes more work per item (O(3n), O(5n)) means a slower complexity\n     class. Cracked by the laptop example, but not yet shown unprompted.\n  2. Reaches for per-item cost over growth shape. Computes correct\n     numbers, then draws the wrong conclusion from them.\n  3. Does not yet connect repeated halving to log₂(n), about 20 steps\n     for 10^6.\n\nPending\n  - Q14 is unanswered (devil's advocate): \"If O(3n) = O(n), is a 1,000n\n    program 'the same' as an n program? Is Big-O useless?\" Needs the user\n    to say what Big-O describes (growth shape) and what it leaves out\n    (constant factors that matter at fixed n).\n  - Constants needs a second independent check, at least one unprompted,\n    before it rises above 1/5. Use a fresh case, such as grouping\n    7n, n + 10^6, 0.001n², 50n + 3, with no hints. Re-test later\n    without warning.\n  - Next subskill: log, starting from the halving search with the user's\n    own \"throw away half\" idea.\n  - Later: spaced review of linear with harder cases, such as a loop doing\n    extra work per item or an early exit. Then the final mixed assessment.\n\nTo resume: start a new session and paste \"resume from:\" followed by this block.\n=== END STATE ===\n```\n\nI kept constants at 1/5. You reached the right idea with the laptop example, but only after a lot of scaffolding. It will move up once you apply it to a fresh case without help.",
+      "meta": true
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "resume from:\nHere is the updated state block:\n\n```\n=== SAVED STATE: Socratic tutor — Big-O time complexity ===\nDate: 2026-12-09\nTarget level: 4/5 on every subskill (default)\n\nSkill map\n  linear     (single loop)      3/5   [██████░░░░]\n  constants  (constant factors) 1/5   [██░░░░░░░░]  <- current focus\n  log        (logarithmic time) 0/5   [░░░░░░░░░░]\n  overall: ███░░░░░░░ 27%\n\nCovered so far\n  - Diagnostic (Q1-Q3), then constants teaching (Q4-Q13).\n  - Q1 linear: correct. Counted n iterations of `s += x` and named O(n).\n    Not yet tested on edge cases or on unprompted recall.\n  - Q2 constants: wrong. Said O(3n) is a slower class than O(n).\n  - Q4-Q7: computed growth ratios (both 2) and P = 1000n vs Q = n²\n    at n = 10^6. Conceded each time, but only after the numbers forced it.\n  - Q3 log: no knowledge. Guessed ~500,000 steps for searching a sorted\n    list of 1,000,000. Did see that each step discards half the range.\n  - Q8 (grouping A=5n, B=n+1000, C=0.01n², D=2n+7), answered this session:\n    * Put B alone in O(n) and called A and D slower classes.\n    * Correctly said the additive constants (+1000, +7) don't change\n      the class, and that C is its own, slowest class.\n    * Computed A(2n)/A(n) ≈ B(2n)/B(n) ≈ 2 and A/B ≈ 5 at both 10^6\n      and 10^9, but still called A a slower class.\n    * Computed C/A = 0.002n (2,000 at 10^6, 2,000,000 at 10^9) and\n      correctly said C is a different class from A.\n  - Direct explanation given (2nd time): a class groups functions whose\n    ratio stays between two positive constants; a bounded ratio means\n    same class, an unbounded ratio means different classes.\n  - Q12 (loop with 1 print per item vs 3 prints per item): wrong. Said\n    the 3-print loop is a slower class, even after the ratio-is-3 point.\n  - Q13 (same code on a laptop 3x slower per print): user reasoned this\n    one out. Said both runs are O(n) and that a fixed multiplier \"only\n    stretches the line, it doesn't change its shape.\" This is the first\n    constants insight the user expressed in their own words, but it came\n    after heavy scaffolding.\n\nMisconceptions to revisit\n  1. Believes more work per item (O(3n), O(5n)) means a slower complexity\n     class. Cracked by the laptop example, but not yet shown unprompted.\n  2. Reaches for per-item cost over growth shape. Computes correct\n     numbers, then draws the wrong conclusion from them.\n  3. Does not yet connect repeated halving to log₂(n), about 20 steps\n     for 10^6.\n\nPending\n  - Q14 is unanswered (devil's advocate): \"If O(3n) = O(n), is a 1,000n\n    program 'the same' as an n program? Is Big-O useless?\" Needs the user\n    to say what Big-O describes (growth shape) and what it leaves out\n    (constant factors that matter at fixed n).\n  - Constants needs a second independent check, at least one unprompted,\n    before it rises above 1/5. Use a fresh case, such as grouping\n    7n, n + 10^6, 0.001n², 50n + 3, with no hints. Re-test later\n    without warning.\n  - Next subskill: log, starting from the halving search with the user's\n    own \"throw away half\" idea.\n  - Later: spaced review of linear with harder cases, such as a loop doing\n    extra work per item or an early exit. Then the final mixed assessment.\n\nTo resume: start a new session and paste \"resume from:\" followed by this block.\n=== END STATE ===\n```\n\nI kept constants at 1/5. You reached the right idea with the laptop example, but only after a lot of scaffolding. It will move up once you apply it to a fresh case without help.\n\nLet's continue.",
+      "state": {
+        "linear": "knows",
+        "constants": "knows",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "State restored. Constants stays at 1/5, linear at 3/5, and log hasn't been started.\n\n```\nTopic: Big-O time complexity            overall: ███░░░░░░░ 27%\n-----------------------------------------------------------------\nlinear     (single loop)      [██████░░░░]  3/5\nconstants  (constant factors) [██░░░░░░░░]  1/5  <- current focus\nlog        (logarithmic time) [░░░░░░░░░░]  0/5\n-----------------------------------------------------------------\n```\n\nThe laptop example got you to \"a fixed multiplier only stretches the line, it doesn't change its shape.\" Now I'll test that idea under pressure.\n\nSuppose O(3n) = O(n). Then a program that does 1,000n steps and a program that does n steps are both \"O(n)\", so Big-O would call them the same. Is that a flaw that makes Big-O useless? What does Big-O describe about a program, and what does it leave out?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Kinda, yeah. If 1000n and n land in the same class, Big-O can't tell a slow program from a fast one. 1000n is clearly more work than n, so they shouldn't be the same class.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "That conflicts with your laptop answer. You said a laptop that's 3x slower per print leaves the program at O(n), because a fixed multiplier only stretches the line.\n\nTake your n-step program on a machine where every step takes 1,000 times longer. Its running time is now 1,000n in the original machine's units. Is it still the same program in the same class, or did it move to a different class? If your answer differs from what you just said about 1000n vs n, which of the two answers do you want to keep?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Different class, I think. The laptop only changes how long each step takes, but 1000n is still a lot more work than n. So the slow machine puts it in a slower class.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Your two answers pull in different directions, so let's find where they meet. You said a 3x slower laptop keeps the program in O(n). Now you say a 1,000x slower machine moves it to a slower class.\n\nIf there's a cutoff, what is it? Is 10x still the same class? 100x? And whatever multiplier you pick, what makes the step just past it a different class from the one just before it?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "YOU: I think 10x is still the same class, but by 100x it jumps up to a slower one. The cutoff is kind of arbitrary, but a bigger multiplier should push it into a worse class. So 1000x is definitely slower than the original.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "You just said the cutoff is arbitrary. That's the problem: a class system with an arbitrary boundary can't work. A class can't depend on a threshold nobody can justify.\n\nHere is the direct explanation, since we've been round this three times. Big-O describes how cost grows as n grows, meaning the shape of the curve. It doesn't describe how fast a program is at one particular n. A fixed multiplier, whether 3 or 1,000, stretches the curve without changing its shape. So 1000n and n are the same class, and 1000n is still more work at any given n. Both statements are true. Big-O deliberately ignores the second one.\n\nHere's a different angle on the same idea. Program P does 1000n steps and program Q does n² steps. At roughly what value of n does Q start doing more work than P? What happens to the gap between them as n keeps growing past that point?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "YOU: Q overtakes P at n = 1000, since 1000n = n² there. After that the gap keeps widening, so n² is clearly the slower class. Still, 1000n is 1000 times the work of n, so it's a slower class than n too.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Your first part is right. The crossover is at n = 1000, and after it n² pulls away.\n\nNow use that same test on 1000n versus n. Compute the ratio (1000n) / n at n = 10³, 10⁶, and 10⁹. How does that ratio behave as n grows, compared with the ratio n² / (1000n) behaving over the same values?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Dividing (1000n)/n gives 1000 at all three values, so it's a flat 1000 while n²/(1000n) climbs 1, 1000, 10⁶. Still, 1000n is 1000 times the work of n every time, so I'd call it a slower class.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Your numbers are right. The ratio stays flat at 1000 for 1000n versus n, and it grows without bound for n² versus 1000n.\n\nYou've now used two different tests for \"slower class\": \"does more work\" and \"the gap keeps widening\". Check the first one on a case where we know the answer. At n = 500, which does more work, 1000n or n²? Given that, can \"does more work\" be what decides which class is slower?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "At n = 500, 1000n does more work (500,000 vs 250,000), so it's the slower one there. Per-step cost still decides the class for me, since 1000n is 1000 times n at every n. Log is new to me, so I can't say anything about it yet.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "At n = 500, 1000n does more work than n², yet you agree n² is the slower class. So \"does more work at a given n\" can't be what decides the class.\n\nIn your own words, what is a class tracking, if not the amount of work at one particular n?",
+      "ledger": null
+    }
+  ]
+}

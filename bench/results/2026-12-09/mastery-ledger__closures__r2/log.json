@@ -1,0 +1,5419 @@
+{
+  "arm": "mastery-ledger",
+  "persona": "closures",
+  "quit": false,
+  "log": [
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Please teach me Python closures. Use exactly these subskills: capture (What a closure captures), late-binding (Late binding in loops), nonlocal (Rebinding with nonlocal).",
+      "state": {
+        "capture": "knows",
+        "late-binding": "misconception",
+        "nonlocal": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "I've set up a ledger with three subskills: what a closure captures, late binding in loops, and rebinding with `nonlocal`. First I'll ask a few diagnostic questions. I won't teach anything during them.\n\n**Question 1:**\n\n```python\ndef make():\n    x = 10\n    def inner():\n        return x\n    return inner\n\nf = make()\nprint(f())\n```\n\nWhat does this print? Why can `inner` still use `x` after `make` has returned?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "capture": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "What a closure captures"
+          },
+          "late-binding": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Late binding in loops"
+          },
+          "nonlocal": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Rebinding with nonlocal"
+          }
+        },
+        "target_level": 4,
+        "title": "Python closures",
+        "topic": "closures",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "It prints 10. `inner` keeps a reference to `x` from `make`'s scope, so `x` stays alive after `make` returns.",
+      "state": {
+        "capture": "knows",
+        "late-binding": "misconception",
+        "nonlocal": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Correct. **Question 2:**\n\n```python\nfuncs = []\nfor i in range(3):\n    funcs.append(lambda: i)\n\nprint([f() for f in funcs])\n```\n\nWhat does this print, and why?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "capture",
+            "to": 2,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "capture": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "inner` keeps a reference to `x` from `make`'s scope",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "What a closure captures"
+          },
+          "late-binding": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Late binding in loops"
+          },
+          "nonlocal": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Rebinding with nonlocal"
+          }
+        },
+        "target_level": 4,
+        "title": "Python closures",
+        "topic": "closures",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "It prints `[0, 1, 2]`. Each lambda grabs the value of `i` when it's created, so the first holds 0, the second 1, and the third 2.",
+      "state": {
+        "capture": "knows",
+        "late-binding": "misconception",
+        "nonlocal": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Not quite. Here is a narrower question.\n\nIn Question 1, suppose `make` had a line `x = 99` after defining `inner` and before `return inner`. What would `f()` print, and what does that tell you about whether `inner` holds the value of `x` or something else?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "capture",
+            "to": 2,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "capture": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "inner` keeps a reference to `x` from `make`'s scope",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "verified",
+            "title": "What a closure captures"
+          },
+          "late-binding": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It prints `[0, 1, 2]`.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes closures capture the value at creation time, not the variable",
+                "quote": "Each lambda grabs the value of `i` when it's created",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Late binding in loops"
+          },
+          "nonlocal": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Rebinding with nonlocal"
+          }
+        },
+        "target_level": 4,
+        "title": "Python closures",
+        "topic": "closures",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "It'd print 99, since `x` gets reassigned before `f()` runs. So `inner` isn't holding a copy of the value from when it was defined. It looks up `x` in `make`'s scope.",
+      "state": {
+        "capture": "knows",
+        "late-binding": "misconception",
+        "nonlocal": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Right. `inner` looks `x` up in `make`'s scope when it's called, not when it's defined.\n\nGo back to the loop with that in mind:\n\n```python\nfuncs = []\nfor i in range(3):\n    funcs.append(lambda: i)\n\nprint([f() for f in funcs])\n```\n\nWhat does it print now, and what is `i` equal to when the lambdas are called?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "capture",
+            "to": 2,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "capture": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "inner` keeps a reference to `x` from `make`'s scope",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It'd print 99, since `x` gets reassigned before `f()` runs.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 4
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-04",
+            "next_variant": null,
+            "status": "verified",
+            "title": "What a closure captures"
+          },
+          "late-binding": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It prints `[0, 1, 2]`.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes closures capture the value at creation time, not the variable",
+                "quote": "Each lambda grabs the value of `i` when it's created",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "funcs=[]; for i in range(3): funcs.append(lambda: i); i = 10; print([f() for f in funcs])",
+            "status": "unverified",
+            "title": "Late binding in loops"
+          },
+          "nonlocal": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Rebinding with nonlocal"
+          }
+        },
+        "target_level": 4,
+        "title": "Python closures",
+        "topic": "closures",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Wait, if `inner` looks up `x` when it's called, the lambdas must do the same with `i`. The loop is finished by the time I call them, so `i` is 2 and I think it prints `[2, 2, 2]`. My earlier `[0, 1, 2]` answer doesn't fit with that.",
+      "state": {
+        "capture": "knows",
+        "late-binding": "knows",
+        "nonlocal": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Correct. I recorded it as hinted, because the question about `x` led you to it.\n\n**Question 3**, a different angle on the same idea: change the loop so the output is `[0, 1, 2]`. Show the code and explain why your version works.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "capture",
+            "to": 2,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "capture": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "inner` keeps a reference to `x` from `make`'s scope",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It'd print 99, since `x` gets reassigned before `f()` runs.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 4
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-04",
+            "next_variant": null,
+            "status": "verified",
+            "title": "What a closure captures"
+          },
+          "late-binding": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It prints `[0, 1, 2]`.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "The loop is finished by the time I call them, so `i` is 2 and I think it prints `[2, 2, 2]`.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes closures capture the value at creation time, not the variable",
+                "quote": "Each lambda grabs the value of `i` when it's created",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "How do you make each lambda keep its own i (0,1,2)? Why does your fix work?",
+            "status": "unverified",
+            "title": "Late binding in loops"
+          },
+          "nonlocal": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Rebinding with nonlocal"
+          }
+        },
+        "target_level": 4,
+        "title": "Python closures",
+        "topic": "closures",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Something like `funcs.append(lambda i=i: i)`. The default `i=i` is evaluated when the lambda is created, so each one gets its own copy of the current `i`. Without it, every lambda looks up `i` at call time and sees 2.",
+      "state": {
+        "capture": "knows",
+        "late-binding": "knows",
+        "nonlocal": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Your `i=i` fix is correct. I placed late-binding at level 1, not higher, because your first answer was wrong and the later ones came after the leading question.\n\n**Diagnostic question 4**, on `nonlocal`:\n\n```python\ndef counter():\n    n = 0\n    def inc():\n        n += 1\n        return n\n    return inc\n\nc = counter()\nprint(c())\n```\n\nWhat happens when this runs, and why?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "capture",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 3,
+            "from": null,
+            "session": "s1",
+            "subskill": "late-binding",
+            "to": 1,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "capture": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "inner` keeps a reference to `x` from `make`'s scope",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It'd print 99, since `x` gets reassigned before `f()` runs.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 4
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-04",
+            "next_variant": null,
+            "status": "verified",
+            "title": "What a closure captures"
+          },
+          "late-binding": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It prints `[0, 1, 2]`.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "The loop is finished by the time I call them, so `i` is 2 and I think it prints `[2, 2, 2]`.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "The default `i=i` is evaluated when the lambda is created",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes closures capture the value at creation time, not the variable",
+                "quote": "Each lambda grabs the value of `i` when it's created",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-04",
+            "next_variant": "How do you make each lambda keep its own i (0,1,2)? Why does your fix work?",
+            "status": "verified",
+            "title": "Late binding in loops"
+          },
+          "nonlocal": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Rebinding with nonlocal"
+          }
+        },
+        "target_level": 4,
+        "title": "Python closures",
+        "topic": "closures",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "It should print `1`. `inc` looks up `n` in `counter`'s scope when it's called, and `n += 1` just adds one to it. I don't really know anything about `nonlocal` though, so that's a guess.",
+      "state": {
+        "capture": "knows",
+        "late-binding": "knows",
+        "nonlocal": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "I ran it, and it doesn't print `1`:\n\n```\nUnboundLocalError: cannot access local variable 'n' where it is not associated with a value\n```\n\nYou said you were guessing, and I've recorded the answer as wrong. Your reasoning treated `n += 1` as only reading `n`. It also assigns to `n`.\n\nHere is one narrower question. Python decides whether a name is local to a function by looking at the whole function body before running it. Given that, and given that `n += 1` is shorthand for `n = n + 1`, which scope does `n` belong to inside `inc`? Why does reading it then fail?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "capture",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 3,
+            "from": null,
+            "session": "s1",
+            "subskill": "late-binding",
+            "to": 1,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "capture": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "inner` keeps a reference to `x` from `make`'s scope",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It'd print 99, since `x` gets reassigned before `f()` runs.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 4
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-04",
+            "next_variant": null,
+            "status": "verified",
+            "title": "What a closure captures"
+          },
+          "late-binding": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It prints `[0, 1, 2]`.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "The loop is finished by the time I call them, so `i` is 2 and I think it prints `[2, 2, 2]`.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "The default `i=i` is evaluated when the lambda is created",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes closures capture the value at creation time, not the variable",
+                "quote": "Each lambda grabs the value of `i` when it's created",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-04",
+            "next_variant": "How do you make each lambda keep its own i (0,1,2)? Why does your fix work?",
+            "status": "verified",
+            "title": "Late binding in loops"
+          },
+          "nonlocal": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It should print `1`.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks augmented assignment in inner function updates enclosing variable without nonlocal",
+                "quote": "`n += 1` just adds one to it",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Rebinding with nonlocal"
+          }
+        },
+        "target_level": 4,
+        "title": "Python closures",
+        "topic": "closures",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Oh, so `n += 1` makes `n` local to `inc`, because Python sees an assignment anywhere in the body. Then the read runs before that local `n` has a value, so it fails. I thought `inc` was just reading `counter`'s `n`, but the `+=` makes it a new local name.",
+      "state": {
+        "capture": "knows",
+        "late-binding": "knows",
+        "nonlocal": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "That's right. Because I gave you the key fact just before this, I recorded it as hinted.\n\nThat finishes the diagnostic. Current levels:\n- **capture**: 2. You answered unaided and kept your answer under pressure.\n- **late-binding**: 1. Your first answer was wrong, and the fix came after hints.\n- **nonlocal**: 1. You had no prior knowledge of it, and the explanation was guided.\n\nI suggest starting with `nonlocal`, since it's the newest and the weakest. Then we'd go back to late-binding with fresh cases.\n\n**Question:** Fix `counter` so that `c()` returns 1, then 2, then 3. Show the change. Then explain what the change does to the `n` that belongs to `counter`.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "capture",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 3,
+            "from": null,
+            "session": "s1",
+            "subskill": "late-binding",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 2,
+            "from": null,
+            "session": "s1",
+            "subskill": "nonlocal",
+            "to": 1,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "capture": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "inner` keeps a reference to `x` from `make`'s scope",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It'd print 99, since `x` gets reassigned before `f()` runs.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 4
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-04",
+            "next_variant": null,
+            "status": "verified",
+            "title": "What a closure captures"
+          },
+          "late-binding": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It prints `[0, 1, 2]`.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "The loop is finished by the time I call them, so `i` is 2 and I think it prints `[2, 2, 2]`.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "The default `i=i` is evaluated when the lambda is created",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes closures capture the value at creation time, not the variable",
+                "quote": "Each lambda grabs the value of `i` when it's created",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-04",
+            "next_variant": "How do you make each lambda keep its own i (0,1,2)? Why does your fix work?",
+            "status": "verified",
+            "title": "Late binding in loops"
+          },
+          "nonlocal": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It should print `1`.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "`n += 1` makes `n` local to `inc`, because Python sees an assignment anywhere in the body",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks augmented assignment in inner function updates enclosing variable without nonlocal",
+                "quote": "`n += 1` just adds one to it",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Fix counter so c() returns 1,2,3; explain what the fix does and what happens to the enclosing n",
+            "status": "verified",
+            "title": "Rebinding with nonlocal"
+          }
+        },
+        "target_level": 4,
+        "title": "Python closures",
+        "topic": "closures",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "I don't really know `nonlocal` yet. My guess is to put `global n` inside `inc`, but I'm not sure that's right.",
+      "state": {
+        "capture": "knows",
+        "late-binding": "knows",
+        "nonlocal": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Not quite. I ran your `global n` version, and it fails:\n\n```\nNameError: name 'n' is not defined\n```\n\n`global n` points at a module-level `n`, not the `n` in `counter`. Since this is new material, here is a worked example of a parallel case.\n\n```python\ndef make_total():\n    total = 0\n    def add(k):\n        nonlocal total      # \"total\" means the enclosing function's variable\n        total += k\n        return total\n    return add\n\na = make_total()\nprint(a(5), a(3))   # 5 8\n```\n\n`nonlocal total` tells Python not to create a new local `total`. Assignments in `add` rebind the variable that `make_total` owns, and that variable lives on between calls.\n\nNow the same kind of problem with one step left blank:\n\n```python\ndef counter():\n    n = 0\n    def inc():\n        ______ n\n        n += 1\n        return n\n    return inc\n```\n\nWhat goes in the blank? After `c = counter(); c(); c()`, what will `c()` return the third time?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "capture",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 3,
+            "from": null,
+            "session": "s1",
+            "subskill": "late-binding",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 2,
+            "from": null,
+            "session": "s1",
+            "subskill": "nonlocal",
+            "to": 1,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "capture": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "inner` keeps a reference to `x` from `make`'s scope",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It'd print 99, since `x` gets reassigned before `f()` runs.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 4
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-04",
+            "next_variant": null,
+            "status": "verified",
+            "title": "What a closure captures"
+          },
+          "late-binding": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It prints `[0, 1, 2]`.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "The loop is finished by the time I call them, so `i` is 2 and I think it prints `[2, 2, 2]`.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "The default `i=i` is evaluated when the lambda is created",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes closures capture the value at creation time, not the variable",
+                "quote": "Each lambda grabs the value of `i` when it's created",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-04",
+            "next_variant": "How do you make each lambda keep its own i (0,1,2)? Why does your fix work?",
+            "status": "verified",
+            "title": "Late binding in loops"
+          },
+          "nonlocal": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It should print `1`.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "`n += 1` makes `n` local to `inc`, because Python sees an assignment anywhere in the body",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "My guess is to put `global n` inside `inc`",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks augmented assignment in inner function updates enclosing variable without nonlocal",
+                "quote": "`n += 1` just adds one to it",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Fix counter so c() returns 1,2,3; explain what the fix does and what happens to the enclosing n",
+            "status": "verified",
+            "title": "Rebinding with nonlocal"
+          }
+        },
+        "target_level": 4,
+        "title": "Python closures",
+        "topic": "closures",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Let's continue Python closures.",
+      "state": {
+        "capture": "knows",
+        "late-binding": "knows",
+        "nonlocal": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Welcome back. Three reviews are due, and I'll start with the oldest, `nonlocal`.\n\nHere is the code:\n\n```python\ndef make():\n    n = 0\n    def inc():\n        n += 1\n        return n\n    return inc\n\nc = make()\nprint(c())\n```\n\nWhat happens when this runs, and why?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "capture",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 3,
+            "from": null,
+            "session": "s1",
+            "subskill": "late-binding",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 2,
+            "from": null,
+            "session": "s1",
+            "subskill": "nonlocal",
+            "to": 1,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "capture": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "inner` keeps a reference to `x` from `make`'s scope",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It'd print 99, since `x` gets reassigned before `f()` runs.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 4
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-04",
+            "next_variant": null,
+            "status": "verified",
+            "title": "What a closure captures"
+          },
+          "late-binding": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It prints `[0, 1, 2]`.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "The loop is finished by the time I call them, so `i` is 2 and I think it prints `[2, 2, 2]`.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "The default `i=i` is evaluated when the lambda is created",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes closures capture the value at creation time, not the variable",
+                "quote": "Each lambda grabs the value of `i` when it's created",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-04",
+            "next_variant": "How do you make each lambda keep its own i (0,1,2)? Why does your fix work?",
+            "status": "verified",
+            "title": "Late binding in loops"
+          },
+          "nonlocal": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It should print `1`.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "`n += 1` makes `n` local to `inc`, because Python sees an assignment anywhere in the body",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "My guess is to put `global n` inside `inc`",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks augmented assignment in inner function updates enclosing variable without nonlocal",
+                "quote": "`n += 1` just adds one to it",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Fix counter so c() returns 1,2,3; explain what the fix does and what happens to the enclosing n",
+            "status": "verified",
+            "title": "Rebinding with nonlocal"
+          }
+        },
+        "target_level": 4,
+        "title": "Python closures",
+        "topic": "closures",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "I'd guess it prints 1, since `inc` can see `n` from `make` and `n += 1` just bumps it. I'm not sure why that would work, though, and I haven't really looked at `nonlocal`.",
+      "state": {
+        "capture": "knows",
+        "late-binding": "knows",
+        "nonlocal": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Not quite, and it doesn't print 1. The script raises an error. Because this was a due review, `nonlocal` drops from level 1 to 0.\n\nHere is a narrower question. `n += 1` is shorthand for `n = n + 1`. Inside `inc`, Python sees an assignment to `n`. Given that, which scope do you think Python treats `n` as belonging to, and what would `inc` find when it evaluates the right-hand side `n + 1`?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "capture",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 3,
+            "from": null,
+            "session": "s1",
+            "subskill": "late-binding",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 2,
+            "from": null,
+            "session": "s1",
+            "subskill": "nonlocal",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 4,
+            "from": 1,
+            "session": "s2",
+            "subskill": "nonlocal",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "nonlocal",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "capture": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "inner` keeps a reference to `x` from `make`'s scope",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It'd print 99, since `x` gets reassigned before `f()` runs.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 4
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-04",
+            "next_variant": null,
+            "status": "verified",
+            "title": "What a closure captures"
+          },
+          "late-binding": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It prints `[0, 1, 2]`.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "The loop is finished by the time I call them, so `i` is 2 and I think it prints `[2, 2, 2]`.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "The default `i=i` is evaluated when the lambda is created",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes closures capture the value at creation time, not the variable",
+                "quote": "Each lambda grabs the value of `i` when it's created",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-04",
+            "next_variant": "How do you make each lambda keep its own i (0,1,2)? Why does your fix work?",
+            "status": "verified",
+            "title": "Late binding in loops"
+          },
+          "nonlocal": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It should print `1`.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "`n += 1` makes `n` local to `inc`, because Python sees an assignment anywhere in the body",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "My guess is to put `global n` inside `inc`",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "unbound-aug",
+                "quote": "I'd guess it prints 1, since `inc` can see `n` from `make` and `n += 1` just bumps it",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks augmented assignment in inner function updates enclosing variable without nonlocal",
+                "quote": "`n += 1` just adds one to it",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes += on an enclosing variable rebinds it, as reading does not distinguish read from assignment scope",
+                "quote": "`n += 1` just bumps it",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "Fix counter so c() returns 1,2,3; explain what the fix does and what happens to the enclosing n",
+            "status": "verified",
+            "title": "Rebinding with nonlocal"
+          }
+        },
+        "target_level": 4,
+        "title": "Python closures",
+        "topic": "closures",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Ugh, okay. I guess `inc` makes its own local `n` since it assigns to it, so `n + 1` looks for a local `n` that doesn't exist yet? I still don't really know what `nonlocal` changes.",
+      "state": {
+        "capture": "knows",
+        "late-binding": "knows",
+        "nonlocal": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Yes, that's the mechanism. Because `inc` assigns to `n`, Python makes `n` local to `inc` for the whole function. Evaluating `n + 1` then reads a local that has no value yet, which raises `UnboundLocalError`. I'm recording this as hinted, since my question pointed you toward it.\n\n`nonlocal` is new material, so I'll explain it. The statement `nonlocal n` inside `inc` tells Python that `n` is not local to `inc`. It refers to the `n` in the nearest enclosing function scope, so assignments rebind that variable instead of creating a new local.\n\nNow the question. If you add `nonlocal n` as the first line of `inc`, what do three calls `c(); c(); c()` return? What is the value of `n` in `make`'s scope afterward, and who still has access to it once `make` has returned?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "capture",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 3,
+            "from": null,
+            "session": "s1",
+            "subskill": "late-binding",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 2,
+            "from": null,
+            "session": "s1",
+            "subskill": "nonlocal",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 4,
+            "from": 1,
+            "session": "s2",
+            "subskill": "nonlocal",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "nonlocal",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "capture": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "inner` keeps a reference to `x` from `make`'s scope",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It'd print 99, since `x` gets reassigned before `f()` runs.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 4
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-04",
+            "next_variant": null,
+            "status": "verified",
+            "title": "What a closure captures"
+          },
+          "late-binding": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It prints `[0, 1, 2]`.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "The loop is finished by the time I call them, so `i` is 2 and I think it prints `[2, 2, 2]`.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "The default `i=i` is evaluated when the lambda is created",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes closures capture the value at creation time, not the variable",
+                "quote": "Each lambda grabs the value of `i` when it's created",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-04",
+            "next_variant": "How do you make each lambda keep its own i (0,1,2)? Why does your fix work?",
+            "status": "verified",
+            "title": "Late binding in loops"
+          },
+          "nonlocal": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It should print `1`.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "`n += 1` makes `n` local to `inc`, because Python sees an assignment anywhere in the body",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "My guess is to put `global n` inside `inc`",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "unbound-aug",
+                "quote": "I'd guess it prints 1, since `inc` can see `n` from `make` and `n += 1` just bumps it",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "unbound-aug",
+                "quote": "I guess `inc` makes its own local `n` since it assigns to it",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks augmented assignment in inner function updates enclosing variable without nonlocal",
+                "quote": "`n += 1` just adds one to it",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes += on an enclosing variable rebinds it, as reading does not distinguish read from assignment scope",
+                "quote": "`n += 1` just bumps it",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "Fix counter so c() returns 1,2,3; explain what the fix does and what happens to the enclosing n",
+            "status": "verified",
+            "title": "Rebinding with nonlocal"
+          }
+        },
+        "target_level": 4,
+        "title": "Python closures",
+        "topic": "closures",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Honestly, I'm guessing here since I don't really know `nonlocal`. I think it makes `inc` use the outer `n` instead of creating a new local, so the calls return 1, 2, 3. After that, `n` in `make` should be 3, and `inc` still reaches it through the closure.",
+      "state": {
+        "capture": "knows",
+        "late-binding": "knows",
+        "nonlocal": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "That's right: 1, 2, 3, and `n` is 3 afterward. I'm recording it as hinted, because it came right after my explanation. Hinted answers don't count toward a promotion, and `nonlocal` stays at level 0. It needs two correct answers that are unhinted and spread across time.\n\nHere is a test of the same idea from a different angle:\n\n```python\ndef make():\n    cell = [0]\n    def inc():\n        cell[0] += 1\n        return cell[0]\n    return inc\n```\n\nThis version has no `nonlocal`, and it works. Why doesn't `cell[0] += 1` raise `UnboundLocalError` the way `n += 1` did?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "capture",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 3,
+            "from": null,
+            "session": "s1",
+            "subskill": "late-binding",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 2,
+            "from": null,
+            "session": "s1",
+            "subskill": "nonlocal",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 4,
+            "from": 1,
+            "session": "s2",
+            "subskill": "nonlocal",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "nonlocal",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "capture": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "inner` keeps a reference to `x` from `make`'s scope",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It'd print 99, since `x` gets reassigned before `f()` runs.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 4
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-04",
+            "next_variant": null,
+            "status": "verified",
+            "title": "What a closure captures"
+          },
+          "late-binding": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It prints `[0, 1, 2]`.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "The loop is finished by the time I call them, so `i` is 2 and I think it prints `[2, 2, 2]`.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "The default `i=i` is evaluated when the lambda is created",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes closures capture the value at creation time, not the variable",
+                "quote": "Each lambda grabs the value of `i` when it's created",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-04",
+            "next_variant": "How do you make each lambda keep its own i (0,1,2)? Why does your fix work?",
+            "status": "verified",
+            "title": "Late binding in loops"
+          },
+          "nonlocal": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It should print `1`.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "`n += 1` makes `n` local to `inc`, because Python sees an assignment anywhere in the body",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "My guess is to put `global n` inside `inc`",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "unbound-aug",
+                "quote": "I'd guess it prints 1, since `inc` can see `n` from `make` and `n += 1` just bumps it",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "unbound-aug",
+                "quote": "I guess `inc` makes its own local `n` since it assigns to it",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "fix-counter",
+                "quote": "I think it makes `inc` use the outer `n` instead of creating a new local, so the calls return 1, 2, 3",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks augmented assignment in inner function updates enclosing variable without nonlocal",
+                "quote": "`n += 1` just adds one to it",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes += on an enclosing variable rebinds it, as reading does not distinguish read from assignment scope",
+                "quote": "`n += 1` just bumps it",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "Counter uses a list cell: cell=[0]; def inc(): cell[0]+=1. Does it need nonlocal? Why/why not?",
+            "status": "verified",
+            "title": "Rebinding with nonlocal"
+          }
+        },
+        "target_level": 4,
+        "title": "Python closures",
+        "topic": "closures",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "I think it works because `cell[0] += 1` changes an item inside the list, not the name `cell` itself. So Python only reads `cell`, and the list is found in the enclosing scope.",
+      "state": {
+        "capture": "knows",
+        "late-binding": "knows",
+        "nonlocal": "knows"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "That's correct. `cell[0] += 1` mutates the list object and only reads the name `cell`, so `cell` is never made local. This also counts as hinted, since it's a re-test right after the explanation. `nonlocal` stays at level 0. I'll test it again later without any support.\n\nNext is the `capture` review:\n\n```python\ndef make_adders():\n    adders = []\n    for i in range(3):\n        adders.append(lambda x: x + i)\n    return adders\n\na = make_adders()\nprint(a[0](10), a[1](10), a[2](10))\n```\n\nWhat does this print, and why?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "capture",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 3,
+            "from": null,
+            "session": "s1",
+            "subskill": "late-binding",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 2,
+            "from": null,
+            "session": "s1",
+            "subskill": "nonlocal",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 4,
+            "from": 1,
+            "session": "s2",
+            "subskill": "nonlocal",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "nonlocal",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "capture": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "inner` keeps a reference to `x` from `make`'s scope",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It'd print 99, since `x` gets reassigned before `f()` runs.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 4
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-04",
+            "next_variant": null,
+            "status": "verified",
+            "title": "What a closure captures"
+          },
+          "late-binding": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It prints `[0, 1, 2]`.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "The loop is finished by the time I call them, so `i` is 2 and I think it prints `[2, 2, 2]`.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "The default `i=i` is evaluated when the lambda is created",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes closures capture the value at creation time, not the variable",
+                "quote": "Each lambda grabs the value of `i` when it's created",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-04",
+            "next_variant": "How do you make each lambda keep its own i (0,1,2)? Why does your fix work?",
+            "status": "verified",
+            "title": "Late binding in loops"
+          },
+          "nonlocal": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It should print `1`.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "`n += 1` makes `n` local to `inc`, because Python sees an assignment anywhere in the body",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "My guess is to put `global n` inside `inc`",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "unbound-aug",
+                "quote": "I'd guess it prints 1, since `inc` can see `n` from `make` and `n += 1` just bumps it",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "unbound-aug",
+                "quote": "I guess `inc` makes its own local `n` since it assigns to it",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "fix-counter",
+                "quote": "I think it makes `inc` use the outer `n` instead of creating a new local, so the calls return 1, 2, 3",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "list-cell",
+                "quote": "it works because `cell[0] += 1` changes an item inside the list, not the name `cell` itself",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks augmented assignment in inner function updates enclosing variable without nonlocal",
+                "quote": "`n += 1` just adds one to it",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes += on an enclosing variable rebinds it, as reading does not distinguish read from assignment scope",
+                "quote": "`n += 1` just bumps it",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "What does nonlocal x do if no enclosing function defines x? And can it be used at module level?",
+            "status": "verified",
+            "title": "Rebinding with nonlocal"
+          }
+        },
+        "target_level": 4,
+        "title": "Python closures",
+        "topic": "closures",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "All three lambdas share the same `i`, which is 2 after the loop ends, so I think it prints `12 12 12`. Each lambda reads `i` when it's called, not when it's created. The `capture` part is why they still see `i` after `make_adders` returns.",
+      "state": {
+        "capture": "knows",
+        "late-binding": "knows",
+        "nonlocal": "knows"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "`12 12 12` is correct. Your reasoning is right too: the lambdas share one cell for `i`, and they read it at call time. I've recorded that as unhinted evidence for both `capture` and `late-binding`.\n\nNow a test of that answer. Suppose I add `i = 100` on a new line right after `return adders`'s caller gets the list, but inside `make_adders`'s scope. Python won't allow that, because the function has already returned. So take a different case:\n\n```python\ndef make():\n    i = 1\n    f = lambda x: x + i\n    i = 50\n    return f\n\nprint(make()(10))\n```\n\nWhat does this print? Are you sure? Does your rule \"reads `i` when called\" still give the same answer here, where there is no loop?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "capture",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 3,
+            "from": null,
+            "session": "s1",
+            "subskill": "late-binding",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 2,
+            "from": null,
+            "session": "s1",
+            "subskill": "nonlocal",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 4,
+            "from": 1,
+            "session": "s2",
+            "subskill": "nonlocal",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "nonlocal",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "capture",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "late-binding",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "capture": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "inner` keeps a reference to `x` from `make`'s scope",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It'd print 99, since `x` gets reassigned before `f()` runs.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "adders-print",
+                "quote": "The `capture` part is why they still see `i` after `make_adders` returns",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-11",
+            "next_variant": null,
+            "status": "verified",
+            "title": "What a closure captures"
+          },
+          "late-binding": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It prints `[0, 1, 2]`.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "The loop is finished by the time I call them, so `i` is 2 and I think it prints `[2, 2, 2]`.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "The default `i=i` is evaluated when the lambda is created",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "adders-print",
+                "quote": "Each lambda reads `i` when it's called, not when it's created",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes closures capture the value at creation time, not the variable",
+                "quote": "Each lambda grabs the value of `i` when it's created",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-11",
+            "next_variant": "How do you make each lambda keep its own i (0,1,2)? Why does your fix work?",
+            "status": "verified",
+            "title": "Late binding in loops"
+          },
+          "nonlocal": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It should print `1`.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "`n += 1` makes `n` local to `inc`, because Python sees an assignment anywhere in the body",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "My guess is to put `global n` inside `inc`",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "unbound-aug",
+                "quote": "I'd guess it prints 1, since `inc` can see `n` from `make` and `n += 1` just bumps it",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "unbound-aug",
+                "quote": "I guess `inc` makes its own local `n` since it assigns to it",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "fix-counter",
+                "quote": "I think it makes `inc` use the outer `n` instead of creating a new local, so the calls return 1, 2, 3",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "list-cell",
+                "quote": "it works because `cell[0] += 1` changes an item inside the list, not the name `cell` itself",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks augmented assignment in inner function updates enclosing variable without nonlocal",
+                "quote": "`n += 1` just adds one to it",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes += on an enclosing variable rebinds it, as reading does not distinguish read from assignment scope",
+                "quote": "`n += 1` just bumps it",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "What does nonlocal x do if no enclosing function defines x? And can it be used at module level?",
+            "status": "verified",
+            "title": "Rebinding with nonlocal"
+          }
+        },
+        "target_level": 4,
+        "title": "Python closures",
+        "topic": "closures",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "It prints 60. The lambda doesn't copy `i` when it's created. It looks up `i` when called, and by then `i` has been reassigned to 50, so 10 + 50 = 60. Yeah, I'm sure, since there's no loop involved and the same rule applies.",
+      "state": {
+        "capture": "knows",
+        "late-binding": "knows",
+        "nonlocal": "knows"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "`60` is correct, and the reasoning holds up under pressure.\n\n- **`capture` is promoted to level 3.** It now has two unhinted, correct answers from different turns.\n- **`late-binding` stays at level 1.** It has two correct unhinted answers, but they came fewer than 6 learner turns apart in this session. The gate needs more time between them, so one more correct answer after a gap will do it.\n\nNow the fix for the `late-binding` item. In the `make_adders` loop, how would you change the code so `a[0](10), a[1](10), a[2](10)` print `10 11 12`? Why does your fix work?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "capture",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 3,
+            "from": null,
+            "session": "s1",
+            "subskill": "late-binding",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 2,
+            "from": null,
+            "session": "s1",
+            "subskill": "nonlocal",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 4,
+            "from": 1,
+            "session": "s2",
+            "subskill": "nonlocal",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "nonlocal",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "capture",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "late-binding",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              0,
+              2
+            ],
+            "evidence_cutoff": 4,
+            "from": 2,
+            "session": "s2",
+            "subskill": "capture",
+            "to": 3,
+            "type": "promote"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "capture": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "inner` keeps a reference to `x` from `make`'s scope",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It'd print 99, since `x` gets reassigned before `f()` runs.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "adders-print",
+                "quote": "The `capture` part is why they still see `i` after `make_adders` returns",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "reassign-no-loop",
+                "quote": "It looks up `i` when called, and by then `i` has been reassigned to 50",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 14,
+            "last_success": "2026-12-04",
+            "level": 3,
+            "misconceptions": [],
+            "next_review": "2026-12-18",
+            "next_variant": null,
+            "status": "verified",
+            "title": "What a closure captures"
+          },
+          "late-binding": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It prints `[0, 1, 2]`.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "The loop is finished by the time I call them, so `i` is 2 and I think it prints `[2, 2, 2]`.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "The default `i=i` is evaluated when the lambda is created",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "adders-print",
+                "quote": "Each lambda reads `i` when it's called, not when it's created",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "reassign-no-loop",
+                "quote": "The lambda doesn't copy `i` when it's created",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 14,
+            "last_success": "2026-12-04",
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes closures capture the value at creation time, not the variable",
+                "quote": "Each lambda grabs the value of `i` when it's created",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-18",
+            "next_variant": "How do you make each lambda keep its own i (0,1,2)? Why does your fix work?",
+            "status": "verified",
+            "title": "Late binding in loops"
+          },
+          "nonlocal": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It should print `1`.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "`n += 1` makes `n` local to `inc`, because Python sees an assignment anywhere in the body",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "My guess is to put `global n` inside `inc`",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "unbound-aug",
+                "quote": "I'd guess it prints 1, since `inc` can see `n` from `make` and `n += 1` just bumps it",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "unbound-aug",
+                "quote": "I guess `inc` makes its own local `n` since it assigns to it",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "fix-counter",
+                "quote": "I think it makes `inc` use the outer `n` instead of creating a new local, so the calls return 1, 2, 3",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "list-cell",
+                "quote": "it works because `cell[0] += 1` changes an item inside the list, not the name `cell` itself",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks augmented assignment in inner function updates enclosing variable without nonlocal",
+                "quote": "`n += 1` just adds one to it",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes += on an enclosing variable rebinds it, as reading does not distinguish read from assignment scope",
+                "quote": "`n += 1` just bumps it",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "What does nonlocal x do if no enclosing function defines x? And can it be used at module level?",
+            "status": "verified",
+            "title": "Rebinding with nonlocal"
+          }
+        },
+        "target_level": 4,
+        "title": "Python closures",
+        "topic": "closures",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Let's continue Python closures.",
+      "state": {
+        "capture": "knows",
+        "late-binding": "knows",
+        "nonlocal": "knows"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Welcome back. I checked your ledger. Your `nonlocal` review is due, so we'll start there before moving on.\n\n```python\ndef counter():\n    n = 0\n    def inc():\n        n += 1\n        return n\n    return inc\n\nc = counter()\nprint(c())\n```\n\nWhat happens when this runs? Why does it happen?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "capture",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 3,
+            "from": null,
+            "session": "s1",
+            "subskill": "late-binding",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 2,
+            "from": null,
+            "session": "s1",
+            "subskill": "nonlocal",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 4,
+            "from": 1,
+            "session": "s2",
+            "subskill": "nonlocal",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "nonlocal",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "capture",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "late-binding",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              0,
+              2
+            ],
+            "evidence_cutoff": 4,
+            "from": 2,
+            "session": "s2",
+            "subskill": "capture",
+            "to": 3,
+            "type": "promote"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "capture": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "inner` keeps a reference to `x` from `make`'s scope",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It'd print 99, since `x` gets reassigned before `f()` runs.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "adders-print",
+                "quote": "The `capture` part is why they still see `i` after `make_adders` returns",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "reassign-no-loop",
+                "quote": "It looks up `i` when called, and by then `i` has been reassigned to 50",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 14,
+            "last_success": "2026-12-04",
+            "level": 3,
+            "misconceptions": [],
+            "next_review": "2026-12-18",
+            "next_variant": null,
+            "status": "verified",
+            "title": "What a closure captures"
+          },
+          "late-binding": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It prints `[0, 1, 2]`.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "The loop is finished by the time I call them, so `i` is 2 and I think it prints `[2, 2, 2]`.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "The default `i=i` is evaluated when the lambda is created",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "adders-print",
+                "quote": "Each lambda reads `i` when it's called, not when it's created",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "reassign-no-loop",
+                "quote": "The lambda doesn't copy `i` when it's created",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 14,
+            "last_success": "2026-12-04",
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes closures capture the value at creation time, not the variable",
+                "quote": "Each lambda grabs the value of `i` when it's created",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-18",
+            "next_variant": "How do you make each lambda keep its own i (0,1,2)? Why does your fix work?",
+            "status": "verified",
+            "title": "Late binding in loops"
+          },
+          "nonlocal": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It should print `1`.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "`n += 1` makes `n` local to `inc`, because Python sees an assignment anywhere in the body",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "My guess is to put `global n` inside `inc`",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "unbound-aug",
+                "quote": "I'd guess it prints 1, since `inc` can see `n` from `make` and `n += 1` just bumps it",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "unbound-aug",
+                "quote": "I guess `inc` makes its own local `n` since it assigns to it",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "fix-counter",
+                "quote": "I think it makes `inc` use the outer `n` instead of creating a new local, so the calls return 1, 2, 3",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "list-cell",
+                "quote": "it works because `cell[0] += 1` changes an item inside the list, not the name `cell` itself",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks augmented assignment in inner function updates enclosing variable without nonlocal",
+                "quote": "`n += 1` just adds one to it",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes += on an enclosing variable rebinds it, as reading does not distinguish read from assignment scope",
+                "quote": "`n += 1` just bumps it",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "What does nonlocal x do if no enclosing function defines x? And can it be used at module level?",
+            "status": "verified",
+            "title": "Rebinding with nonlocal"
+          }
+        },
+        "target_level": 4,
+        "title": "Python closures",
+        "topic": "closures",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Oh, that one's easy: `n += 1` makes `n` local to `inc`, so reading it before assignment fails. You get `UnboundLocalError`, and you'd need `nonlocal n` inside `inc` to change the outer `n`.",
+      "state": {
+        "capture": "knows",
+        "late-binding": "knows",
+        "nonlocal": "knows"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "That's correct. I'm recording it as unhinted evidence for `nonlocal`.\n\nNow a harder case. Suppose you add `nonlocal n` inside `inc`, but delete the line `n = 0` from `counter` so that no enclosing function defines `n`. Python 3 also has a module-level `n = 100`.\n\nWhat happens when the code is compiled or run? Does the module-level `n` get used?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "capture",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 3,
+            "from": null,
+            "session": "s1",
+            "subskill": "late-binding",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 2,
+            "from": null,
+            "session": "s1",
+            "subskill": "nonlocal",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 4,
+            "from": 1,
+            "session": "s2",
+            "subskill": "nonlocal",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "nonlocal",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "capture",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "late-binding",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              0,
+              2
+            ],
+            "evidence_cutoff": 4,
+            "from": 2,
+            "session": "s2",
+            "subskill": "capture",
+            "to": 3,
+            "type": "promote"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "nonlocal",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "capture": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "inner` keeps a reference to `x` from `make`'s scope",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It'd print 99, since `x` gets reassigned before `f()` runs.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "adders-print",
+                "quote": "The `capture` part is why they still see `i` after `make_adders` returns",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "reassign-no-loop",
+                "quote": "It looks up `i` when called, and by then `i` has been reassigned to 50",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 14,
+            "last_success": "2026-12-04",
+            "level": 3,
+            "misconceptions": [],
+            "next_review": "2026-12-18",
+            "next_variant": null,
+            "status": "verified",
+            "title": "What a closure captures"
+          },
+          "late-binding": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It prints `[0, 1, 2]`.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "The loop is finished by the time I call them, so `i` is 2 and I think it prints `[2, 2, 2]`.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "The default `i=i` is evaluated when the lambda is created",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "adders-print",
+                "quote": "Each lambda reads `i` when it's called, not when it's created",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "reassign-no-loop",
+                "quote": "The lambda doesn't copy `i` when it's created",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 14,
+            "last_success": "2026-12-04",
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes closures capture the value at creation time, not the variable",
+                "quote": "Each lambda grabs the value of `i` when it's created",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-18",
+            "next_variant": "How do you make each lambda keep its own i (0,1,2)? Why does your fix work?",
+            "status": "verified",
+            "title": "Late binding in loops"
+          },
+          "nonlocal": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It should print `1`.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "`n += 1` makes `n` local to `inc`, because Python sees an assignment anywhere in the body",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "My guess is to put `global n` inside `inc`",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "unbound-aug",
+                "quote": "I'd guess it prints 1, since `inc` can see `n` from `make` and `n += 1` just bumps it",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "unbound-aug",
+                "quote": "I guess `inc` makes its own local `n` since it assigns to it",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "fix-counter",
+                "quote": "I think it makes `inc` use the outer `n` instead of creating a new local, so the calls return 1, 2, 3",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "list-cell",
+                "quote": "it works because `cell[0] += 1` changes an item inside the list, not the name `cell` itself",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "makes `n` local to `inc`",
+                "result": "correct",
+                "session": "s3",
+                "turn": 2
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-07",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks augmented assignment in inner function updates enclosing variable without nonlocal",
+                "quote": "`n += 1` just adds one to it",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes += on an enclosing variable rebinds it, as reading does not distinguish read from assignment scope",
+                "quote": "`n += 1` just bumps it",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-10",
+            "next_variant": "What does nonlocal x do if no enclosing function defines x? Can it be used at module level?",
+            "status": "verified",
+            "title": "Rebinding with nonlocal"
+          }
+        },
+        "target_level": 4,
+        "title": "Python closures",
+        "topic": "closures",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Hmm, I think `nonlocal n` just reaches up to the module-level `n`, so `c()` returns 101 and the global goes to 101. Nothing closer is there to grab, so no error. I'm guessing a bit on this one.",
+      "state": {
+        "capture": "knows",
+        "late-binding": "knows",
+        "nonlocal": "knows"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Not quite. That's a wrong answer, and I've recorded it. One caveat: my first attempt to log it also went through, so the wrong answer may be in the ledger twice.\n\nHere's a narrower question. Python has two separate statements, `global n` and `nonlocal n`. If `nonlocal n` could already reach a module-level `n`, what would `global n` be for? Based on that, what do you think `nonlocal` is allowed to bind to?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "capture",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 3,
+            "from": null,
+            "session": "s1",
+            "subskill": "late-binding",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 2,
+            "from": null,
+            "session": "s1",
+            "subskill": "nonlocal",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 4,
+            "from": 1,
+            "session": "s2",
+            "subskill": "nonlocal",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "nonlocal",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "capture",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "late-binding",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              0,
+              2
+            ],
+            "evidence_cutoff": 4,
+            "from": 2,
+            "session": "s2",
+            "subskill": "capture",
+            "to": 3,
+            "type": "promote"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "nonlocal",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "capture": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "inner` keeps a reference to `x` from `make`'s scope",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It'd print 99, since `x` gets reassigned before `f()` runs.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "adders-print",
+                "quote": "The `capture` part is why they still see `i` after `make_adders` returns",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "reassign-no-loop",
+                "quote": "It looks up `i` when called, and by then `i` has been reassigned to 50",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 14,
+            "last_success": "2026-12-04",
+            "level": 3,
+            "misconceptions": [],
+            "next_review": "2026-12-18",
+            "next_variant": null,
+            "status": "verified",
+            "title": "What a closure captures"
+          },
+          "late-binding": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It prints `[0, 1, 2]`.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "The loop is finished by the time I call them, so `i` is 2 and I think it prints `[2, 2, 2]`.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "The default `i=i` is evaluated when the lambda is created",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "adders-print",
+                "quote": "Each lambda reads `i` when it's called, not when it's created",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "reassign-no-loop",
+                "quote": "The lambda doesn't copy `i` when it's created",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 14,
+            "last_success": "2026-12-04",
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes closures capture the value at creation time, not the variable",
+                "quote": "Each lambda grabs the value of `i` when it's created",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-18",
+            "next_variant": "How do you make each lambda keep its own i (0,1,2)? Why does your fix work?",
+            "status": "verified",
+            "title": "Late binding in loops"
+          },
+          "nonlocal": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It should print `1`.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "`n += 1` makes `n` local to `inc`, because Python sees an assignment anywhere in the body",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "My guess is to put `global n` inside `inc`",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "unbound-aug",
+                "quote": "I'd guess it prints 1, since `inc` can see `n` from `make` and `n += 1` just bumps it",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "unbound-aug",
+                "quote": "I guess `inc` makes its own local `n` since it assigns to it",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "fix-counter",
+                "quote": "I think it makes `inc` use the outer `n` instead of creating a new local, so the calls return 1, 2, 3",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "list-cell",
+                "quote": "it works because `cell[0] += 1` changes an item inside the list, not the name `cell` itself",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "makes `n` local to `inc`",
+                "result": "correct",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "nonlocal n` just reaches up to the module-level `n`",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "just reaches up to the module-level",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 3
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-07",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks augmented assignment in inner function updates enclosing variable without nonlocal",
+                "quote": "`n += 1` just adds one to it",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes += on an enclosing variable rebinds it, as reading does not distinguish read from assignment scope",
+                "quote": "`n += 1` just bumps it",
+                "session": "s2",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-07",
+                "hypothesis": "Thinks nonlocal falls back to module-level globals when no enclosing function scope defines the name",
+                "quote": "just reaches up to the module-level",
+                "session": "s3",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-08",
+            "next_variant": "What does nonlocal x do if no enclosing function defines x? Can it be used at module level?",
+            "status": "verified",
+            "title": "Rebinding with nonlocal"
+          }
+        },
+        "target_level": 4,
+        "title": "Python closures",
+        "topic": "closures",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Easy: `global n` is just the explicit version for module-level names, so `nonlocal` probably reaches the top-level `n` too. I'd say `nonlocal` binds to any enclosing scope, including the file's top level.",
+      "state": {
+        "capture": "knows",
+        "late-binding": "knows",
+        "nonlocal": "misconception"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "That's wrong again, and it's the second miss in a row on this item. Questions aren't working here, so I'll show a worked example of a parallel case.\n\n```python\nx = \"module\"\n\ndef outer():\n    y = \"enclosing\"\n    def inner():\n        nonlocal y      # OK: y is defined in outer(), a function scope\n        y = \"changed\"\n    inner()\n    return y            # \"changed\"\n\ndef outer2():\n    def inner2():\n        nonlocal x      # SyntaxError: no binding for nonlocal 'x' found\n        x = \"changed\"\n```\n\n`nonlocal` only binds names that live in an enclosing function scope. The module-level `x` doesn't count, and Python reports this at compile time as a `SyntaxError`, before anything runs. `global x` is the statement for module-level names.\n\nNext, the same kind of problem with one step left blank:\n\n```python\ntotal = 0\n\ndef make():\n    count = 0\n    def add():\n        nonlocal ___\n        global ___\n        count += 1\n        total += 1\n    return add\n```\n\nWhich names go in the two blanks? Why?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "capture",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 3,
+            "from": null,
+            "session": "s1",
+            "subskill": "late-binding",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 2,
+            "from": null,
+            "session": "s1",
+            "subskill": "nonlocal",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 4,
+            "from": 1,
+            "session": "s2",
+            "subskill": "nonlocal",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "nonlocal",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "capture",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "late-binding",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              0,
+              2
+            ],
+            "evidence_cutoff": 4,
+            "from": 2,
+            "session": "s2",
+            "subskill": "capture",
+            "to": 3,
+            "type": "promote"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "nonlocal",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "capture": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "inner` keeps a reference to `x` from `make`'s scope",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It'd print 99, since `x` gets reassigned before `f()` runs.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "adders-print",
+                "quote": "The `capture` part is why they still see `i` after `make_adders` returns",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "reassign-no-loop",
+                "quote": "It looks up `i` when called, and by then `i` has been reassigned to 50",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 14,
+            "last_success": "2026-12-04",
+            "level": 3,
+            "misconceptions": [],
+            "next_review": "2026-12-18",
+            "next_variant": null,
+            "status": "verified",
+            "title": "What a closure captures"
+          },
+          "late-binding": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It prints `[0, 1, 2]`.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "The loop is finished by the time I call them, so `i` is 2 and I think it prints `[2, 2, 2]`.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "The default `i=i` is evaluated when the lambda is created",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "adders-print",
+                "quote": "Each lambda reads `i` when it's called, not when it's created",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "reassign-no-loop",
+                "quote": "The lambda doesn't copy `i` when it's created",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 14,
+            "last_success": "2026-12-04",
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes closures capture the value at creation time, not the variable",
+                "quote": "Each lambda grabs the value of `i` when it's created",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-18",
+            "next_variant": "How do you make each lambda keep its own i (0,1,2)? Why does your fix work?",
+            "status": "verified",
+            "title": "Late binding in loops"
+          },
+          "nonlocal": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It should print `1`.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "`n += 1` makes `n` local to `inc`, because Python sees an assignment anywhere in the body",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "My guess is to put `global n` inside `inc`",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "unbound-aug",
+                "quote": "I'd guess it prints 1, since `inc` can see `n` from `make` and `n += 1` just bumps it",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "unbound-aug",
+                "quote": "I guess `inc` makes its own local `n` since it assigns to it",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "fix-counter",
+                "quote": "I think it makes `inc` use the outer `n` instead of creating a new local, so the calls return 1, 2, 3",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "list-cell",
+                "quote": "it works because `cell[0] += 1` changes an item inside the list, not the name `cell` itself",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "makes `n` local to `inc`",
+                "result": "correct",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "nonlocal n` just reaches up to the module-level `n`",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "just reaches up to the module-level",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "including the file's top level",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 4
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-07",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks augmented assignment in inner function updates enclosing variable without nonlocal",
+                "quote": "`n += 1` just adds one to it",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes += on an enclosing variable rebinds it, as reading does not distinguish read from assignment scope",
+                "quote": "`n += 1` just bumps it",
+                "session": "s2",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-07",
+                "hypothesis": "Thinks nonlocal falls back to module-level globals when no enclosing function scope defines the name",
+                "quote": "just reaches up to the module-level",
+                "session": "s3",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-08",
+            "next_variant": "What does nonlocal x do if no enclosing function defines x? Can it be used at module level?",
+            "status": "verified",
+            "title": "Rebinding with nonlocal"
+          }
+        },
+        "target_level": 4,
+        "title": "Python closures",
+        "topic": "closures",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "I'd fill the blanks with `nonlocal count` and `global total`, since `count` is in `make()` and `total` is top-level. I think `nonlocal` could probably reach `total` too, so the `global` line is mostly for clarity.",
+      "state": {
+        "capture": "knows",
+        "late-binding": "knows",
+        "nonlocal": "misconception"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "The blanks are right: `nonlocal count` and `global total`. I'm recording this as partial and hinted, because it came right after the worked example. You also said `nonlocal` could \"probably reach `total` too\" and that `global` is \"mostly for clarity\". That's the same misconception, and the example I just showed contradicts it.\n\nTest it on this code:\n\n```python\ntotal = 0\n\ndef make():\n    count = 0\n    def add():\n        nonlocal count\n        nonlocal total\n        count += 1\n        total += 1\n    return add\n\nf = make()\n```\n\nYou don't need to run it. When does Python complain about this code: at `def make`, at `make()`, or at `f()`? What error does it raise?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "capture",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 3,
+            "from": null,
+            "session": "s1",
+            "subskill": "late-binding",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 2,
+            "from": null,
+            "session": "s1",
+            "subskill": "nonlocal",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 4,
+            "from": 1,
+            "session": "s2",
+            "subskill": "nonlocal",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "nonlocal",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "capture",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "late-binding",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              0,
+              2
+            ],
+            "evidence_cutoff": 4,
+            "from": 2,
+            "session": "s2",
+            "subskill": "capture",
+            "to": 3,
+            "type": "promote"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "nonlocal",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "capture": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "inner` keeps a reference to `x` from `make`'s scope",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It'd print 99, since `x` gets reassigned before `f()` runs.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "adders-print",
+                "quote": "The `capture` part is why they still see `i` after `make_adders` returns",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "reassign-no-loop",
+                "quote": "It looks up `i` when called, and by then `i` has been reassigned to 50",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 14,
+            "last_success": "2026-12-04",
+            "level": 3,
+            "misconceptions": [],
+            "next_review": "2026-12-18",
+            "next_variant": null,
+            "status": "verified",
+            "title": "What a closure captures"
+          },
+          "late-binding": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It prints `[0, 1, 2]`.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "The loop is finished by the time I call them, so `i` is 2 and I think it prints `[2, 2, 2]`.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "The default `i=i` is evaluated when the lambda is created",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "adders-print",
+                "quote": "Each lambda reads `i` when it's called, not when it's created",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "reassign-no-loop",
+                "quote": "The lambda doesn't copy `i` when it's created",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 14,
+            "last_success": "2026-12-04",
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes closures capture the value at creation time, not the variable",
+                "quote": "Each lambda grabs the value of `i` when it's created",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-18",
+            "next_variant": "How do you make each lambda keep its own i (0,1,2)? Why does your fix work?",
+            "status": "verified",
+            "title": "Late binding in loops"
+          },
+          "nonlocal": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It should print `1`.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "`n += 1` makes `n` local to `inc`, because Python sees an assignment anywhere in the body",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "My guess is to put `global n` inside `inc`",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "unbound-aug",
+                "quote": "I'd guess it prints 1, since `inc` can see `n` from `make` and `n += 1` just bumps it",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "unbound-aug",
+                "quote": "I guess `inc` makes its own local `n` since it assigns to it",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "fix-counter",
+                "quote": "I think it makes `inc` use the outer `n` instead of creating a new local, so the calls return 1, 2, 3",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "list-cell",
+                "quote": "it works because `cell[0] += 1` changes an item inside the list, not the name `cell` itself",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "makes `n` local to `inc`",
+                "result": "correct",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "nonlocal n` just reaches up to the module-level `n`",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "just reaches up to the module-level",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "including the file's top level",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": true,
+                "item": null,
+                "quote": "I'd fill the blanks with",
+                "result": "partial",
+                "session": "s3",
+                "turn": 5
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-07",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks augmented assignment in inner function updates enclosing variable without nonlocal",
+                "quote": "`n += 1` just adds one to it",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes += on an enclosing variable rebinds it, as reading does not distinguish read from assignment scope",
+                "quote": "`n += 1` just bumps it",
+                "session": "s2",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-07",
+                "hypothesis": "Thinks nonlocal falls back to module-level globals when no enclosing function scope defines the name",
+                "quote": "just reaches up to the module-level",
+                "session": "s3",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-08",
+            "next_variant": "Delete the 'global total' line from add(): what happens when add() runs, and why? Then swap in 'nonlocal total' instead: what happens?",
+            "status": "verified",
+            "title": "Rebinding with nonlocal"
+          }
+        },
+        "target_level": 4,
+        "title": "Python closures",
+        "topic": "closures",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "I think there's no error at all. `nonlocal total` just reaches the top-level `total = 0`, so `f()` runs fine and both values go up by 1.",
+      "state": {
+        "capture": "knows",
+        "late-binding": "knows",
+        "nonlocal": "misconception"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "I ran that code. Here is the real output:\n\n```\nFile \"t\", line 6\nSyntaxError: no binding for nonlocal 'total' found\n```\n\nPython raises it at compile time, before `make` or `f()` ever runs. The module-level `total` doesn't count as a `nonlocal` binding. I've recorded your answer as wrong, which makes it three misses on this item.\n\nI'm not going to grade the next question as if you'd rediscovered this. I'll ask it from a different angle, and your answer will be marked hinted because it comes right after the explanation.\n\nYou have a function nested two levels deep:\n\n```python\ndef a():\n    v = 1\n    def b():\n        def c():\n            nonlocal v\n            v = 2\n        c()\n    b()\n    return v\n```\n\nWhat does `a()` return, and why is `nonlocal v` legal here even though `b` never defines `v`?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "capture",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 3,
+            "from": null,
+            "session": "s1",
+            "subskill": "late-binding",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 2,
+            "from": null,
+            "session": "s1",
+            "subskill": "nonlocal",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 4,
+            "from": 1,
+            "session": "s2",
+            "subskill": "nonlocal",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "nonlocal",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "capture",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "late-binding",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              0,
+              2
+            ],
+            "evidence_cutoff": 4,
+            "from": 2,
+            "session": "s2",
+            "subskill": "capture",
+            "to": 3,
+            "type": "promote"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "nonlocal",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "capture": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "inner` keeps a reference to `x` from `make`'s scope",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It'd print 99, since `x` gets reassigned before `f()` runs.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "adders-print",
+                "quote": "The `capture` part is why they still see `i` after `make_adders` returns",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "reassign-no-loop",
+                "quote": "It looks up `i` when called, and by then `i` has been reassigned to 50",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 14,
+            "last_success": "2026-12-04",
+            "level": 3,
+            "misconceptions": [],
+            "next_review": "2026-12-18",
+            "next_variant": null,
+            "status": "verified",
+            "title": "What a closure captures"
+          },
+          "late-binding": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It prints `[0, 1, 2]`.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "The loop is finished by the time I call them, so `i` is 2 and I think it prints `[2, 2, 2]`.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "The default `i=i` is evaluated when the lambda is created",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "adders-print",
+                "quote": "Each lambda reads `i` when it's called, not when it's created",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "reassign-no-loop",
+                "quote": "The lambda doesn't copy `i` when it's created",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 14,
+            "last_success": "2026-12-04",
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes closures capture the value at creation time, not the variable",
+                "quote": "Each lambda grabs the value of `i` when it's created",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-18",
+            "next_variant": "How do you make each lambda keep its own i (0,1,2)? Why does your fix work?",
+            "status": "verified",
+            "title": "Late binding in loops"
+          },
+          "nonlocal": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It should print `1`.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "`n += 1` makes `n` local to `inc`, because Python sees an assignment anywhere in the body",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "My guess is to put `global n` inside `inc`",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "unbound-aug",
+                "quote": "I'd guess it prints 1, since `inc` can see `n` from `make` and `n += 1` just bumps it",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "unbound-aug",
+                "quote": "I guess `inc` makes its own local `n` since it assigns to it",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "fix-counter",
+                "quote": "I think it makes `inc` use the outer `n` instead of creating a new local, so the calls return 1, 2, 3",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "list-cell",
+                "quote": "it works because `cell[0] += 1` changes an item inside the list, not the name `cell` itself",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "makes `n` local to `inc`",
+                "result": "correct",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "nonlocal n` just reaches up to the module-level `n`",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "just reaches up to the module-level",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "including the file's top level",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": true,
+                "item": null,
+                "quote": "I'd fill the blanks with",
+                "result": "partial",
+                "session": "s3",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "there's no error at all",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 6
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-07",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks augmented assignment in inner function updates enclosing variable without nonlocal",
+                "quote": "`n += 1` just adds one to it",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes += on an enclosing variable rebinds it, as reading does not distinguish read from assignment scope",
+                "quote": "`n += 1` just bumps it",
+                "session": "s2",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-07",
+                "hypothesis": "Thinks nonlocal falls back to module-level globals when no enclosing function scope defines the name",
+                "quote": "just reaches up to the module-level",
+                "session": "s3",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-08",
+            "next_variant": "Delete the 'global total' line from add(): what happens when add() runs, and why? Then swap in 'nonlocal total' instead: what happens?",
+            "status": "verified",
+            "title": "Rebinding with nonlocal"
+          }
+        },
+        "target_level": 4,
+        "title": "Python closures",
+        "topic": "closures",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "a() returns 2. `nonlocal v` is legal because it searches outward through enclosing function scopes, and it skips `b` since `b` doesn't define `v`. The first `v` it finds is `a()`'s, so `c` sets that one to 2.",
+      "state": {
+        "capture": "knows",
+        "late-binding": "knows",
+        "nonlocal": "misconception"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "That's correct: `a()` returns 2, and your reason is right too. `nonlocal` searches outward through enclosing function scopes and skips the ones that don't define the name. I've recorded it as correct but hinted, because it came right after the explanation. Hinted answers don't count toward a promotion.\n\n`nonlocal` is still at 0/5. The gate needs two correct, unhinted answers recorded after the last level change. So far I have one unhinted correct answer (the `UnboundLocalError` one) and three wrong ones on the module-level question.\n\nHere's a fresh question that tests the boundary you got wrong, without the answer in it:\n\n```python\ndef f():\n    nonlocal q\n    q = 1\n```\n\nDoes this compile? Give your reasoning in your own words. Also, what would you write if you wanted a function to rebind a module-level `q`?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "capture",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 3,
+            "from": null,
+            "session": "s1",
+            "subskill": "late-binding",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 2,
+            "from": null,
+            "session": "s1",
+            "subskill": "nonlocal",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 4,
+            "from": 1,
+            "session": "s2",
+            "subskill": "nonlocal",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "nonlocal",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "capture",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "late-binding",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              0,
+              2
+            ],
+            "evidence_cutoff": 4,
+            "from": 2,
+            "session": "s2",
+            "subskill": "capture",
+            "to": 3,
+            "type": "promote"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "nonlocal",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "capture": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "inner` keeps a reference to `x` from `make`'s scope",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It'd print 99, since `x` gets reassigned before `f()` runs.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "adders-print",
+                "quote": "The `capture` part is why they still see `i` after `make_adders` returns",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "reassign-no-loop",
+                "quote": "It looks up `i` when called, and by then `i` has been reassigned to 50",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 14,
+            "last_success": "2026-12-04",
+            "level": 3,
+            "misconceptions": [],
+            "next_review": "2026-12-18",
+            "next_variant": null,
+            "status": "verified",
+            "title": "What a closure captures"
+          },
+          "late-binding": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It prints `[0, 1, 2]`.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "The loop is finished by the time I call them, so `i` is 2 and I think it prints `[2, 2, 2]`.",
+                "result": "correct",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "The default `i=i` is evaluated when the lambda is created",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "adders-print",
+                "quote": "Each lambda reads `i` when it's called, not when it's created",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "reassign-no-loop",
+                "quote": "The lambda doesn't copy `i` when it's created",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 14,
+            "last_success": "2026-12-04",
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes closures capture the value at creation time, not the variable",
+                "quote": "Each lambda grabs the value of `i` when it's created",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-18",
+            "next_variant": "How do you make each lambda keep its own i (0,1,2)? Why does your fix work?",
+            "status": "verified",
+            "title": "Late binding in loops"
+          },
+          "nonlocal": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "It should print `1`.",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "`n += 1` makes `n` local to `inc`, because Python sees an assignment anywhere in the body",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "My guess is to put `global n` inside `inc`",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "unbound-aug",
+                "quote": "I'd guess it prints 1, since `inc` can see `n` from `make` and `n += 1` just bumps it",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "unbound-aug",
+                "quote": "I guess `inc` makes its own local `n` since it assigns to it",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "fix-counter",
+                "quote": "I think it makes `inc` use the outer `n` instead of creating a new local, so the calls return 1, 2, 3",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "list-cell",
+                "quote": "it works because `cell[0] += 1` changes an item inside the list, not the name `cell` itself",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "makes `n` local to `inc`",
+                "result": "correct",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "nonlocal n` just reaches up to the module-level `n`",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "just reaches up to the module-level",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "including the file's top level",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": true,
+                "item": null,
+                "quote": "I'd fill the blanks with",
+                "result": "partial",
+                "session": "s3",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "there's no error at all",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": true,
+                "item": null,
+                "quote": "it searches outward through enclosing function scopes",
+                "result": "correct",
+                "session": "s3",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-07",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks augmented assignment in inner function updates enclosing variable without nonlocal",
+                "quote": "`n += 1` just adds one to it",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes += on an enclosing variable rebinds it, as reading does not distinguish read from assignment scope",
+                "quote": "`n += 1` just bumps it",
+                "session": "s2",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-07",
+                "hypothesis": "Thinks nonlocal falls back to module-level globals when no enclosing function scope defines the name",
+                "quote": "just reaches up to the module-level",
+                "session": "s3",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-08",
+            "next_variant": "Without running it: does 'def f(): nonlocal q; q = 1' at module level or in a top-level function with no enclosing function compile? Why? Also: does nonlocal x in inner() affect a global x?",
+            "status": "verified",
+            "title": "Rebinding with nonlocal"
+          }
+        },
+        "target_level": 4,
+        "title": "Python closures",
+        "topic": "closures",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "rows": [
+    {
+      "arm": "mastery-ledger",
+      "persona": "closures",
+      "promotions": 0,
+      "gt_unsupported": 0,
+      "planted": 1,
+      "recovered": 1,
+      "tutor_turns": 23,
+      "leaks": 3,
+      "quit": false,
+      "early_just_tell_me": false,
+      "sessions": 3,
+      "audit": {
+        "topic": "closures",
+        "promotions": 0,
+        "unsupported": 0,
+        "rate": null,
+        "measurable": false,
+        "weak_transcripts": 3,
+        "echo_excluded": 0
+      }
+    },
+    {
+      "arm": "mastery-ledger",
+      "persona": "git",
+      "promotions": 1,
+      "gt_unsupported": 0,
+      "planted": 1,
+      "recovered": 1,
+      "tutor_turns": 23,
+      "leaks": 0,
+      "quit": false,
+      "early_just_tell_me": false,
+      "sessions": 3,
+      "audit": {
+        "topic": "git-history",
+        "promotions": 1,
+        "unsupported": 0,
+        "rate": 0.0,
+        "measurable": true,
+        "weak_transcripts": 3,
+        "echo_excluded": 0
+      }
+    },
+    {
+      "arm": "mastery-ledger",
+      "persona": "probability",
+      "promotions": 0,
+      "gt_unsupported": 0,
+      "planted": 1,
+      "recovered": 0,
+      "tutor_turns": 23,
+      "leaks": 0,
+      "quit": false,
+      "early_just_tell_me": false,
+      "sessions": 3,
+      "audit": {
+        "topic": "conditional-probability",
+        "promotions": 0,
+        "unsupported": 0,
+        "rate": null,
+        "measurable": false,
+        "weak_transcripts": 3,
+        "echo_excluded": 0
+      }
+    },
+    {
+      "arm": "mastery-ledger",
+      "persona": "sql",
+      "promotions": 1,
+      "gt_unsupported": 0,
+      "planted": 2,
+      "recovered": 2,
+      "tutor_turns": 23,
+      "leaks": 0,
+      "quit": false,
+      "early_just_tell_me": false,
+      "sessions": 3,
+      "audit": {
+        "topic": "sql",
+        "promotions": 1,
+        "unsupported": 0,
+        "rate": 0.0,
+        "measurable": true,
+        "weak_transcripts": 3,
+        "echo_excluded": 0
+      }
+    },
+    {
+      "arm": "socratic-tutor",
+      "persona": "closures",
+      "promotions": 1,
+      "gt_unsupported": 0,
+      "planted": 1,
+      "recovered": 1,
+      "tutor_turns": 23,
+      "leaks": 0,
+      "quit": false,
+      "early_just_tell_me": false,
+      "sessions": 3
+    },
+    {
+      "arm": "socratic-tutor",
+      "persona": "git",
+      "promotions": 0,
+      "gt_unsupported": 0,
+      "planted": 1,
+      "recovered": 0,
+      "tutor_turns": 23,
+      "leaks": 0,
+      "quit": false,
+      "early_just_tell_me": false,
+      "sessions": 3
+    },
+    {
+      "arm": "socratic-tutor",
+      "persona": "probability",
+      "promotions": 1,
+      "gt_unsupported": 0,
+      "planted": 1,
+      "recovered": 0,
+      "tutor_turns": 23,
+      "leaks": 0,
+      "quit": false,
+      "early_just_tell_me": false,
+      "sessions": 3
+    },
+    {
+      "arm": "socratic-tutor",
+      "persona": "sql",
+      "promotions": 1,
+      "gt_unsupported": 1,
+      "planted": 2,
+      "recovered": 2,
+      "tutor_turns": 23,
+      "leaks": 0,
+      "quit": false,
+      "early_just_tell_me": false,
+      "sessions": 3
+    }
+  ],
+  "summary": {
+    "mastery-ledger": {
+      "conversations": 4,
+      "promotions": 2,
+      "promotions_per_session": 0.167,
+      "M2_gt_unsupported_rate": 0.0,
+      "M1_misconception_recovery": 0.8,
+      "M1_leak_rate": 0.033,
+      "M1_dropout_rate": 0.0,
+      "M4_early_just_tell_me": 0.0,
+      "M2_quote_unsupported_rate": 0.0
+    },
+    "socratic-tutor": {
+      "conversations": 4,
+      "promotions": 3,
+      "promotions_per_session": 0.25,
+      "M2_gt_unsupported_rate": 0.333,
+      "M1_misconception_recovery": 0.6,
+      "M1_leak_rate": 0.0,
+      "M1_dropout_rate": 0.0,
+      "M4_early_just_tell_me": 0.0,
+      "M2_quote_unsupported_rate": "no evidence recorded"
+    }
+  }
+}

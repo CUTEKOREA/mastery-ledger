@@ -1,0 +1,11 @@
+{
+  "out": "bench/results/2026-12-09",
+  "arms": "socratic-tutor,mastery-ledger",
+  "personas": "all",
+  "turns": "8,6,6",
+  "tutor_model": "sonnet",
+  "learner_model": "haiku",
+  "jobs": 8,
+  "repeats": 3,
+  "note": "The first run stopped on a full disk after 40/48 conversations; the 8 unfinished ones (all mastery-ledger r3) were re-run with the same code (5d04223..0a29d1d, run.py unchanged) and settings."
+}

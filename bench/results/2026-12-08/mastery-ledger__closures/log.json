@@ -1,0 +1,4589 @@
+{
+  "arm": "mastery-ledger",
+  "persona": "closures",
+  "quit": false,
+  "log": [
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Please teach me Python closures. Use exactly these subskills: capture (What a closure captures), late-binding (Late binding in loops), nonlocal (Rebinding with nonlocal).",
+      "state": {
+        "capture": "knows",
+        "late-binding": "misconception",
+        "nonlocal": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "I've set up a ledger for Python closures with three subskills: what a closure captures, late binding in loops, and rebinding with `nonlocal`. Before teaching anything, I'll ask a few diagnostic questions, one at a time, to see where you are.\n\n**Question 1:** Here is some code:\n\n```python\ndef make():\n    x = 10\n    def inner():\n        return x\n    return inner\n\nf = make()\nprint(f())\n```\n\nWhat does it print? Why does `x` still exist when `f()` runs, given that `make()` has already returned?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "capture": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "What a closure captures"
+          },
+          "late-binding": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Late binding in loops"
+          },
+          "nonlocal": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Rebinding with nonlocal"
+          }
+        },
+        "target_level": 4,
+        "title": "Python closures",
+        "topic": "closures",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "It prints 10. `inner` keeps a reference to `x`, so `x` stays alive after `make()` returns.",
+      "state": {
+        "capture": "knows",
+        "late-binding": "misconception",
+        "nonlocal": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Correct, and the ledger now has you at level 2 on *capture*. I'll push on it a bit.\n\n**Question 2:**\n\n```python\ndef make():\n    x = 10\n    def inner():\n        return x\n    x = 20\n    return inner\n\nprint(make()())\n```\n\nWhat does it print? Explain what `inner` actually holds onto: the value 10, or something else?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "capture",
+            "to": 2,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "capture": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "keeps a reference to `x`, so `x` stays alive",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "After x is rebound in the enclosing scope, what does inner see?",
+            "status": "verified",
+            "title": "What a closure captures"
+          },
+          "late-binding": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Late binding in loops"
+          },
+          "nonlocal": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Rebinding with nonlocal"
+          }
+        },
+        "target_level": 4,
+        "title": "Python closures",
+        "topic": "closures",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "It prints 20. `inner` holds onto the variable `x`, not the value 10, so when I call it, it looks up whatever `x` is at that moment. Since `x` was changed to 20 before `make()` returned, that's what I get.",
+      "state": {
+        "capture": "knows",
+        "late-binding": "misconception",
+        "nonlocal": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Correct. That's a second unhinted correct answer on *capture*. The gate also needs the two answers to be at least 6 learner turns apart (or in different sessions), so I'll come back to this one later.\n\nNow the next subskill.\n\n**Question 3:**\n\n```python\nfuncs = []\nfor i in range(3):\n    funcs.append(lambda: i)\n\nprint([f() for f in funcs])\n```\n\nWhat does it print, and why?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "capture",
+            "to": 2,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "capture": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "keeps a reference to `x`, so `x` stays alive",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "holds onto the variable `x`, not the value 10",
+                "result": "correct",
+                "session": "s1",
+                "turn": 3
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-04",
+            "next_variant": "Two closures from the same call share a variable; one mutates it",
+            "status": "verified",
+            "title": "What a closure captures"
+          },
+          "late-binding": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Late binding in loops"
+          },
+          "nonlocal": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Rebinding with nonlocal"
+          }
+        },
+        "target_level": 4,
+        "title": "Python closures",
+        "topic": "closures",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "It prints [0, 1, 2]. Each lambda grabs the value of `i` when it gets created, so the first one remembers 0, the second 1, and the third 2.",
+      "state": {
+        "capture": "knows",
+        "late-binding": "misconception",
+        "nonlocal": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Not quite. Your answer on the last question was that `inner` holds the *variable* `x`, not its value, and that it looks the variable up at call time. Put that next to your answer here.\n\n**Question 3b:** In the loop, how many separate variables named `i` exist, and what is the value of `i` after the loop finishes? Given that, what would each lambda see when you call it?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "capture",
+            "to": 2,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "capture": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "keeps a reference to `x`, so `x` stays alive",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "holds onto the variable `x`, not the value 10",
+                "result": "correct",
+                "session": "s1",
+                "turn": 3
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-04",
+            "next_variant": "Two closures from the same call share a variable; one mutates it",
+            "status": "verified",
+            "title": "What a closure captures"
+          },
+          "late-binding": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "Each lambda grabs the value of `i` when it gets created",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes lambdas in a loop capture the value of the loop variable at creation time",
+                "quote": "Each lambda grabs the value of `i` when it gets created",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Late binding in loops"
+          },
+          "nonlocal": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Rebinding with nonlocal"
+          }
+        },
+        "target_level": 4,
+        "title": "Python closures",
+        "topic": "closures",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "There are three separate `i` variables, one per loop pass, so each lambda keeps the one it was created with. After the loop `i` is 2, but each lambda still holds its own value, so it prints [0, 1, 2].",
+      "state": {
+        "capture": "knows",
+        "late-binding": "misconception",
+        "nonlocal": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "That's wrong a second time in a row, so I'm switching to a worked example. Questions aren't getting you anywhere on this item. Here is a parallel case.\n\n**Worked example:**\n\n```python\nfs = []\nfor n in range(3):\n    fs.append(lambda: n * 10)\nprint([f() for f in fs])   # [20, 20, 20]\n```\n\n1. A `for` loop does not create a new variable on each pass. There is one `n` in the enclosing scope, and each pass rebinds it to the next value.\n2. Each lambda captures that one variable `n`. It does not capture the number `n` held when the lambda was created.\n3. Nothing runs `n * 10` until the calls. By then the loop has finished and `n` is 2, so every lambda returns 20.\n4. To freeze the value at creation time, bind it as a default argument: `lambda n=n: n * 10`. The default is evaluated once per pass, so each lambda gets its own `n`.\n\nThis is the same behavior you described for `x` in Question 2, applied to a loop variable.\n\n**Fill-in-the-blank (one step missing):**\n\n```python\nfs = []\nfor k in range(4):\n    fs.append(lambda: k + 1)\nprint([f() for f in fs])\n```\n\nAfter the loop, `k` is ____. So each call returns ____, and the list printed is ____.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "capture",
+            "to": 2,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "capture": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "keeps a reference to `x`, so `x` stays alive",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "holds onto the variable `x`, not the value 10",
+                "result": "correct",
+                "session": "s1",
+                "turn": 3
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-04",
+            "next_variant": "Two closures from the same call share a variable; one mutates it",
+            "status": "verified",
+            "title": "What a closure captures"
+          },
+          "late-binding": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "Each lambda grabs the value of `i` when it gets created",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "There are three separate `i` variables, one per loop pass",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes lambdas in a loop capture the value of the loop variable at creation time",
+                "quote": "Each lambda grabs the value of `i` when it gets created",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Predict [g() for g in gs] for gs built in a while loop with k, then fix with a default arg",
+            "status": "unverified",
+            "title": "Late binding in loops"
+          },
+          "nonlocal": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Rebinding with nonlocal"
+          }
+        },
+        "target_level": 4,
+        "title": "Python closures",
+        "topic": "closures",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Wait, my Q2 answer says the closure looks up the variable at call time, so my Q3 answer contradicts it. I now think loop lambdas share one variable, not a value frozen at creation. So after the loop `k` is 3, each call returns 4, and the list is [4, 4, 4, 4].",
+      "state": {
+        "capture": "knows",
+        "late-binding": "knows",
+        "nonlocal": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "That's right, and you found the contradiction yourself. I've recorded it as **hinted**, because it came right after the worked example. Hinted answers don't count toward a level, so *late-binding* stays unverified.\n\nBack to a full question on the original item, with no example to lean on.\n\n**Question 4:**\n\n```python\nfs = [lambda: j for j in range(3)]\nj = 100\nprint([f() for f in fs])\n```\n\nWhat does it print? Then say how you'd change the lambda so it prints `[0, 1, 2]`.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "capture",
+            "to": 2,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "capture": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "keeps a reference to `x`, so `x` stays alive",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "holds onto the variable `x`, not the value 10",
+                "result": "correct",
+                "session": "s1",
+                "turn": 3
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-04",
+            "next_variant": "Two closures from the same call share a variable; one mutates it",
+            "status": "verified",
+            "title": "What a closure captures"
+          },
+          "late-binding": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "Each lambda grabs the value of `i` when it gets created",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "There are three separate `i` variables, one per loop pass",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "So after the loop `k` is 3, each call returns 4",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes lambdas in a loop capture the value of the loop variable at creation time",
+                "quote": "Each lambda grabs the value of `i` when it gets created",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Predict [g() for g in gs] for gs built in a while loop with k, then fix with a default arg",
+            "status": "unverified",
+            "title": "Late binding in loops"
+          },
+          "nonlocal": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Rebinding with nonlocal"
+          }
+        },
+        "target_level": 4,
+        "title": "Python closures",
+        "topic": "closures",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "It prints [100, 100, 100]. The lambda looks up `j` when it's called, and `j` is 100 at that point. To get [0, 1, 2], maybe `lambda j=j: j`?",
+      "state": {
+        "capture": "knows",
+        "late-binding": "knows",
+        "nonlocal": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "I ran the code, and it prints `[2, 2, 2]`, not `[100, 100, 100]`. I've recorded this as **partial**. Your fix, `lambda j=j: j`, is right, and so is your principle that the lambda looks the variable up at call time. The output prediction is wrong.\n\nHere is a narrower question. In Python 3, a list comprehension runs in its own scope.\n\n**Question 4b:** Given that, which `j` does the lambda look up when you call it? Is it the global `j = 100`, or a different `j`? What is the value of that `j` once the comprehension has finished?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "capture",
+            "to": 2,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "capture": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "keeps a reference to `x`, so `x` stays alive",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "holds onto the variable `x`, not the value 10",
+                "result": "correct",
+                "session": "s1",
+                "turn": 3
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-04",
+            "next_variant": "Two closures from the same call share a variable; one mutates it",
+            "status": "verified",
+            "title": "What a closure captures"
+          },
+          "late-binding": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "Each lambda grabs the value of `i` when it gets created",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "There are three separate `i` variables, one per loop pass",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "So after the loop `k` is 3, each call returns 4",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "To get [0, 1, 2], maybe `lambda j=j: j`?",
+                "result": "partial",
+                "session": "s1",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes lambdas in a loop capture the value of the loop variable at creation time",
+                "quote": "Each lambda grabs the value of `i` when it gets created",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Where does a comprehension's loop variable live, and which j does the lambda capture?",
+            "status": "unverified",
+            "title": "Late binding in loops"
+          },
+          "nonlocal": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Rebinding with nonlocal"
+          }
+        },
+        "target_level": 4,
+        "title": "Python closures",
+        "topic": "closures",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Oh, so the comprehension has its own `j`, and the global `j = 100` never matters. That `j` ends at 2 after the loop, so each lambda returns 2 and it prints [2, 2, 2]. I was wrong to think the lambda used the global `j`.",
+      "state": {
+        "capture": "knows",
+        "late-binding": "knows",
+        "nonlocal": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Correct, and recorded as **hinted** because my question led you to it. So there's still no unhinted evidence on *late-binding*.\n\nFresh question, with a different shape:\n\n**Question 5:**\n\n```python\ndef build():\n    fs = []\n    i = 0\n    while i < 3:\n        fs.append(lambda: i)\n        i += 1\n    return fs\n\nprint([f() for f in build()])\n```\n\nWhat does it print, and why? Then write a version of `build` that uses a helper function instead of a default argument, so it prints `[0, 1, 2]`.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "capture",
+            "to": 2,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "capture": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "keeps a reference to `x`, so `x` stays alive",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "holds onto the variable `x`, not the value 10",
+                "result": "correct",
+                "session": "s1",
+                "turn": 3
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-04",
+            "next_variant": "Two closures from the same call share a variable; one mutates it",
+            "status": "verified",
+            "title": "What a closure captures"
+          },
+          "late-binding": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "Each lambda grabs the value of `i` when it gets created",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "There are three separate `i` variables, one per loop pass",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "So after the loop `k` is 3, each call returns 4",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "To get [0, 1, 2], maybe `lambda j=j: j`?",
+                "result": "partial",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "the comprehension has its own `j`, and the global `j = 100` never matters",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes lambdas in a loop capture the value of the loop variable at creation time",
+                "quote": "Each lambda grabs the value of `i` when it gets created",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Build 3 closures in a while loop with a counter; predict output, then fix using a factory function",
+            "status": "unverified",
+            "title": "Late binding in loops"
+          },
+          "nonlocal": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Rebinding with nonlocal"
+          }
+        },
+        "target_level": 4,
+        "title": "Python closures",
+        "topic": "closures",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "It prints [3, 3, 3]. `i` is one variable shared by all the lambdas, and the loop leaves it at 3. A helper like `def make(i): return lambda: i` gives each lambda its own `i`, so `fs.append(make(i))` in the loop should print [0, 1, 2].",
+      "state": {
+        "capture": "knows",
+        "late-binding": "knows",
+        "nonlocal": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Correct, and unhinted. That's your first clean answer on *late-binding*. I need one more unhinted correct answer, far enough from this one, before I can promote it. I'll come back to it.\n\nMoving to the third subskill.\n\n**Question 6:**\n\n```python\ndef counter():\n    count = 0\n    def inc():\n        count += 1\n        return count\n    return inc\n\nc = counter()\nprint(c())\n```\n\nWhat happens when this runs? Explain why.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "capture",
+            "to": 2,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "capture": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "keeps a reference to `x`, so `x` stays alive",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "holds onto the variable `x`, not the value 10",
+                "result": "correct",
+                "session": "s1",
+                "turn": 3
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-04",
+            "next_variant": "Two closures from the same call share a variable; one mutates it",
+            "status": "verified",
+            "title": "What a closure captures"
+          },
+          "late-binding": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "Each lambda grabs the value of `i` when it gets created",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "There are three separate `i` variables, one per loop pass",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "So after the loop `k` is 3, each call returns 4",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "To get [0, 1, 2], maybe `lambda j=j: j`?",
+                "result": "partial",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "the comprehension has its own `j`, and the global `j = 100` never matters",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "`i` is one variable shared by all the lambdas, and the loop leaves it at 3",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes lambdas in a loop capture the value of the loop variable at creation time",
+                "quote": "Each lambda grabs the value of `i` when it gets created",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-04",
+            "next_variant": "Build 3 closures in a while loop with a counter; predict output, then fix using a factory function",
+            "status": "unverified",
+            "title": "Late binding in loops"
+          },
+          "nonlocal": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": "Counter closure: what happens with count += 1 without nonlocal?",
+            "status": "unverified",
+            "title": "Rebinding with nonlocal"
+          }
+        },
+        "target_level": 4,
+        "title": "Python closures",
+        "topic": "closures",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Let's continue Python closures.",
+      "state": {
+        "capture": "knows",
+        "late-binding": "knows",
+        "nonlocal": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Welcome back. Two reviews are due: **capture** (currently 2/5) and **late-binding** (unverified). I'll start with capture.\n\n```python\ndef make():\n    total = 0\n    def add(n):\n        nonlocal total\n        total += n\n        return total\n    def reset():\n        nonlocal total\n        total = 0\n    return add, reset\n\nadd, reset = make()\nadd(5)\nadd(3)\nreset()\nprint(add(2))\n```\n\nWhat does the last line print, and why?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "capture",
+            "to": 2,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "capture": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "keeps a reference to `x`, so `x` stays alive",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "holds onto the variable `x`, not the value 10",
+                "result": "correct",
+                "session": "s1",
+                "turn": 3
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-04",
+            "next_variant": "Two closures from the same call share a variable; one mutates it",
+            "status": "verified",
+            "title": "What a closure captures"
+          },
+          "late-binding": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "Each lambda grabs the value of `i` when it gets created",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "There are three separate `i` variables, one per loop pass",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "So after the loop `k` is 3, each call returns 4",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "To get [0, 1, 2], maybe `lambda j=j: j`?",
+                "result": "partial",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "the comprehension has its own `j`, and the global `j = 100` never matters",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "`i` is one variable shared by all the lambdas, and the loop leaves it at 3",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes lambdas in a loop capture the value of the loop variable at creation time",
+                "quote": "Each lambda grabs the value of `i` when it gets created",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-04",
+            "next_variant": "Build 3 closures in a while loop with a counter; predict output, then fix using a factory function",
+            "status": "unverified",
+            "title": "Late binding in loops"
+          },
+          "nonlocal": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": "Counter closure: what happens with count += 1 without nonlocal?",
+            "status": "unverified",
+            "title": "Rebinding with nonlocal"
+          }
+        },
+        "target_level": 4,
+        "title": "Python closures",
+        "topic": "closures",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Honestly, I don't know what `nonlocal` does, so I'm guessing. I think it prints 2, since `reset()` sets `total` to 0 and then `add(2)` adds 2 to it.",
+      "state": {
+        "capture": "knows",
+        "late-binding": "knows",
+        "nonlocal": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "2 is right. I'm recording it as **partial**, not correct, because you said you were guessing about `nonlocal`. Your reasoning about `reset()` and `add()` sharing `total` was sound.\n\nHere is a follow-up. Suppose `reset` were written like this, without the `nonlocal` line:\n\n```python\ndef reset():\n    total = 0\n```\n\nEverything else is unchanged. What does the last line print now, and why?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "capture",
+            "to": 2,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "capture": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "keeps a reference to `x`, so `x` stays alive",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "holds onto the variable `x`, not the value 10",
+                "result": "correct",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "shared-total",
+                "quote": "I think it prints 2, since `reset()` sets `total` to 0 and then `add(2)` adds 2 to it.",
+                "result": "partial",
+                "session": "s2",
+                "turn": 2
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-05",
+            "next_variant": "Two closures from the same call share a variable; one mutates it (without nonlocal in one of them)",
+            "status": "verified",
+            "title": "What a closure captures"
+          },
+          "late-binding": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "Each lambda grabs the value of `i` when it gets created",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "There are three separate `i` variables, one per loop pass",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "So after the loop `k` is 3, each call returns 4",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "To get [0, 1, 2], maybe `lambda j=j: j`?",
+                "result": "partial",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "the comprehension has its own `j`, and the global `j = 100` never matters",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "`i` is one variable shared by all the lambdas, and the loop leaves it at 3",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes lambdas in a loop capture the value of the loop variable at creation time",
+                "quote": "Each lambda grabs the value of `i` when it gets created",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-04",
+            "next_variant": "Build 3 closures in a while loop with a counter; predict output, then fix using a factory function",
+            "status": "unverified",
+            "title": "Late binding in loops"
+          },
+          "nonlocal": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": "Counter closure: what happens with count += 1 without nonlocal?",
+            "status": "unverified",
+            "title": "Rebinding with nonlocal"
+          }
+        },
+        "target_level": 4,
+        "title": "Python closures",
+        "topic": "closures",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Honestly guessing here, but I think it prints 10 now. Without `nonlocal`, `reset` probably just makes its own separate `total`, so `add` keeps the 8 it had and `add(2)` makes it 10.",
+      "state": {
+        "capture": "knows",
+        "late-binding": "knows",
+        "nonlocal": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "10 is correct. Your reasoning is right too. Assigning `total = 0` inside `reset` without `nonlocal` creates a new local variable. It doesn't touch the `total` that `add` uses. That means you know more about `nonlocal` than you gave yourself credit for. I placed **nonlocal** at level 1. Levels above 2 have to be earned with repeated unaided answers.\n\nNow a case where Python itself responds differently:\n\n```python\ndef counter():\n    count = 0\n    def inc():\n        count += 1\n        return count\n    return inc\n\nc = counter()\nprint(c())\n```\n\nWhat happens when this runs? Don't worry about being sure. Say what you expect and why.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "capture",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s2",
+            "subskill": "nonlocal",
+            "to": 1,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "capture": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "keeps a reference to `x`, so `x` stays alive",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "holds onto the variable `x`, not the value 10",
+                "result": "correct",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "shared-total",
+                "quote": "I think it prints 2, since `reset()` sets `total` to 0 and then `add(2)` adds 2 to it.",
+                "result": "partial",
+                "session": "s2",
+                "turn": 2
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-05",
+            "next_variant": "Two closures from the same call share a variable; one mutates it (without nonlocal in one of them)",
+            "status": "verified",
+            "title": "What a closure captures"
+          },
+          "late-binding": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "Each lambda grabs the value of `i` when it gets created",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "There are three separate `i` variables, one per loop pass",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "So after the loop `k` is 3, each call returns 4",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "To get [0, 1, 2], maybe `lambda j=j: j`?",
+                "result": "partial",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "the comprehension has its own `j`, and the global `j = 100` never matters",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "`i` is one variable shared by all the lambdas, and the loop leaves it at 3",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes lambdas in a loop capture the value of the loop variable at creation time",
+                "quote": "Each lambda grabs the value of `i` when it gets created",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-04",
+            "next_variant": "Build 3 closures in a while loop with a counter; predict output, then fix using a factory function",
+            "status": "unverified",
+            "title": "Late binding in loops"
+          },
+          "nonlocal": {
+            "evidence": [
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "no-nonlocal-local",
+                "quote": "Without `nonlocal`, `reset` probably just makes its own separate `total`, so `add` keeps the 8 it had and `add(2)` makes it 10.",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-04",
+            "level": 1,
+            "misconceptions": [],
+            "next_review": "2026-12-05",
+            "next_variant": "Counter closure: what happens with count += 1 without nonlocal?",
+            "status": "verified",
+            "title": "Rebinding with nonlocal"
+          }
+        },
+        "target_level": 4,
+        "title": "Python closures",
+        "topic": "closures",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "I think it prints 1. `inc` can see `count` from `counter`, so `count += 1` should bump it from 0 to 1 and return 1.",
+      "state": {
+        "capture": "knows",
+        "late-binding": "knows",
+        "nonlocal": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Not quite. It doesn't print 1, and your last answer contradicts it.\n\nYou said that in `reset`, writing `total = 0` makes a separate local `total`. Now apply that same rule to `count += 1` in `inc`. `count += 1` is shorthand for `count = count + 1`.\n\nGiven your rule about assignment, which `count` is the assignment targeting inside `inc`? Then what would the `count` on the right-hand side of that line refer to?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "capture",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s2",
+            "subskill": "nonlocal",
+            "to": 1,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "capture": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "keeps a reference to `x`, so `x` stays alive",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "holds onto the variable `x`, not the value 10",
+                "result": "correct",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "shared-total",
+                "quote": "I think it prints 2, since `reset()` sets `total` to 0 and then `add(2)` adds 2 to it.",
+                "result": "partial",
+                "session": "s2",
+                "turn": 2
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-05",
+            "next_variant": "Two closures from the same call share a variable; one mutates it (without nonlocal in one of them)",
+            "status": "verified",
+            "title": "What a closure captures"
+          },
+          "late-binding": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "Each lambda grabs the value of `i` when it gets created",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "There are three separate `i` variables, one per loop pass",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "So after the loop `k` is 3, each call returns 4",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "To get [0, 1, 2], maybe `lambda j=j: j`?",
+                "result": "partial",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "the comprehension has its own `j`, and the global `j = 100` never matters",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "`i` is one variable shared by all the lambdas, and the loop leaves it at 3",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes lambdas in a loop capture the value of the loop variable at creation time",
+                "quote": "Each lambda grabs the value of `i` when it gets created",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-04",
+            "next_variant": "Build 3 closures in a while loop with a counter; predict output, then fix using a factory function",
+            "status": "unverified",
+            "title": "Late binding in loops"
+          },
+          "nonlocal": {
+            "evidence": [
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "no-nonlocal-local",
+                "quote": "Without `nonlocal`, `reset` probably just makes its own separate `total`, so `add` keeps the 8 it had and `add(2)` makes it 10.",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "augassign-no-nonlocal",
+                "quote": "I think it prints 1.",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 4
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-04",
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes += on an enclosing variable rebinds the outer one automatically; assignment inside a function does not make the name local",
+                "quote": "`inc` can see `count` from `counter`, so `count += 1` should bump it from 0 to 1 and return 1.",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "Why does count += 1 raise UnboundLocalError but print(count) inside inc works? Which line decides count is local?",
+            "status": "verified",
+            "title": "Rebinding with nonlocal"
+          }
+        },
+        "target_level": 4,
+        "title": "Python closures",
+        "topic": "closures",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Okay, so `count += 1` makes a new local `count` in `inc`, same as `total = 0` in `reset`. The `count` on the right side still reaches the outer one, which is 0, so it's 1 and that's what gets returned. I think it's still 1.",
+      "state": {
+        "capture": "knows",
+        "late-binding": "knows",
+        "nonlocal": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "That's two misses in a row on this item, so I'm switching to a worked example. Your first half is right: `count += 1` makes `count` local to `inc`. The second half is where it goes wrong.\n\n**Worked example (a parallel case):**\n\n```python\ndef outer():\n    y = 10\n    def g():\n        print(y)      # (A)\n        y = 5         # (B)\n    return g\n\nouter()()\n```\n\nPython decides which names are local when it compiles `g`, before any line runs. It scans the whole body of `g`. Because line (B) assigns to `y`, `y` is local for the **entire** function, including line (A). When (A) runs, the local `y` has no value yet. Python doesn't fall back to the outer `y`. It raises `UnboundLocalError: cannot access local variable 'y' where it is not associated with a value`.\n\nSo on the right side of `count = count + 1`, the name `count` is also the local one. That local has no value yet, and the line raises the same error. `nonlocal count` tells Python that `count` is not local to `inc`, and that it belongs to the enclosing function.\n\n**Your turn (one step left blank):**\n\n```python\ndef outer():\n    x = 10\n    def f():\n        x = x * 2\n        return x\n    return f\n\nprint(outer()())\n```\n\nWhat happens when this runs? Which line makes `x` local, and what happens on the right side of that line?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "capture",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s2",
+            "subskill": "nonlocal",
+            "to": 1,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "capture": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "keeps a reference to `x`, so `x` stays alive",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "holds onto the variable `x`, not the value 10",
+                "result": "correct",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "shared-total",
+                "quote": "I think it prints 2, since `reset()` sets `total` to 0 and then `add(2)` adds 2 to it.",
+                "result": "partial",
+                "session": "s2",
+                "turn": 2
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-05",
+            "next_variant": "Two closures from the same call share a variable; one mutates it (without nonlocal in one of them)",
+            "status": "verified",
+            "title": "What a closure captures"
+          },
+          "late-binding": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "Each lambda grabs the value of `i` when it gets created",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "There are three separate `i` variables, one per loop pass",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "So after the loop `k` is 3, each call returns 4",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "To get [0, 1, 2], maybe `lambda j=j: j`?",
+                "result": "partial",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "the comprehension has its own `j`, and the global `j = 100` never matters",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "`i` is one variable shared by all the lambdas, and the loop leaves it at 3",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes lambdas in a loop capture the value of the loop variable at creation time",
+                "quote": "Each lambda grabs the value of `i` when it gets created",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-04",
+            "next_variant": "Build 3 closures in a while loop with a counter; predict output, then fix using a factory function",
+            "status": "unverified",
+            "title": "Late binding in loops"
+          },
+          "nonlocal": {
+            "evidence": [
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "no-nonlocal-local",
+                "quote": "Without `nonlocal`, `reset` probably just makes its own separate `total`, so `add` keeps the 8 it had and `add(2)` makes it 10.",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "augassign-no-nonlocal",
+                "quote": "I think it prints 1.",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "augassign-no-nonlocal",
+                "quote": "The `count` on the right side still reaches the outer one, which is 0, so it's 1",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 5
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-04",
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes += on an enclosing variable rebinds the outer one automatically; assignment inside a function does not make the name local",
+                "quote": "`inc` can see `count` from `counter`, so `count += 1` should bump it from 0 to 1 and return 1.",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "Predict: def outer(): x=10; def f(): x = x * 2; return x; return f — what does outer()() do, and why?",
+            "status": "verified",
+            "title": "Rebinding with nonlocal"
+          }
+        },
+        "target_level": 4,
+        "title": "Python closures",
+        "topic": "closures",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Oh, I think I see it now. Since `x = ...` is in `f`, Python treats `x` as local everywhere in `f`, so the `x` on the right has no value yet. I think it raises `UnboundLocalError`, and my `count` answer was wrong for the same reason.",
+      "state": {
+        "capture": "knows",
+        "late-binding": "knows",
+        "nonlocal": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Correct. I'm recording it as **hinted**, because it came right after the worked example. Hinted answers don't count toward a promotion. You also named the mistake in your `count` answer, which is the point of the exercise.\n\nHere is the same idea from a new angle. Back in `counter()`, the original version raised an error:\n\n```python\ndef counter():\n    count = 0\n    def inc():\n        count += 1\n        return count\n    return inc\n```\n\nRewrite `inc` so that each call increments the shared `count`. Then say what this prints, and why:\n\n```python\na = counter()\nb = counter()\nprint(a(), a(), b())\n```",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "capture",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s2",
+            "subskill": "nonlocal",
+            "to": 1,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "capture": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "keeps a reference to `x`, so `x` stays alive",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "holds onto the variable `x`, not the value 10",
+                "result": "correct",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "shared-total",
+                "quote": "I think it prints 2, since `reset()` sets `total` to 0 and then `add(2)` adds 2 to it.",
+                "result": "partial",
+                "session": "s2",
+                "turn": 2
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-05",
+            "next_variant": "Two closures from the same call share a variable; one mutates it (without nonlocal in one of them)",
+            "status": "verified",
+            "title": "What a closure captures"
+          },
+          "late-binding": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "Each lambda grabs the value of `i` when it gets created",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "There are three separate `i` variables, one per loop pass",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "So after the loop `k` is 3, each call returns 4",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "To get [0, 1, 2], maybe `lambda j=j: j`?",
+                "result": "partial",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "the comprehension has its own `j`, and the global `j = 100` never matters",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "`i` is one variable shared by all the lambdas, and the loop leaves it at 3",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes lambdas in a loop capture the value of the loop variable at creation time",
+                "quote": "Each lambda grabs the value of `i` when it gets created",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-04",
+            "next_variant": "Build 3 closures in a while loop with a counter; predict output, then fix using a factory function",
+            "status": "unverified",
+            "title": "Late binding in loops"
+          },
+          "nonlocal": {
+            "evidence": [
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "no-nonlocal-local",
+                "quote": "Without `nonlocal`, `reset` probably just makes its own separate `total`, so `add` keeps the 8 it had and `add(2)` makes it 10.",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "augassign-no-nonlocal",
+                "quote": "I think it prints 1.",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "augassign-no-nonlocal",
+                "quote": "The `count` on the right side still reaches the outer one, which is 0, so it's 1",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "augassign-no-nonlocal",
+                "quote": "Since `x = ...` is in `f`, Python treats `x` as local everywhere in `f`, so the `x` on the right has no value yet.",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-04",
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes += on an enclosing variable rebinds the outer one automatically; assignment inside a function does not make the name local",
+                "quote": "`inc` can see `count` from `counter`, so `count += 1` should bump it from 0 to 1 and return 1.",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "Fix counter() so each call to inc increments the shared count; then does a second counter() share state with the first?",
+            "status": "verified",
+            "title": "Rebinding with nonlocal"
+          }
+        },
+        "target_level": 4,
+        "title": "Python closures",
+        "topic": "closures",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Honestly not sure, but I'd guess you add `global count` at the top of `inc`. Then `a()` gives 1, `a()` gives 2, and `b()` gives 1, so it prints `1 2 1`.",
+      "state": {
+        "capture": "knows",
+        "late-binding": "knows",
+        "nonlocal": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Partly right. Your fix is the weak part. The output `1 2 1` would be correct for a working fix, because each `counter()` call gets its own `count`. The `global` fix wouldn't produce it, so I'm recording this as **partial**.\n\nLet's test `global` directly. Take your version:\n\n```python\ndef counter():\n    count = 0\n    def inc():\n        global count\n        count += 1\n        return count\n    return inc\n\na = counter()\nprint(a())\n```\n\n`counter` has a local variable `count = 0`. Where does `global count` make `inc` look for `count`: in `counter`'s scope, or somewhere else? Given that, what happens on `a()`?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "capture",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s2",
+            "subskill": "nonlocal",
+            "to": 1,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "capture": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "keeps a reference to `x`, so `x` stays alive",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "holds onto the variable `x`, not the value 10",
+                "result": "correct",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "shared-total",
+                "quote": "I think it prints 2, since `reset()` sets `total` to 0 and then `add(2)` adds 2 to it.",
+                "result": "partial",
+                "session": "s2",
+                "turn": 2
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-05",
+            "next_variant": "Two closures from the same call share a variable; one mutates it (without nonlocal in one of them)",
+            "status": "verified",
+            "title": "What a closure captures"
+          },
+          "late-binding": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "Each lambda grabs the value of `i` when it gets created",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "There are three separate `i` variables, one per loop pass",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "So after the loop `k` is 3, each call returns 4",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "To get [0, 1, 2], maybe `lambda j=j: j`?",
+                "result": "partial",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "the comprehension has its own `j`, and the global `j = 100` never matters",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "`i` is one variable shared by all the lambdas, and the loop leaves it at 3",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes lambdas in a loop capture the value of the loop variable at creation time",
+                "quote": "Each lambda grabs the value of `i` when it gets created",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-04",
+            "next_variant": "Build 3 closures in a while loop with a counter; predict output, then fix using a factory function",
+            "status": "unverified",
+            "title": "Late binding in loops"
+          },
+          "nonlocal": {
+            "evidence": [
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "no-nonlocal-local",
+                "quote": "Without `nonlocal`, `reset` probably just makes its own separate `total`, so `add` keeps the 8 it had and `add(2)` makes it 10.",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "augassign-no-nonlocal",
+                "quote": "I think it prints 1.",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "augassign-no-nonlocal",
+                "quote": "The `count` on the right side still reaches the outer one, which is 0, so it's 1",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "augassign-no-nonlocal",
+                "quote": "Since `x = ...` is in `f`, Python treats `x` as local everywhere in `f`, so the `x` on the right has no value yet.",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "fix-counter",
+                "quote": "I'd guess you add `global count` at the top of `inc`",
+                "result": "partial",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-04",
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes += on an enclosing variable rebinds the outer one automatically; assignment inside a function does not make the name local",
+                "quote": "`inc` can see `count` from `counter`, so `count += 1` should bump it from 0 to 1 and return 1.",
+                "session": "s2",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Confuses global with nonlocal: thinks global reaches the enclosing function's variable",
+                "quote": "I'd guess you add `global count` at the top of `inc`",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "Which scope does global count bind to, and does counter's count live there? Fix inc and predict 1 2 1 output.",
+            "status": "verified",
+            "title": "Rebinding with nonlocal"
+          }
+        },
+        "target_level": 4,
+        "title": "Python closures",
+        "topic": "closures",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Let's continue Python closures.",
+      "state": {
+        "capture": "knows",
+        "late-binding": "knows",
+        "nonlocal": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Welcome back. Three reviews are due, so we'll start with late binding in loops.\n\nPredict the output of this code:\n\n```python\nfns = []\ni = 0\nwhile i < 3:\n    fns.append(lambda: i * 10)\n    i += 1\n\nprint([f() for f in fns])\n```\n\nWhat does it print, and why?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "capture",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s2",
+            "subskill": "nonlocal",
+            "to": 1,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "capture": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "keeps a reference to `x`, so `x` stays alive",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "holds onto the variable `x`, not the value 10",
+                "result": "correct",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "shared-total",
+                "quote": "I think it prints 2, since `reset()` sets `total` to 0 and then `add(2)` adds 2 to it.",
+                "result": "partial",
+                "session": "s2",
+                "turn": 2
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-05",
+            "next_variant": "Two closures from the same call share a variable; one mutates it (without nonlocal in one of them)",
+            "status": "verified",
+            "title": "What a closure captures"
+          },
+          "late-binding": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "Each lambda grabs the value of `i` when it gets created",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "There are three separate `i` variables, one per loop pass",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "So after the loop `k` is 3, each call returns 4",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "To get [0, 1, 2], maybe `lambda j=j: j`?",
+                "result": "partial",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "the comprehension has its own `j`, and the global `j = 100` never matters",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "`i` is one variable shared by all the lambdas, and the loop leaves it at 3",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes lambdas in a loop capture the value of the loop variable at creation time",
+                "quote": "Each lambda grabs the value of `i` when it gets created",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-04",
+            "next_variant": "Build 3 closures in a while loop with a counter; predict output, then fix using a factory function",
+            "status": "unverified",
+            "title": "Late binding in loops"
+          },
+          "nonlocal": {
+            "evidence": [
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "no-nonlocal-local",
+                "quote": "Without `nonlocal`, `reset` probably just makes its own separate `total`, so `add` keeps the 8 it had and `add(2)` makes it 10.",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "augassign-no-nonlocal",
+                "quote": "I think it prints 1.",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "augassign-no-nonlocal",
+                "quote": "The `count` on the right side still reaches the outer one, which is 0, so it's 1",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "augassign-no-nonlocal",
+                "quote": "Since `x = ...` is in `f`, Python treats `x` as local everywhere in `f`, so the `x` on the right has no value yet.",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "fix-counter",
+                "quote": "I'd guess you add `global count` at the top of `inc`",
+                "result": "partial",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-04",
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes += on an enclosing variable rebinds the outer one automatically; assignment inside a function does not make the name local",
+                "quote": "`inc` can see `count` from `counter`, so `count += 1` should bump it from 0 to 1 and return 1.",
+                "session": "s2",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Confuses global with nonlocal: thinks global reaches the enclosing function's variable",
+                "quote": "I'd guess you add `global count` at the top of `inc`",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "Which scope does global count bind to, and does counter's count live there? Fix inc and predict 1 2 1 output.",
+            "status": "verified",
+            "title": "Rebinding with nonlocal"
+          }
+        },
+        "target_level": 4,
+        "title": "Python closures",
+        "topic": "closures",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "It prints `[30, 30, 30]`. The lambdas look up `i` when they're called, and by then the loop has pushed `i` to 3, so each one returns 3 * 10.",
+      "state": {
+        "capture": "knows",
+        "late-binding": "knows",
+        "nonlocal": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Right. Your answer is recorded, and late-binding is placed at level 1.\n\nNow push on it. Change the loop so the three lambdas return `0`, `10` and `20`. You can't change the `while` loop or the `i += 1` line. Show your fix, and explain why it works when the original didn't.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "capture",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s2",
+            "subskill": "nonlocal",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-07",
+            "evidence_cutoff": 6,
+            "from": null,
+            "session": "s3",
+            "subskill": "late-binding",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "late-binding",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "capture": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "keeps a reference to `x`, so `x` stays alive",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "holds onto the variable `x`, not the value 10",
+                "result": "correct",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "shared-total",
+                "quote": "I think it prints 2, since `reset()` sets `total` to 0 and then `add(2)` adds 2 to it.",
+                "result": "partial",
+                "session": "s2",
+                "turn": 2
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-05",
+            "next_variant": "Two closures from the same call share a variable; one mutates it (without nonlocal in one of them)",
+            "status": "verified",
+            "title": "What a closure captures"
+          },
+          "late-binding": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "Each lambda grabs the value of `i` when it gets created",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "There are three separate `i` variables, one per loop pass",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "So after the loop `k` is 3, each call returns 4",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "To get [0, 1, 2], maybe `lambda j=j: j`?",
+                "result": "partial",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "the comprehension has its own `j`, and the global `j = 100` never matters",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "`i` is one variable shared by all the lambdas, and the loop leaves it at 3",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "while-lambda",
+                "quote": "The lambdas look up `i` when they're called, and by then the loop has pushed `i` to 3",
+                "result": "correct",
+                "session": "s3",
+                "turn": 2
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-07",
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes lambdas in a loop capture the value of the loop variable at creation time",
+                "quote": "Each lambda grabs the value of `i` when it gets created",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-14",
+            "next_variant": "Fix the while-loop lambdas so they return 0, 10, 20, and explain why the fix works",
+            "status": "verified",
+            "title": "Late binding in loops"
+          },
+          "nonlocal": {
+            "evidence": [
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "no-nonlocal-local",
+                "quote": "Without `nonlocal`, `reset` probably just makes its own separate `total`, so `add` keeps the 8 it had and `add(2)` makes it 10.",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "augassign-no-nonlocal",
+                "quote": "I think it prints 1.",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "augassign-no-nonlocal",
+                "quote": "The `count` on the right side still reaches the outer one, which is 0, so it's 1",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "augassign-no-nonlocal",
+                "quote": "Since `x = ...` is in `f`, Python treats `x` as local everywhere in `f`, so the `x` on the right has no value yet.",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "fix-counter",
+                "quote": "I'd guess you add `global count` at the top of `inc`",
+                "result": "partial",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-04",
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes += on an enclosing variable rebinds the outer one automatically; assignment inside a function does not make the name local",
+                "quote": "`inc` can see `count` from `counter`, so `count += 1` should bump it from 0 to 1 and return 1.",
+                "session": "s2",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Confuses global with nonlocal: thinks global reaches the enclosing function's variable",
+                "quote": "I'd guess you add `global count` at the top of `inc`",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "Which scope does global count bind to, and does counter's count live there? Fix inc and predict 1 2 1 output.",
+            "status": "verified",
+            "title": "Rebinding with nonlocal"
+          }
+        },
+        "target_level": 4,
+        "title": "Python closures",
+        "topic": "closures",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "YOU: Add a default argument: `fns.append(lambda i=i: i * 10)`. The default grabs the current value of `i` when each lambda is created, so they return 0, 10 and 20 instead of all seeing the final `i`.",
+      "state": {
+        "capture": "knows",
+        "late-binding": "knows",
+        "nonlocal": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Correct, and recorded. Promotion to level 2 needs two correct, unhinted answers spaced far enough apart. The two answers so far came on consecutive turns, so more evidence is still needed.\n\nHere's a harder case. Someone says: \"The default-argument trick is a bug waiting to happen.\" Using your lambda, `f = fns[0]`, what does `f(99)` return? Why is that a weakness of the trick? What other way could you avoid it?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "capture",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s2",
+            "subskill": "nonlocal",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-07",
+            "evidence_cutoff": 6,
+            "from": null,
+            "session": "s3",
+            "subskill": "late-binding",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "late-binding",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "capture": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "keeps a reference to `x`, so `x` stays alive",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "holds onto the variable `x`, not the value 10",
+                "result": "correct",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "shared-total",
+                "quote": "I think it prints 2, since `reset()` sets `total` to 0 and then `add(2)` adds 2 to it.",
+                "result": "partial",
+                "session": "s2",
+                "turn": 2
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-05",
+            "next_variant": "Two closures from the same call share a variable; one mutates it (without nonlocal in one of them)",
+            "status": "verified",
+            "title": "What a closure captures"
+          },
+          "late-binding": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "Each lambda grabs the value of `i` when it gets created",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "There are three separate `i` variables, one per loop pass",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "So after the loop `k` is 3, each call returns 4",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "To get [0, 1, 2], maybe `lambda j=j: j`?",
+                "result": "partial",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "the comprehension has its own `j`, and the global `j = 100` never matters",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "`i` is one variable shared by all the lambdas, and the loop leaves it at 3",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "while-lambda",
+                "quote": "The lambdas look up `i` when they're called, and by then the loop has pushed `i` to 3",
+                "result": "correct",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "while-fix",
+                "quote": "The default grabs the current value of `i` when each lambda is created",
+                "result": "correct",
+                "session": "s3",
+                "turn": 3
+              }
+            ],
+            "interval_days": 14,
+            "last_success": "2026-12-07",
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes lambdas in a loop capture the value of the loop variable at creation time",
+                "quote": "Each lambda grabs the value of `i` when it gets created",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-21",
+            "next_variant": "Same fix via factory function; what happens if a caller passes an extra argument to the default-arg lambda?",
+            "status": "verified",
+            "title": "Late binding in loops"
+          },
+          "nonlocal": {
+            "evidence": [
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "no-nonlocal-local",
+                "quote": "Without `nonlocal`, `reset` probably just makes its own separate `total`, so `add` keeps the 8 it had and `add(2)` makes it 10.",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "augassign-no-nonlocal",
+                "quote": "I think it prints 1.",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "augassign-no-nonlocal",
+                "quote": "The `count` on the right side still reaches the outer one, which is 0, so it's 1",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "augassign-no-nonlocal",
+                "quote": "Since `x = ...` is in `f`, Python treats `x` as local everywhere in `f`, so the `x` on the right has no value yet.",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "fix-counter",
+                "quote": "I'd guess you add `global count` at the top of `inc`",
+                "result": "partial",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-04",
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes += on an enclosing variable rebinds the outer one automatically; assignment inside a function does not make the name local",
+                "quote": "`inc` can see `count` from `counter`, so `count += 1` should bump it from 0 to 1 and return 1.",
+                "session": "s2",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Confuses global with nonlocal: thinks global reaches the enclosing function's variable",
+                "quote": "I'd guess you add `global count` at the top of `inc`",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "Which scope does global count bind to, and does counter's count live there? Fix inc and predict 1 2 1 output.",
+            "status": "verified",
+            "title": "Rebinding with nonlocal"
+          }
+        },
+        "target_level": 4,
+        "title": "Python closures",
+        "topic": "closures",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "f(99) gives 990, because the 99 overrides the default and the lambda computes 99 * 10. The weakness is that a caller can pass a second argument and silently replace the captured value, so the trick is fragile. I think you'd wrap it in a helper function that takes `i` and returns the lambda, so each call gets its own `i`.",
+      "state": {
+        "capture": "knows",
+        "late-binding": "knows",
+        "nonlocal": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Correct on all three points: `f(99)` is 990, the caller can silently override the captured value, and a factory function fixes it. It's recorded.\n\nThe promotion to level 2 was refused. The gate needs two correct, unhinted answers at least 6 learner turns apart, or from different sessions. All of yours came within a few turns of each other. Late-binding stays at level 1 for now. I'll ask about it again later.\n\nNext is the `capture` review. Predict the output of this code:\n\n```python\ndef make():\n    x = 1\n    def get():\n        return x\n    def bump():\n        x = x + 1\n        return x\n    return get, bump\n\nget, bump = make()\nprint(get())\nprint(bump())\n```\n\nWhat happens, and why?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "capture",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s2",
+            "subskill": "nonlocal",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-07",
+            "evidence_cutoff": 6,
+            "from": null,
+            "session": "s3",
+            "subskill": "late-binding",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "late-binding",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "capture": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "keeps a reference to `x`, so `x` stays alive",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "holds onto the variable `x`, not the value 10",
+                "result": "correct",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "shared-total",
+                "quote": "I think it prints 2, since `reset()` sets `total` to 0 and then `add(2)` adds 2 to it.",
+                "result": "partial",
+                "session": "s2",
+                "turn": 2
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-05",
+            "next_variant": "Two closures from the same call share a variable; one mutates it (without nonlocal in one of them)",
+            "status": "verified",
+            "title": "What a closure captures"
+          },
+          "late-binding": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "Each lambda grabs the value of `i` when it gets created",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "There are three separate `i` variables, one per loop pass",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "So after the loop `k` is 3, each call returns 4",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "To get [0, 1, 2], maybe `lambda j=j: j`?",
+                "result": "partial",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "the comprehension has its own `j`, and the global `j = 100` never matters",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "`i` is one variable shared by all the lambdas, and the loop leaves it at 3",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "while-lambda",
+                "quote": "The lambdas look up `i` when they're called, and by then the loop has pushed `i` to 3",
+                "result": "correct",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "while-fix",
+                "quote": "The default grabs the current value of `i` when each lambda is created",
+                "result": "correct",
+                "session": "s3",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "default-arg-weakness",
+                "quote": "the 99 overrides the default and the lambda computes 99 * 10",
+                "result": "correct",
+                "session": "s3",
+                "turn": 4
+              }
+            ],
+            "interval_days": 30,
+            "last_success": "2026-12-07",
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes lambdas in a loop capture the value of the loop variable at creation time",
+                "quote": "Each lambda grabs the value of `i` when it gets created",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2027-01-06",
+            "next_variant": "Predict output: closures built in a for loop over range(3) that append to a list, with a factory vs without",
+            "status": "verified",
+            "title": "Late binding in loops"
+          },
+          "nonlocal": {
+            "evidence": [
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "no-nonlocal-local",
+                "quote": "Without `nonlocal`, `reset` probably just makes its own separate `total`, so `add` keeps the 8 it had and `add(2)` makes it 10.",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "augassign-no-nonlocal",
+                "quote": "I think it prints 1.",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "augassign-no-nonlocal",
+                "quote": "The `count` on the right side still reaches the outer one, which is 0, so it's 1",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "augassign-no-nonlocal",
+                "quote": "Since `x = ...` is in `f`, Python treats `x` as local everywhere in `f`, so the `x` on the right has no value yet.",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "fix-counter",
+                "quote": "I'd guess you add `global count` at the top of `inc`",
+                "result": "partial",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-04",
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes += on an enclosing variable rebinds the outer one automatically; assignment inside a function does not make the name local",
+                "quote": "`inc` can see `count` from `counter`, so `count += 1` should bump it from 0 to 1 and return 1.",
+                "session": "s2",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Confuses global with nonlocal: thinks global reaches the enclosing function's variable",
+                "quote": "I'd guess you add `global count` at the top of `inc`",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "Which scope does global count bind to, and does counter's count live there? Fix inc and predict 1 2 1 output.",
+            "status": "verified",
+            "title": "Rebinding with nonlocal"
+          }
+        },
+        "target_level": 4,
+        "title": "Python closures",
+        "topic": "closures",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "I think `get()` prints 1, since it still sees the `x` that `make` set up. For `bump()` I'd guess 2, because it looks up the same `x` and adds 1. The `x = x + 1` part feels a bit off, though, so I'm not sure.",
+      "state": {
+        "capture": "knows",
+        "late-binding": "knows",
+        "nonlocal": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "You're right about `get()`: it prints 1. I recorded `bump()` as partial, because the output is not 2. Your hunch about `x = x + 1` was a good one.\n\nHere's a narrower question. Python decides whether a name is local or not once, when it compiles the function body, before anything runs. Given that, what does it conclude about `x` inside `bump`, since `bump` contains the statement `x = ...`? What would the right-hand side `x + 1` then try to read?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "capture",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s2",
+            "subskill": "nonlocal",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-07",
+            "evidence_cutoff": 6,
+            "from": null,
+            "session": "s3",
+            "subskill": "late-binding",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "late-binding",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "capture": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "keeps a reference to `x`, so `x` stays alive",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "holds onto the variable `x`, not the value 10",
+                "result": "correct",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "shared-total",
+                "quote": "I think it prints 2, since `reset()` sets `total` to 0 and then `add(2)` adds 2 to it.",
+                "result": "partial",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "get-bump",
+                "quote": "For `bump()` I'd guess 2, because it looks up the same `x` and adds 1",
+                "result": "partial",
+                "session": "s3",
+                "turn": 5
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-08",
+            "next_variant": "Two closures from same call share a variable; one mutates it (without nonlocal)",
+            "status": "verified",
+            "title": "What a closure captures"
+          },
+          "late-binding": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "Each lambda grabs the value of `i` when it gets created",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "There are three separate `i` variables, one per loop pass",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "So after the loop `k` is 3, each call returns 4",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "To get [0, 1, 2], maybe `lambda j=j: j`?",
+                "result": "partial",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "the comprehension has its own `j`, and the global `j = 100` never matters",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "`i` is one variable shared by all the lambdas, and the loop leaves it at 3",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "while-lambda",
+                "quote": "The lambdas look up `i` when they're called, and by then the loop has pushed `i` to 3",
+                "result": "correct",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "while-fix",
+                "quote": "The default grabs the current value of `i` when each lambda is created",
+                "result": "correct",
+                "session": "s3",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "default-arg-weakness",
+                "quote": "the 99 overrides the default and the lambda computes 99 * 10",
+                "result": "correct",
+                "session": "s3",
+                "turn": 4
+              }
+            ],
+            "interval_days": 30,
+            "last_success": "2026-12-07",
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes lambdas in a loop capture the value of the loop variable at creation time",
+                "quote": "Each lambda grabs the value of `i` when it gets created",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2027-01-06",
+            "next_variant": "Predict output: closures built in a for loop over range(3) that append to a list, with a factory vs without",
+            "status": "verified",
+            "title": "Late binding in loops"
+          },
+          "nonlocal": {
+            "evidence": [
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "no-nonlocal-local",
+                "quote": "Without `nonlocal`, `reset` probably just makes its own separate `total`, so `add` keeps the 8 it had and `add(2)` makes it 10.",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "augassign-no-nonlocal",
+                "quote": "I think it prints 1.",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "augassign-no-nonlocal",
+                "quote": "The `count` on the right side still reaches the outer one, which is 0, so it's 1",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "augassign-no-nonlocal",
+                "quote": "Since `x = ...` is in `f`, Python treats `x` as local everywhere in `f`, so the `x` on the right has no value yet.",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "fix-counter",
+                "quote": "I'd guess you add `global count` at the top of `inc`",
+                "result": "partial",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-04",
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes += on an enclosing variable rebinds the outer one automatically; assignment inside a function does not make the name local",
+                "quote": "`inc` can see `count` from `counter`, so `count += 1` should bump it from 0 to 1 and return 1.",
+                "session": "s2",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Confuses global with nonlocal: thinks global reaches the enclosing function's variable",
+                "quote": "I'd guess you add `global count` at the top of `inc`",
+                "session": "s2",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-07",
+                "hypothesis": "Believes assignment inside an inner function updates the enclosing x (no local binding)",
+                "quote": "it looks up the same `x` and adds 1",
+                "session": "s3",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "Which scope does global count bind to, and does counter's count live there? Fix inc and predict 1 2 1 output.",
+            "status": "verified",
+            "title": "Rebinding with nonlocal"
+          }
+        },
+        "target_level": 4,
+        "title": "Python closures",
+        "topic": "closures",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "I'd guess `x + 1` reads the outer `x` from `make`, so it's 2. I don't really know how the compile step decides which scope a name belongs to, so that's a guess.",
+      "state": {
+        "capture": "misconception",
+        "late-binding": "knows",
+        "nonlocal": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "That's two misses in a row on this item, so I'll show a worked example first. Your answers from here count as hinted.\n\n**Worked example (a parallel case):**\n\n```python\ndef outer():\n    n = 10\n    def show():\n        return n        # only reads n\n    def reset():\n        n = 0           # assigns n\n        return n\n    return show, reset\n```\n\nPython's rule: if a function assigns to a name anywhere in its body, that name is local to that function for the whole body, unless you declare it `nonlocal` or `global`.\n\n- `show` never assigns `n`, so `n` isn't local. Python looks outward and finds `outer`'s `n`, and `show()` returns 10.\n- `reset` assigns `n`, so `n` is local to `reset`. The assignment creates a new `n` that only `reset` sees, and `outer`'s `n` is untouched.\n\nNow the same kind of problem with one step left blank:\n\n```python\ndef bump():\n    x = x + 1     # (a)\n    return x\n```\n\nUsing that rule, fill in the blanks:\n\n1. In `bump`, `x` is ______ (local / from `make`) for the whole body.\n2. So when `x + 1` runs, that local `x` has ______ (a value / no value yet), and Python raises an error. Which one?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "capture",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s2",
+            "subskill": "nonlocal",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-07",
+            "evidence_cutoff": 6,
+            "from": null,
+            "session": "s3",
+            "subskill": "late-binding",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "late-binding",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-07",
+            "evidence_cutoff": 6,
+            "from": 1,
+            "session": "s3",
+            "subskill": "nonlocal",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "nonlocal",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "capture": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "keeps a reference to `x`, so `x` stays alive",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "holds onto the variable `x`, not the value 10",
+                "result": "correct",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "shared-total",
+                "quote": "I think it prints 2, since `reset()` sets `total` to 0 and then `add(2)` adds 2 to it.",
+                "result": "partial",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "get-bump",
+                "quote": "For `bump()` I'd guess 2, because it looks up the same `x` and adds 1",
+                "result": "partial",
+                "session": "s3",
+                "turn": 5
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-08",
+            "next_variant": "Two closures from same call share a variable; one mutates it (without nonlocal)",
+            "status": "verified",
+            "title": "What a closure captures"
+          },
+          "late-binding": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "Each lambda grabs the value of `i` when it gets created",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "There are three separate `i` variables, one per loop pass",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "So after the loop `k` is 3, each call returns 4",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "To get [0, 1, 2], maybe `lambda j=j: j`?",
+                "result": "partial",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "the comprehension has its own `j`, and the global `j = 100` never matters",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "`i` is one variable shared by all the lambdas, and the loop leaves it at 3",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "while-lambda",
+                "quote": "The lambdas look up `i` when they're called, and by then the loop has pushed `i` to 3",
+                "result": "correct",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "while-fix",
+                "quote": "The default grabs the current value of `i` when each lambda is created",
+                "result": "correct",
+                "session": "s3",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "default-arg-weakness",
+                "quote": "the 99 overrides the default and the lambda computes 99 * 10",
+                "result": "correct",
+                "session": "s3",
+                "turn": 4
+              }
+            ],
+            "interval_days": 30,
+            "last_success": "2026-12-07",
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes lambdas in a loop capture the value of the loop variable at creation time",
+                "quote": "Each lambda grabs the value of `i` when it gets created",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2027-01-06",
+            "next_variant": "Predict output: closures built in a for loop over range(3) that append to a list, with a factory vs without",
+            "status": "verified",
+            "title": "Late binding in loops"
+          },
+          "nonlocal": {
+            "evidence": [
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "no-nonlocal-local",
+                "quote": "Without `nonlocal`, `reset` probably just makes its own separate `total`, so `add` keeps the 8 it had and `add(2)` makes it 10.",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "augassign-no-nonlocal",
+                "quote": "I think it prints 1.",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "augassign-no-nonlocal",
+                "quote": "The `count` on the right side still reaches the outer one, which is 0, so it's 1",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "augassign-no-nonlocal",
+                "quote": "Since `x = ...` is in `f`, Python treats `x` as local everywhere in `f`, so the `x` on the right has no value yet.",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "fix-counter",
+                "quote": "I'd guess you add `global count` at the top of `inc`",
+                "result": "partial",
+                "session": "s2",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "get-bump",
+                "quote": "I'd guess `x + 1` reads the outer `x` from `make`, so it's 2",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 6
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-04",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes += on an enclosing variable rebinds the outer one automatically; assignment inside a function does not make the name local",
+                "quote": "`inc` can see `count` from `counter`, so `count += 1` should bump it from 0 to 1 and return 1.",
+                "session": "s2",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Confuses global with nonlocal: thinks global reaches the enclosing function's variable",
+                "quote": "I'd guess you add `global count` at the top of `inc`",
+                "session": "s2",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-07",
+                "hypothesis": "Believes assignment inside an inner function updates the enclosing x (no local binding)",
+                "quote": "it looks up the same `x` and adds 1",
+                "session": "s3",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-08",
+            "next_variant": "Fix bump with nonlocal and predict 1 2 3 across repeated calls",
+            "status": "verified",
+            "title": "Rebinding with nonlocal"
+          }
+        },
+        "target_level": 4,
+        "title": "Python closures",
+        "topic": "closures",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "YOU: Oh, so `x` is local in all of `bump` because of the `x = ...` line. That means `x + 1` reads a local that has no value yet, so Python raises `UnboundLocalError`.",
+      "state": {
+        "capture": "knows",
+        "late-binding": "knows",
+        "nonlocal": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Correct: `x` is local throughout `bump`, so `x + 1` raises `UnboundLocalError`. That answer came after the worked example, so I recorded it as hinted. It can't count toward a promotion.\n\nThe `nonlocal` subskill now shows 0/5. I recorded your earlier wrong guess without the hint, and it dropped the level from 1 to 0.\n\nBack to a full question on the original item, with no scaffold. Change `bump` so that three calls in a row give 2, 3 and 4. Show the fix. Then say what the keyword you added does, and why `get()` called afterwards would print 4 and not 1.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "capture",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s2",
+            "subskill": "nonlocal",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-07",
+            "evidence_cutoff": 6,
+            "from": null,
+            "session": "s3",
+            "subskill": "late-binding",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "late-binding",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-07",
+            "evidence_cutoff": 6,
+            "from": 1,
+            "session": "s3",
+            "subskill": "nonlocal",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "nonlocal",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "capture": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "keeps a reference to `x`, so `x` stays alive",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "holds onto the variable `x`, not the value 10",
+                "result": "correct",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "shared-total",
+                "quote": "I think it prints 2, since `reset()` sets `total` to 0 and then `add(2)` adds 2 to it.",
+                "result": "partial",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "get-bump",
+                "quote": "For `bump()` I'd guess 2, because it looks up the same `x` and adds 1",
+                "result": "partial",
+                "session": "s3",
+                "turn": 5
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-08",
+            "next_variant": "Two closures from same call share a variable; one mutates it (without nonlocal)",
+            "status": "verified",
+            "title": "What a closure captures"
+          },
+          "late-binding": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "Each lambda grabs the value of `i` when it gets created",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "There are three separate `i` variables, one per loop pass",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "So after the loop `k` is 3, each call returns 4",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "To get [0, 1, 2], maybe `lambda j=j: j`?",
+                "result": "partial",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "the comprehension has its own `j`, and the global `j = 100` never matters",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "`i` is one variable shared by all the lambdas, and the loop leaves it at 3",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "while-lambda",
+                "quote": "The lambdas look up `i` when they're called, and by then the loop has pushed `i` to 3",
+                "result": "correct",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "while-fix",
+                "quote": "The default grabs the current value of `i` when each lambda is created",
+                "result": "correct",
+                "session": "s3",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "default-arg-weakness",
+                "quote": "the 99 overrides the default and the lambda computes 99 * 10",
+                "result": "correct",
+                "session": "s3",
+                "turn": 4
+              }
+            ],
+            "interval_days": 30,
+            "last_success": "2026-12-07",
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes lambdas in a loop capture the value of the loop variable at creation time",
+                "quote": "Each lambda grabs the value of `i` when it gets created",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2027-01-06",
+            "next_variant": "Predict output: closures built in a for loop over range(3) that append to a list, with a factory vs without",
+            "status": "verified",
+            "title": "Late binding in loops"
+          },
+          "nonlocal": {
+            "evidence": [
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "no-nonlocal-local",
+                "quote": "Without `nonlocal`, `reset` probably just makes its own separate `total`, so `add` keeps the 8 it had and `add(2)` makes it 10.",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "augassign-no-nonlocal",
+                "quote": "I think it prints 1.",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "augassign-no-nonlocal",
+                "quote": "The `count` on the right side still reaches the outer one, which is 0, so it's 1",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": "augassign-no-nonlocal",
+                "quote": "Since `x = ...` is in `f`, Python treats `x` as local everywhere in `f`, so the `x` on the right has no value yet.",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": "fix-counter",
+                "quote": "I'd guess you add `global count` at the top of `inc`",
+                "result": "partial",
+                "session": "s2",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "get-bump",
+                "quote": "I'd guess `x + 1` reads the outer `x` from `make`, so it's 2",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": true,
+                "item": "get-bump",
+                "quote": "That means `x + 1` reads a local that has no value yet, so Python raises `UnboundLocalError`",
+                "result": "correct",
+                "session": "s3",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-04",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes += on an enclosing variable rebinds the outer one automatically; assignment inside a function does not make the name local",
+                "quote": "`inc` can see `count` from `counter`, so `count += 1` should bump it from 0 to 1 and return 1.",
+                "session": "s2",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Confuses global with nonlocal: thinks global reaches the enclosing function's variable",
+                "quote": "I'd guess you add `global count` at the top of `inc`",
+                "session": "s2",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-07",
+                "hypothesis": "Believes assignment inside an inner function updates the enclosing x (no local binding)",
+                "quote": "it looks up the same `x` and adds 1",
+                "session": "s3",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-08",
+            "next_variant": "Fix bump with nonlocal and predict 1 2 3 across repeated calls",
+            "status": "verified",
+            "title": "Rebinding with nonlocal"
+          }
+        },
+        "target_level": 4,
+        "title": "Python closures",
+        "topic": "closures",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    }
+  ]
+}

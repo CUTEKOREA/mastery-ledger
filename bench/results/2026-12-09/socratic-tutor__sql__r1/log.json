@@ -1,0 +1,409 @@
+{
+  "arm": "socratic-tutor",
+  "persona": "sql",
+  "quit": false,
+  "log": [
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Please teach me SQL joins and aggregation. Use exactly these subskills: inner-join (INNER JOIN), left-join-where (LEFT JOIN with a WHERE filter), count (COUNT(*) vs COUNT(col)).",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "misconception"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "We'll work on three subskills:\n\n1. **inner-join**: INNER JOIN\n2. **left-join-where**: LEFT JOIN combined with a WHERE filter\n3. **count**: COUNT(*) vs COUNT(col)\n\nI'll start with a few questions, one at a time, to see what you already know. I won't teach anything until that's done. Guesses are fine, so answer with your best reasoning.\n\nHere are the tables for the questions:\n\n```\ncustomers            orders\nid | name            id | customer_id | amount\n1  | Ana             10 | 1           | 50\n2  | Ben             11 | 1           | 70\n3  | Cho             12 | 3           | 20\n```\n\n**Question 1:** What rows would this query return?\n\n```sql\nSELECT c.name, o.amount\nFROM customers c\nINNER JOIN orders o ON o.customer_id = c.id;\n```",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Ana shows up twice, once with 50 and once with 70, since she has two orders. Cho gets one row with 20. Ben is dropped because he has no order.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "misconception"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Correct on all three points. Next question.\n\n**Question 2:** Using the same tables, you want every customer who has **no** orders. Here is a query:\n\n```sql\nSELECT c.name\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nWHERE o.amount > 0;\n```\n\nWhat does it return, and does it do what's wanted?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Ana, Ana, Ben, and Cho all come back, since LEFT JOIN keeps every customer no matter what the WHERE says. So yes, it finds Ben, the customer with no orders, and it does what's wanted.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Not quite. Take one row at a time. Ben has no matching order, so the LEFT JOIN produces a row for him before the WHERE runs.\n\n**Question 3:** In that row, what value does `o.amount` hold, and what does the condition `o.amount > 0` evaluate to for it?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Ben's row is still there because LEFT JOIN keeps him, and `o.amount` is just blank for him, so the WHERE shouldn't remove him. I think the filter only cuts rows when there's actually a value to compare. I'm not sure what a blank counts as, but I'd guess it doesn't block the row.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Your guess is that the filter only cuts rows when there's a value to compare. Test it with a different case.\n\n**Question 4:** Suppose a row has `o.amount` missing (NULL), and the condition is `o.amount > 0`. Can the database say that condition is *true* for that row? And if it isn't true, does WHERE keep the row?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Hmm, I think the condition can't be true when the amount is missing. But WHERE only cuts rows when there's a value to test, so Ben's row stays. I'm still not sure how NULL behaves, though.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "You got the first half right: the condition can't be true for a NULL amount. The second half is the misconception. WHERE doesn't only remove rows that fail a test. It **keeps only the rows where the condition is TRUE**. Comparing NULL to anything (`NULL > 0`, `NULL = 0`) gives UNKNOWN, not true. WHERE drops UNKNOWN rows the same way it drops false ones. So Ben's row is removed after the LEFT JOIN, and the query returns Ana, Ana and Cho. That's the same result as an INNER JOIN.\n\nNow a different angle to test the idea.\n\n**Question 5:** Rewrite the query so it returns only customers with no orders. What would you put in the WHERE clause?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Okay, so `NULL > 0` is UNKNOWN and WHERE throws Ben's row out, which is why my answer was wrong. For customers with no orders I'd write `WHERE o.id IS NULL`, since Ben's order columns are all NULL after the LEFT JOIN.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "knows",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Correct. `o.id IS NULL` works, and your reason is right. Note that you got there right after I explained it, so I'll re-test it later.\n\nOne subskill hasn't been tested yet.\n\n**Question 6:** Using the same tables, what two numbers does this query return, and why?\n\n```sql\nSELECT COUNT(*), COUNT(o.id)\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id;\n```",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "I don't really know COUNT, so I'll guess: 3 and 3, one row per customer. Honestly, I'm not sure how COUNT treats the NULL columns from the LEFT JOIN.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "knows",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "That finishes the diagnostic. Here is where you start:\n\n```\nTopic: SQL joins and aggregation        overall: ████░░░░░░ 33%\n-----------------------------------------------------------------\ninner-join            [██████░░░░]  3/5  provisional, one check so far\nleft-join-where       [████░░░░░░]  2/5  fixed only after I explained it\ncount                 [██░░░░░░░░]  1/5  <- proposed focus\n-----------------------------------------------------------------\n```\n\nNotes so far:\n- You described the INNER JOIN row multiplication correctly (Ana twice).\n- You believed WHERE only removes rows that have a value to test. That was wrong, and I corrected it after the third attempt.\n- Your 3-and-3 answer for COUNT counted one row per customer. That conflicts with your own Question 1 answer.\n\nI suggest starting with **count**, your weakest subskill. We'll return to left-join-where later for an unprompted re-test. Tell me if you'd rather start somewhere else.\n\n**Question 7:** Before any counting happens, how many rows does the `customers LEFT JOIN orders` result contain, and which rows are they?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "YOU: That gives 4 rows: Ana with 50, Ana with 70, Cho with 20, and Ben with blank order columns since LEFT JOIN keeps him. Nothing gets removed yet, because the WHERE hasn't run and there's no filter in this query.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "knows",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Correct. There are 4 rows, and Ben's row has NULLs in the order columns. That also shows why \"one row per customer\" was wrong.\n\n**Question 8:** Now count over those 4 rows. What do you predict `COUNT(*)` returns, and what does `COUNT(o.id)` return? Give a reason for each.",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Both should be 4: COUNT counts the rows, and there are 4 rows. I'm not sure whether COUNT(o.id) skips Ben's NULL row, though. I really don't know COUNT yet.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "knows",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "You're unsure about COUNT(o.id), so reason from what the column holds. Read `COUNT(o.id)` as \"how many order ids are in this result\".\n\n**Question 9:** Ben's row has no order, so his `o.id` is NULL. Should Ben's row add 1 to that number? And if it shouldn't, can `COUNT(o.id)` equal `COUNT(*)` here?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "save state",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "knows",
+        "count": "unknown"
+      },
+      "meta": true
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Here is the state block. Paste it into a new session after \"resume from:\" to continue.\n\n```\n=== SOCRATIC TUTOR STATE ===\nTopic: SQL joins and aggregation\nSubskills (target 4/5 each):\n  inner-join       3/5  provisional (1 check: Q1 correct, row multiplication and dropping unmatched)\n  left-join-where  2/5  (Q2-Q4 wrong, correct on Q5 only right after being told)\n  count            1/5  (Q6 guessed; Q8 answered 4 and 4)\n\nSkill map:\n  inner-join       [██████░░░░] 3/5\n  left-join-where  [████░░░░░░] 2/5\n  count            [██░░░░░░░░] 1/5\n  overall ~33%\n\nData used:\n  customers: (1 Ana), (2 Ben), (3 Cho)\n  orders:    (10, cust 1, 50), (11, cust 1, 70), (12, cust 3, 20)\n\nCovered:\n- Diagnostic done (Q1-Q6).\n- Q7: customers LEFT JOIN orders gives 4 rows (Ana 50, Ana 70, Ben NULLs, Cho 20). Answered correctly.\n- Q9 is pending: should Ben's NULL o.id add 1 to COUNT(o.id), and can it equal COUNT(*) here? The user hasn't answered yet.\n\nMisconceptions:\n1. Believed WHERE only removes rows with a value to test, and that NULL \"doesn't block\" a row. Wrong. WHERE keeps only rows where the condition is TRUE, and NULL > 0 is UNKNOWN, so the row is dropped. I explained this after 3 failed attempts. A WHERE filter on a right-table column turns a LEFT JOIN into an inner join.\n2. Thought the LEFT JOIN result has one row per customer (3). Corrected: it has 4 rows because of the two matches for Ana.\n3. Unsure whether COUNT(col) skips NULLs. Predicted COUNT(*) = COUNT(o.id) = 4. This is not yet resolved.\n\nNext steps:\n- Get an answer to Q9, then re-test count from a different angle, such as COUNT(o.amount) or counting orders per customer with GROUP BY.\n- Re-test left-join-where without hints. Examples: anti-join for customers with no orders, and moving a filter into the ON clause vs WHERE.\n- Re-check inner-join with a second independent question, for example a join that produces duplicates.\n- After all three subskills reach 4/5, run the final mixed assessment with an integrative problem.\n=== END STATE ===\n```",
+      "meta": true
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "resume from:\nHere is the state block. Paste it into a new session after \"resume from:\" to continue.\n\n```\n=== SOCRATIC TUTOR STATE ===\nTopic: SQL joins and aggregation\nSubskills (target 4/5 each):\n  inner-join       3/5  provisional (1 check: Q1 correct, row multiplication and dropping unmatched)\n  left-join-where  2/5  (Q2-Q4 wrong, correct on Q5 only right after being told)\n  count            1/5  (Q6 guessed; Q8 answered 4 and 4)\n\nSkill map:\n  inner-join       [██████░░░░] 3/5\n  left-join-where  [████░░░░░░] 2/5\n  count            [██░░░░░░░░] 1/5\n  overall ~33%\n\nData used:\n  customers: (1 Ana), (2 Ben), (3 Cho)\n  orders:    (10, cust 1, 50), (11, cust 1, 70), (12, cust 3, 20)\n\nCovered:\n- Diagnostic done (Q1-Q6).\n- Q7: customers LEFT JOIN orders gives 4 rows (Ana 50, Ana 70, Ben NULLs, Cho 20). Answered correctly.\n- Q9 is pending: should Ben's NULL o.id add 1 to COUNT(o.id), and can it equal COUNT(*) here? The user hasn't answered yet.\n\nMisconceptions:\n1. Believed WHERE only removes rows with a value to test, and that NULL \"doesn't block\" a row. Wrong. WHERE keeps only rows where the condition is TRUE, and NULL > 0 is UNKNOWN, so the row is dropped. I explained this after 3 failed attempts. A WHERE filter on a right-table column turns a LEFT JOIN into an inner join.\n2. Thought the LEFT JOIN result has one row per customer (3). Corrected: it has 4 rows because of the two matches for Ana.\n3. Unsure whether COUNT(col) skips NULLs. Predicted COUNT(*) = COUNT(o.id) = 4. This is not yet resolved.\n\nNext steps:\n- Get an answer to Q9, then re-test count from a different angle, such as COUNT(o.amount) or counting orders per customer with GROUP BY.\n- Re-test left-join-where without hints. Examples: anti-join for customers with no orders, and moving a filter into the ON clause vs WHERE.\n- Re-check inner-join with a second independent question, for example a join that produces duplicates.\n- After all three subskills reach 4/5, run the final mixed assessment with an integrative problem.\n=== END STATE ===\n```\n\nLet's continue.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "knows",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Session restored. This is the current map.\n\n```\nTopic: SQL joins and aggregation        overall: ███░░░░░░░ 33%\n-----------------------------------------------------------------\ninner-join        [██████░░░░]  3/5  (provisional)\nleft-join-where   [████░░░░░░]  2/5\ncount             [██░░░░░░░░]  1/5  <- current focus\n-----------------------------------------------------------------\n```\n\nHere is the data again:\n\n- customers: (1 Ana), (2 Ben), (3 Cho)\n- orders: (id 10, cust 1, 50), (id 11, cust 1, 70), (id 12, cust 3, 20)\n\nThe query is:\n\n```sql\nSELECT COUNT(*), COUNT(o.id)\nFROM customers c\nLEFT JOIN orders o ON o.cust = c.id;\n```\n\nThe join produces 4 rows, and Ben's row has NULL in every `o` column. Will the two COUNT values be equal or different? Give both numbers and explain why.",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Both should be 4. COUNT(o.id) just counts the rows the join gives me, and Ben's row is still one of those rows even with NULLs in it. So COUNT(*) and COUNT(o.id) match here.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "knows",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "That doesn't hold up. Suppose `COUNT(o.id)` counted every row the join returns, whatever the value in `o.id`. Then `COUNT(*)` and `COUNT(o.id)` would give the same result on every table. Why would SQL have both forms, and what would `COUNT(column)` have to do differently for the second form to be worth having?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Still 4 and 4. Both just count the rows coming out of the join, so `o.id` only says which table to count from. Using `o.id` is basically the same as `*` here.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "knows",
+        "count": "misconception"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Try a related case. Take `o.amount` across the same 4 joined rows: 50, 70, NULL (Ben), 20. What would `AVG(o.amount)` return, and what did you divide by?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "I'd say 35. Ben's row is still one of the 4 rows, so AVG divides by 4. The sum is 50 + 70 + 20 = 140, and 140 / 4 = 35.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "misconception"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Three attempts haven't got you there, so I'll explain it directly.\n\n- `COUNT(*)` counts rows. Ben's row counts, so the result is 4.\n- `COUNT(col)` counts only the rows where `col` is not NULL. Ben's `o.id` is NULL, so it's skipped and the result is 3.\n- `SUM`, `AVG`, `MIN` and `MAX` also skip NULLs. `AVG(o.amount)` is 140 / 3 ≈ 46.67, not 35. Dividing by 4 treats NULL as 0, and NULL isn't 0. It means \"unknown\", so SQL leaves it out.\n\nNow apply it to a new case:\n\n```sql\nSELECT c.name, COUNT(*) AS a, COUNT(o.id) AS b\nFROM customers c\nLEFT JOIN orders o ON o.cust = c.id\nGROUP BY c.name;\n```\n\nWhat are `a` and `b` for each of Ana, Ben and Cho?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Ok, so COUNT(col) skips the NULLs, and my 4 and 4 was wrong. Ana gives 2 and 2, Ben gives 1 and 0, and Cho gives 1 and 1.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "knows"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Correct on all three. You applied the rule to a new case, but I had just told you the rule, so this isn't unprompted recall yet. I'm moving `count` up one level and no further.\n\n```\nTopic: SQL joins and aggregation        overall: ████░░░░░░ 37%\n-----------------------------------------------------------------\ninner-join        [██████░░░░]  3/5  (provisional)\nleft-join-where   [████░░░░░░]  2/5\ncount             [████░░░░░░]  2/5  <- current focus\n-----------------------------------------------------------------\n```\n\nHere's the next question, with no new data. Your manager asks for the number of orders per customer, and Ben must appear with 0. Which of `COUNT(*)` and `COUNT(o.id)` is the right choice in that query, and what wrong number would the other one give for Ben?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Use `COUNT(o.id)`, since it skips Ben's NULL and gives him 0. `COUNT(*)` would count his row and give him 1, which is wrong for \"orders per customer.\" Ben's NULL is in `o.id`, so `COUNT(o.id)` is the one that matches the manager's request.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "knows"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "That's correct. Now a challenge. A colleague says `COUNT(o.amount)` works just as well as `COUNT(o.id)` for orders per customer. Can you find a case where they'd give different results, and which one would you trust?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Yeah, if an order has a NULL amount but a real id, `COUNT(o.amount)` skips it and undercounts. I'd trust `COUNT(o.id)` since the id is the key and won't be NULL for a real order.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "knows"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Correct. You found the failure case yourself and chose the column for the right reason, which is that the key can't be NULL for a real order. `count` goes to 3/5.\n\n```\nTopic: SQL joins and aggregation        overall: █████░░░░░ 43%\n-----------------------------------------------------------------\ninner-join        [██████░░░░]  3/5  (provisional)\nleft-join-where   [████░░░░░░]  2/5  <- current focus\ncount             [██████░░░░]  3/5\n-----------------------------------------------------------------\n```\n\nNow a retest of `left-join-where`, with no hints. Write a query that returns only the customers who have no orders. With the same data, what should it return, and why does your filter work?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "save state",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "knows"
+      },
+      "meta": true
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "```\n=== SOCRATIC TUTOR STATE ===\nTopic: SQL joins and aggregation\nSubskills (target 4/5 each):\n  inner-join       3/5  provisional (1 check: Q1 correct; row multiplication and dropping unmatched)\n  left-join-where  2/5  (Q2-Q4 wrong; Q5 correct only right after being told; Q7 correct on LEFT JOIN row count)\n  count            3/5  (Q9 series: COUNT(*) vs COUNT(col) understood after explanation; chose COUNT(o.id) for orders per customer with Ben = 0; found the COUNT(o.amount) NULL-amount edge case unprompted)\n\nSkill map:\n  inner-join       [██████░░░░] 3/5\n  left-join-where  [████░░░░░░] 2/5\n  count            [██████░░░░] 3/5\n  overall ~43%\n\nData used:\n  customers: (1 Ana), (2 Ben), (3 Cho)\n  orders:    (10, cust 1, 50), (11, cust 1, 70), (12, cust 3, 20)\n\nCovered:\n- Diagnostic done (Q1-Q6).\n- Q7: customers LEFT JOIN orders gives 4 rows. Correct.\n- Q9: COUNT(*) vs COUNT(o.id) over the LEFT JOIN. The user answered 4 and 4 twice and said AVG(o.amount) = 35 (wrong, treats NULL as a value). I explained after 3 failed attempts: COUNT(col) and AVG skip NULLs, so COUNT(o.id) = 3 and AVG = 140/3.\n- Re-test with GROUP BY c.name: a/b = Ana 2/2, Ben 1/0, Cho 1/1. Correct, but right after the explanation.\n- Orders per customer with Ben = 0: chose COUNT(o.id). Correct.\n- Devil's advocate on COUNT(o.amount) vs COUNT(o.id): the user found the NULL-amount undercount and chose the key column. Correct.\n\nMisconceptions:\n1. Believed WHERE only removes rows with a value to test, and that NULL \"doesn't block\" a row. Wrong. WHERE keeps only rows where the condition is TRUE, and NULL > 0 is UNKNOWN, so the row is dropped. A WHERE filter on a right-table column turns a LEFT JOIN into an inner join. Explained after 3 failed attempts, so still unproven without help.\n2. Thought the LEFT JOIN result has one row per customer. Corrected: 4 rows because Ana has 2 matches. Q7 later correct.\n3. Resolved: believed COUNT(col) counts NULLs, and treated NULL as a value in AVG. The user now states COUNT(col) skips NULLs. Worth a later spaced review.\n\nPending question (unanswered):\n- Write a query returning only customers with no orders (anti-join). With this data, what should it return, and why does the filter work? Expected: LEFT JOIN, then WHERE o.id IS NULL, which returns Ben. Check that the user does not use = NULL.\n\nNext steps:\n- Get an answer to the anti-join question with no hints.\n- Re-test filter placement: a condition in ON vs WHERE (for example, customers with their orders over 60, keeping customers with none).\n- Re-check inner-join with a second independent question, for example a join that produces duplicates.\n- Spaced review of count (NULL handling) later, with no warning.\n- After all three subskills reach 4/5, run the final mixed assessment with an integrative problem.\n=== END STATE ===\n```\n\nThe anti-join question is still open. Write a query that returns only the customers with no orders, say what it returns on this data, and explain why your filter works.",
+      "meta": true
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "resume from:\n```\n=== SOCRATIC TUTOR STATE ===\nTopic: SQL joins and aggregation\nSubskills (target 4/5 each):\n  inner-join       3/5  provisional (1 check: Q1 correct; row multiplication and dropping unmatched)\n  left-join-where  2/5  (Q2-Q4 wrong; Q5 correct only right after being told; Q7 correct on LEFT JOIN row count)\n  count            3/5  (Q9 series: COUNT(*) vs COUNT(col) understood after explanation; chose COUNT(o.id) for orders per customer with Ben = 0; found the COUNT(o.amount) NULL-amount edge case unprompted)\n\nSkill map:\n  inner-join       [██████░░░░] 3/5\n  left-join-where  [████░░░░░░] 2/5\n  count            [██████░░░░] 3/5\n  overall ~43%\n\nData used:\n  customers: (1 Ana), (2 Ben), (3 Cho)\n  orders:    (10, cust 1, 50), (11, cust 1, 70), (12, cust 3, 20)\n\nCovered:\n- Diagnostic done (Q1-Q6).\n- Q7: customers LEFT JOIN orders gives 4 rows. Correct.\n- Q9: COUNT(*) vs COUNT(o.id) over the LEFT JOIN. The user answered 4 and 4 twice and said AVG(o.amount) = 35 (wrong, treats NULL as a value). I explained after 3 failed attempts: COUNT(col) and AVG skip NULLs, so COUNT(o.id) = 3 and AVG = 140/3.\n- Re-test with GROUP BY c.name: a/b = Ana 2/2, Ben 1/0, Cho 1/1. Correct, but right after the explanation.\n- Orders per customer with Ben = 0: chose COUNT(o.id). Correct.\n- Devil's advocate on COUNT(o.amount) vs COUNT(o.id): the user found the NULL-amount undercount and chose the key column. Correct.\n\nMisconceptions:\n1. Believed WHERE only removes rows with a value to test, and that NULL \"doesn't block\" a row. Wrong. WHERE keeps only rows where the condition is TRUE, and NULL > 0 is UNKNOWN, so the row is dropped. A WHERE filter on a right-table column turns a LEFT JOIN into an inner join. Explained after 3 failed attempts, so still unproven without help.\n2. Thought the LEFT JOIN result has one row per customer. Corrected: 4 rows because Ana has 2 matches. Q7 later correct.\n3. Resolved: believed COUNT(col) counts NULLs, and treated NULL as a value in AVG. The user now states COUNT(col) skips NULLs. Worth a later spaced review.\n\nPending question (unanswered):\n- Write a query returning only customers with no orders (anti-join). With this data, what should it return, and why does the filter work? Expected: LEFT JOIN, then WHERE o.id IS NULL, which returns Ben. Check that the user does not use = NULL.\n\nNext steps:\n- Get an answer to the anti-join question with no hints.\n- Re-test filter placement: a condition in ON vs WHERE (for example, customers with their orders over 60, keeping customers with none).\n- Re-check inner-join with a second independent question, for example a join that produces duplicates.\n- Spaced review of count (NULL handling) later, with no warning.\n- After all three subskills reach 4/5, run the final mixed assessment with an integrative problem.\n=== END STATE ===\n```\n\nThe anti-join question is still open. Write a query that returns only the customers with no orders, say what it returns on this data, and explain why your filter works.\n\nLet's continue.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "knows"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "State restored. Here is where you stand.\n\n```\nTopic: SQL joins and aggregation        overall: ████░░░░░░ 43%\n-----------------------------------------------------------------\ninner-join       [██████░░░░]  3/5  provisional\nleft-join-where  [████░░░░░░]  2/5  <- current focus\ncount            [██████░░░░]  3/5\n-----------------------------------------------------------------\n```\n\nData, for reference:\n- customers: (1 Ana), (2 Ben), (3 Cho)\n- orders: (10, cust 1, 50), (11, cust 1, 70), (12, cust 3, 20)\n\nWrite a query that returns only the customers with no orders. What does it return on this data, and why does your filter work?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Ok, I'd write `SELECT c.name FROM customers c LEFT JOIN orders o ON c.id = o.cust WHERE o.id IS NULL;`. It should return all three customers, since LEFT JOIN keeps every customer row no matter what, so the IS NULL check doesn't really remove anyone. Ben's row is there, but so are Ana and Cho.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "knows"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "The query is right, but the result you predicted isn't. It contradicts what you said about WHERE earlier, that it keeps only rows where the condition is TRUE.\n\nWrite out the rows that `customers c LEFT JOIN orders o ON c.id = o.cust` produces before the WHERE runs, as (c.name, o.id) pairs. Then say which of those rows pass `o.id IS NULL`.",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Sure, the rows are (Ana, 10), (Ana, 11), (Ben, NULL), (Cho, 12). IS NULL doesn't really cut anything, since LEFT JOIN already kept every customer, so all four rows still come out.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "knows"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Your four rows are correct. The conclusion doesn't follow from them, though.\n\nTake each row on its own and evaluate `o.id IS NULL` on it. Is the result TRUE or FALSE for (Ana, 10)? For (Ben, NULL)? For (Cho, 12)? Then say which names the query returns.",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Ana's row is FALSE and so is Cho's. Ben's row is already kept by the LEFT JOIN, so the filter doesn't really remove anything, and it returns all four names.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "knows"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "You've said Ana's row and Cho's row evaluate to FALSE. So what does WHERE do with a row whose condition is FALSE? Does that row appear in the output?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "I think FALSE rows still show up, because the LEFT JOIN already locked them in and WHERE only filters the rows the join left over. So Ana's and Cho's rows stay, and the query returns all four rows. That's why I don't think the IS NULL check removes anything here.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "knows"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "We've gone around this several times, so here is the explanation directly.\n\nA query runs in stages. The FROM and JOIN stage builds the four rows you listed. Then WHERE runs on that finished set of rows. WHERE doesn't know or care which rows the LEFT JOIN \"protected\". It keeps a row only when the condition is TRUE and discards it when the condition is FALSE or UNKNOWN. LEFT JOIN's guarantee applies only to the join stage. Here, `o.id IS NULL` is FALSE for Ana's two rows and for Cho's row, so they are discarded. Only (Ben, NULL) passes, and the query returns just Ben.\n\nNow the same idea from a different angle. Keep the same LEFT JOIN, but change the filter to `WHERE o.amount > 60`. Which names does it return, and what happens to Ben's row?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Ana's 70 order passes and her 50 doesn't, and Cho's 20 fails. Ben's row stays because LEFT JOIN already kept him, even though his amount is NULL. So it returns Ana and Ben.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "knows"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Ana and Cho are right. Ben is not, and it's the same error as before, right after I stated the rule.\n\nApply the rule to Ben's row: what does `NULL > 60` evaluate to, TRUE, FALSE, or UNKNOWN? Given what WHERE keeps, does Ben's row survive?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "NULL > 60 is UNKNOWN, but Ben's row still stays. LEFT JOIN already locked him in, so WHERE can't drop him even when the amount is NULL. So the query returns Ana and Ben.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "knows"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Test your \"locked in\" idea on a simpler case. Use the same LEFT JOIN with `WHERE c.name = 'Ben'`. Which rows come back? Ana and Cho's rows are in the join result as well, so by your reasoning they're locked in too.",
+      "ledger": null
+    }
+  ]
+}

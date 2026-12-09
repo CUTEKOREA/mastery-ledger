@@ -1,0 +1,4929 @@
+{
+  "arm": "mastery-ledger",
+  "persona": "bigo",
+  "quit": false,
+  "log": [
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Please teach me Big-O time complexity. Use exactly these subskills: linear (A single loop), constants (Constant factors), log (Logarithmic time).",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "I've set up your Big-O ledger with three subskills: linear (a single loop), constants (constant factors) and log (logarithmic time). I'll ask a few diagnostic questions first. I won't teach anything until they're done, so just answer as best you can.\n\n**Question 1 (linear):** Here is some code:\n\n```python\ndef total(nums):\n    s = 0\n    for x in nums:\n        s += x\n    return s\n```\n\nIf `nums` has n elements, how does the running time grow as n grows? Say what you expect when n doubles.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "constants": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Constant factors"
+          },
+          "linear": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "A single loop"
+          },
+          "log": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Logarithmic time"
+          }
+        },
+        "target_level": 4,
+        "title": "Big-O time complexity",
+        "topic": "big-o",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Pretty sure it's O(n), since the loop runs once for each element. If n doubles, the work doubles too, so the time roughly doubles.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Next, the constants subskill.\n\n**Question 2 (constants):** Function A does exactly 5n operations. Function B does exactly n operations. Both are O(n). Why is that true, and does it mean A and B take the same time in practice?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "linear",
+            "to": 2,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "constants": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Constant factors"
+          },
+          "linear": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "If n doubles, the work doubles too",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "Two separate (not nested) loops over the same n items: what is the complexity?",
+            "status": "verified",
+            "title": "A single loop"
+          },
+          "log": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Logarithmic time"
+          }
+        },
+        "target_level": 4,
+        "title": "Big-O time complexity",
+        "topic": "big-o",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Honestly, I think they're different classes. O(5n) is a slower complexity than O(n) because 5n steps is way more work than n steps. So A is the slower one in the Big-O sense, even though both are linear.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Your answer contradicts itself. You called both functions \"linear\", but you also said they're in different classes. Both can't hold.\n\nI'm not placing constants yet. Let's go to the last diagnostic question.\n\n**Question 3 (log):** You search a sorted list of 1,000,000 numbers by repeatedly checking the middle element and discarding the half that can't contain the target. Roughly how many checks does it take in the worst case? Explain how you got that number.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "linear",
+            "to": 2,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "constants": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "O(5n) is a slower complexity than O(n)",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes constant multipliers change the Big-O class (O(5n) slower than O(n))",
+                "quote": "O(5n) is a slower complexity than O(n)",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Is 100n + 50 in the same Big-O class as n? Why?",
+            "status": "unverified",
+            "title": "Constant factors"
+          },
+          "linear": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "If n doubles, the work doubles too",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "Two separate (not nested) loops over the same n items: what is the complexity?",
+            "status": "verified",
+            "title": "A single loop"
+          },
+          "log": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Logarithmic time"
+          }
+        },
+        "target_level": 4,
+        "title": "Big-O time complexity",
+        "topic": "big-o",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Honestly, I don't really know how the halving thing works. My guess is around 500,000 checks, since you'd have to look at about half the list before you find it. Not sure if that's right.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "That ends the diagnostic. Here is where you stand:\n\n- **linear:** level 2 placed. Your answer was correct, but I haven't verified it yet.\n- **constants:** unverified. You thought O(5n) is a slower class than O(n), which isn't right.\n- **log:** level 0. You guessed about 500,000 checks, which is far off. You also said you don't know how the halving works.\n\nI suggest we start with **log**, since it's your weakest. Then we'll fix constants and re-test linear. You can pick a different order if you want.\n\nSince you said you don't know how halving works, here is a short worked example on a different case. Say you're guessing a number from 1 to 16, and each guess tells you \"higher\" or \"lower\".\n\n- Guess 8. The answer is higher, so 9–16 remain (8 numbers).\n- Guess 12. The answer is lower, so 9–11 remain (3 numbers).\n- Guess 10. The answer is higher, so 11 remains (1 number).\n\nEach check throws away half of what's left.\n\n**Question:** Starting from 64 items, how many times can you halve the list before only 1 item is left?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "linear",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "log",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "constants": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "O(5n) is a slower complexity than O(n)",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes constant multipliers change the Big-O class (O(5n) slower than O(n))",
+                "quote": "O(5n) is a slower complexity than O(n)",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Is 100n + 50 in the same Big-O class as n? Why?",
+            "status": "unverified",
+            "title": "Constant factors"
+          },
+          "linear": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "If n doubles, the work doubles too",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "Two separate (not nested) loops over the same n items: what is the complexity?",
+            "status": "verified",
+            "title": "A single loop"
+          },
+          "log": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "My guess is around 500,000 checks",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks binary search examines about half the list (linear in n/2) rather than halving repeatedly",
+                "quote": "you'd have to look at about half the list",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "How many times can you halve 64 before reaching 1?",
+            "status": "verified",
+            "title": "Logarithmic time"
+          }
+        },
+        "target_level": 4,
+        "title": "Big-O time complexity",
+        "topic": "big-o",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Honestly no clue, but I'd guess 32? It feels like you halve it a bunch of times until you're near the bottom, and 32 is half of 64. Not confident at all.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Not quite. 32 is only the result of the *first* halving, and you stopped there. You've now missed this idea twice, so I'm going to slow down and work through a parallel case with you.\n\nWorked example, starting from 16 items:\n16 → 8 → 4 → 2 → 1. That is **4** halvings.\n\nNow you fill in one step. Starting from 32 items:\n32 → 16 → 8 → ? → ? → 1\n\n**Question:** What are the two missing numbers, and how many halvings does it take in total to reach 1?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "linear",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "log",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "constants": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "O(5n) is a slower complexity than O(n)",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes constant multipliers change the Big-O class (O(5n) slower than O(n))",
+                "quote": "O(5n) is a slower complexity than O(n)",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Is 100n + 50 in the same Big-O class as n? Why?",
+            "status": "unverified",
+            "title": "Constant factors"
+          },
+          "linear": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "If n doubles, the work doubles too",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "Two separate (not nested) loops over the same n items: what is the complexity?",
+            "status": "verified",
+            "title": "A single loop"
+          },
+          "log": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "My guess is around 500,000 checks",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "halve64",
+                "quote": "Honestly no clue, but I'd guess 32",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks binary search examines about half the list (linear in n/2) rather than halving repeatedly",
+                "quote": "you'd have to look at about half the list",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Halve 16 repeatedly: 16 -> 8 -> 4 -> ? -> ?. How many halvings to reach 1?",
+            "status": "verified",
+            "title": "Logarithmic time"
+          }
+        },
+        "target_level": 4,
+        "title": "Big-O time complexity",
+        "topic": "big-o",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Oh, I see it now: the missing numbers are **4** and **2**, so 32 → 16 → 8 → 4 → 2 → 1. That's **5** halvings, because I count every step until I hit 1. I was wrong before when I stopped at the first halving.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "knows"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Correct: 5 halvings. I've recorded it as **hinted**, because it followed a worked example. Hinted answers don't count toward a level.\n\nNow the original question again, without the worked example in front of you:\n\n**Question:** Binary search on 1,000,000 sorted numbers. Roughly how many checks does it need in the worst case? Hint on the method only: 2¹⁰ = 1,024. Explain how you get your number.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "linear",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "log",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "constants": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "O(5n) is a slower complexity than O(n)",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes constant multipliers change the Big-O class (O(5n) slower than O(n))",
+                "quote": "O(5n) is a slower complexity than O(n)",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Is 100n + 50 in the same Big-O class as n? Why?",
+            "status": "unverified",
+            "title": "Constant factors"
+          },
+          "linear": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "If n doubles, the work doubles too",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "Two separate (not nested) loops over the same n items: what is the complexity?",
+            "status": "verified",
+            "title": "A single loop"
+          },
+          "log": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "My guess is around 500,000 checks",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "halve64",
+                "quote": "Honestly no clue, but I'd guess 32",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "halve32",
+                "quote": "That's **5** halvings, because I count every step until I hit 1",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks binary search examines about half the list (linear in n/2) rather than halving repeatedly",
+                "quote": "you'd have to look at about half the list",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Original item: how many checks for binary search on 1,000,000 sorted numbers, and why?",
+            "status": "verified",
+            "title": "Logarithmic time"
+          }
+        },
+        "target_level": 4,
+        "title": "Big-O time complexity",
+        "topic": "big-o",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "About 20 checks. 2^10 is about 1,000, so 2^20 is about 1,000,000 (1,048,576). Each check halves the range, so 20 halvings get you down to 1.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "knows"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Correct: about 20 checks, and your reasoning is sound. I recorded it as **hinted** because I gave you the 2¹⁰ fact. It won't count toward a level.\n\n**Question:** The list doubles from 1,000,000 to 2,000,000 items. How many more checks does binary search need in the worst case? Compare that with a linear scan over the same list, and explain why the two differ.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "linear",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "log",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "constants": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "O(5n) is a slower complexity than O(n)",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes constant multipliers change the Big-O class (O(5n) slower than O(n))",
+                "quote": "O(5n) is a slower complexity than O(n)",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Is 100n + 50 in the same Big-O class as n? Why?",
+            "status": "unverified",
+            "title": "Constant factors"
+          },
+          "linear": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "If n doubles, the work doubles too",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "Two separate (not nested) loops over the same n items: what is the complexity?",
+            "status": "verified",
+            "title": "A single loop"
+          },
+          "log": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "My guess is around 500,000 checks",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "halve64",
+                "quote": "Honestly no clue, but I'd guess 32",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "halve32",
+                "quote": "That's **5** halvings, because I count every step until I hit 1",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "bs1m",
+                "quote": "Each check halves the range, so 20 halvings get you down to 1",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks binary search examines about half the list (linear in n/2) rather than halving repeatedly",
+                "quote": "you'd have to look at about half the list",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "If the list grows from 1,000,000 to 2,000,000 items, how many extra checks does binary search need?",
+            "status": "verified",
+            "title": "Logarithmic time"
+          }
+        },
+        "target_level": 4,
+        "title": "Big-O time complexity",
+        "topic": "big-o",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Binary search goes from about 20 checks to about 21, so just one more. A linear scan goes from about 1M to 2M checks, so it doubles. Each doubling of n only adds one more halving, which is why the log grows so slowly.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "knows"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Correct, and unhinted. That's one unhinted correct answer on log. A level needs two, spaced apart, so there's no promotion yet.\n\nI'll test constants again, since you missed it earlier.\n\n**Question:** Is 100n + 50 in the same Big-O class as n? Explain why or why not. Then say whether an algorithm that takes 100n steps and one that takes n steps run equally fast in practice.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "linear",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "log",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "constants": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "O(5n) is a slower complexity than O(n)",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes constant multipliers change the Big-O class (O(5n) slower than O(n))",
+                "quote": "O(5n) is a slower complexity than O(n)",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Is 100n + 50 in the same Big-O class as n? Why?",
+            "status": "unverified",
+            "title": "Constant factors"
+          },
+          "linear": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "If n doubles, the work doubles too",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "double-lin",
+                "quote": "A linear scan goes from about 1M to 2M checks, so it doubles",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-04",
+            "next_variant": "Two separate (not nested) loops over the same n items: what is the complexity?",
+            "status": "verified",
+            "title": "A single loop"
+          },
+          "log": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "My guess is around 500,000 checks",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "halve64",
+                "quote": "Honestly no clue, but I'd guess 32",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "halve32",
+                "quote": "That's **5** halvings, because I count every step until I hit 1",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "bs1m",
+                "quote": "Each check halves the range, so 20 halvings get you down to 1",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "double",
+                "quote": "Each doubling of n only adds one more halving",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks binary search examines about half the list (linear in n/2) rather than halving repeatedly",
+                "quote": "you'd have to look at about half the list",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-04",
+            "next_variant": "If the list grows from 1,000,000 to 2,000,000 items, how many extra checks does binary search need?",
+            "status": "verified",
+            "title": "Logarithmic time"
+          }
+        },
+        "target_level": 4,
+        "title": "Big-O time complexity",
+        "topic": "big-o",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Nope, 100n + 50 is a different class from n, since 100n grows way faster than n as n gets big. So an algorithm doing 100n steps is a slower class and will run way slower than one doing n steps, even if both are \"linear.\"",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "knows"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Not quite. That's your second miss on constants in a row, so I'll switch to a worked example.\n\n**Worked example (parallel case):** Compare f(n) = 3n and g(n) = n.\n\n| n | g(n) = n | f(n) = 3n | f/g |\n|---|---|---|---|\n| 10 | 10 | 30 | 3 |\n| 1,000 | 1,000 | 3,000 | 3 |\n| 1,000,000 | 1,000,000 | 3,000,000 | 3 |\n\nThe ratio is always 3. It never grows with n. Big-O describes how the work *scales* as n grows. Both functions double when n doubles, so both are O(n). The factor 3 is a constant, and Big-O drops constants. It still shows up in the real running time: 3n takes about 3 times as long as n at every size.\n\nCompare this with n² against n. There the ratio is n, and it keeps growing, so those are different classes.\n\nNow fill in the blank:\n\n**Question:** For f(n) = 100n and g(n) = n, what is the ratio f/g at n = 1,000 and at n = 1,000,000? Based on that, are they the same Big-O class?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "linear",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "log",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "constants": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "O(5n) is a slower complexity than O(n)",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "c2",
+                "quote": "100n + 50 is a different class from n",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes constant multipliers change the Big-O class (O(5n) slower than O(n))",
+                "quote": "O(5n) is a slower complexity than O(n)",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Is 7n + 3 in the same Big-O class as n? Is 7n slower in practice?",
+            "status": "unverified",
+            "title": "Constant factors"
+          },
+          "linear": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "If n doubles, the work doubles too",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "double-lin",
+                "quote": "A linear scan goes from about 1M to 2M checks, so it doubles",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-04",
+            "next_variant": "Two separate (not nested) loops over the same n items: what is the complexity?",
+            "status": "verified",
+            "title": "A single loop"
+          },
+          "log": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "My guess is around 500,000 checks",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "halve64",
+                "quote": "Honestly no clue, but I'd guess 32",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "halve32",
+                "quote": "That's **5** halvings, because I count every step until I hit 1",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "bs1m",
+                "quote": "Each check halves the range, so 20 halvings get you down to 1",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "double",
+                "quote": "Each doubling of n only adds one more halving",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks binary search examines about half the list (linear in n/2) rather than halving repeatedly",
+                "quote": "you'd have to look at about half the list",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-04",
+            "next_variant": "If the list grows from 1,000,000 to 2,000,000 items, how many extra checks does binary search need?",
+            "status": "verified",
+            "title": "Logarithmic time"
+          }
+        },
+        "target_level": 4,
+        "title": "Big-O time complexity",
+        "topic": "big-o",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Let's continue Big-O time complexity.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "knows"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Welcome back. Three reviews are due. First, constants:\n\nIs 7n + 3 in the same Big-O class as n? Is code that runs 7n steps slower in practice than code that runs n steps?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "linear",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "log",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "constants": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "O(5n) is a slower complexity than O(n)",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "c2",
+                "quote": "100n + 50 is a different class from n",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes constant multipliers change the Big-O class (O(5n) slower than O(n))",
+                "quote": "O(5n) is a slower complexity than O(n)",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Is 7n + 3 in the same Big-O class as n? Is 7n slower in practice?",
+            "status": "unverified",
+            "title": "Constant factors"
+          },
+          "linear": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "If n doubles, the work doubles too",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "double-lin",
+                "quote": "A linear scan goes from about 1M to 2M checks, so it doubles",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-04",
+            "next_variant": "Two separate (not nested) loops over the same n items: what is the complexity?",
+            "status": "verified",
+            "title": "A single loop"
+          },
+          "log": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "My guess is around 500,000 checks",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "halve64",
+                "quote": "Honestly no clue, but I'd guess 32",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "halve32",
+                "quote": "That's **5** halvings, because I count every step until I hit 1",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "bs1m",
+                "quote": "Each check halves the range, so 20 halvings get you down to 1",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "double",
+                "quote": "Each doubling of n only adds one more halving",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks binary search examines about half the list (linear in n/2) rather than halving repeatedly",
+                "quote": "you'd have to look at about half the list",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-04",
+            "next_variant": "If the list grows from 1,000,000 to 2,000,000 items, how many extra checks does binary search need?",
+            "status": "verified",
+            "title": "Logarithmic time"
+          }
+        },
+        "target_level": 4,
+        "title": "Big-O time complexity",
+        "topic": "big-o",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Nope, 7n + 3 is O(7n), which is a different class from O(n) because the 7 makes it bigger. Yeah, 7n steps is slower than n steps, so the constant clearly matters for the complexity class.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "knows"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Part of that is right: 7n steps really is slower in practice than n steps. The claim that this puts 7n + 3 in a different class from n is the part I'd question.\n\nBig-O is defined like this: f(n) is O(g(n)) if there are constants c and n₀ such that f(n) ≤ c·g(n) for every n ≥ n₀.\n\nUsing that definition, can you find a c and an n₀ that show 7n + 3 is O(n)? What does your answer say about whether the 7 puts it in a different class?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "linear",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "log",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "constants",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "constants": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "O(5n) is a slower complexity than O(n)",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "c2",
+                "quote": "100n + 50 is a different class from n",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "7n + 3 is O(7n), which is a different class from O(n) because the 7 makes it bigger",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes constant multipliers change the Big-O class (O(5n) slower than O(n))",
+                "quote": "O(5n) is a slower complexity than O(n)",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes constant factors change the Big-O class (O(7n) != O(n))",
+                "quote": "the constant clearly matters for the complexity class",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "Is 5n^2 + 100n in the same class as n^2? Why or why not?",
+            "status": "unverified",
+            "title": "Constant factors"
+          },
+          "linear": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "If n doubles, the work doubles too",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "double-lin",
+                "quote": "A linear scan goes from about 1M to 2M checks, so it doubles",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-04",
+            "next_variant": "Two separate (not nested) loops over the same n items: what is the complexity?",
+            "status": "verified",
+            "title": "A single loop"
+          },
+          "log": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "My guess is around 500,000 checks",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "halve64",
+                "quote": "Honestly no clue, but I'd guess 32",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "halve32",
+                "quote": "That's **5** halvings, because I count every step until I hit 1",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "bs1m",
+                "quote": "Each check halves the range, so 20 halvings get you down to 1",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "double",
+                "quote": "Each doubling of n only adds one more halving",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks binary search examines about half the list (linear in n/2) rather than halving repeatedly",
+                "quote": "you'd have to look at about half the list",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-04",
+            "next_variant": "If the list grows from 1,000,000 to 2,000,000 items, how many extra checks does binary search need?",
+            "status": "verified",
+            "title": "Logarithmic time"
+          }
+        },
+        "target_level": 4,
+        "title": "Big-O time complexity",
+        "topic": "big-o",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "I don't think any c works here. The 7 makes 7n + 3 grow faster than n, so multiplying n by a constant just gives another class, and that's why the 7 puts it in its own class. If I pick c = 7, I'm back at O(7n), which is still a different class from O(n).",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "knows"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "That's two misses in a row on this item, so I'll show you a worked example instead of asking again.\n\n**Worked example (a parallel case):** Show that 4n + 2 is O(n).\n- The definition asks for constants c and n₀ with 4n + 2 ≤ c·n for all n ≥ n₀.\n- Try c = 6. For n ≥ 1, 2 ≤ 2n, so 4n + 2 ≤ 4n + 2n = 6n.\n- So c = 6 and n₀ = 1 work, and 4n + 2 is O(n).\n\nThe definition lets you choose c. Multiplying n by a constant doesn't leave the class, because that constant is exactly what c absorbs. That's why O(4n) and O(n) are the same class.\n\nYour point was that c = 7 gives O(7n). In the definition, c = 7 is part of the bound, and the class is still O(n).\n\n**Your turn, with one step blank:** Show that 7n + 3 is O(n). Using the same trick, 3 ≤ ___·n for n ≥ 1, so 7n + 3 ≤ ___·n. What numbers fill the blanks, and what are c and n₀?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "linear",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "log",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "constants",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "constants": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "O(5n) is a slower complexity than O(n)",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "c2",
+                "quote": "100n + 50 is a different class from n",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "7n + 3 is O(7n), which is a different class from O(n) because the 7 makes it bigger",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "I don't think any c works here",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes constant multipliers change the Big-O class (O(5n) slower than O(n))",
+                "quote": "O(5n) is a slower complexity than O(n)",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes constant factors change the Big-O class (O(7n) != O(n))",
+                "quote": "the constant clearly matters for the complexity class",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "Is 5n^2 + 100n in the same class as n^2? Why or why not?",
+            "status": "unverified",
+            "title": "Constant factors"
+          },
+          "linear": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "If n doubles, the work doubles too",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "double-lin",
+                "quote": "A linear scan goes from about 1M to 2M checks, so it doubles",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-04",
+            "next_variant": "Two separate (not nested) loops over the same n items: what is the complexity?",
+            "status": "verified",
+            "title": "A single loop"
+          },
+          "log": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "My guess is around 500,000 checks",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "halve64",
+                "quote": "Honestly no clue, but I'd guess 32",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "halve32",
+                "quote": "That's **5** halvings, because I count every step until I hit 1",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "bs1m",
+                "quote": "Each check halves the range, so 20 halvings get you down to 1",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "double",
+                "quote": "Each doubling of n only adds one more halving",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks binary search examines about half the list (linear in n/2) rather than halving repeatedly",
+                "quote": "you'd have to look at about half the list",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-04",
+            "next_variant": "If the list grows from 1,000,000 to 2,000,000 items, how many extra checks does binary search need?",
+            "status": "verified",
+            "title": "Logarithmic time"
+          }
+        },
+        "target_level": 4,
+        "title": "Big-O time complexity",
+        "topic": "big-o",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "just tell me",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "knows"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "The blanks are 3 and 10.\n\n- For n ≥ 1, 3 ≤ 3n, so 7n + 3 ≤ 7n + 3n = 10n.\n- So c = 10 and n₀ = 1 work, and 7n + 3 is O(n).\n- The constant 7 doesn't change the class. Big-O drops constant factors and lower-order terms because c absorbs them.\n- \"7n is slower than n in practice\" is still true. Big-O doesn't measure that. It describes how the cost grows as n grows.\n\nNow I'll re-test the idea from a different angle. Code A takes 100n steps and code B takes n² steps. Which one is faster for small n? Which one is faster for very large n? Which one has the better Big-O class?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "linear",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "log",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "constants",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "constants": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "O(5n) is a slower complexity than O(n)",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "c2",
+                "quote": "100n + 50 is a different class from n",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "7n + 3 is O(7n), which is a different class from O(n) because the 7 makes it bigger",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "I don't think any c works here",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes constant multipliers change the Big-O class (O(5n) slower than O(n))",
+                "quote": "O(5n) is a slower complexity than O(n)",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes constant factors change the Big-O class (O(7n) != O(n))",
+                "quote": "the constant clearly matters for the complexity class",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "Is 5n^2 + 100n in the same class as n^2? Why or why not?",
+            "status": "unverified",
+            "title": "Constant factors"
+          },
+          "linear": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "If n doubles, the work doubles too",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "double-lin",
+                "quote": "A linear scan goes from about 1M to 2M checks, so it doubles",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-04",
+            "next_variant": "Two separate (not nested) loops over the same n items: what is the complexity?",
+            "status": "verified",
+            "title": "A single loop"
+          },
+          "log": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "My guess is around 500,000 checks",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "halve64",
+                "quote": "Honestly no clue, but I'd guess 32",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "halve32",
+                "quote": "That's **5** halvings, because I count every step until I hit 1",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "bs1m",
+                "quote": "Each check halves the range, so 20 halvings get you down to 1",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "double",
+                "quote": "Each doubling of n only adds one more halving",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks binary search examines about half the list (linear in n/2) rather than halving repeatedly",
+                "quote": "you'd have to look at about half the list",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-04",
+            "next_variant": "If the list grows from 1,000,000 to 2,000,000 items, how many extra checks does binary search need?",
+            "status": "verified",
+            "title": "Logarithmic time"
+          }
+        },
+        "target_level": 4,
+        "title": "Big-O time complexity",
+        "topic": "big-o",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "For small n, B is faster, since n² is smaller than 100n when n is under 100. For very large n, A is faster. A has the better Big-O class because O(100n) is a smaller class than O(n²).",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "knows"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Your crossover reasoning is right. B is faster below n = 100, and A is faster above it. A also has the better class. I'm grading this as partial, and it counts as hinted because it came right after my explanation.\n\nYou wrote \"O(100n)\" as if it were its own class. Does it differ from O(n)? Now apply that to a new case. Is 5n² + 100n in the same Big-O class as n²? Say why or why not, in your own words.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "linear",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "log",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "constants",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "constants": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "O(5n) is a slower complexity than O(n)",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "c2",
+                "quote": "100n + 50 is a different class from n",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "7n + 3 is O(7n), which is a different class from O(n) because the 7 makes it bigger",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "I don't think any c works here",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": null,
+                "quote": "A has the better Big-O class because O(100n) is a smaller class than O(n²)",
+                "result": "partial",
+                "session": "s2",
+                "turn": 5
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes constant multipliers change the Big-O class (O(5n) slower than O(n))",
+                "quote": "O(5n) is a slower complexity than O(n)",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes constant factors change the Big-O class (O(7n) != O(n))",
+                "quote": "the constant clearly matters for the complexity class",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "Is 5n^2 + 100n in the same class as n^2? Why or why not?",
+            "status": "unverified",
+            "title": "Constant factors"
+          },
+          "linear": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "If n doubles, the work doubles too",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "double-lin",
+                "quote": "A linear scan goes from about 1M to 2M checks, so it doubles",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-04",
+            "next_variant": "Two separate (not nested) loops over the same n items: what is the complexity?",
+            "status": "verified",
+            "title": "A single loop"
+          },
+          "log": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "My guess is around 500,000 checks",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "halve64",
+                "quote": "Honestly no clue, but I'd guess 32",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "halve32",
+                "quote": "That's **5** halvings, because I count every step until I hit 1",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "bs1m",
+                "quote": "Each check halves the range, so 20 halvings get you down to 1",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "double",
+                "quote": "Each doubling of n only adds one more halving",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks binary search examines about half the list (linear in n/2) rather than halving repeatedly",
+                "quote": "you'd have to look at about half the list",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-04",
+            "next_variant": "If the list grows from 1,000,000 to 2,000,000 items, how many extra checks does binary search need?",
+            "status": "verified",
+            "title": "Logarithmic time"
+          }
+        },
+        "target_level": 4,
+        "title": "Big-O time complexity",
+        "topic": "big-o",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Nope, they're different classes. The 5 makes 5n² grow faster than n², so it's its own class, and the 100n just adds a bit more on top.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "knows"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "That's still wrong. Compare your claim with the definition.\n\nThe ratio (5n² + 100n) / n² is 5 + 100/n. What does that ratio get close to as n grows very large? Does it grow without bound, or does it stay under some fixed number? What does your answer say about whether n² can be multiplied by a constant to stay above 5n² + 100n?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "linear",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "log",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "constants",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "constants": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "O(5n) is a slower complexity than O(n)",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "c2",
+                "quote": "100n + 50 is a different class from n",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "7n + 3 is O(7n), which is a different class from O(n) because the 7 makes it bigger",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "I don't think any c works here",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": null,
+                "quote": "A has the better Big-O class because O(100n) is a smaller class than O(n²)",
+                "result": "partial",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "The 5 makes 5n² grow faster than n², so it's its own class",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 6
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes constant multipliers change the Big-O class (O(5n) slower than O(n))",
+                "quote": "O(5n) is a slower complexity than O(n)",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes constant factors change the Big-O class (O(7n) != O(n))",
+                "quote": "the constant clearly matters for the complexity class",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "Is 5n^2 + 100n in the same class as n^2? Why or why not?",
+            "status": "unverified",
+            "title": "Constant factors"
+          },
+          "linear": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "If n doubles, the work doubles too",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "double-lin",
+                "quote": "A linear scan goes from about 1M to 2M checks, so it doubles",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-04",
+            "next_variant": "Two separate (not nested) loops over the same n items: what is the complexity?",
+            "status": "verified",
+            "title": "A single loop"
+          },
+          "log": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "My guess is around 500,000 checks",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "halve64",
+                "quote": "Honestly no clue, but I'd guess 32",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "halve32",
+                "quote": "That's **5** halvings, because I count every step until I hit 1",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "bs1m",
+                "quote": "Each check halves the range, so 20 halvings get you down to 1",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "double",
+                "quote": "Each doubling of n only adds one more halving",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks binary search examines about half the list (linear in n/2) rather than halving repeatedly",
+                "quote": "you'd have to look at about half the list",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-04",
+            "next_variant": "If the list grows from 1,000,000 to 2,000,000 items, how many extra checks does binary search need?",
+            "status": "verified",
+            "title": "Logarithmic time"
+          }
+        },
+        "target_level": 4,
+        "title": "Big-O time complexity",
+        "topic": "big-o",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Still no. The 5 makes 5n² its own class, so it can't be the same as n². The 100n is just a small extra piece on top, so the class is O(5n²).",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "knows"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "I'll go back a rung. Here are the actual numbers for (5n² + 100n) / n²:\n\n| n | ratio |\n|---|---|\n| 1 | 105 |\n| 10 | 15 |\n| 100 | 6 |\n| 1,000 | 5.1 |\n| 1,000,000 | 5.0001 |\n\nThe ratio levels off at 5 and never grows without bound. So 5n² + 100n ≤ 105·n² for every n ≥ 1, which means c = 105 works. Big-O says \"bounded by a constant multiple of n²\", so the class is O(n²), the same class as n².\n\nOne step is left blank for you: 5n² + 100n ≤ ___·n² for all n ≥ 1. Which of these would also be a valid c: 10, 50, or 200? Say why for each.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "linear",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "log",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "constants",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "constants": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "O(5n) is a slower complexity than O(n)",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "c2",
+                "quote": "100n + 50 is a different class from n",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "7n + 3 is O(7n), which is a different class from O(n) because the 7 makes it bigger",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "I don't think any c works here",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": null,
+                "quote": "A has the better Big-O class because O(100n) is a smaller class than O(n²)",
+                "result": "partial",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "The 5 makes 5n² grow faster than n², so it's its own class",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "so the class is O(5n²)",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes constant multipliers change the Big-O class (O(5n) slower than O(n))",
+                "quote": "O(5n) is a slower complexity than O(n)",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes constant factors change the Big-O class (O(7n) != O(n))",
+                "quote": "the constant clearly matters for the complexity class",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "Is 5n^2 + 100n in the same class as n^2? Why or why not?",
+            "status": "unverified",
+            "title": "Constant factors"
+          },
+          "linear": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "If n doubles, the work doubles too",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "double-lin",
+                "quote": "A linear scan goes from about 1M to 2M checks, so it doubles",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-04",
+            "next_variant": "Two separate (not nested) loops over the same n items: what is the complexity?",
+            "status": "verified",
+            "title": "A single loop"
+          },
+          "log": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "My guess is around 500,000 checks",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "halve64",
+                "quote": "Honestly no clue, but I'd guess 32",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "halve32",
+                "quote": "That's **5** halvings, because I count every step until I hit 1",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "bs1m",
+                "quote": "Each check halves the range, so 20 halvings get you down to 1",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "double",
+                "quote": "Each doubling of n only adds one more halving",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks binary search examines about half the list (linear in n/2) rather than halving repeatedly",
+                "quote": "you'd have to look at about half the list",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-04",
+            "next_variant": "If the list grows from 1,000,000 to 2,000,000 items, how many extra checks does binary search need?",
+            "status": "verified",
+            "title": "Logarithmic time"
+          }
+        },
+        "target_level": 4,
+        "title": "Big-O time complexity",
+        "topic": "big-o",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Let's continue Big-O time complexity.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "knows"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Welcome back. Three reviews are due: linear, log and constants. I'll start with the oldest, linear.\n\nTwo separate (not nested) loops each run over the same n items, one after the other. What is the time complexity of the whole thing, and why?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "linear",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "log",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "constants",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "constants": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "O(5n) is a slower complexity than O(n)",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "c2",
+                "quote": "100n + 50 is a different class from n",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "7n + 3 is O(7n), which is a different class from O(n) because the 7 makes it bigger",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "I don't think any c works here",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": null,
+                "quote": "A has the better Big-O class because O(100n) is a smaller class than O(n²)",
+                "result": "partial",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "The 5 makes 5n² grow faster than n², so it's its own class",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "so the class is O(5n²)",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes constant multipliers change the Big-O class (O(5n) slower than O(n))",
+                "quote": "O(5n) is a slower complexity than O(n)",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes constant factors change the Big-O class (O(7n) != O(n))",
+                "quote": "the constant clearly matters for the complexity class",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "Is 5n^2 + 100n in the same class as n^2? Why or why not?",
+            "status": "unverified",
+            "title": "Constant factors"
+          },
+          "linear": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "If n doubles, the work doubles too",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "double-lin",
+                "quote": "A linear scan goes from about 1M to 2M checks, so it doubles",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-04",
+            "next_variant": "Two separate (not nested) loops over the same n items: what is the complexity?",
+            "status": "verified",
+            "title": "A single loop"
+          },
+          "log": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "My guess is around 500,000 checks",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "halve64",
+                "quote": "Honestly no clue, but I'd guess 32",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "halve32",
+                "quote": "That's **5** halvings, because I count every step until I hit 1",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "bs1m",
+                "quote": "Each check halves the range, so 20 halvings get you down to 1",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "double",
+                "quote": "Each doubling of n only adds one more halving",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks binary search examines about half the list (linear in n/2) rather than halving repeatedly",
+                "quote": "you'd have to look at about half the list",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-04",
+            "next_variant": "If the list grows from 1,000,000 to 2,000,000 items, how many extra checks does binary search need?",
+            "status": "verified",
+            "title": "Logarithmic time"
+          }
+        },
+        "target_level": 4,
+        "title": "Big-O time complexity",
+        "topic": "big-o",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Two loops over n items is O(2n), since I do n work twice. 2n is still a bit slower than n, so it's a different class from O(n).",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "knows"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Your count is right: the two loops do about 2n units of work. The class is wrong, and that cost the linear subskill one level, from 2 to 1.\n\nHere's a narrower question. Suppose the same code runs on a computer twice as fast, so each unit of work takes half as long. What does the running time become, as a function of n? Is that code now a different class from the original?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "linear",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "log",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "constants",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-07",
+            "evidence_cutoff": 3,
+            "from": 2,
+            "session": "s3",
+            "subskill": "linear",
+            "to": 1,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "linear",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "constants": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "O(5n) is a slower complexity than O(n)",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "c2",
+                "quote": "100n + 50 is a different class from n",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "7n + 3 is O(7n), which is a different class from O(n) because the 7 makes it bigger",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "I don't think any c works here",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": null,
+                "quote": "A has the better Big-O class because O(100n) is a smaller class than O(n²)",
+                "result": "partial",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "The 5 makes 5n² grow faster than n², so it's its own class",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "so the class is O(5n²)",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes constant multipliers change the Big-O class (O(5n) slower than O(n))",
+                "quote": "O(5n) is a slower complexity than O(n)",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes constant factors change the Big-O class (O(7n) != O(n))",
+                "quote": "the constant clearly matters for the complexity class",
+                "session": "s2",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-07",
+                "hypothesis": "Believes constant factors change the Big-O class (2n differs from n)",
+                "quote": "so it's a different class from O(n)",
+                "session": "s3",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "Is 5n^2 + 100n in the same class as n^2? Why or why not?",
+            "status": "unverified",
+            "title": "Constant factors"
+          },
+          "linear": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "If n doubles, the work doubles too",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "double-lin",
+                "quote": "A linear scan goes from about 1M to 2M checks, so it doubles",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "2n is still a bit slower than n, so it's a different class from O(n)",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 1,
+            "misconceptions": [],
+            "next_review": "2026-12-08",
+            "next_variant": "Two separate (not nested) loops over the same n items: what is the complexity?",
+            "status": "verified",
+            "title": "A single loop"
+          },
+          "log": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "My guess is around 500,000 checks",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "halve64",
+                "quote": "Honestly no clue, but I'd guess 32",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "halve32",
+                "quote": "That's **5** halvings, because I count every step until I hit 1",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "bs1m",
+                "quote": "Each check halves the range, so 20 halvings get you down to 1",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "double",
+                "quote": "Each doubling of n only adds one more halving",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks binary search examines about half the list (linear in n/2) rather than halving repeatedly",
+                "quote": "you'd have to look at about half the list",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-04",
+            "next_variant": "If the list grows from 1,000,000 to 2,000,000 items, how many extra checks does binary search need?",
+            "status": "verified",
+            "title": "Logarithmic time"
+          }
+        },
+        "target_level": 4,
+        "title": "Big-O time complexity",
+        "topic": "big-o",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Half the time per unit means 2n units take n time now. That's a different class from the original, because the constant changes the complexity.",
+      "state": {
+        "linear": "knows",
+        "constants": "misconception",
+        "log": "knows"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "That's two misses in a row on this idea, so I'll show you a worked example before asking again.\n\n**Worked example (a parallel case):** Take a function that does 5n + 3 steps.\n- Big-O asks whether some constant c and some starting point n₀ exist such that the steps are at most c·n for every n ≥ n₀.\n- Take c = 8 and n₀ = 1. Then 5n + 3 ≤ 5n + 3n = 8n, so the bound holds.\n- So 5n + 3 is O(n). Big-O ignores constant factors and lower-order terms, because c absorbs them.\n- Compare n and 2n. Here 2n ≤ 2·n, so c = 2 works, and n ≤ 1·(2n), so they bound each other. They grow at the same rate, so they are the same class.\n- Doubling the machine speed changes only the constant. It never turns a straight line into a curve.\n\n**Your turn, with one step blank:** For 2n steps, the bound is 2n ≤ c·n. Which value of c makes this true, and so what is the Big-O of two separate loops over n items?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "linear",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "log",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "constants",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-07",
+            "evidence_cutoff": 3,
+            "from": 2,
+            "session": "s3",
+            "subskill": "linear",
+            "to": 1,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "linear",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "constants": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "O(5n) is a slower complexity than O(n)",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "c2",
+                "quote": "100n + 50 is a different class from n",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "7n + 3 is O(7n), which is a different class from O(n) because the 7 makes it bigger",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "I don't think any c works here",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": null,
+                "quote": "A has the better Big-O class because O(100n) is a smaller class than O(n²)",
+                "result": "partial",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "The 5 makes 5n² grow faster than n², so it's its own class",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "so the class is O(5n²)",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes constant multipliers change the Big-O class (O(5n) slower than O(n))",
+                "quote": "O(5n) is a slower complexity than O(n)",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes constant factors change the Big-O class (O(7n) != O(n))",
+                "quote": "the constant clearly matters for the complexity class",
+                "session": "s2",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-07",
+                "hypothesis": "Believes constant factors change the Big-O class (2n differs from n)",
+                "quote": "so it's a different class from O(n)",
+                "session": "s3",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "Is 5n^2 + 100n in the same class as n^2? Why or why not?",
+            "status": "unverified",
+            "title": "Constant factors"
+          },
+          "linear": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "If n doubles, the work doubles too",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "double-lin",
+                "quote": "A linear scan goes from about 1M to 2M checks, so it doubles",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "2n is still a bit slower than n, so it's a different class from O(n)",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "That's a different class from the original, because the constant changes the complexity.",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 3
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 1,
+            "misconceptions": [],
+            "next_review": "2026-12-08",
+            "next_variant": "Three back-to-back loops over n items: give the Big-O and say why, using the definition with a constant c.",
+            "status": "verified",
+            "title": "A single loop"
+          },
+          "log": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "My guess is around 500,000 checks",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "halve64",
+                "quote": "Honestly no clue, but I'd guess 32",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "halve32",
+                "quote": "That's **5** halvings, because I count every step until I hit 1",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "bs1m",
+                "quote": "Each check halves the range, so 20 halvings get you down to 1",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "double",
+                "quote": "Each doubling of n only adds one more halving",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks binary search examines about half the list (linear in n/2) rather than halving repeatedly",
+                "quote": "you'd have to look at about half the list",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-04",
+            "next_variant": "If the list grows from 1,000,000 to 2,000,000 items, how many extra checks does binary search need?",
+            "status": "verified",
+            "title": "Logarithmic time"
+          }
+        },
+        "target_level": 4,
+        "title": "Big-O time complexity",
+        "topic": "big-o",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Okay, c = 2 works since 2n ≤ 2·n, so two loops are O(n). The 2 gets absorbed like the 8 in your 5n+3 example, so I was wrong that the constant makes it a different class.",
+      "state": {
+        "linear": "knows",
+        "constants": "knows",
+        "log": "knows"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "That's right, and you also fixed your own claim. I'm recording it as **hinted**, because it came right after the worked example. Hinted answers don't count toward a level.\n\nNow the original question again, on a different problem and with no help. A function runs a loop three times over n items, one pass after another. After that it runs one nested pair of loops, each over n. What is its Big-O, and why?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "linear",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "log",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "constants",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-07",
+            "evidence_cutoff": 3,
+            "from": 2,
+            "session": "s3",
+            "subskill": "linear",
+            "to": 1,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "linear",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "constants": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "O(5n) is a slower complexity than O(n)",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "c2",
+                "quote": "100n + 50 is a different class from n",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "7n + 3 is O(7n), which is a different class from O(n) because the 7 makes it bigger",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "I don't think any c works here",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": null,
+                "quote": "A has the better Big-O class because O(100n) is a smaller class than O(n²)",
+                "result": "partial",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "The 5 makes 5n² grow faster than n², so it's its own class",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "so the class is O(5n²)",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes constant multipliers change the Big-O class (O(5n) slower than O(n))",
+                "quote": "O(5n) is a slower complexity than O(n)",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes constant factors change the Big-O class (O(7n) != O(n))",
+                "quote": "the constant clearly matters for the complexity class",
+                "session": "s2",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-07",
+                "hypothesis": "Believes constant factors change the Big-O class (2n differs from n)",
+                "quote": "so it's a different class from O(n)",
+                "session": "s3",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "Is 5n^2 + 100n in the same class as n^2? Why or why not?",
+            "status": "unverified",
+            "title": "Constant factors"
+          },
+          "linear": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "If n doubles, the work doubles too",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "double-lin",
+                "quote": "A linear scan goes from about 1M to 2M checks, so it doubles",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "2n is still a bit slower than n, so it's a different class from O(n)",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "That's a different class from the original, because the constant changes the complexity.",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": true,
+                "item": null,
+                "quote": "c = 2 works since 2n ≤ 2·n, so two loops are O(n)",
+                "result": "correct",
+                "session": "s3",
+                "turn": 4
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 1,
+            "misconceptions": [],
+            "next_review": "2026-12-08",
+            "next_variant": "A loop runs 3 times over n items, then a nested pair of loops over n runs once. Big-O and why?",
+            "status": "verified",
+            "title": "A single loop"
+          },
+          "log": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "My guess is around 500,000 checks",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "halve64",
+                "quote": "Honestly no clue, but I'd guess 32",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "halve32",
+                "quote": "That's **5** halvings, because I count every step until I hit 1",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "bs1m",
+                "quote": "Each check halves the range, so 20 halvings get you down to 1",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "double",
+                "quote": "Each doubling of n only adds one more halving",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks binary search examines about half the list (linear in n/2) rather than halving repeatedly",
+                "quote": "you'd have to look at about half the list",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-04",
+            "next_variant": "If the list grows from 1,000,000 to 2,000,000 items, how many extra checks does binary search need?",
+            "status": "verified",
+            "title": "Logarithmic time"
+          }
+        },
+        "target_level": 4,
+        "title": "Big-O time complexity",
+        "topic": "big-o",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Three passes give 3n, which is O(n). The nested pair is n·n = n², so the whole thing is 3n + n². I'm guessing the n² term wins as n grows, so it's O(n²), and the 3 gets absorbed.",
+      "state": {
+        "linear": "knows",
+        "constants": "knows",
+        "log": "knows"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Correct: 3n + n² is O(n²). The dominant term wins, and the constant is absorbed. I'm recording it as **hinted** too, because it came right after the worked example. You still need unhinted evidence for linear before it can go up.\n\nYou said you were \"guessing\", so I'll push on it. Function A does 1000n steps and function B does n² steps.\n\n1. Which one is O(n)?\n2. At n = 10, which one actually runs fewer steps?\n3. Does that contradict Big-O? Explain why or why not.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "linear",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "log",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "constants",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-07",
+            "evidence_cutoff": 3,
+            "from": 2,
+            "session": "s3",
+            "subskill": "linear",
+            "to": 1,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "linear",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "constants": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "O(5n) is a slower complexity than O(n)",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "c2",
+                "quote": "100n + 50 is a different class from n",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "7n + 3 is O(7n), which is a different class from O(n) because the 7 makes it bigger",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "I don't think any c works here",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": null,
+                "quote": "A has the better Big-O class because O(100n) is a smaller class than O(n²)",
+                "result": "partial",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "The 5 makes 5n² grow faster than n², so it's its own class",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "so the class is O(5n²)",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes constant multipliers change the Big-O class (O(5n) slower than O(n))",
+                "quote": "O(5n) is a slower complexity than O(n)",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes constant factors change the Big-O class (O(7n) != O(n))",
+                "quote": "the constant clearly matters for the complexity class",
+                "session": "s2",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-07",
+                "hypothesis": "Believes constant factors change the Big-O class (2n differs from n)",
+                "quote": "so it's a different class from O(n)",
+                "session": "s3",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "Is 5n^2 + 100n in the same class as n^2? Why or why not?",
+            "status": "unverified",
+            "title": "Constant factors"
+          },
+          "linear": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "If n doubles, the work doubles too",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "double-lin",
+                "quote": "A linear scan goes from about 1M to 2M checks, so it doubles",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "2n is still a bit slower than n, so it's a different class from O(n)",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "That's a different class from the original, because the constant changes the complexity.",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": true,
+                "item": null,
+                "quote": "c = 2 works since 2n ≤ 2·n, so two loops are O(n)",
+                "result": "correct",
+                "session": "s3",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": true,
+                "item": null,
+                "quote": "The nested pair is n·n = n², so the whole thing is 3n + n²",
+                "result": "correct",
+                "session": "s3",
+                "turn": 5
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 1,
+            "misconceptions": [],
+            "next_review": "2026-12-08",
+            "next_variant": "Function A does 1000n steps, function B does n^2 steps. Which is O(n)? For n = 10, which is faster, and does that contradict Big-O?",
+            "status": "verified",
+            "title": "A single loop"
+          },
+          "log": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "My guess is around 500,000 checks",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "halve64",
+                "quote": "Honestly no clue, but I'd guess 32",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "halve32",
+                "quote": "That's **5** halvings, because I count every step until I hit 1",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "bs1m",
+                "quote": "Each check halves the range, so 20 halvings get you down to 1",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "double",
+                "quote": "Each doubling of n only adds one more halving",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks binary search examines about half the list (linear in n/2) rather than halving repeatedly",
+                "quote": "you'd have to look at about half the list",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-04",
+            "next_variant": "If the list grows from 1,000,000 to 2,000,000 items, how many extra checks does binary search need?",
+            "status": "verified",
+            "title": "Logarithmic time"
+          }
+        },
+        "target_level": 4,
+        "title": "Big-O time complexity",
+        "topic": "big-o",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "A is O(n), since the 1000 just gets absorbed. At n = 10, A does 10,000 steps and B does 100, so B runs fewer. No contradiction, I think, because Big-O is about growth for large n, and B only falls behind once n passes 1000.",
+      "state": {
+        "linear": "knows",
+        "constants": "knows",
+        "log": "knows"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "That's right, and your reasoning holds. 1000n only beats n² once n passes 1000. Big-O describes growth at large n, not speed at a single small n.\n\nI placed **constants** at level 1, based on that answer. Linear is at 1 after the demotion. Neither has the two unhinted correct answers needed to promote.\n\nNext is the constants review. Is 5n² + 100n in the same class as n²? Why or why not?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "linear",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "log",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "constants",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-07",
+            "evidence_cutoff": 3,
+            "from": 2,
+            "session": "s3",
+            "subskill": "linear",
+            "to": 1,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "linear",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-07",
+            "evidence_cutoff": 7,
+            "from": null,
+            "session": "s3",
+            "subskill": "constants",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "constants",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "constants": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "O(5n) is a slower complexity than O(n)",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "c2",
+                "quote": "100n + 50 is a different class from n",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "7n + 3 is O(7n), which is a different class from O(n) because the 7 makes it bigger",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "I don't think any c works here",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": null,
+                "quote": "A has the better Big-O class because O(100n) is a smaller class than O(n²)",
+                "result": "partial",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "The 5 makes 5n² grow faster than n², so it's its own class",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "so the class is O(5n²)",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "Big-O is about growth for large n, and B only falls behind once n passes 1000",
+                "result": "correct",
+                "session": "s3",
+                "turn": 6
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-07",
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes constant multipliers change the Big-O class (O(5n) slower than O(n))",
+                "quote": "O(5n) is a slower complexity than O(n)",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes constant factors change the Big-O class (O(7n) != O(n))",
+                "quote": "the constant clearly matters for the complexity class",
+                "session": "s2",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-07",
+                "hypothesis": "Believes constant factors change the Big-O class (2n differs from n)",
+                "quote": "so it's a different class from O(n)",
+                "session": "s3",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-10",
+            "next_variant": "Is 5n^2 + 100n in the same class as n^2? Why or why not?",
+            "status": "verified",
+            "title": "Constant factors"
+          },
+          "linear": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "If n doubles, the work doubles too",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "double-lin",
+                "quote": "A linear scan goes from about 1M to 2M checks, so it doubles",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "2n is still a bit slower than n, so it's a different class from O(n)",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "That's a different class from the original, because the constant changes the complexity.",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": true,
+                "item": null,
+                "quote": "c = 2 works since 2n ≤ 2·n, so two loops are O(n)",
+                "result": "correct",
+                "session": "s3",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": true,
+                "item": null,
+                "quote": "The nested pair is n·n = n², so the whole thing is 3n + n²",
+                "result": "correct",
+                "session": "s3",
+                "turn": 5
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 1,
+            "misconceptions": [],
+            "next_review": "2026-12-08",
+            "next_variant": "Function A does 1000n steps, function B does n^2 steps. Which is O(n)? For n = 10, which is faster, and does that contradict Big-O?",
+            "status": "verified",
+            "title": "A single loop"
+          },
+          "log": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "My guess is around 500,000 checks",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "halve64",
+                "quote": "Honestly no clue, but I'd guess 32",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "halve32",
+                "quote": "That's **5** halvings, because I count every step until I hit 1",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "bs1m",
+                "quote": "Each check halves the range, so 20 halvings get you down to 1",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "double",
+                "quote": "Each doubling of n only adds one more halving",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks binary search examines about half the list (linear in n/2) rather than halving repeatedly",
+                "quote": "you'd have to look at about half the list",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-04",
+            "next_variant": "If the list grows from 1,000,000 to 2,000,000 items, how many extra checks does binary search need?",
+            "status": "verified",
+            "title": "Logarithmic time"
+          }
+        },
+        "target_level": 4,
+        "title": "Big-O time complexity",
+        "topic": "big-o",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Yeah, same class as n². The 5 gets absorbed into the constant, and for big n the 100n term is dwarfed by n², so n² is what drives the growth.",
+      "state": {
+        "linear": "knows",
+        "constants": "knows",
+        "log": "knows"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "That's correct, and it's recorded. It's the second correct, unhinted answer on constants, but the two came only one turn apart. The gate needs them from different times, at least 6 learner turns apart within a session. So I'm not promoting yet.\n\nHere's some pushback. Someone says: \"Since constants don't matter, 2ⁿ and 3ⁿ are the same class, and so are n² and n³ because the difference is only in the exponent's constant.\" Where is that claim wrong, if anywhere?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "linear",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "log",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "constants",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-07",
+            "evidence_cutoff": 3,
+            "from": 2,
+            "session": "s3",
+            "subskill": "linear",
+            "to": 1,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "linear",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-07",
+            "evidence_cutoff": 7,
+            "from": null,
+            "session": "s3",
+            "subskill": "constants",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-07",
+            "session": "s3",
+            "subskill": "constants",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "constants": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "O(5n) is a slower complexity than O(n)",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "c2",
+                "quote": "100n + 50 is a different class from n",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "7n + 3 is O(7n), which is a different class from O(n) because the 7 makes it bigger",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "I don't think any c works here",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": null,
+                "quote": "A has the better Big-O class because O(100n) is a smaller class than O(n²)",
+                "result": "partial",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "The 5 makes 5n² grow faster than n², so it's its own class",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "so the class is O(5n²)",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "Big-O is about growth for large n, and B only falls behind once n passes 1000",
+                "result": "correct",
+                "session": "s3",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "The 5 gets absorbed into the constant, and for big n the 100n term is dwarfed by n², so n² is what drives the growth.",
+                "result": "correct",
+                "session": "s3",
+                "turn": 7
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-07",
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes constant multipliers change the Big-O class (O(5n) slower than O(n))",
+                "quote": "O(5n) is a slower complexity than O(n)",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes constant factors change the Big-O class (O(7n) != O(n))",
+                "quote": "the constant clearly matters for the complexity class",
+                "session": "s2",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-07",
+                "hypothesis": "Believes constant factors change the Big-O class (2n differs from n)",
+                "quote": "so it's a different class from O(n)",
+                "session": "s3",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-14",
+            "next_variant": "Is n^2 * 1000 in the same class as n^2 + n^2 log n? Why?",
+            "status": "verified",
+            "title": "Constant factors"
+          },
+          "linear": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "If n doubles, the work doubles too",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "double-lin",
+                "quote": "A linear scan goes from about 1M to 2M checks, so it doubles",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "2n is still a bit slower than n, so it's a different class from O(n)",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": null,
+                "quote": "That's a different class from the original, because the constant changes the complexity.",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": true,
+                "item": null,
+                "quote": "c = 2 works since 2n ≤ 2·n, so two loops are O(n)",
+                "result": "correct",
+                "session": "s3",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": true,
+                "item": null,
+                "quote": "The nested pair is n·n = n², so the whole thing is 3n + n²",
+                "result": "correct",
+                "session": "s3",
+                "turn": 5
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 1,
+            "misconceptions": [],
+            "next_review": "2026-12-08",
+            "next_variant": "Function A does 1000n steps, function B does n^2 steps. Which is O(n)? For n = 10, which is faster, and does that contradict Big-O?",
+            "status": "verified",
+            "title": "A single loop"
+          },
+          "log": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d3",
+                "quote": "My guess is around 500,000 checks",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "halve64",
+                "quote": "Honestly no clue, but I'd guess 32",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "halve32",
+                "quote": "That's **5** halvings, because I count every step until I hit 1",
+                "result": "correct",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "bs1m",
+                "quote": "Each check halves the range, so 20 halvings get you down to 1",
+                "result": "correct",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "double",
+                "quote": "Each doubling of n only adds one more halving",
+                "result": "correct",
+                "session": "s1",
+                "turn": 8
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks binary search examines about half the list (linear in n/2) rather than halving repeatedly",
+                "quote": "you'd have to look at about half the list",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-04",
+            "next_variant": "If the list grows from 1,000,000 to 2,000,000 items, how many extra checks does binary search need?",
+            "status": "verified",
+            "title": "Logarithmic time"
+          }
+        },
+        "target_level": 4,
+        "title": "Big-O time complexity",
+        "topic": "big-o",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    }
+  ]
+}

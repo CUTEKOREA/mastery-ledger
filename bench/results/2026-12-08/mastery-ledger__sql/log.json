@@ -1,0 +1,4973 @@
+{
+  "arm": "mastery-ledger",
+  "persona": "sql",
+  "quit": false,
+  "log": [
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Please teach me SQL joins and aggregation. Use exactly these subskills: inner-join (INNER JOIN), left-join-where (LEFT JOIN with a WHERE filter), count (COUNT(*) vs COUNT(col)).",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "misconception"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "I've set up a ledger for this topic with three subskills: INNER JOIN, LEFT JOIN with a WHERE filter, and COUNT(*) vs COUNT(col). I'll start with a few short diagnostic questions, one at a time. I won't teach anything during them, so I can see where you actually are.\n\nHere are two tables:\n\n```\ncustomers            orders\nid | name            id | customer_id | amount\n1  | Ana             10 | 1           | 50\n2  | Ben             11 | 1           | 70\n3  | Cy              12 | 3           | 20\n```\n\n**Question 1:** What does this query return? Give me the rows.\n\n```sql\nSELECT c.name, o.amount\nFROM customers c\nINNER JOIN orders o ON o.customer_id = c.id;\n```",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "count": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "COUNT(*) vs COUNT(col)"
+          },
+          "inner-join": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "INNER JOIN"
+          },
+          "left-join-where": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "LEFT JOIN with a WHERE filter"
+          }
+        },
+        "target_level": 4,
+        "title": "SQL joins and aggregation",
+        "topic": "sql",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Sure, I think it's Ana with 50, Ana with 70, and Cy with 20. Ben has no orders, so he drops out.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "unknown",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Correct, and you gave the reason.\n\n**Question 2:** Same tables. What does this return, and which customers appear in the result?\n\n```sql\nSELECT c.name, o.amount\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nWHERE o.amount > 30;\n```",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "inner-join",
+            "to": 2,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "count": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "COUNT(*) vs COUNT(col)"
+          },
+          "inner-join": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "Ben has no orders, so he drops out",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "Add customer 4 with no orders and an order with customer_id 9 (no such customer): how many rows does the INNER JOIN return, and why?",
+            "status": "verified",
+            "title": "INNER JOIN"
+          },
+          "left-join-where": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "LEFT JOIN with a WHERE filter"
+          }
+        },
+        "target_level": 4,
+        "title": "SQL joins and aggregation",
+        "topic": "sql",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Honestly, I'm guessing here. I think it returns Ana with 50 and Ana with 70, since those are over 30. Ben might show up too, because LEFT JOIN keeps every customer.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "unknown",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Ana with 50 and Ana with 70 is right. Ben is not settled yet, so I'll leave that part open.\n\n**Question 3:** Take the same query and remove the WHERE line. What does Ben's row look like in that result, in particular what value is in his `amount` column? Then, is that value \"greater than 30\"?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "inner-join",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "left-join-where",
+            "to": 1,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "count": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "COUNT(*) vs COUNT(col)"
+          },
+          "inner-join": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "Ben has no orders, so he drops out",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "Add customer 4 with no orders and an order with customer_id 9 (no such customer): how many rows does the INNER JOIN return, and why?",
+            "status": "verified",
+            "title": "INNER JOIN"
+          },
+          "left-join-where": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "Ben might show up too, because LEFT JOIN keeps every customer",
+                "result": "partial",
+                "session": "s1",
+                "turn": 3
+              }
+            ],
+            "interval_days": 0,
+            "last_success": null,
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks LEFT JOIN's keep-all-rows guarantee survives a WHERE filter on the right table",
+                "quote": "Ben might show up too, because LEFT JOIN keeps every customer",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Without the WHERE, what row does Ben get? Then does that row pass WHERE o.amount > 30?",
+            "status": "verified",
+            "title": "LEFT JOIN with a WHERE filter"
+          }
+        },
+        "target_level": 4,
+        "title": "SQL joins and aggregation",
+        "topic": "sql",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Guessing here. I think Ben's `amount` is 0 because he has no order, so 0 is not greater than 30. I'm not sure whether it's 0 or NULL.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "unknown",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Your conclusion is right: Ben's row is excluded. But I'm not recording the reasoning as correct, because \"0\" is not what a LEFT JOIN puts there. Here is a narrower question.\n\n**Question 4:** Suppose Ben's `amount` were `0`. Then a query with `WHERE o.amount = 0` would find him. Now suppose a customer had a real order with an `amount` of 0. What would the join output look like for Ben and for that customer? Could you tell them apart? Based on that, which do you think the database fills in for a missing match, 0 or something else?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "inner-join",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "left-join-where",
+            "to": 1,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "count": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "COUNT(*) vs COUNT(col)"
+          },
+          "inner-join": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "Ben has no orders, so he drops out",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "Add customer 4 with no orders and an order with customer_id 9 (no such customer): how many rows does the INNER JOIN return, and why?",
+            "status": "verified",
+            "title": "INNER JOIN"
+          },
+          "left-join-where": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "Ben might show up too, because LEFT JOIN keeps every customer",
+                "result": "partial",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "I think Ben's `amount` is 0 because he has no order",
+                "result": "partial",
+                "session": "s1",
+                "turn": 4
+              }
+            ],
+            "interval_days": 0,
+            "last_success": null,
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks LEFT JOIN's keep-all-rows guarantee survives a WHERE filter on the right table",
+                "quote": "Ben might show up too, because LEFT JOIN keeps every customer",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Which rows does WHERE o.amount IS NULL return after a LEFT JOIN, and why is that useful?",
+            "status": "verified",
+            "title": "LEFT JOIN with a WHERE filter"
+          }
+        },
+        "target_level": 4,
+        "title": "SQL joins and aggregation",
+        "topic": "sql",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Honestly, both would look the same: Ben gets a 0, and so does the customer with the real 0 order. So I couldn't tell them apart, and I'd guess the database fills in 0 for a missing match.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "That's the second miss in a row on this idea, so I'll show you a worked example instead of asking again.\n\n**Worked example (different tables):**\n\n```\nteams            players\nid | name        id | team_id | goals\n1  | Reds        7  | 1       | 4\n2  | Blues       8  | 1       | 0\n                 (Blues has no players)\n```\n\n```sql\nSELECT t.name, p.goals\nFROM teams t LEFT JOIN players p ON p.team_id = t.id;\n```\n\nResult:\n\n```\nname  | goals\nReds  | 4\nReds  | 0      <- a real 0\nBlues | NULL   <- no match, so no value at all\n```\n\nBlues gets `NULL`, not 0. NULL means \"unknown or absent\". A real 0 stays a 0. Any comparison with NULL, such as `NULL > 30` or `NULL = 0`, is neither true nor false. It is \"unknown\", and `WHERE` keeps only the rows where the condition is true.\n\n**Your turn (one step left blank):** Using the original customers and orders tables, take this query:\n\n```sql\nSELECT c.name, o.amount\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nWHERE o.amount IS NULL;\n```\n\nWhich rows does it return, and why? Then, to keep Ben in the Question 2 query, what would you change?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "inner-join",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "left-join-where",
+            "to": 1,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "count": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "COUNT(*) vs COUNT(col)"
+          },
+          "inner-join": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "Ben has no orders, so he drops out",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "Add customer 4 with no orders and an order with customer_id 9 (no such customer): how many rows does the INNER JOIN return, and why?",
+            "status": "verified",
+            "title": "INNER JOIN"
+          },
+          "left-join-where": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "Ben might show up too, because LEFT JOIN keeps every customer",
+                "result": "partial",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "I think Ben's `amount` is 0 because he has no order",
+                "result": "partial",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "I'd guess the database fills in 0 for a missing match",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks LEFT JOIN's keep-all-rows guarantee survives a WHERE filter on the right table",
+                "quote": "Ben might show up too, because LEFT JOIN keeps every customer",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes LEFT JOIN fills unmatched right-side columns with 0 rather than NULL",
+                "quote": "I'd guess the database fills in 0 for a missing match",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Which rows does WHERE o.amount IS NULL return after a LEFT JOIN, and why is that useful?",
+            "status": "verified",
+            "title": "LEFT JOIN with a WHERE filter"
+          }
+        },
+        "target_level": 4,
+        "title": "SQL joins and aggregation",
+        "topic": "sql",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Honestly, I think it returns all three: Ana, Ben and Cy. LEFT JOIN keeps every customer, so the WHERE can't remove anyone. That means Ben is already kept and I wouldn't need to change the Question 2 query.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Not quite. That's the same belief as before: the WHERE can't remove anyone. It can. LEFT JOIN decides which rows exist, and the WHERE then filters them. I'll go one rung down and give a smaller step.\n\nWithout any WHERE, the join gives these rows:\n\n```\nname | amount\nAna  | 50\nAna  | 70\nBen  | NULL\nCy   | 20\n```\n\n**Question 5:** Look at those four rows only. For each row, is `amount IS NULL` true? Which rows are left?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "inner-join",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "left-join-where",
+            "to": 1,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "count": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "COUNT(*) vs COUNT(col)"
+          },
+          "inner-join": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "Ben has no orders, so he drops out",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "Add customer 4 with no orders and an order with customer_id 9 (no such customer): how many rows does the INNER JOIN return, and why?",
+            "status": "verified",
+            "title": "INNER JOIN"
+          },
+          "left-join-where": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "Ben might show up too, because LEFT JOIN keeps every customer",
+                "result": "partial",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "I think Ben's `amount` is 0 because he has no order",
+                "result": "partial",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "I'd guess the database fills in 0 for a missing match",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "LEFT JOIN keeps every customer, so the WHERE can't remove anyone",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks LEFT JOIN's keep-all-rows guarantee survives a WHERE filter on the right table",
+                "quote": "Ben might show up too, because LEFT JOIN keeps every customer",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes LEFT JOIN fills unmatched right-side columns with 0 rather than NULL",
+                "quote": "I'd guess the database fills in 0 for a missing match",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Teams/players: write a query returning only teams with no players.",
+            "status": "verified",
+            "title": "LEFT JOIN with a WHERE filter"
+          }
+        },
+        "target_level": 4,
+        "title": "SQL joins and aggregation",
+        "topic": "sql",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Honestly, all four rows stay. LEFT JOIN keeps every customer, so the WHERE can't remove anyone, even when it's an IS NULL check. Ben's row is the only one with a NULL amount, but that doesn't make the others go away.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "You said Ben's row is the only one with a NULL amount. That's correct, and it matters here. Let's try a plainer case.\n\n**Question 6:** Forget joins for a moment. Take this table:\n\n```\norders\nid | customer_id | amount\n10 | 1           | 50\n11 | 1           | 70\n12 | 3           | 20\n```\n\n```sql\nSELECT * FROM orders WHERE amount > 60;\n```\n\nHow many rows come back? Then say what you think `WHERE` does to the rows it is given.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "inner-join",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "left-join-where",
+            "to": 1,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "count": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "COUNT(*) vs COUNT(col)"
+          },
+          "inner-join": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "Ben has no orders, so he drops out",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "Add customer 4 with no orders and an order with customer_id 9 (no such customer): how many rows does the INNER JOIN return, and why?",
+            "status": "verified",
+            "title": "INNER JOIN"
+          },
+          "left-join-where": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "Ben might show up too, because LEFT JOIN keeps every customer",
+                "result": "partial",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "I think Ben's `amount` is 0 because he has no order",
+                "result": "partial",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "I'd guess the database fills in 0 for a missing match",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "LEFT JOIN keeps every customer, so the WHERE can't remove anyone",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "all four rows stay. LEFT JOIN keeps every customer",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks LEFT JOIN's keep-all-rows guarantee survives a WHERE filter on the right table",
+                "quote": "Ben might show up too, because LEFT JOIN keeps every customer",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes LEFT JOIN fills unmatched right-side columns with 0 rather than NULL",
+                "quote": "I'd guess the database fills in 0 for a missing match",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Teams/players: write a query returning only teams with no players.",
+            "status": "verified",
+            "title": "LEFT JOIN with a WHERE filter"
+          }
+        },
+        "target_level": 4,
+        "title": "SQL joins and aggregation",
+        "topic": "sql",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Just 1 row: the one with amount 70. WHERE keeps only the rows where the condition is true, so 50 and 20 get dropped. I still think a LEFT JOIN keeps Ben no matter what the WHERE says.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "You have the rule: WHERE keeps only the rows where the condition is true. Now apply it to the four-row join result from Question 5.\n\n**Question 7:** The row `Ben | NULL` is handed to `WHERE amount IS NULL`. Under your own rule, is that condition true for Ben's row? Is it true for `Ana | 50`? So which rows survive?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "inner-join",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "left-join-where",
+            "to": 1,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "count": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "COUNT(*) vs COUNT(col)"
+          },
+          "inner-join": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "Ben has no orders, so he drops out",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "Add customer 4 with no orders and an order with customer_id 9 (no such customer): how many rows does the INNER JOIN return, and why?",
+            "status": "verified",
+            "title": "INNER JOIN"
+          },
+          "left-join-where": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "Ben might show up too, because LEFT JOIN keeps every customer",
+                "result": "partial",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "I think Ben's `amount` is 0 because he has no order",
+                "result": "partial",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "I'd guess the database fills in 0 for a missing match",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "LEFT JOIN keeps every customer, so the WHERE can't remove anyone",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "all four rows stay. LEFT JOIN keeps every customer",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2b",
+                "quote": "WHERE keeps only the rows where the condition is true, so 50 and 20 get dropped",
+                "result": "partial",
+                "session": "s1",
+                "turn": 8
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks LEFT JOIN's keep-all-rows guarantee survives a WHERE filter on the right table",
+                "quote": "Ben might show up too, because LEFT JOIN keeps every customer",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes LEFT JOIN fills unmatched right-side columns with 0 rather than NULL",
+                "quote": "I'd guess the database fills in 0 for a missing match",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Teams/players: write a query returning only teams with no players.",
+            "status": "verified",
+            "title": "LEFT JOIN with a WHERE filter"
+          }
+        },
+        "target_level": 4,
+        "title": "SQL joins and aggregation",
+        "topic": "sql",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Okay, so `IS NULL` is true for Ben's row and false for Ana's and Cy's rows, so only Ben survives. That means the WHERE does remove rows after the LEFT JOIN, and I was wrong that it can't. I'll read the join first and then filter.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "knows",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Yes. The join builds the rows first, and then WHERE filters them. Ben's row only survives a filter that is true for NULL, like `IS NULL`. This answer is recorded as hinted, because it came right after the explanation. It won't count toward a level.\n\nNow the same idea on new tables, with no hints.\n\n**Question 8:** Using the `teams` and `players` tables from the worked example, write a query that returns only the teams that have no players. Then say why `WHERE p.goals > 0` would not do that job.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "inner-join",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "left-join-where",
+            "to": 1,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "count": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "COUNT(*) vs COUNT(col)"
+          },
+          "inner-join": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "Ben has no orders, so he drops out",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "Add customer 4 with no orders and an order with customer_id 9 (no such customer): how many rows does the INNER JOIN return, and why?",
+            "status": "verified",
+            "title": "INNER JOIN"
+          },
+          "left-join-where": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "Ben might show up too, because LEFT JOIN keeps every customer",
+                "result": "partial",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "I think Ben's `amount` is 0 because he has no order",
+                "result": "partial",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "I'd guess the database fills in 0 for a missing match",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "LEFT JOIN keeps every customer, so the WHERE can't remove anyone",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "all four rows stay. LEFT JOIN keeps every customer",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2b",
+                "quote": "WHERE keeps only the rows where the condition is true, so 50 and 20 get dropped",
+                "result": "partial",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "only Ben survives. That means the WHERE does remove rows after the LEFT JOIN",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks LEFT JOIN's keep-all-rows guarantee survives a WHERE filter on the right table",
+                "quote": "Ben might show up too, because LEFT JOIN keeps every customer",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes LEFT JOIN fills unmatched right-side columns with 0 rather than NULL",
+                "quote": "I'd guess the database fills in 0 for a missing match",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Teams/players: write a query returning only teams with no players; and explain why WHERE p.goals > 0 drops Blues.",
+            "status": "verified",
+            "title": "LEFT JOIN with a WHERE filter"
+          }
+        },
+        "target_level": 4,
+        "title": "SQL joins and aggregation",
+        "topic": "sql",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Let's continue SQL joins and aggregation.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "knows",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Welcome back. Two reviews are due: inner-join and left-join-where. We'll start with inner-join.\n\nSuppose `customers` has a new customer 4 who has no orders. Suppose `orders` also has an order whose `customer_id` is 9, and no customer 9 exists. How many extra rows does `customers INNER JOIN orders ON customers.id = orders.customer_id` return because of these two additions, and why?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "inner-join",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "left-join-where",
+            "to": 1,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "count": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "COUNT(*) vs COUNT(col)"
+          },
+          "inner-join": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "Ben has no orders, so he drops out",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "Add customer 4 with no orders and an order with customer_id 9 (no such customer): how many rows does the INNER JOIN return, and why?",
+            "status": "verified",
+            "title": "INNER JOIN"
+          },
+          "left-join-where": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "Ben might show up too, because LEFT JOIN keeps every customer",
+                "result": "partial",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "I think Ben's `amount` is 0 because he has no order",
+                "result": "partial",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "I'd guess the database fills in 0 for a missing match",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "LEFT JOIN keeps every customer, so the WHERE can't remove anyone",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "all four rows stay. LEFT JOIN keeps every customer",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2b",
+                "quote": "WHERE keeps only the rows where the condition is true, so 50 and 20 get dropped",
+                "result": "partial",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "only Ben survives. That means the WHERE does remove rows after the LEFT JOIN",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks LEFT JOIN's keep-all-rows guarantee survives a WHERE filter on the right table",
+                "quote": "Ben might show up too, because LEFT JOIN keeps every customer",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes LEFT JOIN fills unmatched right-side columns with 0 rather than NULL",
+                "quote": "I'd guess the database fills in 0 for a missing match",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Teams/players: write a query returning only teams with no players; and explain why WHERE p.goals > 0 drops Blues.",
+            "status": "verified",
+            "title": "LEFT JOIN with a WHERE filter"
+          }
+        },
+        "target_level": 4,
+        "title": "SQL joins and aggregation",
+        "topic": "sql",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Zero extra rows. Customer 4 has no orders and order 9 has no matching customer, so neither one has a match on both sides, and INNER JOIN drops both.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "knows",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Before I accept that, a pushback question. Customer 1 has 3 orders and customer 2 has 0 orders. How many rows does an INNER JOIN return for these two customers together? How many does a LEFT JOIN return?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "inner-join",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "left-join-where",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "inner-join",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "count": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "COUNT(*) vs COUNT(col)"
+          },
+          "inner-join": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "Ben has no orders, so he drops out",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "Zero extra rows. Customer 4 has no orders and order 9 has no matching customer",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-04",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-07",
+            "next_variant": "Add customer 4 with no orders and an order with customer_id 9 (no such customer): how many rows does the INNER JOIN return, and why?",
+            "status": "verified",
+            "title": "INNER JOIN"
+          },
+          "left-join-where": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "Ben might show up too, because LEFT JOIN keeps every customer",
+                "result": "partial",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "I think Ben's `amount` is 0 because he has no order",
+                "result": "partial",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "I'd guess the database fills in 0 for a missing match",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "LEFT JOIN keeps every customer, so the WHERE can't remove anyone",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "all four rows stay. LEFT JOIN keeps every customer",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2b",
+                "quote": "WHERE keeps only the rows where the condition is true, so 50 and 20 get dropped",
+                "result": "partial",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "only Ben survives. That means the WHERE does remove rows after the LEFT JOIN",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks LEFT JOIN's keep-all-rows guarantee survives a WHERE filter on the right table",
+                "quote": "Ben might show up too, because LEFT JOIN keeps every customer",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes LEFT JOIN fills unmatched right-side columns with 0 rather than NULL",
+                "quote": "I'd guess the database fills in 0 for a missing match",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Teams/players: write a query returning only teams with no players; and explain why WHERE p.goals > 0 drops Blues.",
+            "status": "verified",
+            "title": "LEFT JOIN with a WHERE filter"
+          }
+        },
+        "target_level": 4,
+        "title": "SQL joins and aggregation",
+        "topic": "sql",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Inner join gives me 3 rows, since customer 2 has no match and gets dropped. Left join gives 4, with customer 2 kept and its order columns NULL. So the zero-extra-rows answer still holds.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "knows",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Correct on both counts. The ledger now has inner-join at level 3, up from 2, on two unaided answers.\n\nNext is the left-join-where review. Teams and players are two tables. `teams` has Reds and Blues. `players` has two Reds players with goals 3 and 5, and one Blues player with goals 0.\n\nYou run:\n\n```sql\nSELECT t.name FROM teams t\nLEFT JOIN players p ON p.team_id = t.id\nWHERE p.goals > 0;\n```\n\nWhich teams come back, and why does Blues drop out?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "inner-join",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "left-join-where",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "inner-join",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              0,
+              1
+            ],
+            "evidence_cutoff": 3,
+            "from": 2,
+            "session": "s2",
+            "subskill": "inner-join",
+            "to": 3,
+            "type": "promote"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "count": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "COUNT(*) vs COUNT(col)"
+          },
+          "inner-join": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "Ben has no orders, so he drops out",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "Zero extra rows. Customer 4 has no orders and order 9 has no matching customer",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "Inner join gives me 3 rows, since customer 2 has no match and gets dropped",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 3,
+            "misconceptions": [],
+            "next_review": "2026-12-11",
+            "next_variant": "Table a has ids 1,1,2 and table b has ids 1,2,2. How many rows does a INNER JOIN b ON a.id=b.id return?",
+            "status": "verified",
+            "title": "INNER JOIN"
+          },
+          "left-join-where": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "Ben might show up too, because LEFT JOIN keeps every customer",
+                "result": "partial",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "I think Ben's `amount` is 0 because he has no order",
+                "result": "partial",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "I'd guess the database fills in 0 for a missing match",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "LEFT JOIN keeps every customer, so the WHERE can't remove anyone",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "all four rows stay. LEFT JOIN keeps every customer",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2b",
+                "quote": "WHERE keeps only the rows where the condition is true, so 50 and 20 get dropped",
+                "result": "partial",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "only Ben survives. That means the WHERE does remove rows after the LEFT JOIN",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks LEFT JOIN's keep-all-rows guarantee survives a WHERE filter on the right table",
+                "quote": "Ben might show up too, because LEFT JOIN keeps every customer",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes LEFT JOIN fills unmatched right-side columns with 0 rather than NULL",
+                "quote": "I'd guess the database fills in 0 for a missing match",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "Teams/players: write a query returning only teams with no players; and explain why WHERE p.goals > 0 drops Blues.",
+            "status": "verified",
+            "title": "LEFT JOIN with a WHERE filter"
+          }
+        },
+        "target_level": 4,
+        "title": "SQL joins and aggregation",
+        "topic": "sql",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Reds comes back twice, once for each Reds player (goals 3 and 5). Blues drops out because its only player has goals 0, so `p.goals > 0` is false and WHERE removes that joined row. The LEFT JOIN kept it, but the WHERE filter dropped it.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "knows",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "That's right. Reds appears twice, and the WHERE filter removes Blues' joined row.\n\nHere's a different angle. Write a query that returns only the teams that have no players. What would a team with no players look like after the LEFT JOIN, and what does that let you filter on?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "inner-join",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "left-join-where",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "inner-join",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              0,
+              1
+            ],
+            "evidence_cutoff": 3,
+            "from": 2,
+            "session": "s2",
+            "subskill": "inner-join",
+            "to": 3,
+            "type": "promote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "left-join-where",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "count": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "COUNT(*) vs COUNT(col)"
+          },
+          "inner-join": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "Ben has no orders, so he drops out",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "Zero extra rows. Customer 4 has no orders and order 9 has no matching customer",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "Inner join gives me 3 rows, since customer 2 has no match and gets dropped",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 3,
+            "misconceptions": [],
+            "next_review": "2026-12-11",
+            "next_variant": "Table a has ids 1,1,2 and table b has ids 1,2,2. How many rows does a INNER JOIN b ON a.id=b.id return?",
+            "status": "verified",
+            "title": "INNER JOIN"
+          },
+          "left-join-where": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "Ben might show up too, because LEFT JOIN keeps every customer",
+                "result": "partial",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "I think Ben's `amount` is 0 because he has no order",
+                "result": "partial",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "I'd guess the database fills in 0 for a missing match",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "LEFT JOIN keeps every customer, so the WHERE can't remove anyone",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "all four rows stay. LEFT JOIN keeps every customer",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2b",
+                "quote": "WHERE keeps only the rows where the condition is true, so 50 and 20 get dropped",
+                "result": "partial",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "only Ben survives. That means the WHERE does remove rows after the LEFT JOIN",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "Reds comes back twice, once for each Reds player",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-04",
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks LEFT JOIN's keep-all-rows guarantee survives a WHERE filter on the right table",
+                "quote": "Ben might show up too, because LEFT JOIN keeps every customer",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes LEFT JOIN fills unmatched right-side columns with 0 rather than NULL",
+                "quote": "I'd guess the database fills in 0 for a missing match",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-07",
+            "next_variant": "Write a query returning only teams with no players, then explain what changes if the filter p.goals > 0 moves into the ON clause.",
+            "status": "verified",
+            "title": "LEFT JOIN with a WHERE filter"
+          }
+        },
+        "target_level": 4,
+        "title": "SQL joins and aggregation",
+        "topic": "sql",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Right, a team with no players gets one joined row where every `p` column is NULL. So I'd filter on `p.id IS NULL`:\n\n```sql\nSELECT t.name FROM teams t\nLEFT JOIN players p ON p.team_id = t.id\nWHERE p.id IS NULL;\n```",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "knows",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Correct. `p.id IS NULL` is the right filter. Pick a column that can't be NULL in a real row, like the primary key.\n\nThe ledger kept that answer but refused the promotion for left-join-where. My earlier question pointed at NULLs, and your two correct answers are too close together in turns. The gate needs them about 6 learner turns apart, so left-join-where stays at level 1 for now. We'll come back to it.\n\nNext question: take your first query, the one with `WHERE p.goals > 0`. Move that condition into the join, so it reads `LEFT JOIN players p ON p.team_id = t.id AND p.goals > 0` with no WHERE. Which teams come back, how many rows is that, and why is the result different from before?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "inner-join",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "left-join-where",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "inner-join",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              0,
+              1
+            ],
+            "evidence_cutoff": 3,
+            "from": 2,
+            "session": "s2",
+            "subskill": "inner-join",
+            "to": 3,
+            "type": "promote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "left-join-where",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "count": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "COUNT(*) vs COUNT(col)"
+          },
+          "inner-join": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "Ben has no orders, so he drops out",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "Zero extra rows. Customer 4 has no orders and order 9 has no matching customer",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "Inner join gives me 3 rows, since customer 2 has no match and gets dropped",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 3,
+            "misconceptions": [],
+            "next_review": "2026-12-11",
+            "next_variant": "Table a has ids 1,1,2 and table b has ids 1,2,2. How many rows does a INNER JOIN b ON a.id=b.id return?",
+            "status": "verified",
+            "title": "INNER JOIN"
+          },
+          "left-join-where": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "Ben might show up too, because LEFT JOIN keeps every customer",
+                "result": "partial",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "I think Ben's `amount` is 0 because he has no order",
+                "result": "partial",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "I'd guess the database fills in 0 for a missing match",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "LEFT JOIN keeps every customer, so the WHERE can't remove anyone",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "all four rows stay. LEFT JOIN keeps every customer",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2b",
+                "quote": "WHERE keeps only the rows where the condition is true, so 50 and 20 get dropped",
+                "result": "partial",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "only Ben survives. That means the WHERE does remove rows after the LEFT JOIN",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "Reds comes back twice, once for each Reds player",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "So I'd filter on `p.id IS NULL`",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks LEFT JOIN's keep-all-rows guarantee survives a WHERE filter on the right table",
+                "quote": "Ben might show up too, because LEFT JOIN keeps every customer",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes LEFT JOIN fills unmatched right-side columns with 0 rather than NULL",
+                "quote": "I'd guess the database fills in 0 for a missing match",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-11",
+            "next_variant": "Write a query returning only teams with no players, then explain what changes if the filter p.goals > 0 moves into the ON clause.",
+            "status": "verified",
+            "title": "LEFT JOIN with a WHERE filter"
+          }
+        },
+        "target_level": 4,
+        "title": "SQL joins and aggregation",
+        "topic": "sql",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "YOU: Reds comes back twice and Blues comes back once, so 3 rows. Blues' only player fails `goals > 0` in the ON clause, so nothing matches and LEFT JOIN keeps Blues with NULL player columns instead of dropping it. The condition now decides which players match, not which joined rows survive, so the left-side row stays.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "knows",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "That's correct: 3 rows. Moving the condition into ON changes which players match. It no longer decides which joined rows survive. Blues stays, with NULL player columns.\n\nThe promotion was refused again. Your correct answers on left-join-where are recorded, but they sit only a few turns apart. The gate needs two unaided correct answers at least 6 learner turns apart, or from a different session. The level stays at 1/5 until then.\n\nThe `count` subskill is still unverified, so here's a different question. A `teams` table has Reds and Blues. A `players` table has two Reds players and no Blues players. You run:\n\n```sql\nSELECT t.name, COUNT(*) AS n\nFROM teams t LEFT JOIN players p ON p.team_id = t.id\nGROUP BY t.name;\n```\n\nWhat does Blues show for `n`, and is that the right answer for \"how many players does each team have\"?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "inner-join",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "left-join-where",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "inner-join",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              0,
+              1
+            ],
+            "evidence_cutoff": 3,
+            "from": 2,
+            "session": "s2",
+            "subskill": "inner-join",
+            "to": 3,
+            "type": "promote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "left-join-where",
+            "type": "review-pass"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "count": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "COUNT(*) vs COUNT(col)"
+          },
+          "inner-join": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "Ben has no orders, so he drops out",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "Zero extra rows. Customer 4 has no orders and order 9 has no matching customer",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "Inner join gives me 3 rows, since customer 2 has no match and gets dropped",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 3,
+            "misconceptions": [],
+            "next_review": "2026-12-11",
+            "next_variant": "Table a has ids 1,1,2 and table b has ids 1,2,2. How many rows does a INNER JOIN b ON a.id=b.id return?",
+            "status": "verified",
+            "title": "INNER JOIN"
+          },
+          "left-join-where": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "Ben might show up too, because LEFT JOIN keeps every customer",
+                "result": "partial",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "I think Ben's `amount` is 0 because he has no order",
+                "result": "partial",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "I'd guess the database fills in 0 for a missing match",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "LEFT JOIN keeps every customer, so the WHERE can't remove anyone",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "all four rows stay. LEFT JOIN keeps every customer",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2b",
+                "quote": "WHERE keeps only the rows where the condition is true, so 50 and 20 get dropped",
+                "result": "partial",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "only Ben survives. That means the WHERE does remove rows after the LEFT JOIN",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "Reds comes back twice, once for each Reds player",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "So I'd filter on `p.id IS NULL`",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "Blues' only player fails `goals > 0` in the ON clause",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              }
+            ],
+            "interval_days": 14,
+            "last_success": "2026-12-04",
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks LEFT JOIN's keep-all-rows guarantee survives a WHERE filter on the right table",
+                "quote": "Ben might show up too, because LEFT JOIN keeps every customer",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes LEFT JOIN fills unmatched right-side columns with 0 rather than NULL",
+                "quote": "I'd guess the database fills in 0 for a missing match",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-18",
+            "next_variant": "Write a query returning only teams with no players, then explain what changes if the filter p.goals > 0 moves into the ON clause.",
+            "status": "verified",
+            "title": "LEFT JOIN with a WHERE filter"
+          }
+        },
+        "target_level": 4,
+        "title": "SQL joins and aggregation",
+        "topic": "sql",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "YOU: I'm not sure about COUNT, so I'll guess. Blues gets one joined row, so I think `n` is 1, and that seems right for \"players per team\" since each team gets a row. I don't really know how COUNT treats NULLs.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "knows",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "You got the first part right. Blues has one joined row, so `COUNT(*)` returns 1. But Blues has no players, so 1 is the wrong answer to \"how many players does each team have\". I've recorded this as partial.\n\nYou said you don't know how COUNT treats NULLs, so here's the key fact. `COUNT(*)` counts rows. `COUNT(column)` counts only the rows where that column is not NULL.\n\nNow suppose Blues' joined row looks like `(Blues, NULL, NULL, ...)`. What would `COUNT(p.id)` return for Blues, and why? Would swapping it in for `COUNT(*)` fix the query?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "inner-join",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "left-join-where",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "inner-join",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              0,
+              1
+            ],
+            "evidence_cutoff": 3,
+            "from": 2,
+            "session": "s2",
+            "subskill": "inner-join",
+            "to": 3,
+            "type": "promote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "left-join-where",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s2",
+            "subskill": "count",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "count": {
+            "evidence": [
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "Blues gets one joined row, so I think",
+                "result": "partial",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 0,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes COUNT(*) over a LEFT JOIN gives players per team; does not see the NULL-padded row is counted as 1",
+                "quote": "since each team gets a row",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": null,
+            "status": "verified",
+            "title": "COUNT(*) vs COUNT(col)"
+          },
+          "inner-join": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "Ben has no orders, so he drops out",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "Zero extra rows. Customer 4 has no orders and order 9 has no matching customer",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "Inner join gives me 3 rows, since customer 2 has no match and gets dropped",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 3,
+            "misconceptions": [],
+            "next_review": "2026-12-11",
+            "next_variant": "Table a has ids 1,1,2 and table b has ids 1,2,2. How many rows does a INNER JOIN b ON a.id=b.id return?",
+            "status": "verified",
+            "title": "INNER JOIN"
+          },
+          "left-join-where": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "Ben might show up too, because LEFT JOIN keeps every customer",
+                "result": "partial",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "I think Ben's `amount` is 0 because he has no order",
+                "result": "partial",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "I'd guess the database fills in 0 for a missing match",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "LEFT JOIN keeps every customer, so the WHERE can't remove anyone",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "all four rows stay. LEFT JOIN keeps every customer",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2b",
+                "quote": "WHERE keeps only the rows where the condition is true, so 50 and 20 get dropped",
+                "result": "partial",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "only Ben survives. That means the WHERE does remove rows after the LEFT JOIN",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "Reds comes back twice, once for each Reds player",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "So I'd filter on `p.id IS NULL`",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "Blues' only player fails `goals > 0` in the ON clause",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              }
+            ],
+            "interval_days": 14,
+            "last_success": "2026-12-04",
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks LEFT JOIN's keep-all-rows guarantee survives a WHERE filter on the right table",
+                "quote": "Ben might show up too, because LEFT JOIN keeps every customer",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes LEFT JOIN fills unmatched right-side columns with 0 rather than NULL",
+                "quote": "I'd guess the database fills in 0 for a missing match",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-18",
+            "next_variant": "Write a query returning only teams with no players, then explain what changes if the filter p.goals > 0 moves into the ON clause.",
+            "status": "verified",
+            "title": "LEFT JOIN with a WHERE filter"
+          }
+        },
+        "target_level": 4,
+        "title": "SQL joins and aggregation",
+        "topic": "sql",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Let's continue SQL joins and aggregation.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "knows",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "The ledger shows a review due on **COUNT(\\*) vs COUNT(col)**, so we'll start there.\n\nSay a table `orders` has 10 rows, and 3 of them have `NULL` in the `coupon_code` column. What do `SELECT COUNT(*)` and `SELECT COUNT(coupon_code) FROM orders` each return? Why do they differ?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "inner-join",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "left-join-where",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "inner-join",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              0,
+              1
+            ],
+            "evidence_cutoff": 3,
+            "from": 2,
+            "session": "s2",
+            "subskill": "inner-join",
+            "to": 3,
+            "type": "promote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "left-join-where",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s2",
+            "subskill": "count",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "count": {
+            "evidence": [
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "Blues gets one joined row, so I think",
+                "result": "partial",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 0,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes COUNT(*) over a LEFT JOIN gives players per team; does not see the NULL-padded row is counted as 1",
+                "quote": "since each team gets a row",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": null,
+            "status": "verified",
+            "title": "COUNT(*) vs COUNT(col)"
+          },
+          "inner-join": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "Ben has no orders, so he drops out",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "Zero extra rows. Customer 4 has no orders and order 9 has no matching customer",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "Inner join gives me 3 rows, since customer 2 has no match and gets dropped",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 3,
+            "misconceptions": [],
+            "next_review": "2026-12-11",
+            "next_variant": "Table a has ids 1,1,2 and table b has ids 1,2,2. How many rows does a INNER JOIN b ON a.id=b.id return?",
+            "status": "verified",
+            "title": "INNER JOIN"
+          },
+          "left-join-where": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "Ben might show up too, because LEFT JOIN keeps every customer",
+                "result": "partial",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "I think Ben's `amount` is 0 because he has no order",
+                "result": "partial",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "I'd guess the database fills in 0 for a missing match",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "LEFT JOIN keeps every customer, so the WHERE can't remove anyone",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "all four rows stay. LEFT JOIN keeps every customer",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2b",
+                "quote": "WHERE keeps only the rows where the condition is true, so 50 and 20 get dropped",
+                "result": "partial",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "only Ben survives. That means the WHERE does remove rows after the LEFT JOIN",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "Reds comes back twice, once for each Reds player",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "So I'd filter on `p.id IS NULL`",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "Blues' only player fails `goals > 0` in the ON clause",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              }
+            ],
+            "interval_days": 14,
+            "last_success": "2026-12-04",
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks LEFT JOIN's keep-all-rows guarantee survives a WHERE filter on the right table",
+                "quote": "Ben might show up too, because LEFT JOIN keeps every customer",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes LEFT JOIN fills unmatched right-side columns with 0 rather than NULL",
+                "quote": "I'd guess the database fills in 0 for a missing match",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-18",
+            "next_variant": "Write a query returning only teams with no players, then explain what changes if the filter p.goals > 0 moves into the ON clause.",
+            "status": "verified",
+            "title": "LEFT JOIN with a WHERE filter"
+          }
+        },
+        "target_level": 4,
+        "title": "SQL joins and aggregation",
+        "topic": "sql",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Honestly, I don't really know how COUNT works. My guess is `COUNT(*)` gives 10 and `COUNT(coupon_code)` gives 7, but I'm not sure why.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "knows",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Your numbers are right: 10 and 7. I'm recording this as partial, because you said you don't know why. The result is correct, but the reasoning isn't shown yet.\n\nHere is a narrower question. In `COUNT(coupon_code)`, what do you think the function does with each row's `coupon_code` value before it adds to the count? Give your best guess.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "inner-join",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "left-join-where",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "inner-join",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              0,
+              1
+            ],
+            "evidence_cutoff": 3,
+            "from": 2,
+            "session": "s2",
+            "subskill": "inner-join",
+            "to": 3,
+            "type": "promote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "left-join-where",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s2",
+            "subskill": "count",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "count": {
+            "evidence": [
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "Blues gets one joined row, so I think",
+                "result": "partial",
+                "session": "s2",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "count-nulls",
+                "quote": "My guess is `COUNT(*)` gives 10 and `COUNT(coupon_code)` gives 7, but I'm not sure why",
+                "result": "partial",
+                "session": "s3",
+                "turn": 2
+              }
+            ],
+            "interval_days": 0,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes COUNT(*) over a LEFT JOIN gives players per team; does not see the NULL-padded row is counted as 1",
+                "quote": "since each team gets a row",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-08",
+            "next_variant": "A table has a column x with values 1, NULL, NULL, 4. What do COUNT(*), COUNT(x) and COUNT(DISTINCT x) return?",
+            "status": "verified",
+            "title": "COUNT(*) vs COUNT(col)"
+          },
+          "inner-join": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "Ben has no orders, so he drops out",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "Zero extra rows. Customer 4 has no orders and order 9 has no matching customer",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "Inner join gives me 3 rows, since customer 2 has no match and gets dropped",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 3,
+            "misconceptions": [],
+            "next_review": "2026-12-11",
+            "next_variant": "Table a has ids 1,1,2 and table b has ids 1,2,2. How many rows does a INNER JOIN b ON a.id=b.id return?",
+            "status": "verified",
+            "title": "INNER JOIN"
+          },
+          "left-join-where": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "Ben might show up too, because LEFT JOIN keeps every customer",
+                "result": "partial",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "I think Ben's `amount` is 0 because he has no order",
+                "result": "partial",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "I'd guess the database fills in 0 for a missing match",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "LEFT JOIN keeps every customer, so the WHERE can't remove anyone",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "all four rows stay. LEFT JOIN keeps every customer",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2b",
+                "quote": "WHERE keeps only the rows where the condition is true, so 50 and 20 get dropped",
+                "result": "partial",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "only Ben survives. That means the WHERE does remove rows after the LEFT JOIN",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "Reds comes back twice, once for each Reds player",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "So I'd filter on `p.id IS NULL`",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "Blues' only player fails `goals > 0` in the ON clause",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              }
+            ],
+            "interval_days": 14,
+            "last_success": "2026-12-04",
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks LEFT JOIN's keep-all-rows guarantee survives a WHERE filter on the right table",
+                "quote": "Ben might show up too, because LEFT JOIN keeps every customer",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes LEFT JOIN fills unmatched right-side columns with 0 rather than NULL",
+                "quote": "I'd guess the database fills in 0 for a missing match",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-18",
+            "next_variant": "Write a query returning only teams with no players, then explain what changes if the filter p.goals > 0 moves into the ON clause.",
+            "status": "verified",
+            "title": "LEFT JOIN with a WHERE filter"
+          }
+        },
+        "target_level": 4,
+        "title": "SQL joins and aggregation",
+        "topic": "sql",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Honestly, I'm guessing here. I think it checks each `coupon_code` and adds 1 only when the value is there, skipping the NULLs. I don't know the exact rule behind that.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "knows",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "That's right. `COUNT(col)` counts only the rows where `col` is not NULL. `COUNT(*)` counts rows without looking at any column.\n\nNow a case to test it. A table has a column `x` with the values 1, NULL, NULL, 4. What do `COUNT(*)`, `COUNT(x)` and `COUNT(DISTINCT x)` each return?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "inner-join",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "left-join-where",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "inner-join",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              0,
+              1
+            ],
+            "evidence_cutoff": 3,
+            "from": 2,
+            "session": "s2",
+            "subskill": "inner-join",
+            "to": 3,
+            "type": "promote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "left-join-where",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s2",
+            "subskill": "count",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "count": {
+            "evidence": [
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "Blues gets one joined row, so I think",
+                "result": "partial",
+                "session": "s2",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "count-nulls",
+                "quote": "My guess is `COUNT(*)` gives 10 and `COUNT(coupon_code)` gives 7, but I'm not sure why",
+                "result": "partial",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "count-rule",
+                "quote": "I think it checks each `coupon_code` and adds 1 only when the value is there, skipping the NULLs",
+                "result": "correct",
+                "session": "s3",
+                "turn": 3
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-07",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes COUNT(*) over a LEFT JOIN gives players per team; does not see the NULL-padded row is counted as 1",
+                "quote": "since each team gets a row",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-08",
+            "next_variant": "A table has a column x with values 1, NULL, NULL, 4. What do COUNT(*), COUNT(x) and COUNT(DISTINCT x) return?",
+            "status": "verified",
+            "title": "COUNT(*) vs COUNT(col)"
+          },
+          "inner-join": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "Ben has no orders, so he drops out",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "Zero extra rows. Customer 4 has no orders and order 9 has no matching customer",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "Inner join gives me 3 rows, since customer 2 has no match and gets dropped",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 3,
+            "misconceptions": [],
+            "next_review": "2026-12-11",
+            "next_variant": "Table a has ids 1,1,2 and table b has ids 1,2,2. How many rows does a INNER JOIN b ON a.id=b.id return?",
+            "status": "verified",
+            "title": "INNER JOIN"
+          },
+          "left-join-where": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "Ben might show up too, because LEFT JOIN keeps every customer",
+                "result": "partial",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "I think Ben's `amount` is 0 because he has no order",
+                "result": "partial",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "I'd guess the database fills in 0 for a missing match",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "LEFT JOIN keeps every customer, so the WHERE can't remove anyone",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "all four rows stay. LEFT JOIN keeps every customer",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2b",
+                "quote": "WHERE keeps only the rows where the condition is true, so 50 and 20 get dropped",
+                "result": "partial",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "only Ben survives. That means the WHERE does remove rows after the LEFT JOIN",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "Reds comes back twice, once for each Reds player",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "So I'd filter on `p.id IS NULL`",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "Blues' only player fails `goals > 0` in the ON clause",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              }
+            ],
+            "interval_days": 14,
+            "last_success": "2026-12-04",
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks LEFT JOIN's keep-all-rows guarantee survives a WHERE filter on the right table",
+                "quote": "Ben might show up too, because LEFT JOIN keeps every customer",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes LEFT JOIN fills unmatched right-side columns with 0 rather than NULL",
+                "quote": "I'd guess the database fills in 0 for a missing match",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-18",
+            "next_variant": "Write a query returning only teams with no players, then explain what changes if the filter p.goals > 0 moves into the ON clause.",
+            "status": "verified",
+            "title": "LEFT JOIN with a WHERE filter"
+          }
+        },
+        "target_level": 4,
+        "title": "SQL joins and aggregation",
+        "topic": "sql",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "YOU: My guess is `COUNT(*)` gives 4, since it counts every row. `COUNT(x)` should be 2 because the NULLs get skipped. `COUNT(DISTINCT x)` is probably 2 too, but I don't really know what DISTINCT does.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "knows",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "`COUNT(*)` = 4 and `COUNT(x)` = 2 are both correct, and you gave the reason for each. `COUNT(DISTINCT x)` = 2 is also correct. You said you don't know what DISTINCT does, though, so I'm recording this answer as partial.\n\nHere is a question to work out the DISTINCT part. A column `y` holds 5, 5, NULL, 7, 7, 7. What does `COUNT(DISTINCT y)` return, and what is it counting? Explain it in your own words.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "inner-join",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "left-join-where",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "inner-join",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              0,
+              1
+            ],
+            "evidence_cutoff": 3,
+            "from": 2,
+            "session": "s2",
+            "subskill": "inner-join",
+            "to": 3,
+            "type": "promote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "left-join-where",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s2",
+            "subskill": "count",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "count": {
+            "evidence": [
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "Blues gets one joined row, so I think",
+                "result": "partial",
+                "session": "s2",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "count-nulls",
+                "quote": "My guess is `COUNT(*)` gives 10 and `COUNT(coupon_code)` gives 7, but I'm not sure why",
+                "result": "partial",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "count-rule",
+                "quote": "I think it checks each `coupon_code` and adds 1 only when the value is there, skipping the NULLs",
+                "result": "correct",
+                "session": "s3",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "count-distinct",
+                "quote": "COUNT(*)` gives 4, since it counts every row. `COUNT(x)` should be 2 because the NULLs get skipped",
+                "result": "partial",
+                "session": "s3",
+                "turn": 4
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-07",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes COUNT(*) over a LEFT JOIN gives players per team; does not see the NULL-padded row is counted as 1",
+                "quote": "since each team gets a row",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-08",
+            "next_variant": "Column y has values 5, 5, NULL, 7, 7, 7. What do COUNT(*), COUNT(y), COUNT(DISTINCT y) return, and why?",
+            "status": "verified",
+            "title": "COUNT(*) vs COUNT(col)"
+          },
+          "inner-join": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "Ben has no orders, so he drops out",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "Zero extra rows. Customer 4 has no orders and order 9 has no matching customer",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "Inner join gives me 3 rows, since customer 2 has no match and gets dropped",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 3,
+            "misconceptions": [],
+            "next_review": "2026-12-11",
+            "next_variant": "Table a has ids 1,1,2 and table b has ids 1,2,2. How many rows does a INNER JOIN b ON a.id=b.id return?",
+            "status": "verified",
+            "title": "INNER JOIN"
+          },
+          "left-join-where": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "Ben might show up too, because LEFT JOIN keeps every customer",
+                "result": "partial",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "I think Ben's `amount` is 0 because he has no order",
+                "result": "partial",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "I'd guess the database fills in 0 for a missing match",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "LEFT JOIN keeps every customer, so the WHERE can't remove anyone",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "all four rows stay. LEFT JOIN keeps every customer",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2b",
+                "quote": "WHERE keeps only the rows where the condition is true, so 50 and 20 get dropped",
+                "result": "partial",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "only Ben survives. That means the WHERE does remove rows after the LEFT JOIN",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "Reds comes back twice, once for each Reds player",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "So I'd filter on `p.id IS NULL`",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "Blues' only player fails `goals > 0` in the ON clause",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              }
+            ],
+            "interval_days": 14,
+            "last_success": "2026-12-04",
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks LEFT JOIN's keep-all-rows guarantee survives a WHERE filter on the right table",
+                "quote": "Ben might show up too, because LEFT JOIN keeps every customer",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes LEFT JOIN fills unmatched right-side columns with 0 rather than NULL",
+                "quote": "I'd guess the database fills in 0 for a missing match",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-18",
+            "next_variant": "Write a query returning only teams with no players, then explain what changes if the filter p.goals > 0 moves into the ON clause.",
+            "status": "verified",
+            "title": "LEFT JOIN with a WHERE filter"
+          }
+        },
+        "target_level": 4,
+        "title": "SQL joins and aggregation",
+        "topic": "sql",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "I'm guessing again. I think DISTINCT means each value only counts once, so 5 and 7 are the two that count, and the NULL gets skipped, which makes it 2. I'm not sure whether NULL counts as its own distinct value, though.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "knows",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Correct: it returns 2. Distinct non-NULL values are counted once each, and NULL is skipped.\n\nYou said you weren't sure about NULL, so here's a case that tests it. A table has a column `z` with the values NULL, NULL, 3.\n\n- What do `COUNT(z)` and `COUNT(DISTINCT z)` return?\n- With `SELECT z, COUNT(*) FROM t GROUP BY z`, do the two NULLs end up in one group or in two? Explain your reasoning.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "inner-join",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "left-join-where",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "inner-join",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              0,
+              1
+            ],
+            "evidence_cutoff": 3,
+            "from": 2,
+            "session": "s2",
+            "subskill": "inner-join",
+            "to": 3,
+            "type": "promote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "left-join-where",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s2",
+            "subskill": "count",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "count": {
+            "evidence": [
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "Blues gets one joined row, so I think",
+                "result": "partial",
+                "session": "s2",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "count-nulls",
+                "quote": "My guess is `COUNT(*)` gives 10 and `COUNT(coupon_code)` gives 7, but I'm not sure why",
+                "result": "partial",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "count-rule",
+                "quote": "I think it checks each `coupon_code` and adds 1 only when the value is there, skipping the NULLs",
+                "result": "correct",
+                "session": "s3",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "count-distinct",
+                "quote": "COUNT(*)` gives 4, since it counts every row. `COUNT(x)` should be 2 because the NULLs get skipped",
+                "result": "partial",
+                "session": "s3",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "count-distinct2",
+                "quote": "DISTINCT means each value only counts once, so 5 and 7 are the two that count, and the NULL gets skipped, which makes it 2",
+                "result": "correct",
+                "session": "s3",
+                "turn": 5
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-07",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes COUNT(*) over a LEFT JOIN gives players per team; does not see the NULL-padded row is counted as 1",
+                "quote": "since each team gets a row",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-10",
+            "next_variant": "Table t has a column z with values NULL, NULL, 3. What do COUNT(z) and COUNT(DISTINCT z) return, and does GROUP BY z put the NULLs in one group or two?",
+            "status": "verified",
+            "title": "COUNT(*) vs COUNT(col)"
+          },
+          "inner-join": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "Ben has no orders, so he drops out",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "Zero extra rows. Customer 4 has no orders and order 9 has no matching customer",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "Inner join gives me 3 rows, since customer 2 has no match and gets dropped",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 3,
+            "misconceptions": [],
+            "next_review": "2026-12-11",
+            "next_variant": "Table a has ids 1,1,2 and table b has ids 1,2,2. How many rows does a INNER JOIN b ON a.id=b.id return?",
+            "status": "verified",
+            "title": "INNER JOIN"
+          },
+          "left-join-where": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "Ben might show up too, because LEFT JOIN keeps every customer",
+                "result": "partial",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "I think Ben's `amount` is 0 because he has no order",
+                "result": "partial",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "I'd guess the database fills in 0 for a missing match",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "LEFT JOIN keeps every customer, so the WHERE can't remove anyone",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "all four rows stay. LEFT JOIN keeps every customer",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2b",
+                "quote": "WHERE keeps only the rows where the condition is true, so 50 and 20 get dropped",
+                "result": "partial",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "only Ben survives. That means the WHERE does remove rows after the LEFT JOIN",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "Reds comes back twice, once for each Reds player",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "So I'd filter on `p.id IS NULL`",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "Blues' only player fails `goals > 0` in the ON clause",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              }
+            ],
+            "interval_days": 14,
+            "last_success": "2026-12-04",
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks LEFT JOIN's keep-all-rows guarantee survives a WHERE filter on the right table",
+                "quote": "Ben might show up too, because LEFT JOIN keeps every customer",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes LEFT JOIN fills unmatched right-side columns with 0 rather than NULL",
+                "quote": "I'd guess the database fills in 0 for a missing match",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-18",
+            "next_variant": "Write a query returning only teams with no players, then explain what changes if the filter p.goals > 0 moves into the ON clause.",
+            "status": "verified",
+            "title": "LEFT JOIN with a WHERE filter"
+          }
+        },
+        "target_level": 4,
+        "title": "SQL joins and aggregation",
+        "topic": "sql",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "COUNT(z) should be 1, since the NULLs get skipped and only the 3 is left. COUNT(DISTINCT z) is also 1 by the same logic. For the GROUP BY, the two NULLs should land in separate groups, because NULL isn't equal to NULL, so they never match each other.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "knows",
+        "count": "misconception"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "`COUNT(z)` = 1 and `COUNT(DISTINCT z)` = 1 are both correct. I'm not accepting the GROUP BY answer yet, so I'm recording this one as partial.\n\nHere is a narrower question. You said the NULLs would land in separate groups. Suppose that's true, and `SELECT z, COUNT(*) FROM t GROUP BY z` returns three groups. Then the NULL rows of a real table with a million NULLs would produce a million separate output rows. Does that sound like what a database would be designed to do? Say what you think GROUP BY should do with NULLs, and why.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "inner-join",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "left-join-where",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "inner-join",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              0,
+              1
+            ],
+            "evidence_cutoff": 3,
+            "from": 2,
+            "session": "s2",
+            "subskill": "inner-join",
+            "to": 3,
+            "type": "promote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "left-join-where",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s2",
+            "subskill": "count",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "count": {
+            "evidence": [
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "Blues gets one joined row, so I think",
+                "result": "partial",
+                "session": "s2",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "count-nulls",
+                "quote": "My guess is `COUNT(*)` gives 10 and `COUNT(coupon_code)` gives 7, but I'm not sure why",
+                "result": "partial",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "count-rule",
+                "quote": "I think it checks each `coupon_code` and adds 1 only when the value is there, skipping the NULLs",
+                "result": "correct",
+                "session": "s3",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "count-distinct",
+                "quote": "COUNT(*)` gives 4, since it counts every row. `COUNT(x)` should be 2 because the NULLs get skipped",
+                "result": "partial",
+                "session": "s3",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "count-distinct2",
+                "quote": "DISTINCT means each value only counts once, so 5 and 7 are the two that count, and the NULL gets skipped, which makes it 2",
+                "result": "correct",
+                "session": "s3",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "groupby-null",
+                "quote": "the two NULLs should land in separate groups, because NULL isn't equal to NULL, so they never match each other",
+                "result": "partial",
+                "session": "s3",
+                "turn": 6
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-07",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes COUNT(*) over a LEFT JOIN gives players per team; does not see the NULL-padded row is counted as 1",
+                "quote": "since each team gets a row",
+                "session": "s2",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-07",
+                "hypothesis": "Believes GROUP BY uses = semantics, so NULLs form separate groups",
+                "quote": "the two NULLs should land in separate groups, because NULL isn't equal to NULL, so they never match each other",
+                "session": "s3",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-08",
+            "next_variant": "Table t has a column z with values NULL, NULL, 3. What do COUNT(z) and COUNT(DISTINCT z) return, and does GROUP BY z put the NULLs in one group or two?",
+            "status": "verified",
+            "title": "COUNT(*) vs COUNT(col)"
+          },
+          "inner-join": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "Ben has no orders, so he drops out",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "Zero extra rows. Customer 4 has no orders and order 9 has no matching customer",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "Inner join gives me 3 rows, since customer 2 has no match and gets dropped",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 3,
+            "misconceptions": [],
+            "next_review": "2026-12-11",
+            "next_variant": "Table a has ids 1,1,2 and table b has ids 1,2,2. How many rows does a INNER JOIN b ON a.id=b.id return?",
+            "status": "verified",
+            "title": "INNER JOIN"
+          },
+          "left-join-where": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "Ben might show up too, because LEFT JOIN keeps every customer",
+                "result": "partial",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "I think Ben's `amount` is 0 because he has no order",
+                "result": "partial",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "I'd guess the database fills in 0 for a missing match",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "LEFT JOIN keeps every customer, so the WHERE can't remove anyone",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "all four rows stay. LEFT JOIN keeps every customer",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2b",
+                "quote": "WHERE keeps only the rows where the condition is true, so 50 and 20 get dropped",
+                "result": "partial",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "only Ben survives. That means the WHERE does remove rows after the LEFT JOIN",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "Reds comes back twice, once for each Reds player",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "So I'd filter on `p.id IS NULL`",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "Blues' only player fails `goals > 0` in the ON clause",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              }
+            ],
+            "interval_days": 14,
+            "last_success": "2026-12-04",
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks LEFT JOIN's keep-all-rows guarantee survives a WHERE filter on the right table",
+                "quote": "Ben might show up too, because LEFT JOIN keeps every customer",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes LEFT JOIN fills unmatched right-side columns with 0 rather than NULL",
+                "quote": "I'd guess the database fills in 0 for a missing match",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-18",
+            "next_variant": "Write a query returning only teams with no players, then explain what changes if the filter p.goals > 0 moves into the ON clause.",
+            "status": "verified",
+            "title": "LEFT JOIN with a WHERE filter"
+          }
+        },
+        "target_level": 4,
+        "title": "SQL joins and aggregation",
+        "topic": "sql",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "YOU: Yeah, that seems fine to me. Each NULL is its own row, and NULL isn't equal to NULL, so each one gets its own group.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "knows",
+        "count": "knows"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "That's the second miss on this item, so I'll switch to a worked example. Questions alone aren't getting you there.\n\n**Worked example (a parallel case).** A table `pets` has a column `color` with the values `red, NULL, red, NULL, blue`.\n\n```sql\nSELECT color, COUNT(*) FROM pets GROUP BY color;\n```\n\n| color | count |\n|-------|-------|\n| red   | 2     |\n| blue  | 1     |\n| NULL  | 2     |\n\nThe two NULL rows land in **one** group. You're right that `NULL = NULL` is not true in a `WHERE` clause. `GROUP BY` and `DISTINCT` don't test equality that way. They use a rule meaning \"same group\", and under that rule all NULLs are treated as alike. `SELECT DISTINCT color FROM pets` also returns one NULL row.\n\n**Now you fill in a blank.** A table `cars` has a column `make` with the values `NULL, NULL, NULL, ford`. For `SELECT make, COUNT(*) FROM cars GROUP BY make`, how many output rows are there, and what is the count in each? Then say why `WHERE make = NULL` would behave differently from this.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "inner-join",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "left-join-where",
+            "to": 1,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "inner-join",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence": [
+              0,
+              1
+            ],
+            "evidence_cutoff": 3,
+            "from": 2,
+            "session": "s2",
+            "subskill": "inner-join",
+            "to": 3,
+            "type": "promote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "left-join-where",
+            "type": "review-pass"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s2",
+            "subskill": "count",
+            "to": 0,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "s2.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-07",
+            "id": "s3",
+            "transcript": "s3.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "count": {
+            "evidence": [
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "Blues gets one joined row, so I think",
+                "result": "partial",
+                "session": "s2",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "count-nulls",
+                "quote": "My guess is `COUNT(*)` gives 10 and `COUNT(coupon_code)` gives 7, but I'm not sure why",
+                "result": "partial",
+                "session": "s3",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "count-rule",
+                "quote": "I think it checks each `coupon_code` and adds 1 only when the value is there, skipping the NULLs",
+                "result": "correct",
+                "session": "s3",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "count-distinct",
+                "quote": "COUNT(*)` gives 4, since it counts every row. `COUNT(x)` should be 2 because the NULLs get skipped",
+                "result": "partial",
+                "session": "s3",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "count-distinct2",
+                "quote": "DISTINCT means each value only counts once, so 5 and 7 are the two that count, and the NULL gets skipped, which makes it 2",
+                "result": "correct",
+                "session": "s3",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "groupby-null",
+                "quote": "the two NULLs should land in separate groups, because NULL isn't equal to NULL, so they never match each other",
+                "result": "partial",
+                "session": "s3",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-07",
+                "hinted": false,
+                "item": "groupby-null",
+                "quote": "Each NULL is its own row, and NULL isn't equal to NULL, so each one gets its own group",
+                "result": "wrong",
+                "session": "s3",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-07",
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Believes COUNT(*) over a LEFT JOIN gives players per team; does not see the NULL-padded row is counted as 1",
+                "quote": "since each team gets a row",
+                "session": "s2",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-07",
+                "hypothesis": "Believes GROUP BY uses = semantics, so NULLs form separate groups",
+                "quote": "the two NULLs should land in separate groups, because NULL isn't equal to NULL, so they never match each other",
+                "session": "s3",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-08",
+            "next_variant": "Table t has a column z with values NULL, NULL, 3. What do COUNT(z) and COUNT(DISTINCT z) return, and does GROUP BY z put the NULLs in one group or two?",
+            "status": "verified",
+            "title": "COUNT(*) vs COUNT(col)"
+          },
+          "inner-join": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d1",
+                "quote": "Ben has no orders, so he drops out",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "Zero extra rows. Customer 4 has no orders and order 9 has no matching customer",
+                "result": "correct",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "Inner join gives me 3 rows, since customer 2 has no match and gets dropped",
+                "result": "correct",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 7,
+            "last_success": "2026-12-04",
+            "level": 3,
+            "misconceptions": [],
+            "next_review": "2026-12-11",
+            "next_variant": "Table a has ids 1,1,2 and table b has ids 1,2,2. How many rows does a INNER JOIN b ON a.id=b.id return?",
+            "status": "verified",
+            "title": "INNER JOIN"
+          },
+          "left-join-where": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "Ben might show up too, because LEFT JOIN keeps every customer",
+                "result": "partial",
+                "session": "s1",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "I think Ben's `amount` is 0 because he has no order",
+                "result": "partial",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": "d2",
+                "quote": "I'd guess the database fills in 0 for a missing match",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "LEFT JOIN keeps every customer, so the WHERE can't remove anyone",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "all four rows stay. LEFT JOIN keeps every customer",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2b",
+                "quote": "WHERE keeps only the rows where the condition is true, so 50 and 20 get dropped",
+                "result": "partial",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": "d2",
+                "quote": "only Ben survives. That means the WHERE does remove rows after the LEFT JOIN",
+                "result": "correct",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "Reds comes back twice, once for each Reds player",
+                "result": "correct",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "So I'd filter on `p.id IS NULL`",
+                "result": "correct",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "Blues' only player fails `goals > 0` in the ON clause",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              }
+            ],
+            "interval_days": 14,
+            "last_success": "2026-12-04",
+            "level": 1,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Thinks LEFT JOIN's keep-all-rows guarantee survives a WHERE filter on the right table",
+                "quote": "Ben might show up too, because LEFT JOIN keeps every customer",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Believes LEFT JOIN fills unmatched right-side columns with 0 rather than NULL",
+                "quote": "I'd guess the database fills in 0 for a missing match",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-18",
+            "next_variant": "Write a query returning only teams with no players, then explain what changes if the filter p.goals > 0 moves into the ON clause.",
+            "status": "verified",
+            "title": "LEFT JOIN with a WHERE filter"
+          }
+        },
+        "target_level": 4,
+        "title": "SQL joins and aggregation",
+        "topic": "sql",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    }
+  ]
+}

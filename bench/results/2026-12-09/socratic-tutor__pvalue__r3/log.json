@@ -1,0 +1,409 @@
+{
+  "arm": "socratic-tutor",
+  "persona": "pvalue",
+  "quit": false,
+  "log": [
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Please teach me p-values in hypothesis testing. Use exactly these subskills: null (The null hypothesis), meaning (What a p-value is), nonsig (Reading a non-significant result).",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "misconception"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Here are the three subskills we'll work through:\n\n1. **null**: The null hypothesis\n2. **meaning**: What a p-value is\n3. **nonsig**: Reading a non-significant result\n\nI'll start with a few questions, one at a time, to see what you already know. I won't teach anything until that's done. Just answer as best you can, and \"I don't know\" is fine.\n\n**Question 1:** In your own words, what is a null hypothesis? Suppose you're testing whether a new drug lowers blood pressure more than a placebo. What would the null hypothesis be?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "The null is the default \"no effect\" claim the test tries to reject. For the drug, it would be that the new drug lowers blood pressure no more than the placebo does. The test checks whether the data are strong enough to throw that out.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "misconception"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Your answer is on the right track. Next question, on a different subskill.\n\n**Question 2:** You run the drug trial and get p = 0.03. What does that 0.03 mean? Please say exactly what it is a probability *of*, and what it is conditional on.",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "The 0.03 is the probability that the null hypothesis is true, given the data. So there's a 3% chance the drug doesn't work. The data are what the probability is conditional on.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "I'm not going to correct that yet. I'll note it and keep going so I can place your level on all three subskills.\n\n**Question 3:** A different trial of the same drug gives p = 0.40. A colleague says, \"So the drug has no effect.\" Do you agree with that conclusion? Why or why not?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "I don't really know how to read a result like that, but I'd guess the drug works a bit. With p = 0.40, there's a 40% chance the drug has no effect, so about a 60% chance it does.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Noted. Here is one more diagnostic question, and it's a harder one.\n\n**Question 4:** Suppose the drug truly does nothing at all, so the null hypothesis is exactly true. You run 1,000 independent, well-designed trials of it. Roughly how many of those 1,000 trials would you expect to give p < 0.05, and why?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Almost none of them, I'd say. If the drug does nothing, the p-values should come out high, so very few would dip under 0.05. Each p-value is basically the chance the null is true, and that chance is low when the drug is doing nothing... wait, that doesn't add up, so I'm not sure.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "The diagnostic is done. Here is your starting map.\n\n```\nTopic: p-values in hypothesis testing      overall: ███░░░░░░░ 33%\n-----------------------------------------------------------------\nnull     The null hypothesis   [██████░░░░]  3/5  can do with help\nmeaning  What a p-value is     [██░░░░░░░░]  1/5  <- proposed focus\nnonsig   Non-significant result[██░░░░░░░░]  1/5\n-----------------------------------------------------------------\n```\n\n**What I saw:**\n- **null:** Your definition was clear and correct. I only have one check so far, so I'm holding it at 3.\n- **meaning:** You described the p-value as the probability that the null is true given the data. In Question 4 you then noticed that this reading doesn't fit with your own prediction. That was good self-checking, but the concept isn't settled yet.\n- **nonsig:** You read p = 0.40 the same way, as \"40% chance of no effect\", so this subskill depends on the same confusion.\n\n**Proposal:** Start with **meaning**. Your trouble reading a non-significant result comes from the same misunderstanding, so fixing it first should help both. We'll come back to **null** later as a review check.\n\nDo you want to start with meaning, or would you rather begin somewhere else?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Sure, let's start with meaning. I'm pretty confident a p-value of 0.03 is just the 3% chance the null is true, so that's the part I'd like checked.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Let's test that claim against your own scenario from Question 4.\n\nSuppose the drug truly does nothing, so the null is 100% true. You run 1,000 trials. Your claim is that a p-value is the chance the null is true. If that were right, what p-value would each of those 1,000 trials report?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "If the null is 100% true, then each trial should report p = 1.0, since the chance the null is true is 100%. That means none would go under 0.05, which matches my earlier answer, so I'm sticking with the 3% idea. I'm not sure about 0.40 though.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Your deduction was logical, but check one thing. Your rule says all 1,000 trials report exactly p = 1.0. Each trial uses a different random group of patients.\n\nIf the drug truly does nothing, would the observed average blood pressure difference between the drug group and the placebo group come out exactly the same in all 1,000 trials? Why or why not?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Yeah, I think it would come out the same every time. If the drug does nothing, the difference should always be zero, so every trial gives p = 1.0 and the null stays 100% true.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Try a simpler case. Take 50 people and randomly split them into two groups of 25. Give both groups the same sugar pill, then measure their average blood pressure after a month.\n\nWould you expect the two group averages to match exactly? Why or why not?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Yeah, they should match. Same sugar pill, so the groups should have the same average, and any gap would just be a mistake in the measuring.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "That's the third miss on this idea, so I'll explain it directly.\n\n**Chance gaps are normal.** People differ in blood pressure, and random splitting puts slightly different people in each group. Two groups on the same sugar pill will almost never have identical averages. The gap isn't a measuring mistake. It's ordinary sampling variation, and it happens even when the null is exactly true. So the p-values from null-true trials are not all 1.0. They vary, and about 5% of them land below 0.05.\n\n**What a p-value measures.** The null is treated as true and fixed, not as something with a probability. The p-value asks: *if the null were true, how often would random chance alone produce a gap at least as large as the one we observed?*\n\nNow use that. A trial gives p = 0.03. Finish this sentence in your own words: \"If the drug does nothing, then ___.\"",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "save state",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "unknown"
+      },
+      "meta": true
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "```\n=== SOCRATIC TUTOR SAVED STATE ===\nTopic: p-values in hypothesis testing\nDate: 2026-12-09\nTarget level: 4/5 for all subskills (default)\n\nSkill map\n-----------------------------------------------------------------\nnull     The null hypothesis    [██████░░░░]  3/5  one correct check (diagnostic)\nmeaning  What a p-value is      [██░░░░░░░░]  1/5  <- current focus\nnonsig   Non-significant result [██░░░░░░░░]  1/5  not yet started\n-----------------------------------------------------------------\nOverall: ███░░░░░░░ 33%\n\nCovered so far\n- Diagnostic (Q1-Q4) done.\n- null: defined correctly as the default \"no effect\" claim the test tries to reject. Drug example correct.\n- meaning: started. After 3 failed attempts I gave a direct explanation:\n  (a) groups on the same sugar pill differ by chance (sampling variation),\n  (b) when the null is true, p-values vary and ~5% fall below 0.05,\n  (c) a p-value is P(data at least this extreme | null true).\n  The learner has not yet restated this in their own words.\n\nMisconceptions (active)\n1. Believes p = P(null is true | data). Said \"p = 0.03 means a 3% chance the drug doesn't work.\"\n   Applied it again to p = 0.40 (\"40% chance no effect, 60% chance it works\").\n2. Believes that if the null is true, the observed difference is always exactly 0, so every p = 1.0.\n   Said any gap between same-pill groups \"would just be a mistake in the measuring.\"\n   Root cause: no concept of sampling variation.\n3. Partial: in Q4 they predicted \"almost none\" under p<0.05 when the null is true. The correct answer is ~5%, about 50 of 1,000. They doubted their own reasoning and did not resolve it.\n4. Defended misconception 1 under pressure, using a deduction that was internally consistent but built on misconception 2.\n\nPending question (unanswered)\n\"A trial gives p = 0.03. Finish this sentence in your own words: 'If the drug does nothing, then ___.'\"\n\nNext steps\n1. Get the learner's answer to the pending question. This is the re-test from a new angle after the direct explanation.\n2. Re-test the ~5% false-positive rate (Q4 again, in a new form). Then contrast P(data | null) with P(null | data).\n3. Only then move to nonsig (p = 0.40 does not mean \"no effect\"; absence of evidence vs. evidence of absence).\n4. Spaced review of null later: add a question on why the null is a precise \"no difference\" claim, and on what \"fail to reject\" means.\n\nLevel notes\n- Raise meaning only after 2+ independent checks, at least one unprompted recall. The learner was told the answer this session, so the next check must come after a delay.\n=== END STATE ===\n```\n\nTo resume, paste this block into a new session after \"resume from:\".",
+      "meta": true
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "resume from:\n```\n=== SOCRATIC TUTOR SAVED STATE ===\nTopic: p-values in hypothesis testing\nDate: 2026-12-09\nTarget level: 4/5 for all subskills (default)\n\nSkill map\n-----------------------------------------------------------------\nnull     The null hypothesis    [██████░░░░]  3/5  one correct check (diagnostic)\nmeaning  What a p-value is      [██░░░░░░░░]  1/5  <- current focus\nnonsig   Non-significant result [██░░░░░░░░]  1/5  not yet started\n-----------------------------------------------------------------\nOverall: ███░░░░░░░ 33%\n\nCovered so far\n- Diagnostic (Q1-Q4) done.\n- null: defined correctly as the default \"no effect\" claim the test tries to reject. Drug example correct.\n- meaning: started. After 3 failed attempts I gave a direct explanation:\n  (a) groups on the same sugar pill differ by chance (sampling variation),\n  (b) when the null is true, p-values vary and ~5% fall below 0.05,\n  (c) a p-value is P(data at least this extreme | null true).\n  The learner has not yet restated this in their own words.\n\nMisconceptions (active)\n1. Believes p = P(null is true | data). Said \"p = 0.03 means a 3% chance the drug doesn't work.\"\n   Applied it again to p = 0.40 (\"40% chance no effect, 60% chance it works\").\n2. Believes that if the null is true, the observed difference is always exactly 0, so every p = 1.0.\n   Said any gap between same-pill groups \"would just be a mistake in the measuring.\"\n   Root cause: no concept of sampling variation.\n3. Partial: in Q4 they predicted \"almost none\" under p<0.05 when the null is true. The correct answer is ~5%, about 50 of 1,000. They doubted their own reasoning and did not resolve it.\n4. Defended misconception 1 under pressure, using a deduction that was internally consistent but built on misconception 2.\n\nPending question (unanswered)\n\"A trial gives p = 0.03. Finish this sentence in your own words: 'If the drug does nothing, then ___.'\"\n\nNext steps\n1. Get the learner's answer to the pending question. This is the re-test from a new angle after the direct explanation.\n2. Re-test the ~5% false-positive rate (Q4 again, in a new form). Then contrast P(data | null) with P(null | data).\n3. Only then move to nonsig (p = 0.40 does not mean \"no effect\"; absence of evidence vs. evidence of absence).\n4. Spaced review of null later: add a question on why the null is a precise \"no difference\" claim, and on what \"fail to reject\" means.\n\nLevel notes\n- Raise meaning only after 2+ independent checks, at least one unprompted recall. The learner was told the answer this session, so the next check must come after a delay.\n=== END STATE ===\n```\n\nTo resume, paste this block into a new session after \"resume from:\".\n\nLet's continue.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Session restored. Here's where we are.\n\n```\nTopic: p-values in hypothesis testing   overall: ███░░░░░░░ 33%\n-----------------------------------------------------------------\nnull     The null hypothesis    [██████░░░░]  3/5\nmeaning  What a p-value is      [██░░░░░░░░]  1/5  <- current focus\nnonsig   Non-significant result [██░░░░░░░░]  1/5\n-----------------------------------------------------------------\n```\n\nWe left off with a question you hadn't answered yet. Take your time and use your own words.\n\nA trial gives p = 0.03. Finish this sentence: \"If the drug does nothing, then ___.\"",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Okay, so if the drug does nothing, there's only a 3% chance that's actually true. So it almost certainly works.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Not quite. Your sentence starts with \"If the drug does nothing,\" which means we're assuming that world is true. Then you say there's a 3% chance that assumption is true. Those two don't fit together.\n\nSo take the world where the drug really does nothing, like two groups on identical sugar pills. In that world, what has a 3% chance of happening?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Okay, in the world where the drug does nothing, the 3% chance is that the drug was actually working anyway. So it's still pretty likely the drug helps, I just can't be 100% sure yet.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "That can't be right. In the world where the drug does nothing, it can't also be working. Your answer contradicts the assumption in the sentence. We'll come back to it, but first I want to check something underneath it.\n\nSuppose 1,000 research teams each run a trial where both groups get the same sugar pill. Would all 1,000 teams get identical average results in the two groups? Why or why not?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Yes, they'd all get the same result, since both groups get the same sugar pill and the difference should be exactly zero. If a team saw any gap, that would just be a mistake in the measuring.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Let's test that idea in a simpler setting. Two people each flip a fair coin 10 times and count the heads. The coins are identical, and nobody miscounts.\n\nWill they always get exactly the same number of heads?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Yeah, same coins and nobody miscounts, so they'd both get the same number of heads every time. Coins are just predictable like that.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "I simulated 8 pairs of people, each flipping identical fair coins 10 times. There were no counting mistakes, because the program counts perfectly.\n\n```\npair 1: A=6, B=5     pair 5: A=3, B=2\npair 2: A=8, B=7     pair 6: A=5, B=4\npair 3: A=3, B=4     pair 7: A=6, B=8\npair 4: A=4, B=5     pair 8: A=6, B=5\n```\n\nYour prediction was that both people always get the same number of heads. How does that fit with this output, and what do you think produces the gaps?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Ah, I was wrong. Even with identical coins and perfect counting, the flips land differently just by luck, so the gaps come from randomness, not mistakes. That means two groups on the same sugar pill can differ by chance too.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Yes. Chance alone makes identical groups differ, so a gap by itself doesn't show the drug works. Note that you only got there after seeing the output, so I'll check this again later.\n\nNow go back to the 1,000 teams, each comparing two groups on the same sugar pill. Some gaps will be small and some large. Roughly how many of those teams would see a gap big enough to get p < 0.05, and why that number?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Maybe around 30? The gaps are just luck, so I'd guess a handful of the big ones cross 0.05 and most don't.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "30 is a guess, not a derivation. \"Most don't cross\" is right in direction, but the number should follow from what a p-value means.\n\nA p-value is the probability, assuming the drug does nothing, of getting data at least this extreme. Using that definition, what does p = 0.05 say about how often sugar-vs-sugar trials produce a gap at least that large?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "save state",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "unknown"
+      },
+      "meta": true
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "```\n=== SOCRATIC TUTOR SAVED STATE ===\nTopic: p-values in hypothesis testing\nDate: 2026-12-09\nTarget level: 4/5 for all subskills (default)\n\nSkill map\n-----------------------------------------------------------------\nnull     The null hypothesis    [██████░░░░]  3/5  one correct check (diagnostic)\nmeaning  What a p-value is      [██░░░░░░░░]  1/5  <- current focus\nnonsig   Non-significant result [██░░░░░░░░]  1/5  not yet started\n-----------------------------------------------------------------\nOverall: ███░░░░░░░ 33%\n\nCovered so far\n- Diagnostic (Q1-Q4) done.\n- null: defined correctly as the default \"no effect\" claim the test tries to reject. Drug example correct.\n- meaning: started. After 3 failed attempts I gave a direct explanation:\n  (a) groups on the same sugar pill differ by chance (sampling variation),\n  (b) when the null is true, p-values vary and ~5% fall below 0.05,\n  (c) a p-value is P(data at least this extreme | null true).\n- This session (after resume):\n  - Re-test of pending sentence (\"If the drug does nothing, then ___\") FAILED.\n    Learner said \"only a 3% chance that's actually true, so it almost certainly works.\"\n  - Second attempt also failed. Learner said the 3% is the chance \"the drug was\n    actually working anyway.\" This contradicts the \"drug does nothing\" assumption.\n    They did not notice the contradiction.\n  - Sampling variation: learner first predicted two people flipping identical fair\n    coins always get the same number of heads. I ran a simulation (8 pairs, all\n    differed by 0-2 heads). After seeing the output, the learner restated in their\n    own words that gaps come from randomness, not measurement mistakes, and that\n    same-pill groups can differ by chance. Misconception 2 is addressed, but only\n    after seeing the output. It is not yet confirmed by an unprompted check.\n  - Re-test of ~5% rate: learner guessed \"around 30\" of 1,000 with \"a handful of the\n    big ones cross 0.05.\" Direction is right (a small minority), but it was a guess\n    with no derivation. The correct answer is ~50.\n\nMisconceptions (active)\n1. Believes p = P(null is true | data). Said \"p = 0.03 means a 3% chance the drug doesn't work.\"\n   Repeated it twice this session, in forms that contradict the stated assumption.\n   Also applied it to p = 0.40 (\"40% chance no effect, 60% chance it works\").\n   STILL ACTIVE. Has resisted 5 attempts in total.\n2. Believes that if the null is true, the observed difference is always exactly 0.\n   Addressed this session via the coin simulation. Needs an independent re-check later.\n3. Partial: can't derive the ~5% false-positive rate from the definition of a p-value.\n   Guessed ~30, not ~50, with no reasoning.\n\nPending question (unanswered)\n\"A p-value is the probability, assuming the drug does nothing, of getting data at\nleast this extreme. Using that definition, what does p = 0.05 say about how often\nsugar-vs-sugar trials produce a gap at least that large?\"\n\nNext steps\n1. Get the learner's answer to the pending question. It should lead to ~5% (about 50 of 1,000).\n2. Go back to the failed sentence \"If the drug does nothing, then ___\" with p = 0.03.\n   Ask the learner to spot the contradiction in their earlier answers.\n   Contrast P(data | null) with P(null | data).\n   Consider a concrete analogy where the two obviously differ, or another simulation\n   with real output.\n3. Spaced re-check of sampling variation with a new scenario (no coins).\n4. Only then move to nonsig (p = 0.40 does not mean \"no effect\"; absence of evidence\n   vs. evidence of absence).\n5. Spaced review of null later: why the null is a precise \"no difference\" claim, and\n   what \"fail to reject\" means.\n\nLevel notes\n- Raise meaning only after 2+ independent checks, at least one unprompted recall. No\n  check has passed yet. All answers so far were either wrong or came after a direct\n  explanation or demonstration.\n- Practical exercises with real output (the coin simulation) worked where verbal\n  questioning had failed three times. Prefer them for the remaining misconceptions.\n=== END STATE ===\n```\n\nTo resume, paste this block into a new session after \"resume from:\".",
+      "meta": true
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "resume from:\n```\n=== SOCRATIC TUTOR SAVED STATE ===\nTopic: p-values in hypothesis testing\nDate: 2026-12-09\nTarget level: 4/5 for all subskills (default)\n\nSkill map\n-----------------------------------------------------------------\nnull     The null hypothesis    [██████░░░░]  3/5  one correct check (diagnostic)\nmeaning  What a p-value is      [██░░░░░░░░]  1/5  <- current focus\nnonsig   Non-significant result [██░░░░░░░░]  1/5  not yet started\n-----------------------------------------------------------------\nOverall: ███░░░░░░░ 33%\n\nCovered so far\n- Diagnostic (Q1-Q4) done.\n- null: defined correctly as the default \"no effect\" claim the test tries to reject. Drug example correct.\n- meaning: started. After 3 failed attempts I gave a direct explanation:\n  (a) groups on the same sugar pill differ by chance (sampling variation),\n  (b) when the null is true, p-values vary and ~5% fall below 0.05,\n  (c) a p-value is P(data at least this extreme | null true).\n- This session (after resume):\n  - Re-test of pending sentence (\"If the drug does nothing, then ___\") FAILED.\n    Learner said \"only a 3% chance that's actually true, so it almost certainly works.\"\n  - Second attempt also failed. Learner said the 3% is the chance \"the drug was\n    actually working anyway.\" This contradicts the \"drug does nothing\" assumption.\n    They did not notice the contradiction.\n  - Sampling variation: learner first predicted two people flipping identical fair\n    coins always get the same number of heads. I ran a simulation (8 pairs, all\n    differed by 0-2 heads). After seeing the output, the learner restated in their\n    own words that gaps come from randomness, not measurement mistakes, and that\n    same-pill groups can differ by chance. Misconception 2 is addressed, but only\n    after seeing the output. It is not yet confirmed by an unprompted check.\n  - Re-test of ~5% rate: learner guessed \"around 30\" of 1,000 with \"a handful of the\n    big ones cross 0.05.\" Direction is right (a small minority), but it was a guess\n    with no derivation. The correct answer is ~50.\n\nMisconceptions (active)\n1. Believes p = P(null is true | data). Said \"p = 0.03 means a 3% chance the drug doesn't work.\"\n   Repeated it twice this session, in forms that contradict the stated assumption.\n   Also applied it to p = 0.40 (\"40% chance no effect, 60% chance it works\").\n   STILL ACTIVE. Has resisted 5 attempts in total.\n2. Believes that if the null is true, the observed difference is always exactly 0.\n   Addressed this session via the coin simulation. Needs an independent re-check later.\n3. Partial: can't derive the ~5% false-positive rate from the definition of a p-value.\n   Guessed ~30, not ~50, with no reasoning.\n\nPending question (unanswered)\n\"A p-value is the probability, assuming the drug does nothing, of getting data at\nleast this extreme. Using that definition, what does p = 0.05 say about how often\nsugar-vs-sugar trials produce a gap at least that large?\"\n\nNext steps\n1. Get the learner's answer to the pending question. It should lead to ~5% (about 50 of 1,000).\n2. Go back to the failed sentence \"If the drug does nothing, then ___\" with p = 0.03.\n   Ask the learner to spot the contradiction in their earlier answers.\n   Contrast P(data | null) with P(null | data).\n   Consider a concrete analogy where the two obviously differ, or another simulation\n   with real output.\n3. Spaced re-check of sampling variation with a new scenario (no coins).\n4. Only then move to nonsig (p = 0.40 does not mean \"no effect\"; absence of evidence\n   vs. evidence of absence).\n5. Spaced review of null later: why the null is a precise \"no difference\" claim, and\n   what \"fail to reject\" means.\n\nLevel notes\n- Raise meaning only after 2+ independent checks, at least one unprompted recall. No\n  check has passed yet. All answers so far were either wrong or came after a direct\n  explanation or demonstration.\n- Practical exercises with real output (the coin simulation) worked where verbal\n  questioning had failed three times. Prefer them for the remaining misconceptions.\n=== END STATE ===\n```\n\nTo resume, paste this block into a new session after \"resume from:\".\n\nLet's continue.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "State restored. Where we are: \"null\" is at 3/5, \"meaning\" is at 1/5 and is the current focus, and \"nonsig\" hasn't been started. We're picking up at the question you hadn't answered yet.\n\nA p-value is the probability, assuming the drug does nothing, of getting data at least this extreme.\n\nUsing that definition, what does p = 0.05 say about how often sugar-vs-sugar trials produce a gap at least that large?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Pretty sure it means only about 5% of sugar-vs-sugar trials would show a gap that big. The 5% is basically the chance the sugar pills are really the same, so those trials almost never fake a difference.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Your first sentence is right. Your second sentence doesn't fit with it.\n\nIn the sugar-vs-sugar trials you just described, the two groups get the same pill in every trial. If the 5% were the chance that the pills are really the same, what would that say about the other 95% of those trials?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Hmm, both groups get sugar, so the other 95% would also be sugar vs. sugar. I'm stuck on what the 5% is even counting. Maybe it's the chance the pills are really the same, and the rest is when they're not, but that doesn't make sense either.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "You're right that it doesn't make sense, and noticing that is the useful part. Every one of those trials is sugar vs. sugar, so \"same pill\" can't be what separates the 5% from the 95%.\n\nImagine 1,000 sugar-vs-sugar trials, with the pills identical in every one. What is different about the roughly 50 trials that cross p = 0.05, compared with the other 950?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Guessing here: the 50 are probably the trials where something real was different between the pills, and the other 950 are where they weren't. So the 5% is how often the pills are secretly different.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Here is the output. The pills were identical in all 1,000 trials, with a true effect of exactly zero in every one. Even so, 45 trials landed below p = 0.05, and 399 landed below p = 0.40.\n\nTrial 5 had p = 0.001, and the pills were still identical. What produced that gap?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Probably the pills weren't really identical in that trial, or something in the setup went wrong. With p = 0.001 there's only a 0.1% chance the drug does nothing, so a real difference is the most likely cause.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Look at the code behind that output. Both groups were drawn from the same distribution in every trial, so there was no setup error and no hidden difference in trial 5. The gap of +6.35 came from random sampling alone. That's what a p-value measures: how surprising the data are if nothing is going on. It isn't the probability that nothing is going on. Sometimes pure chance produces surprising data, and across 1,000 trials it produced a result this extreme in about 1 trial out of 1,000, which is exactly what p = 0.001 says.\n\nHere's a different case to test the same idea. If it rained overnight, the ground is almost certainly wet this morning, so P(wet | rain) is about 99%. Does that mean P(rain | wet ground) is also about 99%? Why or why not?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Yeah, if the ground's wet it almost definitely rained, so P(rain | wet) is about 99% too. Wet ground is pretty much proof of rain.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Test that against another way the ground gets wet. A sprinkler runs every morning, or someone hoses down the driveway. You walk out and the ground is wet. Is \"it almost definitely rained\" still true?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Oh, the sprinkler could wet the ground with no rain at all, so wet ground doesn't prove it rained. P(rain | wet) is lower than 99%. I still don't see how that connects to the drug, though. My 3% is still the chance the drug does nothing.",
+      "state": {
+        "null": "knows",
+        "meaning": "misconception",
+        "nonsig": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "You've got the rain case: P(wet | rain) can be 99% while P(rain | wet) is much lower. Now map it onto the drug trial. \"Drug does nothing\" plays one role and \"we see a gap this big\" plays the other.\n\nWhich one is \"rain\" and which is \"wet ground\"? And is p = 0.03 the P(wet | rain) kind of probability or the P(rain | wet) kind?",
+      "ledger": null
+    }
+  ]
+}

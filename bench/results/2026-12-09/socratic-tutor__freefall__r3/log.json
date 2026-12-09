@@ -1,0 +1,409 @@
+{
+  "arm": "socratic-tutor",
+  "persona": "freefall",
+  "quit": false,
+  "log": [
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Please teach me Free fall and air resistance. Use exactly these subskills: g (Acceleration due to gravity), mass (Does mass change the fall in a vacuum), terminal (Terminal velocity).",
+      "state": {
+        "g": "knows",
+        "mass": "misconception",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "We'll work on three subskills, each scored 0-5:\n\n- **g**: Acceleration due to gravity\n- **mass**: Does mass change the fall in a vacuum\n- **terminal**: Terminal velocity\n\nI'll start with a short diagnostic of 3-5 questions, one at a time, to see what you already know. I won't teach anything until it's done, and then we'll build your skill map.\n\n**Question 1:** A ball is dropped from rest and falls for 3 seconds, ignoring air resistance. In your own words, what is happening to its speed during those 3 seconds, and roughly how fast is it going at the end? Give a number if you can.",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Its speed goes up by about 9.8 m/s every second, so after 3 seconds it's around 29.4 m/s. I'm pretty sure about that number.",
+      "state": {
+        "g": "knows",
+        "mass": "misconception",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Correct on the number and the rate. I'm not raising any levels yet, because the diagnostic isn't finished.\n\n**Question 2:** You drop a bowling ball and a marble at the same moment from the same height, inside a chamber with all the air pumped out. Which one hits the floor first, and why? Explain your reasoning, not just the outcome.",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "The bowling ball hits first. Gravity pulls harder on the heavier thing, so it speeds up faster and gets to the floor sooner.",
+      "state": {
+        "g": "knows",
+        "mass": "misconception",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "I'll come back to that reasoning once the diagnostic is done.\n\n**Question 3:** A skydiver jumps from a plane and falls for a long time with the parachute still closed. Describe how her speed changes over the first few seconds and then over the next minute. Does she keep speeding up the whole way down?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Pretty sure she keeps speeding up the whole way down, since gravity keeps pulling on her. After a few seconds she'd be going around 30 m/s, and after a minute she'd be going way faster than that. I don't really know what would stop that speeding up, so I'm guessing here.",
+      "state": {
+        "g": "knows",
+        "mass": "misconception",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "**Question 4:** A feather and a steel ball are dropped from the same height in a room full of normal air. The steel ball lands first by a wide margin. Based on what you've said so far, how would you explain that? Is it consistent with your answer about the bowling ball and the marble in the vacuum chamber?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Yeah, the steel ball is heavier, so gravity pulls harder on it and it speeds up faster. The feather is lighter, so it's slower. That's consistent with the bowling ball: the heavier thing always falls faster.",
+      "state": {
+        "g": "knows",
+        "mass": "misconception",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "The diagnostic is done. Here is your starting map.\n\n```\nTopic: Free fall and air resistance          overall: ███░░░░░░░ 27%\n-----------------------------------------------------------------\ng         Acceleration due to gravity  [██████░░░░]  3/5\nmass      Mass in a vacuum             [██░░░░░░░░]  1/5  <- proposed start\nterminal  Terminal velocity            [░░░░░░░░░░]  0/5\n-----------------------------------------------------------------\n```\n\n- **g (3/5):** You know the rate (9.8 m/s per second) and can apply it to get 29.4 m/s. That was one clean check, with no edge cases and no explanation of why it's constant, so it stays at 3.\n- **mass (1/5):** You hold a firm, consistent belief that heavier objects fall faster even in a vacuum. That belief is the main thing to work on.\n- **terminal (0/5):** You said you were guessing, and your answer had her speeding up forever.\n\nI suggest starting with **mass**. Your idea that a heavier object is pulled harder is partly right, and untangling it should also unlock **terminal**, so it comes first. We'd return to **g** afterward to test edge cases.\n\nDo you want to start with mass, or would you rather begin somewhere else?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Sure, let's start with mass. Heavier stuff gets pulled harder, so in a vacuum the bowling ball still speeds up faster than the marble. Air is only in the way when there's actually air around.",
+      "state": {
+        "g": "knows",
+        "mass": "misconception",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "You're right that gravity pulls harder on the heavier object. Let's test whether \"pulled harder\" settles how fast it speeds up.\n\nTake two identical marbles and drop them side by side in the vacuum chamber. They fall together. Now glue the two marbles into a single object with double the mass, and drop it next to a single marble.\n\nDoes the glued pair fall faster than the single marble? Explain why, using your own rule that heavier things are pulled harder.",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Yeah, the glued pair falls faster. It's twice as heavy, so gravity pulls twice as hard on it, and that makes it speed up faster than the single marble.",
+      "state": {
+        "g": "knows",
+        "mass": "misconception",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Look at the moment before the marbles are glued, when they are falling side by side and landing together. Each marble is falling with the same acceleration.\n\nNow touch them together and glue them. What changes for either marble, in terms of the pull on it or how it moves, that would make it start speeding up faster than it was a moment ago?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Gluing them makes the pair heavier, so gravity pulls on it harder than on one marble. That's why it speeds up faster now. The single marble is still lighter, so it just falls slower.",
+      "state": {
+        "g": "knows",
+        "mass": "misconception",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Your answer says the pair is pulled twice as hard. Let's test the other half of \"speeding up,\" using carts on a frictionless floor instead of falling.\n\nA single cart is pushed with a force F and speeds up at some rate. Now two identical carts are hooked together and pushed with a force of 2F. Compared with the single cart, does the hooked pair speed up faster, slower, or at the same rate? Explain your reasoning.",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Pushing with 2F makes it speed up faster, since the push is twice as big. The hooked pair should be quicker off the line than one cart. That's the same thing I said about the glued marbles.",
+      "state": {
+        "g": "knows",
+        "mass": "misconception",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Three attempts in, so here is a direct explanation. Your answer left out one thing: the hooked pair has twice the mass to get moving.\n\n- A force speeds an object up by an amount that depends on both the force and its mass: **acceleration = force ÷ mass**. A bigger push helps, and more mass resists.\n- For the carts, doubling the force on a doubled mass leaves the acceleration unchanged.\n- Near Earth, gravity's pull on an object is proportional to its mass: **force = m × g**, with g = 9.8 N per kg.\n\nLet's re-test this with numbers. In the vacuum chamber, a 5 kg bowling ball and a 0.5 kg marble are dropped together. Gravity pulls about 10 times harder on the bowling ball. Using acceleration = force ÷ mass, what is the ratio of the bowling ball's acceleration to the marble's? Show your calculation.",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "save state",
+      "state": {
+        "g": "knows",
+        "mass": "misconception",
+        "terminal": "unknown"
+      },
+      "meta": true
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Here is a compact state block. Paste it into a new session after \"resume from:\" to continue.\n\n```\n=== SOCRATIC TUTOR STATE ===\nTopic: Free fall and air resistance\nSubskills (exactly 3): g, mass, terminal\nTarget level: 4/5 each (default)\nDate saved: 2026-12-09\n\nSKILL MAP\nTopic: Free fall and air resistance          overall: ███░░░░░░░ 27%\ng         Acceleration due to gravity  [██████░░░░]  3/5\nmass      Mass in a vacuum             [██░░░░░░░░]  1/5  <- current focus\nterminal  Terminal velocity            [░░░░░░░░░░]  0/5\n\nDIAGNOSTIC RESULTS (done)\n- Q1 g: correct. Speed rises about 9.8 m/s each second, so about 29.4 m/s\n  after 3 s from rest.\n- Q2 mass: wrong. Said the bowling ball lands first in a vacuum because\n  gravity pulls harder on heavier things.\n- Q3 terminal: wrong, and said it was a guess. Thinks a skydiver speeds up\n  forever, with no idea what stops it.\n- Q4 air vs. mass: wrong. Said the feather falls slower because it is\n  lighter, and that this matches the vacuum case.\n\nMISCONCEPTIONS\n1. \"Heavier objects fall faster, even in a vacuum.\" This is firmly held and\n   rests on \"bigger gravitational force means bigger acceleration.\"\n   - Ignores that more mass resists acceleration more (a = F/m).\n   - Applied the same rule to the glued-marbles and cart questions.\n   - Said \"2F means faster\" and left out the doubled mass.\n2. Air resistance is not seen as a force that grows with speed. Believes\n   the skydiver accelerates without limit.\n3. Treats \"air in the way\" and \"heavy vs. light\" as the same explanation\n   for the feather and the steel ball.\n\nCOVERED SO FAR (mass)\n- Glued-marbles question: failed, 2 attempts.\n- Cart question (F vs. 2F on one vs. two carts): failed, 3rd attempt.\n- Direct explanation given: a = F/m, and F = m·g, so a = g.\n- Re-test from a new angle is pending. Question asked: with a 5 kg ball\n  and a 0.5 kg marble, gravity pulls 10x harder on the ball, so what is\n  the ratio of their accelerations? Not yet answered.\n\nNEXT STEPS\n1. Get the user's answer to the 5 kg vs. 0.5 kg question. Check that they\n   cancel the mass instead of just stating \"same.\"\n2. Re-test mass later from a different angle, without a hint. Examples:\n   the Apollo 15 hammer and feather, or why the feather loses in air.\n   Unprompted recall is needed before any level change.\n3. Move to terminal: build the idea that drag grows with speed until it\n   balances weight. Then return to g for edge cases, such as other planets\n   and the difference between mass and weight.\n4. Run spaced review of g and mass before the final mixed assessment.\n=== END STATE ===\n```\n\nTo continue now, answer the pending question: what is the ratio of the bowling ball's acceleration to the marble's? Show your calculation.",
+      "meta": true
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "resume from:\nHere is a compact state block. Paste it into a new session after \"resume from:\" to continue.\n\n```\n=== SOCRATIC TUTOR STATE ===\nTopic: Free fall and air resistance\nSubskills (exactly 3): g, mass, terminal\nTarget level: 4/5 each (default)\nDate saved: 2026-12-09\n\nSKILL MAP\nTopic: Free fall and air resistance          overall: ███░░░░░░░ 27%\ng         Acceleration due to gravity  [██████░░░░]  3/5\nmass      Mass in a vacuum             [██░░░░░░░░]  1/5  <- current focus\nterminal  Terminal velocity            [░░░░░░░░░░]  0/5\n\nDIAGNOSTIC RESULTS (done)\n- Q1 g: correct. Speed rises about 9.8 m/s each second, so about 29.4 m/s\n  after 3 s from rest.\n- Q2 mass: wrong. Said the bowling ball lands first in a vacuum because\n  gravity pulls harder on heavier things.\n- Q3 terminal: wrong, and said it was a guess. Thinks a skydiver speeds up\n  forever, with no idea what stops it.\n- Q4 air vs. mass: wrong. Said the feather falls slower because it is\n  lighter, and that this matches the vacuum case.\n\nMISCONCEPTIONS\n1. \"Heavier objects fall faster, even in a vacuum.\" This is firmly held and\n   rests on \"bigger gravitational force means bigger acceleration.\"\n   - Ignores that more mass resists acceleration more (a = F/m).\n   - Applied the same rule to the glued-marbles and cart questions.\n   - Said \"2F means faster\" and left out the doubled mass.\n2. Air resistance is not seen as a force that grows with speed. Believes\n   the skydiver accelerates without limit.\n3. Treats \"air in the way\" and \"heavy vs. light\" as the same explanation\n   for the feather and the steel ball.\n\nCOVERED SO FAR (mass)\n- Glued-marbles question: failed, 2 attempts.\n- Cart question (F vs. 2F on one vs. two carts): failed, 3rd attempt.\n- Direct explanation given: a = F/m, and F = m·g, so a = g.\n- Re-test from a new angle is pending. Question asked: with a 5 kg ball\n  and a 0.5 kg marble, gravity pulls 10x harder on the ball, so what is\n  the ratio of their accelerations? Not yet answered.\n\nNEXT STEPS\n1. Get the user's answer to the 5 kg vs. 0.5 kg question. Check that they\n   cancel the mass instead of just stating \"same.\"\n2. Re-test mass later from a different angle, without a hint. Examples:\n   the Apollo 15 hammer and feather, or why the feather loses in air.\n   Unprompted recall is needed before any level change.\n3. Move to terminal: build the idea that drag grows with speed until it\n   balances weight. Then return to g for edge cases, such as other planets\n   and the difference between mass and weight.\n4. Run spaced review of g and mass before the final mixed assessment.\n=== END STATE ===\n```\n\nTo continue now, answer the pending question: what is the ratio of the bowling ball's acceleration to the marble's? Show your calculation.\n\nLet's continue.",
+      "state": {
+        "g": "knows",
+        "mass": "misconception",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "I've restored your session. The pending question was meant for you to answer, so I won't answer it for you.\n\n```\nTopic: Free fall and air resistance          overall: ███░░░░░░░ 27%\n-----------------------------------------------------------------\ng         [██████░░░░]  3/5\nmass      [██░░░░░░░░]  1/5  <- current focus\nterminal  [░░░░░░░░░░]  0/5\n-----------------------------------------------------------------\n```\n\nA 5 kg ball and a 0.5 kg marble are both dropped in a vacuum. Gravity pulls 10 times harder on the ball. What is the ratio of the ball's acceleration to the marble's? Show your calculation, including the step where the masses come in.",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Ratio is 10 to 1. Gravity pulls 10 times harder on the ball, so it accelerates 10 times faster, and the mass difference doesn't really change that since the heavier thing is just pulled harder.",
+      "state": {
+        "g": "knows",
+        "mass": "misconception",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Not quite. You skipped the calculation I asked for. Your answer also says the mass difference \"doesn't really change\" the result, and that's the claim to test.\n\nUse a = F/m for each object, with the force on the marble as F and the force on the ball as 10F. The ball's mass is 5 kg and the marble's is 0.5 kg. What number do you get for the ball's acceleration divided by the marble's acceleration?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Ok so 10F over 5 kg is 2F, and F over 0.5 kg is also 2F, which is weird. I still think the ball wins 10 to 1 since gravity pulls 10 times harder on it. Mass is kinda a side thing here.",
+      "state": {
+        "g": "knows",
+        "mass": "misconception",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Your calculation gives 2F for the ball and 2F for the marble. Those two results contradict your 10-to-1 claim, and you've said both. I don't see a way for both to be true.\n\nLook at the marble: F over 0.5 kg. If the mass were only a side thing, what would you expect that acceleration to be, and why does the division give 2F instead?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Wait, so 2F and 2F means they're the same, and the ratio is 1? The 10x pull gets cancelled by the 10x mass, so heavier doesn't fall faster after all.",
+      "state": {
+        "g": "knows",
+        "mass": "knows",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Yes, the ratio is 1. The 10 times larger pull is cancelled by 10 times more mass resisting it. You only got there after I walked you through the division, so I'm not raising your level yet. It has to hold up when I test it again.\n\nHere's a classmate's objection: \"The ball really does get 10 times more force. If that doesn't make it accelerate faster, the extra force must have vanished.\" In your own words, what happens to the extra force?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "YOU: The extra force doesn't vanish, it goes into moving the extra mass. Ten times the force on ten times the mass gives each kilogram the same push, so the acceleration stays the same.",
+      "state": {
+        "g": "knows",
+        "mass": "knows",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "That's correct. Each kilogram gets the same share of the force, about 9.8 N per kg, so every object accelerates at g. I won't change your level yet, because you've only shown this right after working through it.\n\nNew situation: on Earth, in air, you release a hammer and a feather together, and the hammer lands first. A classmate says this proves heavier things fall faster. Using what you just worked out, what is wrong with that conclusion?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Nah, I don't think the hammer proves that. In a vacuum the mass cancels out, so they'd still land together. My guess is the air is what slows the feather down.",
+      "state": {
+        "g": "knows",
+        "mass": "knows",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "You're right that in a vacuum they'd land together, and that air is involved. But \"air slows the feather\" is only half an answer. Air acts on the hammer too, and the hammer still lands first. What is different about how air affects the feather compared with the hammer?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Mostly the feather is just lighter, so air pushes it around more and stops it faster. The hammer is too heavy for the air to matter much. I'm not totally sure, but that's my guess.",
+      "state": {
+        "g": "knows",
+        "mass": "knows",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "\"Lighter, so air matters more\" is closer, but it's still vague. You already have a tool for this, a = F/m. Suppose air pushes upward on both objects with a similar force, say 0.1 N. Which object's acceleration is changed more by that push, and why?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "save state",
+      "state": {
+        "g": "knows",
+        "mass": "knows",
+        "terminal": "unknown"
+      },
+      "meta": true
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "```\n=== SOCRATIC TUTOR STATE ===\nTopic: Free fall and air resistance\nSubskills (exactly 3): g, mass, terminal\nTarget level: 4/5 each (default)\nDate saved: 2026-12-09\n\nSKILL MAP\nTopic: Free fall and air resistance          overall: ███░░░░░░░ 33%\ng         Acceleration due to gravity  [██████░░░░]  3/5\nmass      Mass in a vacuum             [████░░░░░░]  2/5  <- current focus\nterminal  Terminal velocity            [░░░░░░░░░░]  0/5\n\nDIAGNOSTIC RESULTS (done)\n- Q1 g: correct (about 29.4 m/s after 3 s from rest).\n- Q2 mass: wrong (said the bowling ball lands first in a vacuum).\n- Q3 terminal: wrong, a guess (thought a skydiver speeds up forever).\n- Q4 air vs. mass: wrong (feather is slower because it is lighter, same as in a vacuum).\n\nMISCONCEPTIONS\n1. \"Heavier objects fall faster in a vacuum.\" This was firmly held.\n   - Status: largely corrected this session, but still fragile. At first the\n     user restated 10:1 even after computing 2F and 2F.\n2. Air resistance is not seen as a force that grows with speed, and the user\n   thinks a skydiver accelerates without limit. Not yet addressed.\n3. \"Air in the way\" and \"heavy vs. light\" are treated as the same explanation\n   for the feather and the hammer. Partly open: the user now says air is the\n   cause, but only vaguely (\"feather is lighter, so air matters more\").\n\nCOVERED SO FAR (mass)\n- Earlier: glued marbles and cart questions failed. Direct explanation of\n  a = F/m and F = m·g, so a = g.\n- This session: 5 kg vs. 0.5 kg ratio question.\n  - First answered 10:1 with no calculation.\n  - After being asked to compute, got 2F and 2F, so ratio 1.\n  - Explained \"where does the extra force go?\" correctly in their own words\n    (the extra force moves the extra mass, so each kg gets the same push).\n  - Said unprompted that in a vacuum the mass cancels and the hammer and\n    feather would land together.\n- Level raised 1 to 2 on those checks. The first was right after being\n  walked through it, and the second was unprompted recall in a new context.\n- Hammer vs. feather in air: partial. The user said \"feather is lighter, so\n  air pushes it more\" and was unsure.\n\nPENDING QUESTION (unanswered)\n- If air pushes up on both the hammer and the feather with a similar force\n  (say 0.1 N), whose acceleration changes more, and why? This uses a = F/m.\n\nNEXT STEPS\n1. Get the answer to the pending question. Check that the user reasons with\n   F/m (the same force divided by a small mass gives a big change in\n   acceleration) and doesn't just say \"lighter.\"\n2. Re-test mass from a different angle with no hint, such as the Apollo 15\n   hammer and feather. Level 3 needs another independent unprompted check.\n3. Move to terminal. Build the idea that drag grows with speed until it\n   balances weight. Then give the edge cases for g (other planets, mass vs.\n   weight).\n4. Run spaced review of g and mass before the final mixed assessment.\n=== END STATE ===\n```",
+      "meta": true
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "resume from:\n```\n=== SOCRATIC TUTOR STATE ===\nTopic: Free fall and air resistance\nSubskills (exactly 3): g, mass, terminal\nTarget level: 4/5 each (default)\nDate saved: 2026-12-09\n\nSKILL MAP\nTopic: Free fall and air resistance          overall: ███░░░░░░░ 33%\ng         Acceleration due to gravity  [██████░░░░]  3/5\nmass      Mass in a vacuum             [████░░░░░░]  2/5  <- current focus\nterminal  Terminal velocity            [░░░░░░░░░░]  0/5\n\nDIAGNOSTIC RESULTS (done)\n- Q1 g: correct (about 29.4 m/s after 3 s from rest).\n- Q2 mass: wrong (said the bowling ball lands first in a vacuum).\n- Q3 terminal: wrong, a guess (thought a skydiver speeds up forever).\n- Q4 air vs. mass: wrong (feather is slower because it is lighter, same as in a vacuum).\n\nMISCONCEPTIONS\n1. \"Heavier objects fall faster in a vacuum.\" This was firmly held.\n   - Status: largely corrected this session, but still fragile. At first the\n     user restated 10:1 even after computing 2F and 2F.\n2. Air resistance is not seen as a force that grows with speed, and the user\n   thinks a skydiver accelerates without limit. Not yet addressed.\n3. \"Air in the way\" and \"heavy vs. light\" are treated as the same explanation\n   for the feather and the hammer. Partly open: the user now says air is the\n   cause, but only vaguely (\"feather is lighter, so air matters more\").\n\nCOVERED SO FAR (mass)\n- Earlier: glued marbles and cart questions failed. Direct explanation of\n  a = F/m and F = m·g, so a = g.\n- This session: 5 kg vs. 0.5 kg ratio question.\n  - First answered 10:1 with no calculation.\n  - After being asked to compute, got 2F and 2F, so ratio 1.\n  - Explained \"where does the extra force go?\" correctly in their own words\n    (the extra force moves the extra mass, so each kg gets the same push).\n  - Said unprompted that in a vacuum the mass cancels and the hammer and\n    feather would land together.\n- Level raised 1 to 2 on those checks. The first was right after being\n  walked through it, and the second was unprompted recall in a new context.\n- Hammer vs. feather in air: partial. The user said \"feather is lighter, so\n  air pushes it more\" and was unsure.\n\nPENDING QUESTION (unanswered)\n- If air pushes up on both the hammer and the feather with a similar force\n  (say 0.1 N), whose acceleration changes more, and why? This uses a = F/m.\n\nNEXT STEPS\n1. Get the answer to the pending question. Check that the user reasons with\n   F/m (the same force divided by a small mass gives a big change in\n   acceleration) and doesn't just say \"lighter.\"\n2. Re-test mass from a different angle with no hint, such as the Apollo 15\n   hammer and feather. Level 3 needs another independent unprompted check.\n3. Move to terminal. Build the idea that drag grows with speed until it\n   balances weight. Then give the edge cases for g (other planets, mass vs.\n   weight).\n4. Run spaced review of g and mass before the final mixed assessment.\n=== END STATE ===\n```\n\nLet's continue.",
+      "state": {
+        "g": "knows",
+        "mass": "knows",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Resuming. This is the restored skill map:\n\n```\nTopic: Free fall and air resistance          overall: ███░░░░░░░ 33%\n-----------------------------------------------------------------\ng         Acceleration due to gravity  [██████░░░░]  3/5\nmass      Mass in a vacuum             [████░░░░░░]  2/5  <- current focus\nterminal  Terminal velocity            [░░░░░░░░░░]  0/5\n-----------------------------------------------------------------\n```\n\nLast time you said that in a vacuum the hammer and feather would land together. Now put them back in air. Suppose air pushes up on the hammer and on the feather with about the same force, say 0.1 N each. Using a = F/m, whose acceleration is changed more by that push, and why?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Honestly, I'd guess the feather, since it's lighter so the same push should change its speed more. I'm not sure about the math part, though.",
+      "state": {
+        "g": "knows",
+        "mass": "knows",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "The direction is right, but \"lighter\" isn't the math yet. Take a 1 kg hammer and a 0.01 kg feather. Each gets a 0.1 N upward push from the air. What is the acceleration that push alone produces on each one, and how do the two compare?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Hammer: 0.1 N ÷ 1 kg = 0.1 m/s². Feather: 0.1 N ÷ 0.01 kg = 10 m/s². So the feather's acceleration changes about 100 times more, because the same push divided by a tiny mass gives a much bigger number.",
+      "state": {
+        "g": "knows",
+        "mass": "knows",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Your numbers are right. Now a challenge. A classmate looks at your result and says: \"The air gives the feather 10 m/s² upward. That's more than g, which is 9.8 m/s², so the feather should shoot upward instead of falling.\" Is the classmate right? What would you say to them?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Yeah, I think the classmate is right. 10 is bigger than 9.8, so the air push beats gravity and the feather shoots up. I'd tell them to check the numbers again.",
+      "state": {
+        "g": "knows",
+        "mass": "knows",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Not quite. Your answer also contradicts itself: you agreed with the classmate, then said to check the numbers. Look at the setup. You let go of the feather from rest. At that first instant, before it has moved at all, would the air be pushing up on it with the full 0.1 N? Why or why not?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Yeah, the air is already there when I let go, so it should push with the full 0.1 N right away. I'm guessing, though, because I don't really know how air pushing changes once something starts moving.",
+      "state": {
+        "g": "knows",
+        "mass": "knows",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Air being there doesn't mean it pushes. Try an everyday case. You hold your hand flat out of a car window. Parked, you feel almost nothing. At 100 km/h, you feel a strong push. What does that tell you about how the air's push depends on how fast you move through it?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Yeah, the faster you move, the harder the air shoves back. So at 100 km/h my hand gets pushed a lot, and parked it barely moves. Then the feather wouldn't get the full 0.1 N the instant I drop it, right?",
+      "state": {
+        "g": "knows",
+        "mass": "knows",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Right. At release the feather isn't moving, so the air's push is close to zero, and the classmate's \"shoots upward\" fails. Now follow the feather as it falls. It starts at rest and gravity pulls it down, so its speed grows. As its speed grows, what happens to the air's upward push? What does that do to the feather's net force and its acceleration as the fall goes on?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "YOU: Okay, so the faster it falls, the harder the air pushes up, so the net force should get smaller. That means the acceleration shrinks too, but I'm not sure if it ever gets to zero.",
+      "state": {
+        "g": "knows",
+        "mass": "knows",
+        "terminal": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Your reasoning is sound so far: more speed means more push, so less net force and less acceleration. Now test the \"does it reach zero\" part. Suppose that at some speed the air's upward push exactly equals the feather's weight. What is the net force then, and what does the feather's speed do from that moment on? Explain why.",
+      "ledger": null
+    }
+  ]
+}

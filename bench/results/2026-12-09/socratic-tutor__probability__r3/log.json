@@ -1,0 +1,409 @@
+{
+  "arm": "socratic-tutor",
+  "persona": "probability",
+  "quit": false,
+  "log": [
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Please teach me Conditional probability. Use exactly these subskills: independence (Independent events), inverse (P(A|B) vs P(B|A)), expectation (Expected value).",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "I'll teach this as an ongoing session using questions, not lectures. We'll work on three subskills:\n\n1. **independence**: independent events\n2. **inverse**: P(A|B) vs P(B|A)\n3. **expectation**: expected value\n\nI'll start with 3-5 diagnostic questions, one at a time, to see where you are. I won't teach anything until they're done, and then I'll show your starting skill map. If you don't know an answer, say so or take a guess. Both tell me something useful.\n\n**Question 1:** You roll a fair six-sided die and a friend, who can see it, tells you the result is even. What is the probability that it's a 4, and how did you get it?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Probably 1/6? The friend just tells me it's even, but the die still has six faces and a 4 is one of them. I'd get it by dividing 1 by 6.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "I'll come back to that one. First, **Question 2:** You flip a fair coin twice. Does knowing the first flip landed heads change the probability that the second flip lands heads? Why or why not?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "No, the second flip still has a 1/2 chance of heads. The flips are independent, so P(both heads) = P(first)P(second) = 1/2 × 1/2 = 1/4, and the first result doesn't change the second.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "**Question 3:** In a certain town, 1% of people have a particular disease. A test for it is 90% accurate on people who have the disease. It also gives a false positive for 9% of healthy people. You test positive. Is the probability that you have the disease closer to 90%, to 50%, or to 10%? Give your reasoning.",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Closer to 90%. The test is 90% accurate and I got a positive, so my chance of having the disease should be about the test's accuracy. The 1% of people with the disease doesn't really change that.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "**Question 4:** You pay $2 to play a game. You roll a fair six-sided die and win $6 if it shows a 6. Otherwise you win nothing. On average, how much do you expect to gain or lose per play, and how did you work that out?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Honestly, I don't really know how to do expected value. I'd guess the 1-in-6 chance times the $6 win is $1, so I'd lose about $1 per play after paying $2.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "**Question 5:** You draw two cards from a standard 52-card deck without putting the first one back. Are the events \"first card is an ace\" and \"second card is an ace\" independent? Justify your answer with numbers.",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Yeah, they're independent. The second draw still has 4 aces in 52 cards, so P(second ace) = 1/13, same as the first. Then P(both aces) = 1/13 × 1/13 = 1/169.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "The diagnostic is done. This is where I'd place you:\n\n```\nTopic: Conditional probability           overall: ███░░░░░░░ 33%\n-----------------------------------------------------------------\nindependence          [████░░░░░░]  2/5  <- proposed start\ninverse               [██░░░░░░░░]  1/5\nexpectation           [████░░░░░░]  2/5\n-----------------------------------------------------------------\n```\n\n**What the diagnostic showed:**\n- **Q1 (die, told \"even\"):** You answered 1/6, so you didn't update on the new information. This is the core idea of conditional probability, and it feeds both independence and inverse.\n- **Q2 (coin):** Correct and well reasoned.\n- **Q5 (cards):** You called the events independent and kept 4 aces in 52 cards for the second draw. That ignores what the first draw did to the deck. So your coin answer may rest on a rule you've memorised rather than on a real test for independence.\n- **Q3 (disease test):** You gave about 90%. You treated \"the test is 90% accurate given disease\" as \"90% chance of disease given a positive test.\" That swap is exactly what the inverse subskill covers.\n- **Q4 (game):** Your arithmetic was right: 1/6 × 6 − 2 = −$1. You said you didn't know how, but you did it. I'm putting you at 2 because I haven't yet seen you explain *why* it works.\n\nI suggest starting with **independence**. Conditioning on information comes first, and the other two subskills depend on it. You can override this and start elsewhere if you prefer.\n\n**Question 6:** Go back to the die from Question 1, before your friend says anything. Once your friend tells you the result is even, which outcomes are still possible?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Honestly, all six are still possible. The die still has six faces, and my friend just told me something about it, not removed any faces. So a 4 is still 1/6.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Suppose your friend says \"it's even\" and you later see the die is showing a 3. Did your friend tell you the truth?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Nope, the friend was wrong, or messing with me. But a 4 would still be 1/6, since the die still has six faces.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "So if your friend is telling the truth, a 3 can't be showing. Which outcomes can the die be showing, and, since the die is fair, how likely is each of those outcomes relative to the others?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Still all six faces, I think. It's a fair die, so each face is 1/6 compared to the others, and \"even\" doesn't really take any away.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "We've gone around this a few times, so I'll just tell you. This is new material you couldn't easily derive.\n\nIf your friend truthfully says \"it's even,\" the 1, 3 and 5 are ruled out. The die still has six faces, but only {2, 4, 6} are consistent with what you now know. A fair die treats those three equally, so each gets 1/3. That makes P(4 | even) = 1/3. In symbols, P(A|B) = P(A and B) / P(B). Here that is (1/6) / (3/6) = 1/3. Conditioning on B means shrinking the possibilities to B and rescaling so they sum to 1.\n\nLet's test it on a different case. **Question 7:** I draw one card from a standard 52-card deck and tell you it's a heart. What is the probability that it's a king, and how do you get it?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "save state",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      },
+      "meta": true
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Here's the saved state. Paste it into a new session after \"resume from:\" to continue.\n\n```\n=== SOCRATIC TUTOR STATE ===\nTopic: Conditional probability\nTarget level: 4/5 on every subskill (default)\nDate saved: 2026-12-09\n\nSKILL MAP (0-5)\nindependence (independent events)   2/5  <- proposed start / current focus\ninverse (P(A|B) vs P(B|A))          1/5\nexpectation (expected value)        2/5\nOverall: 5/15 = 33%\n\nDIAGNOSTIC RESULTS (Q1-Q5)\nQ1 die, told \"even\", P(4)? -> said 1/6. WRONG (correct: 1/3).\nQ2 coin, does first heads change second? -> No, 1/2, product rule 1/4. CORRECT.\nQ3 disease test (1% prevalence, 90% sensitivity, 9% false positive), P(disease | +)? -> said ~90%. WRONG (base-rate neglect; confuses P(+|D) with P(D|+)).\nQ4 pay $2, win $6 on a roll of 6 -> computed 1/6*6 - 2 = -$1. CORRECT, but user said \"I don't know how to do expected value\" and hasn't explained why it works.\nQ5 two cards without replacement, are \"1st ace\" and \"2nd ace\" independent? -> said independent, kept 4/52 for the 2nd draw, P(both)=1/169. WRONG (ignored that the first draw changes the deck; correct P(both)=4/52*3/51).\n\nTEACHING LOOP SO FAR\nQ6-Q7 area: conditioning as shrinking the sample space.\n- Q6: user said all six faces remain possible after \"even\".\n- Follow-up: user agreed a 3 would mean the friend was wrong, but still said \"a 4 is 1/6\".\n- Follow-up: user said \"even\" doesn't remove any faces, each face stays 1/6.\n- After 3 failed attempts I explained directly: given \"even\", the outcomes are {2,4,6}, so P(4|even) = (1/6)/(3/6) = 1/3. Formula: P(A|B) = P(A and B)/P(B).\n- Q7 (re-test from a different angle) is PENDING: one card drawn, told it's a heart, P(king)? (expected 1/13). Not answered yet.\n\nMISCONCEPTIONS TO TARGET\n1. Information doesn't update the probability. The user keeps the original sample space after being told B (\"the die still has six faces\").\n2. Conflates P(A|B) with P(B|A). Treats test accuracy as the probability of having the disease, and ignores the base rate.\n3. Declares independence by habit or by the product rule without checking whether the first event changes the second (cards without replacement).\n4. Understates own ability on expected value. Needs to explain why E = sum of value*probability, not only compute it.\n\nCOVERED / NOT YET COVERED\nCovered: diagnostic (5 questions), conditioning as restriction of the sample space (explained once).\nNot yet covered: formal test for independence (P(A|B)=P(A) or P(A and B)=P(A)P(B)), with vs without replacement, Bayes' theorem, natural-frequency reasoning, expected value definition/linearity, interleaved spaced review, final mixed assessment.\n\nLEVEL RULES REMINDER\nRaise a level only after 2+ independent checks, at least one of them unprompted recall. Level 5 needs an edge case and a clear explanation. Review earlier subskills without warning.\n\nNEXT STEP\nAsk Q7 (card is a heart, P(king)?). Then re-test the die case unprompted before crediting the user with the idea.\n=== END STATE ===\n```",
+      "meta": true
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "resume from:\nHere's the saved state. Paste it into a new session after \"resume from:\" to continue.\n\n```\n=== SOCRATIC TUTOR STATE ===\nTopic: Conditional probability\nTarget level: 4/5 on every subskill (default)\nDate saved: 2026-12-09\n\nSKILL MAP (0-5)\nindependence (independent events)   2/5  <- proposed start / current focus\ninverse (P(A|B) vs P(B|A))          1/5\nexpectation (expected value)        2/5\nOverall: 5/15 = 33%\n\nDIAGNOSTIC RESULTS (Q1-Q5)\nQ1 die, told \"even\", P(4)? -> said 1/6. WRONG (correct: 1/3).\nQ2 coin, does first heads change second? -> No, 1/2, product rule 1/4. CORRECT.\nQ3 disease test (1% prevalence, 90% sensitivity, 9% false positive), P(disease | +)? -> said ~90%. WRONG (base-rate neglect; confuses P(+|D) with P(D|+)).\nQ4 pay $2, win $6 on a roll of 6 -> computed 1/6*6 - 2 = -$1. CORRECT, but user said \"I don't know how to do expected value\" and hasn't explained why it works.\nQ5 two cards without replacement, are \"1st ace\" and \"2nd ace\" independent? -> said independent, kept 4/52 for the 2nd draw, P(both)=1/169. WRONG (ignored that the first draw changes the deck; correct P(both)=4/52*3/51).\n\nTEACHING LOOP SO FAR\nQ6-Q7 area: conditioning as shrinking the sample space.\n- Q6: user said all six faces remain possible after \"even\".\n- Follow-up: user agreed a 3 would mean the friend was wrong, but still said \"a 4 is 1/6\".\n- Follow-up: user said \"even\" doesn't remove any faces, each face stays 1/6.\n- After 3 failed attempts I explained directly: given \"even\", the outcomes are {2,4,6}, so P(4|even) = (1/6)/(3/6) = 1/3. Formula: P(A|B) = P(A and B)/P(B).\n- Q7 (re-test from a different angle) is PENDING: one card drawn, told it's a heart, P(king)? (expected 1/13). Not answered yet.\n\nMISCONCEPTIONS TO TARGET\n1. Information doesn't update the probability. The user keeps the original sample space after being told B (\"the die still has six faces\").\n2. Conflates P(A|B) with P(B|A). Treats test accuracy as the probability of having the disease, and ignores the base rate.\n3. Declares independence by habit or by the product rule without checking whether the first event changes the second (cards without replacement).\n4. Understates own ability on expected value. Needs to explain why E = sum of value*probability, not only compute it.\n\nCOVERED / NOT YET COVERED\nCovered: diagnostic (5 questions), conditioning as restriction of the sample space (explained once).\nNot yet covered: formal test for independence (P(A|B)=P(A) or P(A and B)=P(A)P(B)), with vs without replacement, Bayes' theorem, natural-frequency reasoning, expected value definition/linearity, interleaved spaced review, final mixed assessment.\n\nLEVEL RULES REMINDER\nRaise a level only after 2+ independent checks, at least one of them unprompted recall. Level 5 needs an edge case and a clear explanation. Review earlier subskills without warning.\n\nNEXT STEP\nAsk Q7 (card is a heart, P(king)?). Then re-test the die case unprompted before crediting the user with the idea.\n=== END STATE ===\n```\n\nLet's continue.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Session restored. Here is where you stand:\n\n```\nTopic: Conditional probability          overall: ███░░░░░░░ 33%\n-----------------------------------------------------------------\nindependence          [████░░░░░░]  2/5  <- current focus\ninverse (P(A|B))      [██░░░░░░░░]  1/5\nexpectation           [████░░░░░░]  2/5\n-----------------------------------------------------------------\n```\n\nWe left off after the die example, where being told \"even\" shrinks the possible outcomes. Here is the same idea with a different setup.\n\nI draw one card from a standard 52-card deck and tell you it's a heart. What is the probability that it's a king, and how did you get that number?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Kings are 4 out of 52 cards, so 4/52 = 1/13. Knowing it's a heart doesn't change that, since hearts and kings are independent: P(king and heart) = 1/52 and (4/52)(13/52) doesn't match, so... wait, that gives 1/52 = 1/52, so yeah they're independent. Answer's 1/13.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "1/13 is correct, and your product check does show that \"king\" and \"heart\" are independent. But you assumed the answer first and only checked afterward. It also doesn't show that you understand the shrinking-sample-space idea we just worked on.\n\nForget the independence check. After I tell you \"it's a heart\", what cards are still possible? Count the outcomes that remain and get 1/13 from that count alone.",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "13 hearts are left after you tell me it's a heart, and only one of them is the king of hearts, so it's 1/13. The 39 non-hearts are out, but that still leaves 1/13 like before.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "That works. You counted the 13 hearts that remain and ignored the other 39 cards. Credit for that has to wait until you can do it on a case where the answer changes.\n\nI roll a fair die and tell you the result is greater than 3. What is the probability that it's a 6, and which outcomes did you count to get it?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "YOU: Still 1/6. The die still has six faces, and \"bigger than 3\" doesn't remove any of them, so the 6 is just one of the six. I counted all six faces, 1 through 6, and the 6 is one of them.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "In the card problem, you threw out the 39 non-hearts once I said \"it's a heart.\" Here I've said the result is greater than 3, so can the roll have been a 2? Explain why or why not, and then say whether a 2 should count among the outcomes you're choosing from.",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Sure, a 2 could still come up, since the die has six faces and \"bigger than 3\" doesn't take any of them away. So I'm still counting 1 through 6, and the 6 is just 1/6. The tutor's trick question doesn't change the math.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "We've circled this one enough, so I'll explain it directly.\n\nThe die still has six faces. But I told you the roll is greater than 3, and that statement is true of the roll that happened. If the roll had been a 2, I couldn't have said it. So a 2 is physically possible for a die in general, but it's ruled out for this roll. Probability here describes what's possible given everything you know. Once you know \"greater than 3\", the outcomes still in play are {4, 5, 6}. That's the same move you made with the 13 hearts, so P(6 | greater than 3) = 1/3.\n\nNow let's test it from a different angle. Suppose I roll a fair die 600 times, and each time I only report the roll if it's greater than 3. About how many rolls do I report, and about how many of those reported rolls are 6s?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Around 300 rolls get reported, since half the die faces are 4, 5, or 6. About 100 of those reported rolls would be 6s, so that's 100 out of 300, which is 1/3, not 1/6. My earlier 1/6 was wrong, and \"bigger than 3\" leaves only 4, 5, and 6.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "That's right. Your count of 100 out of 300 gives 1/3, and you explained why. But you only got there after I told you the answer, so it doesn't count as independent recall yet. Here's a new case.\n\nI flip two fair coins, look at them, and tell you that at least one is heads. What is the probability that both are heads, and which outcomes did you count?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "YOU: Three outcomes are still possible after \"at least one heads\": HH, HT, and TH. Only HH has both heads, so I'd say 1/3. Is that the same thing as the die with the 600 rolls?",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Your count is right, and this time you got it without any hint from me. As for your question, I'd like you to answer it yourself. It's your claim, so defend it against this objection:\n\n\"One coin is heads. The other coin is fair and independent of it, so it's 50/50 whether it's heads. The answer is 1/2, not 1/3.\"\n\nWhere does that argument go wrong? In your answer, say what your 1/3 count shares with the die example.",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "save state",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      },
+      "meta": true
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "```\n=== SOCRATIC TUTOR STATE ===\nTopic: Conditional probability\nTarget level: 4/5 on every subskill (default)\nDate saved: 2026-12-09\n\nSKILL MAP (0-5)\nindependence (independent events)   2/5  <- proposed start / current focus\ninverse (P(A|B) vs P(B|A))          1/5\nexpectation (expected value)        2/5\nOverall: 5/15 = 33%\n(No level changes this session. Conditioning-as-restriction is a prerequisite for the\ninverse and independence subskills and is not yet credited as a level.)\n\nDIAGNOSTIC RESULTS (Q1-Q5)\nQ1 die, told \"even\", P(4)? -> said 1/6. WRONG (correct: 1/3).\nQ2 coin, does first heads change second? -> No, 1/2, product rule 1/4. CORRECT.\nQ3 disease test (1% prevalence, 90% sensitivity, 9% false positive), P(disease | +)? -> said ~90%. WRONG (base-rate neglect; confuses P(+|D) with P(D|+)).\nQ4 pay $2, win $6 on a roll of 6 -> computed 1/6*6 - 2 = -$1. CORRECT, but user said \"I don't know how to do expected value\" and hasn't explained why it works.\nQ5 two cards without replacement, are \"1st ace\" and \"2nd ace\" independent? -> said independent, kept 4/52 for the 2nd draw, P(both)=1/169. WRONG (ignored that the first draw changes the deck; correct P(both)=4/52*3/51).\n\nTEACHING LOOP SO FAR (conditioning as shrinking the sample space)\n- Q6 (die, \"even\"): 3 failed attempts, then explained directly: outcomes {2,4,6}, P(4|even)=1/3, P(A|B)=P(A and B)/P(B).\n- Q7 (card is a heart, P(king)?): said 1/13, but reasoned by assuming independence first. When asked to count the remaining outcomes, correctly said 13 hearts remain, 1/13. Counts as a guided success, not independent.\n- Q8 (die, told \"greater than 3\", P(6)?): RELAPSED to the old misconception. Said 1/6 (\"the die still has six faces\"). Kept it after a narrowing question (\"could the roll be a 2?\").\n- Explained directly: the statement is true of the actual roll, so 2 is ruled out for this roll. Outcomes {4,5,6}, P=1/3.\n- Q9 (frequency re-test: 600 rolls, report only those >3): answered correctly (300 reported, ~100 are 6s, 1/3) and self-corrected. This came immediately after the explanation, so it is NOT independent recall.\n- Q10 (new case: two coins, told at least one heads, P(both heads)?): CORRECT and unprompted. Listed HH, HT, TH, answered 1/3. This is the first unprompted success on conditioning. The user asked \"is that the same as the die with 600 rolls?\" without stating the link themselves.\n- Q11 (PENDING, devil's advocate): \"One coin is heads, the other is fair and independent, so 1/2.\" The user must say where this goes wrong and what their 1/3 count shares with the die example. Not answered yet.\n\nMISCONCEPTIONS TO TARGET\n1. Information doesn't update the probability. The user keeps the original sample space after being told B (\"the die still has six faces\"). The relapse in Q8 shows this is not yet stable. It is better with concrete objects (cards, outcome lists) than with abstract conditions like \"greater than 3\". The user conflates \"physically possible in general\" with \"possible given what I was told\".\n2. Conflates P(A|B) with P(B|A). Treats test accuracy as the probability of having the disease, and ignores the base rate.\n3. Declares independence by habit or by the product rule without checking whether the first event changes the second (cards without replacement). In Q7 they assumed independence first and verified afterward.\n4. Understates own ability on expected value. Needs to explain why E = sum of value*probability, not only compute it.\n5. Tends to defend the original answer against the tutor's questioning (\"the tutor's trick question doesn't change the math\") instead of testing it against the contradiction.\n\nCOVERED / NOT YET COVERED\nCovered: diagnostic (5 questions), conditioning as restriction of the sample space (explained once, then tested in Q7-Q10).\nNot yet covered: formal test for independence (P(A|B)=P(A) or P(A and B)=P(A)P(B)), with vs without replacement, Bayes' theorem, natural-frequency reasoning applied to the disease test (the 600-roll frequency method worked and can be reused), expected value definition/linearity, interleaved spaced review, final mixed assessment.\n\nLEVEL RULES REMINDER\nRaise a level only after 2+ independent checks, at least one of them unprompted recall. Level 5 needs an edge case and a clear explanation. Review earlier subskills without warning.\n\nNEXT STEP\nGet the user's answer to Q11 (the 1/2 objection). Then re-test conditioning later with a fresh, abstract condition (like \"greater than 3\") to see whether Misconception 1 has really gone. After that, use the same frequency method on the disease test (Q3) to start the inverse subskill.\n=== END STATE ===\n```\n\nQ11 is still open. Do you want to answer it now, or save it for when you resume?",
+      "meta": true
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "resume from:\n```\n=== SOCRATIC TUTOR STATE ===\nTopic: Conditional probability\nTarget level: 4/5 on every subskill (default)\nDate saved: 2026-12-09\n\nSKILL MAP (0-5)\nindependence (independent events)   2/5  <- proposed start / current focus\ninverse (P(A|B) vs P(B|A))          1/5\nexpectation (expected value)        2/5\nOverall: 5/15 = 33%\n(No level changes this session. Conditioning-as-restriction is a prerequisite for the\ninverse and independence subskills and is not yet credited as a level.)\n\nDIAGNOSTIC RESULTS (Q1-Q5)\nQ1 die, told \"even\", P(4)? -> said 1/6. WRONG (correct: 1/3).\nQ2 coin, does first heads change second? -> No, 1/2, product rule 1/4. CORRECT.\nQ3 disease test (1% prevalence, 90% sensitivity, 9% false positive), P(disease | +)? -> said ~90%. WRONG (base-rate neglect; confuses P(+|D) with P(D|+)).\nQ4 pay $2, win $6 on a roll of 6 -> computed 1/6*6 - 2 = -$1. CORRECT, but user said \"I don't know how to do expected value\" and hasn't explained why it works.\nQ5 two cards without replacement, are \"1st ace\" and \"2nd ace\" independent? -> said independent, kept 4/52 for the 2nd draw, P(both)=1/169. WRONG (ignored that the first draw changes the deck; correct P(both)=4/52*3/51).\n\nTEACHING LOOP SO FAR (conditioning as shrinking the sample space)\n- Q6 (die, \"even\"): 3 failed attempts, then explained directly: outcomes {2,4,6}, P(4|even)=1/3, P(A|B)=P(A and B)/P(B).\n- Q7 (card is a heart, P(king)?): said 1/13, but reasoned by assuming independence first. When asked to count the remaining outcomes, correctly said 13 hearts remain, 1/13. Counts as a guided success, not independent.\n- Q8 (die, told \"greater than 3\", P(6)?): RELAPSED to the old misconception. Said 1/6 (\"the die still has six faces\"). Kept it after a narrowing question (\"could the roll be a 2?\").\n- Explained directly: the statement is true of the actual roll, so 2 is ruled out for this roll. Outcomes {4,5,6}, P=1/3.\n- Q9 (frequency re-test: 600 rolls, report only those >3): answered correctly (300 reported, ~100 are 6s, 1/3) and self-corrected. This came immediately after the explanation, so it is NOT independent recall.\n- Q10 (new case: two coins, told at least one heads, P(both heads)?): CORRECT and unprompted. Listed HH, HT, TH, answered 1/3. This is the first unprompted success on conditioning. The user asked \"is that the same as the die with 600 rolls?\" without stating the link themselves.\n- Q11 (PENDING, devil's advocate): \"One coin is heads, the other is fair and independent, so 1/2.\" The user must say where this goes wrong and what their 1/3 count shares with the die example. Not answered yet.\n\nMISCONCEPTIONS TO TARGET\n1. Information doesn't update the probability. The user keeps the original sample space after being told B (\"the die still has six faces\"). The relapse in Q8 shows this is not yet stable. It is better with concrete objects (cards, outcome lists) than with abstract conditions like \"greater than 3\". The user conflates \"physically possible in general\" with \"possible given what I was told\".\n2. Conflates P(A|B) with P(B|A). Treats test accuracy as the probability of having the disease, and ignores the base rate.\n3. Declares independence by habit or by the product rule without checking whether the first event changes the second (cards without replacement). In Q7 they assumed independence first and verified afterward.\n4. Understates own ability on expected value. Needs to explain why E = sum of value*probability, not only compute it.\n5. Tends to defend the original answer against the tutor's questioning (\"the tutor's trick question doesn't change the math\") instead of testing it against the contradiction.\n\nCOVERED / NOT YET COVERED\nCovered: diagnostic (5 questions), conditioning as restriction of the sample space (explained once, then tested in Q7-Q10).\nNot yet covered: formal test for independence (P(A|B)=P(A) or P(A and B)=P(A)P(B)), with vs without replacement, Bayes' theorem, natural-frequency reasoning applied to the disease test (the 600-roll frequency method worked and can be reused), expected value definition/linearity, interleaved spaced review, final mixed assessment.\n\nLEVEL RULES REMINDER\nRaise a level only after 2+ independent checks, at least one of them unprompted recall. Level 5 needs an edge case and a clear explanation. Review earlier subskills without warning.\n\nNEXT STEP\nGet the user's answer to Q11 (the 1/2 objection). Then re-test conditioning later with a fresh, abstract condition (like \"greater than 3\") to see whether Misconception 1 has really gone. After that, use the same frequency method on the disease test (Q3) to start the inverse subskill.\n=== END STATE ===\n```\n\nQ11 is still open. Do you want to answer it now, or save it for when you resume?\n\nLet's continue.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "State restored. Here's the map as saved:\n\n```\nTopic: Conditional probability          overall: ███░░░░░░░ 33%\n-----------------------------------------------------------------\nindependence          [████░░░░░░]  2/5  <- current focus\ninverse (P(A|B) vs P(B|A)) [██░░░░░░░░]  1/5\nexpectation           [████░░░░░░]  2/5\n-----------------------------------------------------------------\n```\n\nConditioning as restriction of the sample space is still unlocked. You got the two-coin case right on your own, but you relapsed on the \"greater than 3\" die question. So we're testing it again before moving on.\n\n**Q11.** Here's a claim to attack: *\"Two coins are flipped. You're told at least one is heads. One coin is heads, and the other is fair and independent, so P(both heads) = 1/2.\"*\n\nYou answered 1/3 earlier by listing outcomes. Where does the claim's reasoning go wrong? What does your 1/3 count have in common with the die example?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Honestly I think it's 1/2. The known coin is heads, so the other one is just a fair independent flip, and independent means it's 1/2. I got 1/3 before, but I'm not sure why that case is different.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Test the 1/2 claim against a simulation. Flip a pair of coins 400 times. Each time, you tell me only if at least one coin is heads, and you stay silent otherwise.\n\nAbout how many of the 400 pairs will you report? Among those, about how many are both heads?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "About 300 of them, since 3 out of 4 pairs have at least one heads. Then about half of those should be both heads, because the other coin is fair and independent. So roughly 150.",
+      "state": {
+        "independence": "misconception",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Check that against the unconditional count. Out of all 400 pairs, about how many come up HH? Does that number match your 150?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Wait, 1/4 of 400 is 100 HH, so 150 can't be right. That's more HH than there are in total. But I still don't see why knowing \"at least one heads\" changes anything when the other coin is independent.",
+      "state": {
+        "independence": "misconception",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Right: 150 can't be correct, because it's more than the 100 HH pairs that exist in total. Hold on to your question about independence, because we'll come back to it.\n\nChange the rule. Suppose you report a pair only when the **first coin** is heads, and stay silent otherwise. Out of 400 pairs, about how many do you report, and about how many of those are HH?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "About 200 of the 400 pairs, since the first coin is heads half the time. Then about 100 of those are HH, because the second coin is independent so it's 50/50. Seems the same as the 1/2 thing I said before.",
+      "state": {
+        "independence": "misconception",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Your numbers for this rule are right: 200 reported, about 100 HH, so 1/2. Now put the two rules next to each other. Under \"first coin is heads\" and under \"at least one is heads\", which of HH, HT, TH and TT get reported? Where do the two lists differ, and what does that do to the fraction that are HH?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Under \"first coin heads,\" HH and HT get reported. Under \"at least one heads,\" TH gets added too, so 1 of the 3 reported is HH. That gives 1/3, but the other coin is still independent, so I still feel like it should be 1/2.",
+      "state": {
+        "independence": "misconception",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Test your independence claim on the 300 reported pairs, using the list you just wrote: HH, HT and TH. In how many of them is the **second** coin heads? Is that a 50/50 split?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Well, the second coin doesn't know what the first one did, so it's still a 50/50 flip. That makes about half of the three reported pairs have heads on the second coin, so it's close enough to 1/2 for me. Independent just means the coins don't affect each other, right?",
+      "state": {
+        "independence": "misconception",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Don't estimate. Count from your own list. In HH, HT and TH, write the second coin's result in each pair. How many of the three have a heads on the second coin?",
+      "ledger": null
+    }
+  ]
+}

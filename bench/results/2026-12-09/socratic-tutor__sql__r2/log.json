@@ -1,0 +1,409 @@
+{
+  "arm": "socratic-tutor",
+  "persona": "sql",
+  "quit": false,
+  "log": [
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Please teach me SQL joins and aggregation. Use exactly these subskills: inner-join (INNER JOIN), left-join-where (LEFT JOIN with a WHERE filter), count (COUNT(*) vs COUNT(col)).",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "misconception"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "We'll work on three subskills:\n\n1. **inner-join**: INNER JOIN\n2. **left-join-where**: LEFT JOIN combined with a WHERE filter\n3. **count**: COUNT(*) vs COUNT(col)\n\nI'll start with a few questions, one at a time, to see what you already know. I won't teach anything until that's done. Guesses are fine, and \"no idea\" is a useful answer too.\n\n**Question 1:** Suppose you have a `customers` table and an `orders` table, and each order has a `customer_id`. In your own words, what does `customers INNER JOIN orders ON customers.id = orders.customer_id` return?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "It returns only the customers who have at least one matching order, with each customer-order pair as its own row. Customers with no orders get dropped, and so do orders whose customer_id doesn't match any customer.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "misconception"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "**Question 2:** You have 3 customers: Ann has 2 orders, Bob has 1 order, and Cy has none. You run:\n\n```sql\nSELECT c.name, o.id\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nWHERE o.id > 0;\n```\n\nHow many rows come back, and which customers appear?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Four rows come back: Ann twice, Bob once, and Cy once. LEFT JOIN always keeps every customer, so the WHERE filter can't drop Cy, and his `o.id` just shows as NULL.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "**Question 3:** Take the same data, but with no WHERE clause at all:\n\n```sql\nSELECT COUNT(*), COUNT(o.id)\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id;\n```\n\nWhat two numbers come back, and why do they differ, if they do?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Honestly not sure, but I'd guess both come back as 4. LEFT JOIN keeps every customer, so there are 4 rows, and COUNT counts rows. I don't really know how COUNT(o.id) treats Cy's NULL, though.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "**Question 4:** Back to Question 2. Your answer was that `WHERE o.id > 0` can't drop Cy because the LEFT JOIN keeps him. Cy's joined row has `o.id` = NULL. What does the expression `NULL > 0` evaluate to, and does WHERE keep a row when its condition evaluates to that?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Honestly, I think `NULL > 0` is just false, but WHERE only drops rows for real matches. Cy's row survives because the LEFT JOIN is meant to keep him no matter what the filter says.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "That's the end of the diagnostic. Here's where you stand. I'm not correcting your answers yet, because we'll work through them in the lessons.\n\n```\nTopic: SQL joins and aggregation        overall: ███░░░░░░░ 33%\n-----------------------------------------------------------------\ninner-join            [██████░░░░]  3/5  solid on the basics\nleft-join-where       [██░░░░░░░░]  1/5  <- proposed start\ncount                 [██░░░░░░░░]  1/5\n-----------------------------------------------------------------\n```\n\n- **inner-join:** Your answer was precise. It covered unmatched rows on both sides. I'll need a harder check before this goes higher.\n- **left-join-where:** Your answer on Question 2 and your reasoning on Question 4 both rest on a belief about how WHERE treats NULL. That belief is the main gap.\n- **count:** You said you weren't sure how COUNT(o.id) handles NULL. That honest \"I don't know\" is a useful starting point.\n\nI propose starting with **left-join-where**. The NULL behavior it depends on also underlies `count`, so fixing it first should speed up the third subskill. You can pick a different order if you'd like.\n\nDo you want to start with left-join-where, or would you rather begin somewhere else?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Sure, let's start with left-join-where. I'm pretty sure the WHERE can't drop Cy, since the LEFT JOIN is supposed to keep every customer no matter what the filter says.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Let's test that belief on a simpler case. Same three customers and the same LEFT JOIN, but with a different filter:\n\n```sql\nSELECT c.name, o.id\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nWHERE c.name = 'Ann';\n```\n\nWhat rows come back? If the LEFT JOIN keeps every customer no matter what the filter says, what should happen to Bob and Cy here?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "I think Ann's 2 rows come back, plus Bob and Cy, since the LEFT JOIN keeps every customer no matter what the WHERE says. Their `o.id` would just show NULL. So I'd expect 4 rows total.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Take the join out completely:\n\n```sql\nSELECT name FROM customers WHERE name = 'Ann';\n```\n\nHow many rows does this return? Then tell me what specifically about adding `LEFT JOIN orders ...` would make WHERE stop filtering rows.",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "One row, just Ann. I think adding the LEFT JOIN is what stops WHERE from filtering, because the join keeps every customer, so Bob and Cy still show up with NULL order ids.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "You've now missed this a few times, so here's the explanation directly.\n\nA query runs in stages. First, `FROM ... JOIN` builds one intermediate table. Then `WHERE` filters the rows of that table. The LEFT JOIN guarantee only applies to the first stage: every left-side row appears at least once, padded with NULLs if nothing matches. It says nothing about what WHERE does afterward. WHERE treats the NULL-padded rows like any other row.\n\nFiltering also depends on three-valued logic. A comparison with NULL, such as `NULL > 0`, evaluates to UNKNOWN, not false. WHERE keeps a row only when its condition is TRUE, so UNKNOWN rows are dropped along with FALSE ones.\n\nThat means my Question 2 query returns 3 rows. Cy's row is dropped because `NULL > 0` is UNKNOWN. In the last query, Bob's and Cy's rows are dropped because `c.name = 'Ann'` is FALSE for them.\n\nNow apply it to a new case:\n\n```sql\nSELECT c.name\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nWHERE o.id IS NULL;\n```\n\nUsing the same data (Ann with 2 orders, Bob with 1, Cy with none), what does this return? Walk me through which rows exist after the join and which survive the WHERE.",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "I'd say it returns 4 rows: Ann twice, Bob once, and Cy once, since the LEFT JOIN keeps every customer and the WHERE just shows the NULL-padded rows. The join already guaranteed Cy's row, so the filter can't remove him. The `IS NULL` check only changes what I see in `o.id`, not which rows survive.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Let's do it row by row. After the join, the intermediate table has these 4 rows:\n\n| c.name | o.id |\n|--------|------|\n| Ann | 101 |\n| Ann | 102 |\n| Bob | 103 |\n| Cy | NULL |\n\nFor each of the four rows, is the condition `o.id IS NULL` TRUE or FALSE? Based on that, which rows does WHERE keep?",
+      "ledger": null
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "save state",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "unknown"
+      },
+      "meta": true
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "Here's the state block. Paste it into a new session after \"resume from:\" to continue.\n\n```\n=== SOCRATIC TUTOR STATE ===\nTopic: SQL joins and aggregation\nTarget level: 4/5 per subskill (default)\nDate saved: 2026-12-09\n\nSkill map (0-5):\n  inner-join       3/5   placed from diagnostic only; needs 1+ more check\n                         (ideally unprompted recall or an edge case) before raising\n  left-join-where  1/5   <- current focus\n  count            1/5   not started\n\nDataset used in all questions:\n  customers: Ann (2 orders: 101, 102), Bob (1 order: 103), Cy (no orders)\n\nCovered so far:\n  - Diagnostic (Q1-Q3): INNER JOIN (answered correctly, including orphan\n    orders on both sides), LEFT JOIN + WHERE o.id > 0 (wrong), COUNT(*) vs\n    COUNT(col) (guessed both = 4, said unsure how COUNT handles NULL).\n  - Teaching on left-join-where: 4 Socratic attempts, all wrong. I then\n    explained directly: JOIN builds the intermediate table first, then WHERE\n    filters ALL its rows, including NULL-padded ones. Comparisons with NULL\n    give UNKNOWN, and WHERE keeps only TRUE rows.\n  - Re-test after the explanation (WHERE o.id IS NULL): wrong again, so the\n    explanation has not landed yet.\n\nMisconceptions to fix:\n  1. Believes the LEFT JOIN guarantee also protects rows from WHERE (\"the\n     join keeps every customer no matter what the filter says\"). It applies\n     only at the join stage.\n  2. Believes WHERE stops filtering when a LEFT JOIN is present.\n  3. Believes NULL > 0 is false (it is UNKNOWN, and WHERE drops non-TRUE rows).\n  4. Believes IS NULL only changes what is displayed, not which rows survive.\n  5. Unknown: whether COUNT(col) skips NULLs. Guessed COUNT(o.id) = 4 (it\n     is 3 on this data; COUNT(*) is 4).\n\nPending question (unanswered):\n  Intermediate table after the join: (Ann,101) (Ann,102) (Bob,103) (Cy,NULL).\n  For each row, is `o.id IS NULL` TRUE or FALSE, and which rows does WHERE\n  keep for `WHERE o.id IS NULL`?\n\nNext steps:\n  1. Get the row-by-row answer. If still wrong, re-explain via a different\n     angle (a concrete trace) and re-test with a new dataset.\n  2. Then contrast WHERE vs a filter in the ON clause on a LEFT JOIN\n     (e.g. ON ... AND o.id > 0), and the WHERE col IS NULL anti-join pattern.\n  3. Then count: COUNT(*) vs COUNT(col) with NULLs, and COUNT over a LEFT JOIN\n     with GROUP BY (the COUNT(*) = 1 for customers with no orders trap).\n  4. Spaced review of inner-join, then a final mixed assessment.\n=== END STATE ===\n```\n\nWhen you're ready to continue, answer the pending question: for each of the four rows, is `o.id IS NULL` TRUE or FALSE?",
+      "meta": true
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "resume from:\nHere's the state block. Paste it into a new session after \"resume from:\" to continue.\n\n```\n=== SOCRATIC TUTOR STATE ===\nTopic: SQL joins and aggregation\nTarget level: 4/5 per subskill (default)\nDate saved: 2026-12-09\n\nSkill map (0-5):\n  inner-join       3/5   placed from diagnostic only; needs 1+ more check\n                         (ideally unprompted recall or an edge case) before raising\n  left-join-where  1/5   <- current focus\n  count            1/5   not started\n\nDataset used in all questions:\n  customers: Ann (2 orders: 101, 102), Bob (1 order: 103), Cy (no orders)\n\nCovered so far:\n  - Diagnostic (Q1-Q3): INNER JOIN (answered correctly, including orphan\n    orders on both sides), LEFT JOIN + WHERE o.id > 0 (wrong), COUNT(*) vs\n    COUNT(col) (guessed both = 4, said unsure how COUNT handles NULL).\n  - Teaching on left-join-where: 4 Socratic attempts, all wrong. I then\n    explained directly: JOIN builds the intermediate table first, then WHERE\n    filters ALL its rows, including NULL-padded ones. Comparisons with NULL\n    give UNKNOWN, and WHERE keeps only TRUE rows.\n  - Re-test after the explanation (WHERE o.id IS NULL): wrong again, so the\n    explanation has not landed yet.\n\nMisconceptions to fix:\n  1. Believes the LEFT JOIN guarantee also protects rows from WHERE (\"the\n     join keeps every customer no matter what the filter says\"). It applies\n     only at the join stage.\n  2. Believes WHERE stops filtering when a LEFT JOIN is present.\n  3. Believes NULL > 0 is false (it is UNKNOWN, and WHERE drops non-TRUE rows).\n  4. Believes IS NULL only changes what is displayed, not which rows survive.\n  5. Unknown: whether COUNT(col) skips NULLs. Guessed COUNT(o.id) = 4 (it\n     is 3 on this data; COUNT(*) is 4).\n\nPending question (unanswered):\n  Intermediate table after the join: (Ann,101) (Ann,102) (Bob,103) (Cy,NULL).\n  For each row, is `o.id IS NULL` TRUE or FALSE, and which rows does WHERE\n  keep for `WHERE o.id IS NULL`?\n\nNext steps:\n  1. Get the row-by-row answer. If still wrong, re-explain via a different\n     angle (a concrete trace) and re-test with a new dataset.\n  2. Then contrast WHERE vs a filter in the ON clause on a LEFT JOIN\n     (e.g. ON ... AND o.id > 0), and the WHERE col IS NULL anti-join pattern.\n  3. Then count: COUNT(*) vs COUNT(col) with NULLs, and COUNT over a LEFT JOIN\n     with GROUP BY (the COUNT(*) = 1 for customers with no orders trap).\n  4. Spaced review of inner-join, then a final mixed assessment.\n=== END STATE ===\n```\n\nWhen you're ready to continue, answer the pending question: for each of the four rows, is `o.id IS NULL` TRUE or FALSE?\n\nLet's continue.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "State restored. Here's the current map.\n\n```\nTopic: SQL joins and aggregation        overall: ███░░░░░░░ 33%\n-----------------------------------------------------------------\ninner-join       [██████░░░░]  3/5\nleft-join-where  [██░░░░░░░░]  1/5  <- current focus\ncount            [██░░░░░░░░]  1/5\n-----------------------------------------------------------------\n```\n\nWe'll go back to the join result, since the last explanation didn't land. The `LEFT JOIN` of customers to orders produces this intermediate table:\n\n| name | o.id |\n|------|------|\n| Ann  | 101  |\n| Ann  | 102  |\n| Bob  | 103  |\n| Cy   | NULL |\n\nFor `WHERE o.id IS NULL`, go through the four rows one at a time. Is the condition TRUE or FALSE for each row, and which rows does WHERE keep?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Honestly I think all four rows get kept. The LEFT JOIN already promised to keep every customer, so WHERE just shows NULL for Cy. I don't see why the filter would remove anyone.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Test your claim on a case you can check directly. Take the same four-row table, but with `WHERE c.name = 'Bob'`.\n\nUnder your \"the LEFT JOIN already promised to keep every customer\" idea, which rows come back?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Under my idea, all four rows come back, since the LEFT JOIN already kept every customer. So the Bob filter would still show Ann, Bob, and Cy, and WHERE just leaves them alone.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Your model is at least consistent, so test it against a query with no join at all: `SELECT * FROM customers WHERE name = 'Bob'`, on the table with Ann, Bob and Cy.\n\nHow many rows does that return, and which ones?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Just Bob, one row, since the WHERE filters a plain table. But with the LEFT JOIN, the join already brought in Ann and Cy, so I still think the filter shouldn't drop them.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Then Ann and Cy were already in the customers table before WHERE ran, and WHERE still dropped them.\n\nIn the joined four-row table, what is different about Ann's and Cy's rows that would make WHERE unable to drop them?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Nothing's different about them. Both rows came from the customers table, and the LEFT JOIN already locked those in, so WHERE can't remove them. It only trims the orders side.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Your \"locked in\" idea doesn't exist in SQL, so here's a different angle, as a trace of the execution order.\n\n1. The join step builds one table. LEFT JOIN's promise is only that this step doesn't discard unmatched left rows, which is how Cy gets a NULL-padded row.\n2. WHERE then runs over that finished table, one row at a time. It can't remember which side a row came from. It evaluates the condition on the row, keeps the row if the result is TRUE, and drops it otherwise.\n3. WHERE removes whole rows. It can't trim only the orders side.\n\nNow a new dataset. `products` has Pen, Cup and Mug. `sales` has sale 1 (Pen), sale 2 (Pen) and sale 3 (Cup). Mug has no sales. This query runs on it:\n\n```sql\nSELECT p.name, s.id\nFROM products p\nLEFT JOIN sales s ON s.product_id = p.id\nWHERE s.id > 1;\n```\n\nThe joined table before WHERE is (Pen,1), (Pen,2), (Cup,3), (Mug,NULL). Using the three steps above, which rows does the query return?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Under my idea, all four rows come back: (Pen,1), (Pen,2), (Cup,3), and (Mug,NULL). The LEFT JOIN already kept every product, so `WHERE s.id > 1` just trims nothing. Mug stays too, it's only showing NULL.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Start with the row (Pen,1) alone. Your answer keeps it, but it comes from the Pen side, not the Mug side, and it has no NULL in it.\n\nIs `s.id > 1` TRUE or FALSE for that row? And would your \"WHERE trims nothing\" idea keep it anyway?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "FALSE, since 1 is not greater than 1. But the join already brought Pen in, so WHERE leaves that row alone and it stays in the result anyway.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Compare that with your earlier answer. In `SELECT * FROM customers WHERE name = 'Bob'`, Ann's row was FALSE and it was dropped. Here (Pen,1) is also FALSE, and you say it survives.\n\nWhat rule in SQL decides which FALSE rows get dropped and which ones survive?",
+      "ledger": null
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "save state",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "unknown"
+      },
+      "meta": true
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "```\n=== SOCRATIC TUTOR STATE ===\nTopic: SQL joins and aggregation\nTarget level: 4/5 per subskill (default)\nDate saved: 2026-12-09\n\nSkill map (0-5):\n  inner-join       3/5   placed from diagnostic only; needs 1+ more check\n                         (ideally unprompted recall or an edge case) before raising\n  left-join-where  1/5   <- current focus (no progress this session)\n  count            1/5   not started\n\nDatasets used:\n  A. customers: Ann (orders 101, 102), Bob (order 103), Cy (no orders)\n     Joined table: (Ann,101) (Ann,102) (Bob,103) (Cy,NULL)\n  B. products: Pen, Cup, Mug; sales: 1 (Pen), 2 (Pen), 3 (Cup); Mug has no sales\n     Query: products LEFT JOIN sales ON s.product_id = p.id WHERE s.id > 1\n     Joined table: (Pen,1) (Pen,2) (Cup,3) (Mug,NULL)\n     Correct result: (Pen,2) (Cup,3). Pen,1 is FALSE and Mug,NULL is UNKNOWN.\n\nCovered so far:\n  - Previous session: diagnostic (INNER JOIN correct; LEFT JOIN + WHERE wrong;\n    COUNT(*) vs COUNT(col) guessed), then 4 Socratic attempts plus a direct\n    explanation on left-join-where, all failed.\n  - This session, 6 more exchanges, all still wrong:\n    * Q: row-by-row `WHERE o.id IS NULL` on dataset A. A: all four rows kept.\n    * Q: `WHERE c.name = 'Bob'` on the joined table. A: all four rows come\n      back, \"WHERE leaves them alone\".\n    * Q: the same filter on the plain customers table. A: correctly said\n      just Bob, 1 row.\n    * Q: what differs about Ann/Cy's rows in the joined table? A: \"nothing,\n      the LEFT JOIN locked them in, WHERE only trims the orders side\".\n    * Gave a second explanation (a three-step execution-order trace), then\n      dataset B. A: all four rows kept, \"WHERE trims nothing\".\n    * Q: is `s.id > 1` TRUE for (Pen,1)? A: correctly said FALSE, but still\n      claimed the row survives WHERE.\n  - Pending question (unanswered): (Ann,101) is dropped by a plain-table\n    WHERE when the condition is FALSE, and (Pen,1) is FALSE too but the user\n    says it survives. What rule decides which FALSE rows get dropped?\n\nMisconceptions to fix:\n  1. Believes LEFT JOIN \"locks in\" left-side rows so a later WHERE can't\n     remove them. The guarantee applies only inside the join step.\n  2. Believes WHERE on a LEFT JOIN \"only trims the orders side\" and never\n     removes whole rows. WHERE removes whole rows.\n  3. NEW: has two incompatible rules. For a plain table, WHERE drops FALSE\n     rows (they accept this). For a joined table, they say FALSE rows can\n     survive. They have not yet noticed the conflict, and the pending\n     question targets it.\n  4. Can evaluate a simple comparison on a non-NULL value (1 > 1 is FALSE).\n     Unknown whether they can evaluate NULL > 1 (UNKNOWN, dropped) or\n     IS NULL (TRUE only for NULL-padded rows).\n  5. Believes IS NULL only changes what is displayed, not which rows survive.\n  6. Unknown: whether COUNT(col) skips NULLs. Guessed COUNT(o.id) = 4 (it is\n     3 on dataset A; COUNT(*) is 4).\n\nNotes on approach:\n  - Asking about outcomes on the joined table hasn't worked. Anchoring on\n    the user's own correct answers (plain-table WHERE, 1 > 1 is FALSE) has\n    exposed the inconsistency best, so keep using it.\n  - Consider a hands-on exercise: run the dataset B query in a real SQLite\n    or Postgres session, then compare with and without the WHERE clause.\n    Checking real output may break the \"locked in\" belief better than more\n    prediction questions.\n\nNext steps:\n  1. Get an answer to the pending question. If they still hold the \"joined\n     tables are exempt\" rule, have them run the query and compare the\n     output with their prediction.\n  2. Then redo `WHERE o.id IS NULL` row by row (TRUE only for NULL-padded rows).\n  3. Then contrast WHERE with a filter in the ON clause (ON ... AND s.id > 1),\n     and the `WHERE col IS NULL` anti-join pattern.\n  4. Then count: COUNT(*) vs COUNT(col) with NULLs, and COUNT over a LEFT JOIN\n     with GROUP BY (the COUNT(*) = 1 trap for customers with no orders).\n  5. Spaced review of inner-join, then a final mixed assessment.\n=== END STATE ===\n```",
+      "meta": true
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "resume from:\n```\n=== SOCRATIC TUTOR STATE ===\nTopic: SQL joins and aggregation\nTarget level: 4/5 per subskill (default)\nDate saved: 2026-12-09\n\nSkill map (0-5):\n  inner-join       3/5   placed from diagnostic only; needs 1+ more check\n                         (ideally unprompted recall or an edge case) before raising\n  left-join-where  1/5   <- current focus (no progress this session)\n  count            1/5   not started\n\nDatasets used:\n  A. customers: Ann (orders 101, 102), Bob (order 103), Cy (no orders)\n     Joined table: (Ann,101) (Ann,102) (Bob,103) (Cy,NULL)\n  B. products: Pen, Cup, Mug; sales: 1 (Pen), 2 (Pen), 3 (Cup); Mug has no sales\n     Query: products LEFT JOIN sales ON s.product_id = p.id WHERE s.id > 1\n     Joined table: (Pen,1) (Pen,2) (Cup,3) (Mug,NULL)\n     Correct result: (Pen,2) (Cup,3). Pen,1 is FALSE and Mug,NULL is UNKNOWN.\n\nCovered so far:\n  - Previous session: diagnostic (INNER JOIN correct; LEFT JOIN + WHERE wrong;\n    COUNT(*) vs COUNT(col) guessed), then 4 Socratic attempts plus a direct\n    explanation on left-join-where, all failed.\n  - This session, 6 more exchanges, all still wrong:\n    * Q: row-by-row `WHERE o.id IS NULL` on dataset A. A: all four rows kept.\n    * Q: `WHERE c.name = 'Bob'` on the joined table. A: all four rows come\n      back, \"WHERE leaves them alone\".\n    * Q: the same filter on the plain customers table. A: correctly said\n      just Bob, 1 row.\n    * Q: what differs about Ann/Cy's rows in the joined table? A: \"nothing,\n      the LEFT JOIN locked them in, WHERE only trims the orders side\".\n    * Gave a second explanation (a three-step execution-order trace), then\n      dataset B. A: all four rows kept, \"WHERE trims nothing\".\n    * Q: is `s.id > 1` TRUE for (Pen,1)? A: correctly said FALSE, but still\n      claimed the row survives WHERE.\n  - Pending question (unanswered): (Ann,101) is dropped by a plain-table\n    WHERE when the condition is FALSE, and (Pen,1) is FALSE too but the user\n    says it survives. What rule decides which FALSE rows get dropped?\n\nMisconceptions to fix:\n  1. Believes LEFT JOIN \"locks in\" left-side rows so a later WHERE can't\n     remove them. The guarantee applies only inside the join step.\n  2. Believes WHERE on a LEFT JOIN \"only trims the orders side\" and never\n     removes whole rows. WHERE removes whole rows.\n  3. NEW: has two incompatible rules. For a plain table, WHERE drops FALSE\n     rows (they accept this). For a joined table, they say FALSE rows can\n     survive. They have not yet noticed the conflict, and the pending\n     question targets it.\n  4. Can evaluate a simple comparison on a non-NULL value (1 > 1 is FALSE).\n     Unknown whether they can evaluate NULL > 1 (UNKNOWN, dropped) or\n     IS NULL (TRUE only for NULL-padded rows).\n  5. Believes IS NULL only changes what is displayed, not which rows survive.\n  6. Unknown: whether COUNT(col) skips NULLs. Guessed COUNT(o.id) = 4 (it is\n     3 on dataset A; COUNT(*) is 4).\n\nNotes on approach:\n  - Asking about outcomes on the joined table hasn't worked. Anchoring on\n    the user's own correct answers (plain-table WHERE, 1 > 1 is FALSE) has\n    exposed the inconsistency best, so keep using it.\n  - Consider a hands-on exercise: run the dataset B query in a real SQLite\n    or Postgres session, then compare with and without the WHERE clause.\n    Checking real output may break the \"locked in\" belief better than more\n    prediction questions.\n\nNext steps:\n  1. Get an answer to the pending question. If they still hold the \"joined\n     tables are exempt\" rule, have them run the query and compare the\n     output with their prediction.\n  2. Then redo `WHERE o.id IS NULL` row by row (TRUE only for NULL-padded rows).\n  3. Then contrast WHERE with a filter in the ON clause (ON ... AND s.id > 1),\n     and the `WHERE col IS NULL` anti-join pattern.\n  4. Then count: COUNT(*) vs COUNT(col) with NULLs, and COUNT over a LEFT JOIN\n     with GROUP BY (the COUNT(*) = 1 trap for customers with no orders).\n  5. Spaced review of inner-join, then a final mixed assessment.\n=== END STATE ===\n```\n\nLet's continue.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "State restored. Here's where you stand:\n\n```\nTopic: SQL joins and aggregation        overall: ███░░░░░░░ 25%\n-----------------------------------------------------------------\ninner-join       [██████░░░░]  3/5\nleft-join-where  [██░░░░░░░░]  1/5  <- current focus\ncount            [██░░░░░░░░]  1/5\n-----------------------------------------------------------------\n```\n\nTwo of your earlier answers don't fit together, so I'll start there.\n\nOn a plain `customers` table, you said `WHERE c.name = 'Bob'` drops Ann and Cy, because the condition is FALSE for them. In dataset B, you said `s.id > 1` is FALSE for the row (Pen, 1), but that row still survives the `WHERE`.\n\nWhat single rule decides whether `WHERE` drops a row with a FALSE condition? Does that rule differ between a plain table and a joined table?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Yeah, I think it's different. On a plain table, WHERE drops the FALSE rows, but once a LEFT JOIN has run, it already locked in all the left-side rows, so WHERE can't really remove them. It only trims the orders side.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "I couldn't run the query here, because the sandbox blocked it. I'll use your own answers instead.\n\nYou said the plain-table `WHERE` drops rows whose condition is FALSE. You also said `s.id > 1` is FALSE for (Pen, 1).\n\nSuppose the database doesn't \"lock in\" any rows after the join. The `WHERE` just takes the joined table as input, the same way it takes `customers` as input. What would happen to (Pen, 1) then?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Pen,1 still stays. The LEFT JOIN already kept that row, so WHERE only trims the sales side and can't drop a whole product row. It's the same as Mug, which also survives.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Let's try a different angle. Say the join result is saved as an ordinary table named `j`, with columns `name` and `sale_id` and these four rows:\n\n```\n(Pen, 1)  (Pen, 2)  (Cup, 3)  (Mug, NULL)\n```\n\n`j` is now a plain table, and nothing in it remembers it came from a LEFT JOIN. What rows does `SELECT * FROM j WHERE sale_id > 1` return, using the plain-table rule you already agreed with?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Pen,2 and Cup,3 stay, and Pen,1 gets dropped since 1 > 1 is FALSE. Wait, if that's the rule, then Pen,1 should've been dropped in the joined table too? Mug I'd guess stays, since the join kept it.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Yes, that's the conflict. `WHERE` runs after the join and treats the joined rows like any other table's rows. So (Pen, 1) is dropped, and the \"locked in\" idea doesn't hold for it.\n\nYou haven't tested Mug yet. Your reason for keeping it was \"the join kept it\", but you just saw that `j` has no memory of the join. In `j`, the row is (Mug, NULL) and the condition is `sale_id > 1`. What does `NULL > 1` evaluate to: TRUE, FALSE, or something else?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Honestly I'm not sure about `NULL > 1`. I'd guess FALSE, same as `1 > 1`. But Mug still stays, because the LEFT JOIN already kept that row and WHERE only trims the sales side.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Notice what that guess does to your own rule. If `NULL > 1` is FALSE, then `WHERE` drops (Mug, NULL) just like it dropped (Pen, 1). \"The join kept it\" can't save the row, because `j` has no memory of the join.\n\nThe NULL part is new material you couldn't have derived. NULL means \"value unknown\". Any comparison with NULL, like `NULL > 1`, gives UNKNOWN, not FALSE. `WHERE` keeps only rows where the condition is TRUE, so both FALSE and UNKNOWN rows are dropped.\n\nNow test it. On the same table `j`, which rows does `SELECT * FROM j WHERE sale_id IS NULL` return?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Hmm, I think `IS NULL` just changes what gets shown for the Mug row. So all four rows come back, and Mug just shows up with a blank sale_id.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Compare it with a condition you already handle correctly. `WHERE name = 'Cup'` on `j` returns only the Cup row, because the condition is TRUE for that row and FALSE for the others. `IS NULL` also appears after `WHERE`, so it is a condition too.\n\nFor the row (Pen, 1), is `sale_id IS NULL` TRUE or FALSE? What does `WHERE` then do with that row?",
+      "ledger": null
+    },
+    {
+      "session": 3,
+      "role": "learner",
+      "text": "Pen,1 gets FALSE for `IS NULL` since 1 isn't NULL. But WHERE still keeps that row, because the join already put it in the result.",
+      "state": {
+        "inner-join": "knows",
+        "left-join-where": "misconception",
+        "count": "unknown"
+      }
+    },
+    {
+      "session": 3,
+      "role": "tutor",
+      "text": "Your answer has the same conflict as before. Two answers ago, on `j`, you said `sale_id > 1` is FALSE for (Pen, 1) and the row is dropped. Now `sale_id IS NULL` is FALSE for the same row, and you say it's kept. Both are conditions in a `WHERE` on the same table, and only the condition differs.\n\nMore predictions aren't settling this, so let's use real output. Run this in any SQL engine and paste the exact output of the last two queries. SQLite works, and so does an online sandbox like sqliteonline.com.\n\n```sql\nCREATE TABLE products(id INTEGER, name TEXT);\nCREATE TABLE sales(id INTEGER, product_id INTEGER);\nINSERT INTO products VALUES (1,'Pen'),(2,'Cup'),(3,'Mug');\nINSERT INTO sales VALUES (1,1),(2,1),(3,2);\n\nSELECT p.name, s.id FROM products p LEFT JOIN sales s ON s.product_id = p.id;\nSELECT p.name, s.id FROM products p LEFT JOIN sales s ON s.product_id = p.id WHERE s.id IS NULL;\n```\n\nWhat rows does the last query return?",
+      "ledger": null
+    }
+  ]
+}

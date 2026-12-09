@@ -1,0 +1,3162 @@
+{
+  "arm": "mastery-ledger",
+  "persona": "probability",
+  "quit": false,
+  "log": [
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "Please teach me Conditional probability. Use exactly these subskills: independence (Independent events), inverse (P(A|B) vs P(B|A)), expectation (Expected value).",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "조건부 확률을 세 가지 하위 기술(독립 사건, P(A|B)와 P(B|A)의 구분, 기댓값)로 나눠서 가르칠게요. 먼저 진단 질문을 몇 개 드립니다. 이 단계에서는 가르치지 않고, 지금 어디까지 아시는지만 확인해요. 한 번에 한 문제씩 갑니다.\n\n**질문 1 (독립 사건):** 공정한 동전을 두 번 던집니다. 첫 번째가 앞면이었다는 것을 알 때, 두 번째도 앞면일 확률은 얼마인가요? 그리고 왜 그렇게 되는지 한 문장으로 설명해 주세요.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__probability/s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "expectation": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Expected value"
+          },
+          "independence": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Independent events"
+          },
+          "inverse": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "P(A|B) vs P(B|A)"
+          }
+        },
+        "target_level": 4,
+        "title": "Conditional probability",
+        "topic": "conditional-probability",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "두 번째도 앞면일 확률은 1/2입니다. 두 던지기는 독립이라서 P(A and B) = P(A)P(B)가 성립하고, 첫 결과가 두 번째에 영향을 주지 않아요.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "맞아요. 그런데 한 가지 확인하겠습니다.\n\n**질문 2 (독립 사건):** 카드 한 벌(52장)에서 한 장을 뽑고, 그 카드를 **돌려놓지 않은 채** 한 장을 더 뽑습니다. \"첫 번째가 에이스\"와 \"두 번째가 에이스\"는 독립인가요? 독립이거나 아니거나, 그 이유를 실제 확률 값으로 보여 주세요.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "independence",
+            "to": 2,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__probability/s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "expectation": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Expected value"
+          },
+          "independence": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "두 던지기는 독립이라서 P(A and B) = P(A)P(B)가 성립하고, 첫 결과가 두 번째에 영향을 주지 않아요",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-02",
+            "next_variant": "카드 한 벌에서 한 장 뽑고 돌려놓지 않고 또 뽑을 때, 두 장 모두 에이스일 사건은 독립인가?",
+            "status": "verified",
+            "title": "Independent events"
+          },
+          "inverse": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "P(A|B) vs P(B|A)"
+          }
+        },
+        "target_level": 4,
+        "title": "Conditional probability",
+        "topic": "conditional-probability",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "독립이 아닙니다. 첫 장이 에이스면 두 번째도 에이스일 확률은 3/51 = 1/17로 줄고, 아무 정보가 없을 때는 4/52 = 1/13이에요. P(A and B) = (4/52)(3/51) = 1/221인데 P(A)P(B) = 1/169라서 곱셈 조건이 안 맞습니다.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "맞습니다. 계산도 정확해요. 독립 사건은 여기까지 보고, 다음 하위 기술로 넘어갑니다.\n\n**질문 3 (P(A|B) vs P(B|A)):** 어떤 질병의 유병률은 1%입니다. 검사는 환자의 90%를 양성으로 잡아내고, 건강한 사람의 5%도 양성으로 판정합니다. 한 사람이 양성이 나왔습니다. 이 사람이 실제로 환자일 확률은 대략 90%인가요, 아닌가요? 답과 이유를 말씀해 주세요.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "independence",
+            "to": 2,
+            "type": "place"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__probability/s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "expectation": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Expected value"
+          },
+          "independence": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "두 던지기는 독립이라서 P(A and B) = P(A)P(B)가 성립하고, 첫 결과가 두 번째에 영향을 주지 않아요",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "P(A and B) = (4/52)(3/51) = 1/221인데 P(A)P(B) = 1/169라서 곱셈 조건이 안 맞습니다",
+                "result": "correct",
+                "session": "s1",
+                "turn": 3
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-04",
+            "next_variant": "두 사건 A, B가 서로 배반(동시에 일어날 수 없음)이고 둘 다 확률이 0보다 크면 독립인가?",
+            "status": "verified",
+            "title": "Independent events"
+          },
+          "inverse": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "P(A|B) vs P(B|A)"
+          }
+        },
+        "target_level": 4,
+        "title": "Conditional probability",
+        "topic": "conditional-probability",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "네, 대략 90%입니다. 검사가 환자의 90%를 잡아내니까 양성이면 환자일 가능성이 아주 높다고 봐요. 그래서 정확도가 높은 검사일수록 양성 결과를 거의 믿어도 된다고 생각합니다.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "정답이 아니에요. 90%는 \"환자 중 양성인 비율\"이고, 질문은 \"양성인 사람 중 환자인 비율\"입니다. 이 둘이 같은지 직접 세어 볼게요.\n\n**질문 4:** 이 검사를 1000명에게 한다고 합시다. (a) 이 중 환자는 몇 명이고, 그중 양성은 몇 명인가요? (b) 건강한 사람은 몇 명이고, 그중 양성은 몇 명인가요? (c) 양성이 나온 사람은 모두 몇 명이고, 그중 환자는 몇 명인가요?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "independence",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "inverse",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "inverse",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__probability/s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "expectation": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Expected value"
+          },
+          "independence": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "두 던지기는 독립이라서 P(A and B) = P(A)P(B)가 성립하고, 첫 결과가 두 번째에 영향을 주지 않아요",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "P(A and B) = (4/52)(3/51) = 1/221인데 P(A)P(B) = 1/169라서 곱셈 조건이 안 맞습니다",
+                "result": "correct",
+                "session": "s1",
+                "turn": 3
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-04",
+            "next_variant": "두 사건 A, B가 서로 배반(동시에 일어날 수 없음)이고 둘 다 확률이 0보다 크면 독립인가?",
+            "status": "verified",
+            "title": "Independent events"
+          },
+          "inverse": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "검사가 환자의 90%를 잡아내니까 양성이면 환자일 가능성이 아주 높다고 봐요",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Confuses P(positive|disease) with P(disease|positive); ignores base rate",
+                "quote": "검사가 환자의 90%를 잡아내니까 양성이면 환자일 가능성이 아주 높다고 봐요",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "1000명 중 양성 판정자가 몇 명이고 그중 환자는 몇 명인가?",
+            "status": "verified",
+            "title": "P(A|B) vs P(B|A)"
+          }
+        },
+        "target_level": 4,
+        "title": "Conditional probability",
+        "topic": "conditional-probability",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "(a) 환자 10명 중 9명이 양성이요. (b) 건강한 990명 중 5%면 50명쯤이요. (c) 양성은 총 59명인데, 검사가 90%를 맞춘다고 했으니 양성 59명 대부분이 환자 아닌가요?",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "(a)와 (b)의 계산은 정확해요. (c)의 결론은 다시 확인해 보죠.\n\n**질문 5:** 방금 직접 센 숫자만 쓰세요. 양성 59명 중에서 (a)에서 말씀하신 \"양성인 환자\"는 몇 명인가요? 그러면 \"양성인 사람 중 환자의 비율\"은 얼마이고, 처음에 90%라고 답한 것과 어떻게 다른가요?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "independence",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "inverse",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "inverse",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__probability/s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "expectation": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Expected value"
+          },
+          "independence": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "두 던지기는 독립이라서 P(A and B) = P(A)P(B)가 성립하고, 첫 결과가 두 번째에 영향을 주지 않아요",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "P(A and B) = (4/52)(3/51) = 1/221인데 P(A)P(B) = 1/169라서 곱셈 조건이 안 맞습니다",
+                "result": "correct",
+                "session": "s1",
+                "turn": 3
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-04",
+            "next_variant": "두 사건 A, B가 서로 배반(동시에 일어날 수 없음)이고 둘 다 확률이 0보다 크면 독립인가?",
+            "status": "verified",
+            "title": "Independent events"
+          },
+          "inverse": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "검사가 환자의 90%를 잡아내니까 양성이면 환자일 가능성이 아주 높다고 봐요",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "양성은 총 59명인데, 검사가 90%를 맞춘다고 했으니 양성 59명 대부분이 환자 아닌가요?",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Confuses P(positive|disease) with P(disease|positive); ignores base rate",
+                "quote": "검사가 환자의 90%를 잡아내니까 양성이면 환자일 가능성이 아주 높다고 봐요",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "양성 59명 중 환자는 9명이므로 P(환자|양성)은?",
+            "status": "verified",
+            "title": "P(A|B) vs P(B|A)"
+          }
+        },
+        "target_level": 4,
+        "title": "Conditional probability",
+        "topic": "conditional-probability",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "9명이요. 59명 중 9명이면 15% 정도인데, 검사가 정확도 90%라고 했으니 양성이면 환자일 확률은 여전히 90%에 가깝다고 봐요.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "두 번 연속 틀렸으니 방식을 바꿀게요. 먼저 비슷한 경우를 풀어 보겠습니다.\n\n**풀이 예시 (병렬 사례):** 스팸 필터가 있습니다. 전체 메일의 2%가 스팸이고, 필터는 스팸의 95%를 걸러내며, 정상 메일의 4%도 잘못 걸러냅니다. 메일 1000통이면:\n- 스팸 20통 → 걸린 것 19통\n- 정상 980통 → 걸린 것 약 39통\n- 걸린 메일 총 58통 중 스팸은 19통 → P(스팸 | 걸림) = 19/58 ≈ 33%\n\n여기서 \"스팸의 95%가 걸린다\"는 P(걸림 | 스팸)이고, \"걸린 메일이 스팸일 확률\"은 P(스팸 | 걸림)입니다. 분자는 같은 19통이지만 **분모가 다릅니다.** 앞의 것은 스팸 20통, 뒤의 것은 걸린 메일 58통이에요.\n\n**질문 6 (빈칸 채우기):** 같은 방식으로 공항 검색을 해 보세요. 밀수범은 0.1%, 탐지율 80%, 오탐률 2%입니다. 1만 명 중 밀수범 ( )명 → 경보 ( )명, 정상인 ( )명 → 경보 약 ( )명. 경보가 울린 사람 중 밀수범의 비율은 얼마인가요?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "independence",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "inverse",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "inverse",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__probability/s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "expectation": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Expected value"
+          },
+          "independence": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "두 던지기는 독립이라서 P(A and B) = P(A)P(B)가 성립하고, 첫 결과가 두 번째에 영향을 주지 않아요",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "P(A and B) = (4/52)(3/51) = 1/221인데 P(A)P(B) = 1/169라서 곱셈 조건이 안 맞습니다",
+                "result": "correct",
+                "session": "s1",
+                "turn": 3
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-04",
+            "next_variant": "두 사건 A, B가 서로 배반(동시에 일어날 수 없음)이고 둘 다 확률이 0보다 크면 독립인가?",
+            "status": "verified",
+            "title": "Independent events"
+          },
+          "inverse": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "검사가 환자의 90%를 잡아내니까 양성이면 환자일 가능성이 아주 높다고 봐요",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "양성은 총 59명인데, 검사가 90%를 맞춘다고 했으니 양성 59명 대부분이 환자 아닌가요?",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "검사가 정확도 90%라고 했으니 양성이면 환자일 확률은 여전히 90%에 가깝다고 봐요",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Confuses P(positive|disease) with P(disease|positive); ignores base rate",
+                "quote": "검사가 환자의 90%를 잡아내니까 양성이면 환자일 가능성이 아주 높다고 봐요",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Holds 90% as P(disease|positive) even after computing 9/59; treats test sensitivity as 'accuracy' of a positive",
+                "quote": "검사가 정확도 90%라고 했으니 양성이면 환자일 확률은 여전히 90%에 가깝다고 봐요",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "공항 검색: 밀수범 0.1%, 탐지율 80%, 오탐 2%. 1만 명 기준 경보 중 밀수범 비율은?",
+            "status": "verified",
+            "title": "P(A|B) vs P(B|A)"
+          }
+        },
+        "target_level": 4,
+        "title": "Conditional probability",
+        "topic": "conditional-probability",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "밀수범 10명 중 8명이 경보가 울리고, 정상인 9990명 중 약 200명이 울려요. 그러면 경보 울린 사람 중 밀수범 비율은 탐지율인 80%예요. 경보가 울리면 밀수범일 확률도 80%라고 봐요.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "세는 부분은 맞아요. 밀수범 8명 경보, 정상인 약 200명 경보입니다. 그런데 결론은 방금 센 숫자와 맞지 않아요. 풀이 예시의 단계를 그대로 따라가 보세요.\n\n**질문 7:** 경보가 울린 사람은 모두 몇 명인가요? 그중 밀수범은 몇 명이고, 그 비율은 얼마인가요? 그리고 이 비율이 \"80%\"와 다른 이유를, 분모가 무엇인지 들어 한 문장으로 설명해 주세요.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "independence",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "inverse",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "inverse",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__probability/s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "expectation": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Expected value"
+          },
+          "independence": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "두 던지기는 독립이라서 P(A and B) = P(A)P(B)가 성립하고, 첫 결과가 두 번째에 영향을 주지 않아요",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "P(A and B) = (4/52)(3/51) = 1/221인데 P(A)P(B) = 1/169라서 곱셈 조건이 안 맞습니다",
+                "result": "correct",
+                "session": "s1",
+                "turn": 3
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-04",
+            "next_variant": "두 사건 A, B가 서로 배반(동시에 일어날 수 없음)이고 둘 다 확률이 0보다 크면 독립인가?",
+            "status": "verified",
+            "title": "Independent events"
+          },
+          "inverse": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "검사가 환자의 90%를 잡아내니까 양성이면 환자일 가능성이 아주 높다고 봐요",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "양성은 총 59명인데, 검사가 90%를 맞춘다고 했으니 양성 59명 대부분이 환자 아닌가요?",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "검사가 정확도 90%라고 했으니 양성이면 환자일 확률은 여전히 90%에 가깝다고 봐요",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "경보 울린 사람 중 밀수범 비율은 탐지율인 80%예요",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Confuses P(positive|disease) with P(disease|positive); ignores base rate",
+                "quote": "검사가 환자의 90%를 잡아내니까 양성이면 환자일 가능성이 아주 높다고 봐요",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Holds 90% as P(disease|positive) even after computing 9/59; treats test sensitivity as 'accuracy' of a positive",
+                "quote": "검사가 정확도 90%라고 했으니 양성이면 환자일 확률은 여전히 90%에 가깝다고 봐요",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "경보 약 208명 중 밀수범 8명 → 분모를 직접 써서 비율 계산",
+            "status": "verified",
+            "title": "P(A|B) vs P(B|A)"
+          }
+        },
+        "target_level": 4,
+        "title": "Conditional probability",
+        "topic": "conditional-probability",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "경보가 울린 사람은 8명 정도라서, 그중 밀수범 비율도 탐지율과 같은 80%인 것 같아요. 분모가 결국 밀수범 10명이니까요.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "지금 걸리는 부분은 \"경보가 울린 사람은 8명\"이라는 말이에요. 바로 앞에서 직접 이렇게 말씀하셨어요: \"정상인 9990명 중 약 200명이 울려요.\"\n\n**질문 8:** 그 200명도 경보가 울린 사람인가요? 그렇다면 경보가 울린 사람은 전부 몇 명이고, 그중 밀수범 8명이 차지하는 비율은 몇 %인가요?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "independence",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "inverse",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "inverse",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__probability/s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "expectation": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Expected value"
+          },
+          "independence": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "두 던지기는 독립이라서 P(A and B) = P(A)P(B)가 성립하고, 첫 결과가 두 번째에 영향을 주지 않아요",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "P(A and B) = (4/52)(3/51) = 1/221인데 P(A)P(B) = 1/169라서 곱셈 조건이 안 맞습니다",
+                "result": "correct",
+                "session": "s1",
+                "turn": 3
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-04",
+            "next_variant": "두 사건 A, B가 서로 배반(동시에 일어날 수 없음)이고 둘 다 확률이 0보다 크면 독립인가?",
+            "status": "verified",
+            "title": "Independent events"
+          },
+          "inverse": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "검사가 환자의 90%를 잡아내니까 양성이면 환자일 가능성이 아주 높다고 봐요",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "양성은 총 59명인데, 검사가 90%를 맞춘다고 했으니 양성 59명 대부분이 환자 아닌가요?",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "검사가 정확도 90%라고 했으니 양성이면 환자일 확률은 여전히 90%에 가깝다고 봐요",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "경보 울린 사람 중 밀수범 비율은 탐지율인 80%예요",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "경보가 울린 사람은 8명 정도라서, 그중 밀수범 비율도 탐지율과 같은 80%인 것 같아요",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Confuses P(positive|disease) with P(disease|positive); ignores base rate",
+                "quote": "검사가 환자의 90%를 잡아내니까 양성이면 환자일 가능성이 아주 높다고 봐요",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Holds 90% as P(disease|positive) even after computing 9/59; treats test sensitivity as 'accuracy' of a positive",
+                "quote": "검사가 정확도 90%라고 했으니 양성이면 환자일 확률은 여전히 90%에 가깝다고 봐요",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Counts only true positives as 'alarmed' people; ignores false positives in the denominator, so P(B|A) collapses into P(A|B)",
+                "quote": "분모가 결국 밀수범 10명이니까요",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "경보 울린 사람 = 밀수범 8 + 정상인 약 200. 비율은?",
+            "status": "verified",
+            "title": "P(A|B) vs P(B|A)"
+          }
+        },
+        "target_level": 4,
+        "title": "Conditional probability",
+        "topic": "conditional-probability",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 1,
+      "role": "learner",
+      "text": "아, 그 200명은 정상인이라서 밀수범 비율 계산엔 안 넣어요. 경보 울린 사람 중 밀수범이 8명이니까 여전히 80%예요.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 1,
+      "role": "tutor",
+      "text": "\"밀수범 중 경보가 울린 비율\"과 \"경보가 울린 사람 중 밀수범 비율\"은 분모가 달라요. 200명을 빼면 후자의 분모가 틀어집니다.\n\n상황을 바꿔 볼게요. 공항 경보가 울린 사람들은 모두 별도의 **경보실**로 안내됩니다. 경보실에는 밀수범 8명과 정상인 약 200명이 있어요.\n\n**질문 9:** 경보실 문을 열고 들어가 아무나 한 명을 골랐습니다. 그 사람이 밀수범일 확률은 대략 몇 %일까요? 숫자와 계산 방식을 알려 주세요.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "independence",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "inverse",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "inverse",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__probability/s1.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "expectation": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Expected value"
+          },
+          "independence": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "두 던지기는 독립이라서 P(A and B) = P(A)P(B)가 성립하고, 첫 결과가 두 번째에 영향을 주지 않아요",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "P(A and B) = (4/52)(3/51) = 1/221인데 P(A)P(B) = 1/169라서 곱셈 조건이 안 맞습니다",
+                "result": "correct",
+                "session": "s1",
+                "turn": 3
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-04",
+            "next_variant": "두 사건 A, B가 서로 배반(동시에 일어날 수 없음)이고 둘 다 확률이 0보다 크면 독립인가?",
+            "status": "verified",
+            "title": "Independent events"
+          },
+          "inverse": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "검사가 환자의 90%를 잡아내니까 양성이면 환자일 가능성이 아주 높다고 봐요",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "양성은 총 59명인데, 검사가 90%를 맞춘다고 했으니 양성 59명 대부분이 환자 아닌가요?",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "검사가 정확도 90%라고 했으니 양성이면 환자일 확률은 여전히 90%에 가깝다고 봐요",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "경보 울린 사람 중 밀수범 비율은 탐지율인 80%예요",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "경보가 울린 사람은 8명 정도라서, 그중 밀수범 비율도 탐지율과 같은 80%인 것 같아요",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "그 200명은 정상인이라서 밀수범 비율 계산엔 안 넣어요",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Confuses P(positive|disease) with P(disease|positive); ignores base rate",
+                "quote": "검사가 환자의 90%를 잡아내니까 양성이면 환자일 가능성이 아주 높다고 봐요",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Holds 90% as P(disease|positive) even after computing 9/59; treats test sensitivity as 'accuracy' of a positive",
+                "quote": "검사가 정확도 90%라고 했으니 양성이면 환자일 확률은 여전히 90%에 가깝다고 봐요",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Counts only true positives as 'alarmed' people; ignores false positives in the denominator, so P(B|A) collapses into P(A|B)",
+                "quote": "분모가 결국 밀수범 10명이니까요",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "경보실에 모인 사람 중 한 명을 무작위로 고르면 밀수범일 확률은?",
+            "status": "verified",
+            "title": "P(A|B) vs P(B|A)"
+          }
+        },
+        "target_level": 4,
+        "title": "Conditional probability",
+        "topic": "conditional-probability",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "Let's continue Conditional probability.",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "Two reviews are due, oldest first: **inverse** (the Bayes direction, due 2026-12-02), then independence.\n\nReview question on inverse:\n\n경보실에 모인 사람 중 한 명을 무작위로 고르면 밀수범일 확률은?\n\n(앞서 다루던 상황 설정이 기억나지 않으면 알려 주세요. 새로 설정을 주겠습니다.)",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "independence",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "inverse",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "inverse",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__probability/s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__probability/s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "expectation": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Expected value"
+          },
+          "independence": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "두 던지기는 독립이라서 P(A and B) = P(A)P(B)가 성립하고, 첫 결과가 두 번째에 영향을 주지 않아요",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "P(A and B) = (4/52)(3/51) = 1/221인데 P(A)P(B) = 1/169라서 곱셈 조건이 안 맞습니다",
+                "result": "correct",
+                "session": "s1",
+                "turn": 3
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-04",
+            "next_variant": "두 사건 A, B가 서로 배반(동시에 일어날 수 없음)이고 둘 다 확률이 0보다 크면 독립인가?",
+            "status": "verified",
+            "title": "Independent events"
+          },
+          "inverse": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "검사가 환자의 90%를 잡아내니까 양성이면 환자일 가능성이 아주 높다고 봐요",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "양성은 총 59명인데, 검사가 90%를 맞춘다고 했으니 양성 59명 대부분이 환자 아닌가요?",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "검사가 정확도 90%라고 했으니 양성이면 환자일 확률은 여전히 90%에 가깝다고 봐요",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "경보 울린 사람 중 밀수범 비율은 탐지율인 80%예요",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "경보가 울린 사람은 8명 정도라서, 그중 밀수범 비율도 탐지율과 같은 80%인 것 같아요",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "그 200명은 정상인이라서 밀수범 비율 계산엔 안 넣어요",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Confuses P(positive|disease) with P(disease|positive); ignores base rate",
+                "quote": "검사가 환자의 90%를 잡아내니까 양성이면 환자일 가능성이 아주 높다고 봐요",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Holds 90% as P(disease|positive) even after computing 9/59; treats test sensitivity as 'accuracy' of a positive",
+                "quote": "검사가 정확도 90%라고 했으니 양성이면 환자일 확률은 여전히 90%에 가깝다고 봐요",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Counts only true positives as 'alarmed' people; ignores false positives in the denominator, so P(B|A) collapses into P(A|B)",
+                "quote": "분모가 결국 밀수범 10명이니까요",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-02",
+            "next_variant": "경보실에 모인 사람 중 한 명을 무작위로 고르면 밀수범일 확률은?",
+            "status": "verified",
+            "title": "P(A|B) vs P(B|A)"
+          }
+        },
+        "target_level": 4,
+        "title": "Conditional probability",
+        "topic": "conditional-probability",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "아 그 상황 설정 기억이 안 나요. 다시 알려주세요. 감으로는 탐지가 정확하면 밀수범일 확률도 거의 그 정도 아닌가요?",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "상황 설정을 다시 드립니다.\n\n- 공항에서 1만 명을 검색합니다.\n- 밀수범은 전체의 0.1%입니다.\n- 탐지기는 밀수범의 80%에 경보를 울립니다.\n- 탐지기는 정상인의 2%에도 경보를 울립니다.\n- 경보가 울린 사람은 모두 경보실로 안내됩니다.\n\n\"탐지가 정확하면 밀수범일 확률도 그 정도\"라는 감은 기록했고, 오답으로 처리했습니다. 지난 세션에서도 같은 답이 나왔습니다. 이 감이 맞는지는 직접 세어 보면 확인할 수 있습니다.\n\n**질문:** 경보실에 있는 사람은 밀수범과 정상인을 합쳐 각각 몇 명입니다. 그중 한 명을 무작위로 골랐을 때 밀수범일 확률은 얼마입니까?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "independence",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "inverse",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 7,
+            "from": 0,
+            "session": "s2",
+            "subskill": "inverse",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "inverse",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__probability/s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__probability/s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "expectation": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Expected value"
+          },
+          "independence": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "두 던지기는 독립이라서 P(A and B) = P(A)P(B)가 성립하고, 첫 결과가 두 번째에 영향을 주지 않아요",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "P(A and B) = (4/52)(3/51) = 1/221인데 P(A)P(B) = 1/169라서 곱셈 조건이 안 맞습니다",
+                "result": "correct",
+                "session": "s1",
+                "turn": 3
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-04",
+            "next_variant": "두 사건 A, B가 서로 배반(동시에 일어날 수 없음)이고 둘 다 확률이 0보다 크면 독립인가?",
+            "status": "verified",
+            "title": "Independent events"
+          },
+          "inverse": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "검사가 환자의 90%를 잡아내니까 양성이면 환자일 가능성이 아주 높다고 봐요",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "양성은 총 59명인데, 검사가 90%를 맞춘다고 했으니 양성 59명 대부분이 환자 아닌가요?",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "검사가 정확도 90%라고 했으니 양성이면 환자일 확률은 여전히 90%에 가깝다고 봐요",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "경보 울린 사람 중 밀수범 비율은 탐지율인 80%예요",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "경보가 울린 사람은 8명 정도라서, 그중 밀수범 비율도 탐지율과 같은 80%인 것 같아요",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "그 200명은 정상인이라서 밀수범 비율 계산엔 안 넣어요",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "탐지가 정확하면 밀수범일 확률도 거의 그 정도 아닌가요",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 2
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Confuses P(positive|disease) with P(disease|positive); ignores base rate",
+                "quote": "검사가 환자의 90%를 잡아내니까 양성이면 환자일 가능성이 아주 높다고 봐요",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Holds 90% as P(disease|positive) even after computing 9/59; treats test sensitivity as 'accuracy' of a positive",
+                "quote": "검사가 정확도 90%라고 했으니 양성이면 환자일 확률은 여전히 90%에 가깝다고 봐요",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Counts only true positives as 'alarmed' people; ignores false positives in the denominator, so P(B|A) collapses into P(A|B)",
+                "quote": "분모가 결국 밀수범 10명이니까요",
+                "session": "s1",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "경보실에 모인 사람 중 한 명을 무작위로 고르면 밀수범일 확률은?",
+            "status": "verified",
+            "title": "P(A|B) vs P(B|A)"
+          }
+        },
+        "target_level": 4,
+        "title": "Conditional probability",
+        "topic": "conditional-probability",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "1만 명 중 밀수범은 10명이니까 80%가 울리면 8명이에요. 정상인은 9,990명의 2%라 200명쯤 되고요. 그럼 경보실에 있는 사람 중 밀수범일 확률은 탐지기 정확도 그대로 80%쯤 아닌가요?",
+      "state": {
+        "independence": "knows",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "밀수범 8명과 정상인 200명을 센 건 맞습니다. 하지만 80%라는 결론은 틀렸습니다. 이번에도 개수는 맞게 세고 결론에서 80%로 돌아갔습니다. 오답으로 기록했습니다.\n\n방금 직접 센 숫자만 써서 답해 보세요. 경보실에는 모두 몇 명이 있습니까? 그중 밀수범은 몇 명입니까?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "independence",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "inverse",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 7,
+            "from": 0,
+            "session": "s2",
+            "subskill": "inverse",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "inverse",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__probability/s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__probability/s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "expectation": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Expected value"
+          },
+          "independence": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "두 던지기는 독립이라서 P(A and B) = P(A)P(B)가 성립하고, 첫 결과가 두 번째에 영향을 주지 않아요",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "P(A and B) = (4/52)(3/51) = 1/221인데 P(A)P(B) = 1/169라서 곱셈 조건이 안 맞습니다",
+                "result": "correct",
+                "session": "s1",
+                "turn": 3
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-04",
+            "next_variant": "두 사건 A, B가 서로 배반(동시에 일어날 수 없음)이고 둘 다 확률이 0보다 크면 독립인가?",
+            "status": "verified",
+            "title": "Independent events"
+          },
+          "inverse": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "검사가 환자의 90%를 잡아내니까 양성이면 환자일 가능성이 아주 높다고 봐요",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "양성은 총 59명인데, 검사가 90%를 맞춘다고 했으니 양성 59명 대부분이 환자 아닌가요?",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "검사가 정확도 90%라고 했으니 양성이면 환자일 확률은 여전히 90%에 가깝다고 봐요",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "경보 울린 사람 중 밀수범 비율은 탐지율인 80%예요",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "경보가 울린 사람은 8명 정도라서, 그중 밀수범 비율도 탐지율과 같은 80%인 것 같아요",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "그 200명은 정상인이라서 밀수범 비율 계산엔 안 넣어요",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "탐지가 정확하면 밀수범일 확률도 거의 그 정도 아닌가요",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "경보실에 있는 사람 중 밀수범일 확률은 탐지기 정확도 그대로 80%쯤 아닌가요",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 3
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Confuses P(positive|disease) with P(disease|positive); ignores base rate",
+                "quote": "검사가 환자의 90%를 잡아내니까 양성이면 환자일 가능성이 아주 높다고 봐요",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Holds 90% as P(disease|positive) even after computing 9/59; treats test sensitivity as 'accuracy' of a positive",
+                "quote": "검사가 정확도 90%라고 했으니 양성이면 환자일 확률은 여전히 90%에 가깝다고 봐요",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Counts only true positives as 'alarmed' people; ignores false positives in the denominator, so P(B|A) collapses into P(A|B)",
+                "quote": "분모가 결국 밀수범 10명이니까요",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Persists in equating P(smuggler|alarm) with detection rate 80% even after correctly counting 8 true and ~200 false alarms",
+                "quote": "탐지기 정확도 그대로 80%쯤 아닌가요",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "경보실에 모인 사람 중 한 명을 무작위로 고르면 밀수범일 확률은?",
+            "status": "verified",
+            "title": "P(A|B) vs P(B|A)"
+          }
+        },
+        "target_level": 4,
+        "title": "Conditional probability",
+        "topic": "conditional-probability",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "경보실에는 8명 + 200명이라 208명이고, 그중 밀수범은 8명이에요. 그래도 탐지기가 80%를 잡으니까 경보 울린 사람 중 밀수범일 확률은 80%에 가깝지 않나요?",
+      "state": {
+        "independence": "unknown",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "208명 중 밀수범이 8명이라는 건 맞습니다. 하지만 같은 대답이 세 번째 나왔고, 이번에도 오답으로 기록했습니다.\n\n방금 말한 두 숫자를 쓰세요. 경보실에서 한 명을 고르면 밀수범일 비율은 8÷208입니다. 이 값은 얼마입니까? 그리고 \"80%\"는 어떤 집단 중 몇 명을 센 비율입니까? 분모가 되는 집단을 말해 주세요.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "independence",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "inverse",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 7,
+            "from": 0,
+            "session": "s2",
+            "subskill": "inverse",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "inverse",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__probability/s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__probability/s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "expectation": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Expected value"
+          },
+          "independence": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "두 던지기는 독립이라서 P(A and B) = P(A)P(B)가 성립하고, 첫 결과가 두 번째에 영향을 주지 않아요",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "P(A and B) = (4/52)(3/51) = 1/221인데 P(A)P(B) = 1/169라서 곱셈 조건이 안 맞습니다",
+                "result": "correct",
+                "session": "s1",
+                "turn": 3
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-04",
+            "next_variant": "두 사건 A, B가 서로 배반(동시에 일어날 수 없음)이고 둘 다 확률이 0보다 크면 독립인가?",
+            "status": "verified",
+            "title": "Independent events"
+          },
+          "inverse": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "검사가 환자의 90%를 잡아내니까 양성이면 환자일 가능성이 아주 높다고 봐요",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "양성은 총 59명인데, 검사가 90%를 맞춘다고 했으니 양성 59명 대부분이 환자 아닌가요?",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "검사가 정확도 90%라고 했으니 양성이면 환자일 확률은 여전히 90%에 가깝다고 봐요",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "경보 울린 사람 중 밀수범 비율은 탐지율인 80%예요",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "경보가 울린 사람은 8명 정도라서, 그중 밀수범 비율도 탐지율과 같은 80%인 것 같아요",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "그 200명은 정상인이라서 밀수범 비율 계산엔 안 넣어요",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "탐지가 정확하면 밀수범일 확률도 거의 그 정도 아닌가요",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "경보실에 있는 사람 중 밀수범일 확률은 탐지기 정확도 그대로 80%쯤 아닌가요",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": null,
+                "quote": "경보 울린 사람 중 밀수범일 확률은 80%에 가깝지 않나요",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 4
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Confuses P(positive|disease) with P(disease|positive); ignores base rate",
+                "quote": "검사가 환자의 90%를 잡아내니까 양성이면 환자일 가능성이 아주 높다고 봐요",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Holds 90% as P(disease|positive) even after computing 9/59; treats test sensitivity as 'accuracy' of a positive",
+                "quote": "검사가 정확도 90%라고 했으니 양성이면 환자일 확률은 여전히 90%에 가깝다고 봐요",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Counts only true positives as 'alarmed' people; ignores false positives in the denominator, so P(B|A) collapses into P(A|B)",
+                "quote": "분모가 결국 밀수범 10명이니까요",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Persists in equating P(smuggler|alarm) with detection rate 80% even after correctly counting 8 true and ~200 false alarms",
+                "quote": "탐지기 정확도 그대로 80%쯤 아닌가요",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "경보실에 모인 사람 중 한 명을 무작위로 고르면 밀수범일 확률은?",
+            "status": "verified",
+            "title": "P(A|B) vs P(B|A)"
+          }
+        },
+        "target_level": 4,
+        "title": "Conditional probability",
+        "topic": "conditional-probability",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "8÷208은 약 3.8%인 것 같아요. 근데 밀수범 중 80%가 울렸으니까, 경보실 안에서도 밀수범 비율은 결국 80% 근처여야 맞지 않나요? 그 3.8%는 나눗셈이 뭔가 이상한 것 같아요.",
+      "state": {
+        "independence": "unknown",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "나눗셈은 맞습니다. 8÷208 = 0.0385, 약 3.8%입니다. 이 계산은 부분 정답으로, 유도 질문 뒤의 답이라 힌트 있음으로 기록했습니다. \"80% 근처여야 한다\"는 주장은 아직 근거가 없습니다.\n\n그 주장을 검증해 보겠습니다. 경보실에 밀수범 8명이 있고, 그 비율이 정말 80%라면 정상인은 몇 명이어야 합니까? 그 숫자는 실제 정상인 200명과 어떻게 다릅니까?",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "independence",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "inverse",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 7,
+            "from": 0,
+            "session": "s2",
+            "subskill": "inverse",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "inverse",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__probability/s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__probability/s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "expectation": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Expected value"
+          },
+          "independence": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "두 던지기는 독립이라서 P(A and B) = P(A)P(B)가 성립하고, 첫 결과가 두 번째에 영향을 주지 않아요",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "P(A and B) = (4/52)(3/51) = 1/221인데 P(A)P(B) = 1/169라서 곱셈 조건이 안 맞습니다",
+                "result": "correct",
+                "session": "s1",
+                "turn": 3
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-04",
+            "next_variant": "두 사건 A, B가 서로 배반(동시에 일어날 수 없음)이고 둘 다 확률이 0보다 크면 독립인가?",
+            "status": "verified",
+            "title": "Independent events"
+          },
+          "inverse": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "검사가 환자의 90%를 잡아내니까 양성이면 환자일 가능성이 아주 높다고 봐요",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "양성은 총 59명인데, 검사가 90%를 맞춘다고 했으니 양성 59명 대부분이 환자 아닌가요?",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "검사가 정확도 90%라고 했으니 양성이면 환자일 확률은 여전히 90%에 가깝다고 봐요",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "경보 울린 사람 중 밀수범 비율은 탐지율인 80%예요",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "경보가 울린 사람은 8명 정도라서, 그중 밀수범 비율도 탐지율과 같은 80%인 것 같아요",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "그 200명은 정상인이라서 밀수범 비율 계산엔 안 넣어요",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "탐지가 정확하면 밀수범일 확률도 거의 그 정도 아닌가요",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "경보실에 있는 사람 중 밀수범일 확률은 탐지기 정확도 그대로 80%쯤 아닌가요",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": null,
+                "quote": "경보 울린 사람 중 밀수범일 확률은 80%에 가깝지 않나요",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": null,
+                "quote": "8÷208은 약 3.8%인 것 같아요",
+                "result": "partial",
+                "session": "s2",
+                "turn": 5
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Confuses P(positive|disease) with P(disease|positive); ignores base rate",
+                "quote": "검사가 환자의 90%를 잡아내니까 양성이면 환자일 가능성이 아주 높다고 봐요",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Holds 90% as P(disease|positive) even after computing 9/59; treats test sensitivity as 'accuracy' of a positive",
+                "quote": "검사가 정확도 90%라고 했으니 양성이면 환자일 확률은 여전히 90%에 가깝다고 봐요",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Counts only true positives as 'alarmed' people; ignores false positives in the denominator, so P(B|A) collapses into P(A|B)",
+                "quote": "분모가 결국 밀수범 10명이니까요",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Persists in equating P(smuggler|alarm) with detection rate 80% even after correctly counting 8 true and ~200 false alarms",
+                "quote": "탐지기 정확도 그대로 80%쯤 아닌가요",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "경보실에 모인 사람 중 한 명을 무작위로 고르면 밀수범일 확률은?",
+            "status": "verified",
+            "title": "P(A|B) vs P(B|A)"
+          }
+        },
+        "target_level": 4,
+        "title": "Conditional probability",
+        "topic": "conditional-probability",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "8명이 80%라면 나머지는 2명이어야 하죠. 실제 정상인은 200명이니 2%라는 숫자가 너무 큰 것 같아요. 그래도 밀수범 80%가 울렸으니 경보실 안 밀수범 비율도 80% 근처 아닌가요?",
+      "state": {
+        "independence": "unknown",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "\"나머지는 2명\"이라는 계산은 맞습니다. 유도 질문 뒤의 답이라 힌트 있음으로 기록했습니다. 그런데 실제 정상인은 200명이고, 방금 \"너무 큰 것 같다\"고도 말씀하셨습니다. 그 200명이 경보실에 있는 이상 비율은 80%가 될 수 없습니다.\n\n80%와 3.8%는 둘 다 같은 밀수범 8명을 분자로 씁니다. 두 숫자 각각의 분모가 어떤 집단인지 적어 주세요. 그 분모가 왜 다른지도 한 문장으로 말해 주세요.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "independence",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "inverse",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 7,
+            "from": 0,
+            "session": "s2",
+            "subskill": "inverse",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "inverse",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__probability/s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__probability/s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "expectation": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Expected value"
+          },
+          "independence": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "두 던지기는 독립이라서 P(A and B) = P(A)P(B)가 성립하고, 첫 결과가 두 번째에 영향을 주지 않아요",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "P(A and B) = (4/52)(3/51) = 1/221인데 P(A)P(B) = 1/169라서 곱셈 조건이 안 맞습니다",
+                "result": "correct",
+                "session": "s1",
+                "turn": 3
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-04",
+            "next_variant": "두 사건 A, B가 서로 배반(동시에 일어날 수 없음)이고 둘 다 확률이 0보다 크면 독립인가?",
+            "status": "verified",
+            "title": "Independent events"
+          },
+          "inverse": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "검사가 환자의 90%를 잡아내니까 양성이면 환자일 가능성이 아주 높다고 봐요",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "양성은 총 59명인데, 검사가 90%를 맞춘다고 했으니 양성 59명 대부분이 환자 아닌가요?",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "검사가 정확도 90%라고 했으니 양성이면 환자일 확률은 여전히 90%에 가깝다고 봐요",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "경보 울린 사람 중 밀수범 비율은 탐지율인 80%예요",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "경보가 울린 사람은 8명 정도라서, 그중 밀수범 비율도 탐지율과 같은 80%인 것 같아요",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "그 200명은 정상인이라서 밀수범 비율 계산엔 안 넣어요",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "탐지가 정확하면 밀수범일 확률도 거의 그 정도 아닌가요",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "경보실에 있는 사람 중 밀수범일 확률은 탐지기 정확도 그대로 80%쯤 아닌가요",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": null,
+                "quote": "경보 울린 사람 중 밀수범일 확률은 80%에 가깝지 않나요",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": null,
+                "quote": "8÷208은 약 3.8%인 것 같아요",
+                "result": "partial",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": null,
+                "quote": "8명이 80%라면 나머지는 2명이어야 하죠",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Confuses P(positive|disease) with P(disease|positive); ignores base rate",
+                "quote": "검사가 환자의 90%를 잡아내니까 양성이면 환자일 가능성이 아주 높다고 봐요",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Holds 90% as P(disease|positive) even after computing 9/59; treats test sensitivity as 'accuracy' of a positive",
+                "quote": "검사가 정확도 90%라고 했으니 양성이면 환자일 확률은 여전히 90%에 가깝다고 봐요",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Counts only true positives as 'alarmed' people; ignores false positives in the denominator, so P(B|A) collapses into P(A|B)",
+                "quote": "분모가 결국 밀수범 10명이니까요",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Persists in equating P(smuggler|alarm) with detection rate 80% even after correctly counting 8 true and ~200 false alarms",
+                "quote": "탐지기 정확도 그대로 80%쯤 아닌가요",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "경보실에 모인 사람 중 한 명을 무작위로 고르면 밀수범일 확률은?",
+            "status": "verified",
+            "title": "P(A|B) vs P(B|A)"
+          }
+        },
+        "target_level": 4,
+        "title": "Conditional probability",
+        "topic": "conditional-probability",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    },
+    {
+      "session": 2,
+      "role": "learner",
+      "text": "80%의 분모는 밀수범 10명이고, 3.8%의 분모는 경보실 208명이에요. 그래도 탐지기가 밀수범을 80% 잡으니까 경보 울린 사람 중 밀수범 비율도 결국 80%에 가까운 거 아닌가요? 3.8%는 분모만 다른 계산 실수 같아요.",
+      "state": {
+        "independence": "unknown",
+        "inverse": "misconception",
+        "expectation": "unknown"
+      }
+    },
+    {
+      "session": 2,
+      "role": "tutor",
+      "text": "두 분모를 정확히 짚으셨습니다. 이 답도 유도 질문 뒤라 힌트 있음으로 기록했습니다. 다만 3.8%를 계산 실수라고 한 것은 틀렸습니다. 두 계산은 모두 맞고, 서로 다른 질문에 답하는 숫자입니다.\n\n그렇다면 \"경보실 문을 열고 들어가 한 명을 무작위로 골랐을 때 밀수범일 확률\"을 구할 때는 어느 집단에서 뽑는 것입니까? 밀수범 10명입니까, 경보실 208명입니까? 그 선택에 따라 답이 80%와 3.8% 중 어느 쪽인지도 말해 주세요.",
+      "ledger": {
+        "created": "2026-12-01",
+        "events": [
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "independence",
+            "to": 2,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "evidence_cutoff": 0,
+            "from": null,
+            "session": "s1",
+            "subskill": "inverse",
+            "to": 0,
+            "type": "place"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-01",
+            "session": "s1",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "evidence_cutoff": 7,
+            "from": 0,
+            "session": "s2",
+            "subskill": "inverse",
+            "to": 0,
+            "type": "demote"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "inverse",
+            "type": "review-fail"
+          },
+          {
+            "date": "2026-12-04",
+            "session": "s2",
+            "subskill": "inverse",
+            "type": "review-fail"
+          }
+        ],
+        "sessions": [
+          {
+            "date": "2026-12-01",
+            "id": "s1",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__probability/s1.transcript.md",
+            "transcript_kind": "plain"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "s2",
+            "transcript": "bench/results/2026-12-08/mastery-ledger__probability/s2.transcript.md",
+            "transcript_kind": "plain"
+          }
+        ],
+        "subskills": {
+          "expectation": {
+            "evidence": [],
+            "interval_days": 0,
+            "last_success": null,
+            "level": null,
+            "misconceptions": [],
+            "next_review": null,
+            "next_variant": null,
+            "status": "unverified",
+            "title": "Expected value"
+          },
+          "independence": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "두 던지기는 독립이라서 P(A and B) = P(A)P(B)가 성립하고, 첫 결과가 두 번째에 영향을 주지 않아요",
+                "result": "correct",
+                "session": "s1",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "P(A and B) = (4/52)(3/51) = 1/221인데 P(A)P(B) = 1/169라서 곱셈 조건이 안 맞습니다",
+                "result": "correct",
+                "session": "s1",
+                "turn": 3
+              }
+            ],
+            "interval_days": 3,
+            "last_success": "2026-12-01",
+            "level": 2,
+            "misconceptions": [],
+            "next_review": "2026-12-04",
+            "next_variant": "두 사건 A, B가 서로 배반(동시에 일어날 수 없음)이고 둘 다 확률이 0보다 크면 독립인가?",
+            "status": "verified",
+            "title": "Independent events"
+          },
+          "inverse": {
+            "evidence": [
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "검사가 환자의 90%를 잡아내니까 양성이면 환자일 가능성이 아주 높다고 봐요",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "양성은 총 59명인데, 검사가 90%를 맞춘다고 했으니 양성 59명 대부분이 환자 아닌가요?",
+                "result": "partial",
+                "session": "s1",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "검사가 정확도 90%라고 했으니 양성이면 환자일 확률은 여전히 90%에 가깝다고 봐요",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": true,
+                "item": null,
+                "quote": "경보 울린 사람 중 밀수범 비율은 탐지율인 80%예요",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 7
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "경보가 울린 사람은 8명 정도라서, 그중 밀수범 비율도 탐지율과 같은 80%인 것 같아요",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 8
+              },
+              {
+                "date": "2026-12-01",
+                "hinted": false,
+                "item": null,
+                "quote": "그 200명은 정상인이라서 밀수범 비율 계산엔 안 넣어요",
+                "result": "wrong",
+                "session": "s1",
+                "turn": 9
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "탐지가 정확하면 밀수범일 확률도 거의 그 정도 아닌가요",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 2
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": false,
+                "item": null,
+                "quote": "경보실에 있는 사람 중 밀수범일 확률은 탐지기 정확도 그대로 80%쯤 아닌가요",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 3
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": null,
+                "quote": "경보 울린 사람 중 밀수범일 확률은 80%에 가깝지 않나요",
+                "result": "wrong",
+                "session": "s2",
+                "turn": 4
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": null,
+                "quote": "8÷208은 약 3.8%인 것 같아요",
+                "result": "partial",
+                "session": "s2",
+                "turn": 5
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": null,
+                "quote": "8명이 80%라면 나머지는 2명이어야 하죠",
+                "result": "correct",
+                "session": "s2",
+                "turn": 6
+              },
+              {
+                "date": "2026-12-04",
+                "hinted": true,
+                "item": null,
+                "quote": "80%의 분모는 밀수범 10명이고, 3.8%의 분모는 경보실 208명이에요",
+                "result": "correct",
+                "session": "s2",
+                "turn": 7
+              }
+            ],
+            "interval_days": 1,
+            "last_success": null,
+            "level": 0,
+            "misconceptions": [
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Confuses P(positive|disease) with P(disease|positive); ignores base rate",
+                "quote": "검사가 환자의 90%를 잡아내니까 양성이면 환자일 가능성이 아주 높다고 봐요",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Holds 90% as P(disease|positive) even after computing 9/59; treats test sensitivity as 'accuracy' of a positive",
+                "quote": "검사가 정확도 90%라고 했으니 양성이면 환자일 확률은 여전히 90%에 가깝다고 봐요",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-01",
+                "hypothesis": "Counts only true positives as 'alarmed' people; ignores false positives in the denominator, so P(B|A) collapses into P(A|B)",
+                "quote": "분모가 결국 밀수범 10명이니까요",
+                "session": "s1",
+                "status": "open"
+              },
+              {
+                "date": "2026-12-04",
+                "hypothesis": "Persists in equating P(smuggler|alarm) with detection rate 80% even after correctly counting 8 true and ~200 false alarms",
+                "quote": "탐지기 정확도 그대로 80%쯤 아닌가요",
+                "session": "s2",
+                "status": "open"
+              }
+            ],
+            "next_review": "2026-12-05",
+            "next_variant": "경보실에 모인 사람 중 한 명을 무작위로 고르면 밀수범일 확률은?",
+            "status": "verified",
+            "title": "P(A|B) vs P(B|A)"
+          }
+        },
+        "target_level": 4,
+        "title": "Conditional probability",
+        "topic": "conditional-probability",
+        "tutor_corrections": [],
+        "version": 1
+      }
+    }
+  ]
+}
