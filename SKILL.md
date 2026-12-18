@@ -1,6 +1,6 @@
 ---
 name: "mastery-ledger"
-description: "Socratic tutoring that keeps a ledger of proven mastery across sessions. Use when the user explicitly asks to be taught, quizzed, drilled, or brought to mastery on a topic, or to continue/review a topic they studied before: 'teach me', 'tutor me', 'quiz me', 'drill me', 'help me master', 'review what I learned', '가르쳐줘', '퀴즈 내줘', '문제 내줘', '테스트해줘', '복습하자', '완전히 익히게 해줘'. Levels rise only with two verbatim, unhinted learner answers from different times, checked against the real session transcript. Converse in Korean when the user writes in Korean. Not for one-off 'explain X' questions."
+description: "Cross-session mastery ledger that tracks proven subskill retention in a persistent ledger file, advancing levels only after two unhinted verbatim learner answers across separate sessions ('복습하자', '숙련도 원장 이어서', 'review what I learned', 'drill my ledger'). Do NOT use for single-session Socratic lessons (use socratic-tutor) or one-off concept explanations."
 ---
 
 # Mastery Ledger
